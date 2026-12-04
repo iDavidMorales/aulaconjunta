@@ -84,6 +84,15 @@ footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
 .galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
 .foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
 @media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
 .mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
 .mini-relleno{background:var(--verde);height:100%;width:0%}
 .mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
@@ -222,6 +231,7 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 <details data-leccion="musica-urbana-tu-campana-1.1">
 <summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Tu catálogo en YouTube</summary>
 <div class="leccion-texto"><p>Tu canal ya tiene su sección de música, con reproductor y catálogo. Ahí vive todo lo que has sacado, ordenado para que cualquiera lo encuentre. Si alguien te descubre por un clip, ese catálogo es a donde tiene que llegar. Por ejemplo, el músico independiente ficticio de este curso tiene su catálogo ordenado en su canal, para que quien llegue por un clip encuentre sus canciones.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu canal y revisa en 5 minutos que la sección de música se vea ordenada y completa.</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/DKdb47ROAvg" title="Aprendí - kali Morales [REGGAE] [VIDEO OFICIAL] [SUBTITULADO]" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Aprendí - kali Morales [REGGAE] [VIDEO OFICIAL] [SUBTITULADO]</figcaption></figure>
 <button class="btn-copiar" type="button" data-copy-text="1.1 Tu catálogo en YouTube
 Tu canal ya tiene su sección de música, con reproductor y catálogo. Ahí vive todo lo que has sacado, ordenado para que cualquiera lo encuentre. Si alguien te descubre por un clip, ese catálogo es a donde tiene que llegar. Por ejemplo, el músico independiente ficticio de este curso tiene su catálogo ordenado en su canal, para que quien llegue por un clip encuentre sus canciones.
 Ejercicio: abre tu canal y revisa en 5 minutos que la sección de música se vea ordenada y completa."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
@@ -257,6 +267,9 @@ Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</bu
 <details data-leccion="musica-urbana-tu-campana-2.1">
 <summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Clips de tus canciones</summary>
 <div class="leccion-texto"><p>Cada canción tuya se convierte en clips cortos para redes. Un clip es la puerta de entrada: si engancha, la gente busca la canción completa. No necesitas grabar de cero, el material ya está en tus canciones.</p><div class="ejercicio"><strong>Ejercicio:</strong> corta un clip de 30 segundos de una canción tuya y súbelo hoy.</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/OVvdvhicF4g" title="Kali Morales - Fekas (Video Oficial) SD" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Kali Morales - Fekas (Video Oficial) SD</figcaption></figure>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/u7yp7wzvGDE" title="TODO POR MI MADRE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>TODO POR MI MADRE</figcaption></figure>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/vWJPPlfZDQE" title="Cenicienta 👑 | Kali Morales" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cenicienta 👑 | Kali Morales</figcaption></figure>
 <button class="btn-copiar" type="button" data-copy-text="2.1 Clips de tus canciones
 Cada canción tuya se convierte en clips cortos para redes. Un clip es la puerta de entrada: si engancha, la gente busca la canción completa. No necesitas grabar de cero, el material ya está en tus canciones.
 Ejercicio: corta un clip de 30 segundos de una canción tuya y súbelo hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
@@ -265,6 +278,9 @@ Ejercicio: corta un clip de 30 segundos de una canción tuya y súbelo hoy."><i 
 <details data-leccion="musica-urbana-tu-campana-2.2">
 <summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Estrenos y videos nuevos</summary>
 <div class="leccion-texto"><p>Cada estreno es contenido, no solo una fecha. El video nuevo, el anuncio y los clips que salen de él mantienen la canción viva varias semanas. Un estreno sin clips se apaga en un día.</p><div class="ejercicio"><strong>Ejercicio:</strong> de tu último estreno, saca 3 clips cortos esta semana.</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/yelEhSRknzs" title="NO SE HAN DADO CUENTA - KALI MORALES" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>NO SE HAN DADO CUENTA - KALI MORALES</figcaption></figure>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/HRvdoHvUNGs" title="Vengo por lo que merezco 🔥 Rap en la azotea | Kali Morales" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Vengo por lo que merezco 🔥 Rap en la azotea | Kali Morales</figcaption></figure>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/O7emjxJMGKI" title="Mi mente levita | Kali Morales • Prod. Adan Hendrix" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Mi mente levita | Kali Morales • Prod. Adan Hendrix</figcaption></figure>
 <button class="btn-copiar" type="button" data-copy-text="2.2 Estrenos y videos nuevos
 Cada estreno es contenido, no solo una fecha. El video nuevo, el anuncio y los clips que salen de él mantienen la canción viva varias semanas. Un estreno sin clips se apaga en un día.
 Ejercicio: de tu último estreno, saca 3 clips cortos esta semana."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
@@ -345,6 +361,7 @@ Ejercicio: anota 3 temas de corridos o rap que suenan esta semana y que te gusta
 <details data-leccion="musica-urbana-tu-campana-4.3">
 <summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Colaboraciones con artistas urbanos</summary>
 <div class="leccion-texto"><p>Colaborar con otros artistas urbanos te abre su público y te suma canciones nuevas. Cada colaboración es también contenido: el proceso, el estreno y los clips. No es solo la canción, es todo lo que pasa alrededor. Por ejemplo, el músico ficticio colabora con otro músico independiente inventado y propone una idea concreta para una canción juntos.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe a un artista urbano con el que quieras colaborar y proponle una idea concreta.</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/KPvqFlP3VqU" title="LA COLMENA X KALI MORALES X MC RANECK AKA MC RANA" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>LA COLMENA X KALI MORALES X MC RANECK AKA MC RANA</figcaption></figure>
 <button class="btn-copiar" type="button" data-copy-text="4.3 Colaboraciones con artistas urbanos
 Colaborar con otros artistas urbanos te abre su público y te suma canciones nuevas. Cada colaboración es también contenido: el proceso, el estreno y los clips. No es solo la canción, es todo lo que pasa alrededor. Por ejemplo, el músico ficticio colabora con otro músico independiente inventado y propone una idea concreta para una canción juntos.
 Ejercicio: escribe a un artista urbano con el que quieras colaborar y proponle una idea concreta."><i class="fa-solid fa-copy"></i> Copiar contenido</button>

@@ -84,6 +84,15 @@ footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
 .galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
 .foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
 @media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
 .mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
 .mini-relleno{background:var(--verde);height:100%;width:0%}
 .mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
@@ -212,6 +221,7 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 <div class="progreso" id="progreso-curso" data-curso="produccion-fl-studio" data-total="15"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 15 pasos terminados (0%) · 0 puntos</p></div>
 <div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres aprender producción musical desde cero con FL Studio 20: su filosofía de trabajo y su flujo para crear música.</p></div>
 <div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
+<section class="card videos-curso"><h2><i class="fa-brands fa-youtube"></i> Videos de YouTube</h2><p>Videos del canal de Kali Morales que acompañan este curso.</p><figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/ReBarFz8csg" title="El padrino km Instrumental" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>El padrino km Instrumental <span class="video-nota">Beat de ejemplo</span></figcaption></figure><figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/-GWZ4H-jMik" title="pa decir que se corono instrumental" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>pa decir que se corono instrumental <span class="video-nota">Beat de ejemplo</span></figcaption></figure></section>
 <div class="card"><h2>Para quién</h2><p>personas que quieren aprender producción musical desde cero con FL Studio 20.</p></div>
 <div class="card"><h2>Cómo usarlo</h2><p>una lección a la vez, en orden. La primera lección está abierta; las demás se van abriendo con el curso.</p></div>
 <div class="card"><h2>Regla del curso</h2><p>solo lo que trae el curso de Routicket. Las lecciones sin texto quedan pendientes de desarrollar, no se rellenan.</p></div>
