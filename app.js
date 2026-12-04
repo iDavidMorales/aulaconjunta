@@ -562,3 +562,12 @@ if (typeof document !== "undefined") {
   });
 })();
 }
+/* CAMPUS_LOADER */
+
+/* Carga la capa común del campus en portada, progreso y páginas de curso. */
+if (typeof document !== "undefined" && !document.querySelector("[data-ac-campus-loader]")) {
+  var campusScript = document.createElement("script");
+  campusScript.src = "/campus.js";
+  campusScript.setAttribute("data-ac-campus-loader", "true");
+  document.head.appendChild(campusScript);
+}
