@@ -524,5 +524,16 @@ if (typeof document !== "undefined") {
   document.querySelectorAll("[data-nav]").forEach(function (a) {
     if (a.getAttribute("data-nav") === pagina) a.classList.add("activo");
   });
+
+  /* Sidebar: acordeón de categorías. */
+  document.querySelectorAll(".cat-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cat = btn.parentElement;
+      var lista = cat.querySelector(".cat-cursos");
+      var abierta = cat.classList.toggle("abierta");
+      btn.setAttribute("aria-expanded", abierta ? "true" : "false");
+      if (lista) lista.hidden = !abierta;
+    });
+  });
 })();
 }
