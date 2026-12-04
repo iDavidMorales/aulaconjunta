@@ -1064,7 +1064,8 @@ if (typeof document !== "undefined") {
   var hash = "";
   if (window.location && window.location.hash) hash = window.location.hash;
   var pagina = "cursos";
-  if (ruta.indexOf("progreso.html") !== -1) pagina = "progreso";
+  if (ruta.indexOf("estudio") !== -1) pagina = "estudio";
+  else if (ruta.indexOf("progreso") !== -1) pagina = "progreso";
   else if (ruta.indexOf("index.html") !== -1 || ruta === "/" || ruta === "") pagina = (hash === "#lo-nuevo" ? "blog" : "inicio");
   document.querySelectorAll("[data-nav]").forEach(function (a) {
     if (a.getAttribute("data-nav") === pagina) a.classList.add("activo");

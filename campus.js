@@ -721,7 +721,11 @@
       status.classList.toggle("offline", !navigator.onLine);
     }
     if ("serviceWorker" in navigator && location.protocol === "https:") {
-      window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+      var registerCampusWorker = function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      };
+      if (document.readyState === "complete") registerCampusWorker();
+      else window.addEventListener("load", registerCampusWorker, { once: true });
     }
   }
   injectStatus();
