@@ -730,6 +730,9 @@
   if (document.getElementById("campus-dashboard")) renderDashboard();
   enhanceProgressPage();
   if (document.getElementById("catalogo")) {
+    var homeHero = document.querySelector("main .hero");
+    var homeIntro = homeHero && homeHero.querySelector("p:not(.ac-eyebrow)");
+    if (homeIntro) homeIntro.textContent = "Explora, estudia y organiza tu aprendizaje. Tu avance se guarda en este navegador; exporta un respaldo para cambiar de dispositivo.";
     var summary = document.createElement("div");
     summary.className = "ac-home-summary card";
     var progress = allProgress();
