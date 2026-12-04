@@ -1082,6 +1082,14 @@ if (typeof document !== "undefined") {
   });
 })();
 }
+/* Carga la capa común del campus en todas las páginas generadas. */
+if (typeof document !== "undefined" && !document.querySelector("[data-ac-campus-loader]")) {
+  var campusScript = document.createElement("script");
+  campusScript.src = "/campus.js";
+  campusScript.setAttribute("data-ac-campus-loader", "true");
+  document.head.appendChild(campusScript);
+}
+
 """
 
 def og_image_abs(slug):
@@ -1208,7 +1216,7 @@ def page(title, body, description="", image_abs="", url_abs="",
   <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
   <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
 </nav>
-<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<footer>Aula Conjunta · Routicket — Esta versión guarda tu avance en este navegador. Exporta un respaldo para cambiar de dispositivo.</footer>
 {datos_json}
 <script src="app.js" defer></script>
 </body>
@@ -1361,6 +1369,21 @@ def render_progreso(datos_cursos, cursos_nav):
                 datos_cursos=datos_cursos, cursos_nav=cursos_nav)
 
 
+
+def render_estudio(datos_cursos, cursos_nav):
+    body = (
+        '<div class="hero"><p class="eyebrow">Aula Conjunta · Campus Routicket</p>'
+        '<h1><i class="fa-solid fa-graduation-cap"></i> Mi espacio de estudio</h1>'
+        '<p>Tu centro personal para continuar cursos, organizar tareas, tomar apuntes y concentrarte.</p></div>'
+        '<div id="campus-dashboard" class="campus-dashboard"><p>Preparando tu espacio de estudio…</p></div>'
+    )
+    return page("Mi estudio", body,
+                description="Tu espacio de estudio de Aula Conjunta: progreso, planificación, notas y sesiones de concentración.",
+                image_abs=f"{BASE_URL}/img/marketing-redes-sociales.jpg",
+                url_abs=f"{BASE_URL}/estudio",
+                datos_cursos=datos_cursos, cursos_nav=cursos_nav)
+
+
 def main():
     parse = load_parse()
     actividades = load_actividades()
@@ -1411,8 +1434,7 @@ def main():
         '<div class="hero"><p class="eyebrow">Aula Conjunta · Routicket</p>'
         "<h1>Aula Conjunta</h1>"
         "<p>El aula virtual de la comunidad: cursos para aprender y enseñar, "
-        "sin cuenta por ahora. Explora sin registrarte; tu avance se guardará "
-        "en tu cuenta cuando llegue el acceso con Routicket.</p></div>"
+        "Explora, estudia y organiza tu aprendizaje. Tu avance se guarda en este navegador; la sincronización de cuentas llegará con la integración académica de Routicket.</p></div>"
         f'<p class="chips"><span>{len(cursos)} cursos</span>'
         f"<span>{total_mod} módulos</span><span>{total_les} lecciones</span>"
         f"<span>{total_act} actividades</span>"
@@ -1439,6 +1461,8 @@ def main():
              datos_cursos=datos_cursos, cursos_nav=cursos_nav))
     open(os.path.join(OUT_DIR, "progreso.html"), "w", encoding="utf-8").write(
         render_progreso(datos_cursos, cursos_nav))
+    open(os.path.join(OUT_DIR, "estudio.html"), "w", encoding="utf-8").write(
+        render_estudio(datos_cursos, cursos_nav))
     open(os.path.join(OUT_DIR, "app.js"), "w", encoding="utf-8").write(APP_JS)
     total_vid = sum(len(v) for v in VIDEOS.values())
     print(f"OK: {len(cursos)} cursos, {total_mod} módulos, {total_les} lecciones "
