@@ -4,165 +4,371 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campañas publicitarias | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Campañas publicitarias | Aula Conjunta | Routicket">
+<meta property="og:description" content="Cómo se arman tus campañas: por vistas, con textos, fotos y videos reales, y nada sale sin tu aprobación.">
+<meta property="og:image" content="https://aulaconjunta.vercel.app/img/campanas-publicitarias.webp">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/campanas-publicitarias">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Campañas publicitarias | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Cómo se arman tus campañas: por vistas, con textos, fotos y videos reales, y nada sale sin tu aprobación.">
+<meta name="twitter:image" content="https://aulaconjunta.vercel.app/img/campanas-publicitarias.webp">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
 <div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Campañas publicitarias</h1><p>Cómo se arman tus campañas: por vistas, con textos, fotos y videos reales, y nada sale sin tu aprobación.</p></div>
 <img class="hero-img" src="img/campanas-publicitarias.webp" alt="Campañas publicitarias" loading="lazy">
-<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>2 pendientes de desarrollar</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
-<div class="card"><h2>Para quién</h2><p>creadores y negocios que quieren armar una campaña y no un post suelto, con un método que ya se usa en la práctica.</p></div>
-<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con trabajo real.</p></div>
-<div class="card"><h2>Regla del curso</h2><p>solo lo que ya se hizo de verdad: nada de teoría de más y nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
+<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>2 pendientes de desarrollar</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/campanas-publicitarias"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Campa%C3%B1as+publicitarias+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fcampanas-publicitarias" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fcampanas-publicitarias" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fcampanas-publicitarias&text=Campa%C3%B1as+publicitarias+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="campanas-publicitarias" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres armar una campaña y no un post suelto: piezas con textos, fotos y videos, con precios, aprobaciones y límites claros antes de publicar.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
+<div class="card"><h2>Para quién</h2><p>creadores y negocios que quieren armar una campaña y no un post suelto, con un método que se puede probar en la práctica.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con ejemplos que se puedan probar.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — Qué es una campaña</h2>
 <p><strong>Objetivo:</strong> distinguir una campaña de un post: varias piezas, un orden y un objetivo.</p>
-<details>
-<summary><span class="n">1.1</span> Una campaña, no un post suelto</summary>
-<p>Una campaña son varias piezas, en un orden y con un objetivo: no es un post suelto. El post solo no vende nada; la campaña sí, porque cada pieza empuja a la siguiente. Antes de publicar, define el objetivo y el orden de las piezas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea el objetivo de tu próxima campaña y cuántas piezas tendrá (5 minutos).</div>
+<div class="camino">
+<details data-leccion="campanas-publicitarias-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Una campaña, no un post suelto</summary>
+<div class="leccion-texto"><p>Una campaña son varias piezas, en un orden y con un objetivo: no es un post suelto. El post solo no vende nada; la campaña sí, porque cada pieza empuja a la siguiente. Antes de publicar, define el objetivo y el orden de las piezas.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea el objetivo de tu próxima campaña y cuántas piezas tendrá (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Una campaña, no un post suelto
+Una campaña son varias piezas, en un orden y con un objetivo: no es un post suelto. El post solo no vende nada; la campaña sí, porque cada pieza empuja a la siguiente. Antes de publicar, define el objetivo y el orden de las piezas.
+Ejercicio: escribe en una línea el objetivo de tu próxima campaña y cuántas piezas tendrá (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> Por vistas, no por corazonada</summary>
-<p>Las decisiones se toman por vistas en Facebook e Instagram, no por corazonada. Lo que más se ve es lo que manda, y lo que no se ve no se empuja. Tu gusto no decide; deciden los números.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> ordena tus últimas 5 piezas por vistas y marca la ganadora (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Por vistas, no por corazonada</summary>
+<div class="leccion-texto"><p>Las decisiones se toman por vistas en Facebook e Instagram, no por corazonada. Lo que más se ve es lo que manda, y lo que no se ve no se empuja. Tu gusto no decide; deciden los números.</p><div class="ejercicio"><strong>Ejercicio:</strong> ordena tus últimas 5 piezas por vistas y marca la ganadora (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Por vistas, no por corazonada
+Las decisiones se toman por vistas en Facebook e Instagram, no por corazonada. Lo que más se ve es lo que manda, y lo que no se ve no se empuja. Tu gusto no decide; deciden los números.
+Ejercicio: ordena tus últimas 5 piezas por vistas y marca la ganadora (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> El ranking: cómo se mide</summary>
-<p>El ranking se hace con las vistas de Facebook e Instagram: sumas, ordenas de mayor a menor y listo. No se mide con likes ni con comentarios, se mide con vistas. El ranking te dice qué pieza empuja la campaña.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz un ranking de tus últimas 5 piezas solo con vistas de Facebook e Instagram (10 minutos).</div>
+<details data-leccion="campanas-publicitarias-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> El ranking: cómo se mide</summary>
+<div class="leccion-texto"><p>El ranking se hace con las vistas de Facebook e Instagram: sumas, ordenas de mayor a menor y listo. No se mide con likes ni con comentarios, se mide con vistas. El ranking te dice qué pieza empuja la campaña.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz un ranking de tus últimas 5 piezas solo con vistas de Facebook e Instagram (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 El ranking: cómo se mide
+El ranking se hace con las vistas de Facebook e Instagram: sumas, ordenas de mayor a menor y listo. No se mide con likes ni con comentarios, se mide con vistas. El ranking te dice qué pieza empuja la campaña.
+Ejercicio: haz un ranking de tus últimas 5 piezas solo con vistas de Facebook e Instagram (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> Cuándo se re-mide</summary>
-<p>El ranking se re-mide cada semana: los números de hoy no mandan la próxima semana. Medir una vez no basta, porque las vistas cambian. Ponle fecha fija a la re-medición y no la saltes.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pon una alarma semanal para re-medir el ranking de tu campaña (2 minutos).</div>
+<details data-leccion="campanas-publicitarias-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Cuándo se re-mide</summary>
+<div class="leccion-texto"><p>El ranking se re-mide cada semana: los números de hoy no mandan la próxima semana. Medir una vez no basta, porque las vistas cambian. Ponle fecha fija a la re-medición y no la saltes.</p><div class="ejercicio"><strong>Ejercicio:</strong> pon una alarma semanal para re-medir el ranking de tu campaña (2 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Cuándo se re-mide
+El ranking se re-mide cada semana: los números de hoy no mandan la próxima semana. Medir una vez no basta, porque las vistas cambian. Ponle fecha fija a la re-medición y no la saltes.
+Ejercicio: pon una alarma semanal para re-medir el ranking de tu campaña (2 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-1.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-2">Módulo 2 — Módulo 2 — La pieza: texto, foto y video</h2>
 <p><strong>Objetivo:</strong> armar cada pieza con datos reales y nada inventado.</p>
-<details>
-<summary><span class="n">2.1</span> El producto ganador manda</summary>
-<p>El producto que más vistas tiene manda en la campaña: es el que sale en las piezas. No empuja el producto que a ti te gusta, empuja el que el público ya está viendo. El ranking decide, tú ejecutas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> identifica tu producto más visto y anota por qué crees que ganó (5 minutos).</div>
+<div class="camino">
+<details data-leccion="campanas-publicitarias-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> El producto ganador manda</summary>
+<div class="leccion-texto"><p>El producto que más vistas tiene manda en la campaña: es el que sale en las piezas. No empuja el producto que a ti te gusta, empuja el que el público ya está viendo. El ranking decide, tú ejecutas.</p><div class="ejercicio"><strong>Ejercicio:</strong> identifica tu producto más visto y anota por qué crees que ganó (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 El producto ganador manda
+El producto que más vistas tiene manda en la campaña: es el que sale en las piezas. No empuja el producto que a ti te gusta, empuja el que el público ya está viendo. El ranking decide, tú ejecutas.
+Ejercicio: identifica tu producto más visto y anota por qué crees que ganó (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> Textos cortos con el dato real</summary>
-<p>Cada pieza lleva un texto corto con el dato real: nada inventado, nada inflado. Si no tienes el dato, no lo escribes. El texto corto se lee; el largo se salta.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe el texto de una pieza en 2 líneas, solo con datos reales del producto (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Textos cortos con el dato real</summary>
+<div class="leccion-texto"><p>Cada pieza lleva un texto corto con el dato real: nada inventado, nada inflado. Si no tienes el dato, no lo escribes. El texto corto se lee; el largo se salta.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el texto de una pieza en 2 líneas, solo con datos reales del producto (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Textos cortos con el dato real
+Cada pieza lleva un texto corto con el dato real: nada inventado, nada inflado. Si no tienes el dato, no lo escribes. El texto corto se lee; el largo se salta.
+Ejercicio: escribe el texto de una pieza en 2 líneas, solo con datos reales del producto (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> Fotos reales del producto</summary>
-<p>Las piezas usan fotos reales del producto, no imágenes inventadas ni de stock. El cliente tiene que ver lo que va a comprar. Si no tienes foto real, no hay pieza: primero la foto.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa las fotos de tu producto ganador y elige la mejor para una pieza (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Fotos reales del producto</summary>
+<div class="leccion-texto"><p>Las piezas usan fotos reales del producto, no imágenes inventadas ni de stock. El cliente tiene que ver lo que va a comprar. Si no tienes foto real, no hay pieza: primero la foto.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa las fotos de tu producto ganador y elige la mejor para una pieza (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Fotos reales del producto
+Las piezas usan fotos reales del producto, no imágenes inventadas ni de stock. El cliente tiene que ver lo que va a comprar. Si no tienes foto real, no hay pieza: primero la foto.
+Ejercicio: revisa las fotos de tu producto ganador y elige la mejor para una pieza (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> Videos con música</summary>
-<p>Las piezas también pueden ser videos con música de tus productos: el video muestra lo que la foto no alcanza. Usa videos recientes, de este año o los más recientes. Un video con música vende más que una foto sola.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige un video reciente de tu tienda y anota qué producto muestra (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Videos con música</summary>
+<div class="leccion-texto"><p>Las piezas también pueden ser videos con música de tus productos: el video muestra lo que la foto no alcanza. Usa videos recientes, de este año o los más recientes. Un video con música vende más que una foto sola. Por ejemplo, un video corto de la tienda de ropa en línea mostrando una prenda en movimiento, con música, dice más que la foto sola.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige un video reciente de tu tienda y anota qué producto muestra (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Videos con música
+Las piezas también pueden ser videos con música de tus productos: el video muestra lo que la foto no alcanza. Usa videos recientes, de este año o los más recientes. Un video con música vende más que una foto sola. Por ejemplo, un video corto de la tienda de ropa en línea mostrando una prenda en movimiento, con música, dice más que la foto sola.
+Ejercicio: elige un video reciente de tu tienda y anota qué producto muestra (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-2.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — Campañas que ya corrieron</h2>
-<p><strong>Objetivo:</strong> aprender de las campañas reales: tu negocio de tours, tu agencia de marketing, tu marca de mascotas y tu serie de episodios.</p>
-<details>
-<summary><span class="n">3.1</span> Tu negocio de tours: 7 piezas, una al día</summary>
-<p>La campaña de tu negocio de tours fueron 7 piezas, una al día a las 20:00. Cada día una pieza, sin saltarse ninguna: el ritmo es lo que hace campaña a una serie de posts. Siete días, siete piezas, una hora fija.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> arma un calendario de 7 días con una pieza por día a las 20:00 y su tema (10 minutos).</div>
+<p><strong>Objetivo:</strong> aprender de campañas de ejemplo: un negocio de tours en la playa, una tienda de ropa en línea, una tienda de accesorios para mascotas y un músico independiente.</p>
+<div class="camino">
+<details data-leccion="campanas-publicitarias-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Un negocio de tours en la playa: 7 piezas, una al día</summary>
+<div class="leccion-texto"><p>La campaña de ejemplo de un negocio de tours en la playa fueron 7 piezas, una al día a una hora fija, por ejemplo a las 20:00. Cada día una pieza, sin saltarse ninguna: el ritmo es lo que hace campaña a una serie de posts. Siete días, siete piezas, una hora fija.</p><div class="ejercicio"><strong>Ejercicio:</strong> arma un calendario de 7 días con una pieza por día a una hora fija, por ejemplo a las 20:00, y su tema (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Un negocio de tours en la playa: 7 piezas, una al día
+La campaña de ejemplo de un negocio de tours en la playa fueron 7 piezas, una al día a una hora fija, por ejemplo a las 20:00. Cada día una pieza, sin saltarse ninguna: el ritmo es lo que hace campaña a una serie de posts. Siete días, siete piezas, una hora fija.
+Ejercicio: arma un calendario de 7 días con una pieza por día a una hora fija, por ejemplo a las 20:00, y su tema (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> Tu agencia de marketing: los posts 9, 10 y 11</summary>
-<p>Tu agencia de marketing corrió una serie de posts numerados, uno tras otro, y el post 9 dejó la lección más importante: llevaba una promoción sin confirmar y no salió. Una serie se sostiene si cada pieza está confirmada antes de programarse. El número del post no importa; lo que importa es que cada pieza esté verificada.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa una pieza programada tuya y confirma que su precio o promo estén verificados antes de que salga (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Una tienda de ropa en línea: la serie numerada</summary>
+<div class="leccion-texto"><p>Una tienda de ropa en línea corrió una serie de posts numerados, uno tras otro, y una pieza de la serie dejó la lección más importante: llevaba una promoción sin confirmar y no salió. Una serie se sostiene si cada pieza está confirmada antes de programarse. El número del post no importa; lo que importa es que cada pieza esté verificada.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa una pieza programada tuya y confirma que su precio o promo estén verificados antes de que salga (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Una tienda de ropa en línea: la serie numerada
+Una tienda de ropa en línea corrió una serie de posts numerados, uno tras otro, y una pieza de la serie dejó la lección más importante: llevaba una promoción sin confirmar y no salió. Una serie se sostiene si cada pieza está confirmada antes de programarse. El número del post no importa; lo que importa es que cada pieza esté verificada.
+Ejercicio: revisa una pieza programada tuya y confirma que su precio o promo estén verificados antes de que salga (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> Tu marca de mascotas: Facebook e Instagram</summary>
-<p>La campaña de tu marca de mascotas corrió en Facebook e Instagram durante varios días. Dos redes, misma campaña, piezas adaptadas a cada una. No se publica lo mismo en las dos sin pensar: cada red tiene su público.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma una pieza de tu marca de mascotas y escribe cómo cambiaría de Facebook a Instagram (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Una tienda de accesorios para mascotas: Facebook e Instagram</summary>
+<div class="leccion-texto"><p>La campaña de ejemplo de una tienda de accesorios para mascotas corrió en Facebook e Instagram durante varios días. Dos redes, misma campaña, piezas adaptadas a cada una. No se publica lo mismo en las dos sin pensar: cada red tiene su público.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma una pieza de la tienda de accesorios para mascotas y escribe cómo cambiaría de Facebook a Instagram (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Una tienda de accesorios para mascotas: Facebook e Instagram
+La campaña de ejemplo de una tienda de accesorios para mascotas corrió en Facebook e Instagram durante varios días. Dos redes, misma campaña, piezas adaptadas a cada una. No se publica lo mismo en las dos sin pensar: cada red tiene su público.
+Ejercicio: toma una pieza de la tienda de accesorios para mascotas y escribe cómo cambiaría de Facebook a Instagram (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> Tu serie de episodios: 3 al día</summary>
-<p>Tu serie de episodios sale a ritmo de 3 al día: tres piezas diarias, todos los días. El ritmo constante es lo que construye la serie. Tres al día no se improvisan: se programan.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> prepara los temas de los 3 episodios de mañana, uno por línea (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Un músico independiente: 3 al día</summary>
+<div class="leccion-texto"><p>Un músico independiente publica a ritmo de 3 piezas al día, por ejemplo: tres piezas diarias, todos los días. El ritmo constante es lo que construye la serie. Tres al día no se improvisan: se programan.</p><div class="ejercicio"><strong>Ejercicio:</strong> prepara los temas de las 3 piezas de mañana, uno por línea (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Un músico independiente: 3 al día
+Un músico independiente publica a ritmo de 3 piezas al día, por ejemplo: tres piezas diarias, todos los días. El ritmo constante es lo que construye la serie. Tres al día no se improvisan: se programan.
+Ejercicio: prepara los temas de las 3 piezas de mañana, uno por línea (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-3.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Precios, aprobaciones y límites</h2>
 <p><strong>Objetivo:</strong> que nada salga con un precio sin confirmar ni sin tu sí.</p>
-<details>
-<summary><span class="n">4.1</span> Precio sin confirmar no sale: el post 9 de tu agencia</summary>
-<p>Una vez una pieza programada llevaba una promoción sin confirmar y no salió: nunca se publica un precio o promo sin confirmar. Si no está confirmado, se confirma o se borra, no se publica a ver qué pasa. El post 9 de tu agencia es el ejemplo: la promo no estaba confirmada y la pieza no salió.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa tu próxima pieza programada y verifica que su precio o promo estén confirmados (5 minutos).</div>
+<div class="camino">
+<details data-leccion="campanas-publicitarias-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Precio sin confirmar no sale</summary>
+<div class="leccion-texto"><p>Una vez una pieza programada llevaba una promoción sin confirmar y no salió: nunca se publica un precio o promo sin confirmar. Si no está confirmado, se confirma o se borra, no se publica a ver qué pasa. Por ejemplo, si la tienda de ropa en línea programa una pieza con un descuento, el descuento tiene que estar confirmado antes de que la pieza salga.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tu próxima pieza programada y verifica que su precio o promo estén confirmados (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Precio sin confirmar no sale
+Una vez una pieza programada llevaba una promoción sin confirmar y no salió: nunca se publica un precio o promo sin confirmar. Si no está confirmado, se confirma o se borra, no se publica a ver qué pasa. Por ejemplo, si la tienda de ropa en línea programa una pieza con un descuento, el descuento tiene que estar confirmado antes de que la pieza salga.
+Ejercicio: revisa tu próxima pieza programada y verifica que su precio o promo estén confirmados (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> La tarjeta de aprobación</summary>
-<p>Nada se publica sin aprobación: una tarjeta de aprobación por página o plataforma, y vence en unos 30 minutos. Si la tarjeta vence, no se publica: se vuelve a pedir. La tarjeta es tu freno de mano.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe una tarjeta de aprobación para una pieza: qué se publica, dónde y a qué hora (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> La tarjeta de aprobación</summary>
+<div class="leccion-texto"><p>Nada se publica sin aprobación: una tarjeta de aprobación por página o plataforma, y tiene un tiempo de vigencia. Si la tarjeta vence, no se publica: se vuelve a pedir. La tarjeta es tu freno de mano.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe una tarjeta de aprobación para una pieza: qué se publica, dónde y a qué hora (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 La tarjeta de aprobación
+Nada se publica sin aprobación: una tarjeta de aprobación por página o plataforma, y tiene un tiempo de vigencia. Si la tarjeta vence, no se publica: se vuelve a pedir. La tarjeta es tu freno de mano.
+Ejercicio: escribe una tarjeta de aprobación para una pieza: qué se publica, dónde y a qué hora (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> Límites diarios y el error 429</summary>
-<p>Hay límites diarios de publicación, y cuando aparece el error 429 es que se llegó al tope: no se reintenta ese día. Reintentar quema la cuota y puede duplicar publicaciones. El 429 es una señal de parar, no de insistir.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota cuántas piezas publicaste hoy y a qué hora, para no chocar con el límite (3 minutos).</div>
+<details data-leccion="campanas-publicitarias-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Límites diarios y el error de límite</summary>
+<div class="leccion-texto"><p>Cada plataforma tiene límites diarios de publicación, y cuando aparece un error de límite es que se llegó al tope: no se reintenta ese día. Reintentar quema la cuota y puede duplicar publicaciones. El error de límite es una señal de parar, no de insistir.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota cuántas piezas publicaste hoy y a qué hora, para no chocar con el límite (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Límites diarios y el error de límite
+Cada plataforma tiene límites diarios de publicación, y cuando aparece un error de límite es que se llegó al tope: no se reintenta ese día. Reintentar quema la cuota y puede duplicar publicaciones. El error de límite es una señal de parar, no de insistir.
+Ejercicio: anota cuántas piezas publicaste hoy y a qué hora, para no chocar con el límite (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> Cuando algo se duplica</summary>
-<p>Una tarjeta de aprobación duplicada puede publicar la misma pieza dos veces: antes de aprobar, revisa que no haya otra tarjeta igual. Si ves dos tarjetas del mismo post, quédate con una y descarta la otra. Un duplicado confunde al público y gasta tu cuota del día.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa tus tarjetas pendientes y marca si hay alguna repetida (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Cuando algo se duplica</summary>
+<div class="leccion-texto"><p>Una tarjeta de aprobación duplicada puede publicar la misma pieza dos veces: antes de aprobar, revisa que no haya otra tarjeta igual. Si ves dos tarjetas del mismo post, quédate con una y descarta la otra. Un duplicado confunde al público y gasta tu cuota del día.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tus tarjetas pendientes y marca si hay alguna repetida (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Cuando algo se duplica
+Una tarjeta de aprobación duplicada puede publicar la misma pieza dos veces: antes de aprobar, revisa que no haya otra tarjeta igual. Si ves dos tarjetas del mismo post, quédate con una y descarta la otra. Un duplicado confunde al público y gasta tu cuota del día.
+Ejercicio: revisa tus tarjetas pendientes y marca si hay alguna repetida (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-4.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — Anuncios y cierre</h2>
 <p><strong>Objetivo:</strong> cerrar la campaña con un anuncio pagado y una lección clara.</p>
-<details>
-<summary><span class="n">5.1</span> Anuncios: tu cliente de cámaras y sus 4 paquetes</summary>
-<p>El ejemplo de anuncio es un cliente de cámaras de seguridad con 4 paquetes: el anuncio muestra los paquetes reales, con foto real y datos reales. Un anuncio no inventa: muestra lo que el cliente vende. Cuatro paquetes, un anuncio, datos verificados.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea qué vende tu cliente y cuántos paquetes ofrece (3 minutos).</div>
+<div class="camino">
+<details data-leccion="campanas-publicitarias-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> Anuncios: una pastelería y sus 4 paquetes</summary>
+<div class="leccion-texto"><p>El ejemplo de anuncio es una pastelería ficticia, la Pastelería Dulce Hogar, con 4 paquetes de ejemplo para eventos: el anuncio muestra los paquetes, con foto real y datos reales. Un anuncio no inventa: muestra lo que el negocio vende. Cuatro paquetes, un anuncio, datos verificados.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea qué vende tu negocio y cuántos paquetes ofrece, por ejemplo 4 (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 Anuncios: una pastelería y sus 4 paquetes
+El ejemplo de anuncio es una pastelería ficticia, la Pastelería Dulce Hogar, con 4 paquetes de ejemplo para eventos: el anuncio muestra los paquetes, con foto real y datos reales. Un anuncio no inventa: muestra lo que el negocio vende. Cuatro paquetes, un anuncio, datos verificados.
+Ejercicio: escribe en una línea qué vende tu negocio y cuántos paquetes ofrece, por ejemplo 4 (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Dónde se publica el anuncio <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="campanas-publicitarias-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Dónde se publica el anuncio <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Dónde se publica el anuncio
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> El cliente primero: foto real</summary>
-<p>En el anuncio, el cliente va primero: foto real del producto, datos reales, nada inventado. La foto real es lo que hace que el anuncio se crea. Si no tienes foto real del cliente, no haces el anuncio todavía.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige la mejor foto real de tu cliente para un anuncio y anota por qué (5 minutos).</div>
+<details data-leccion="campanas-publicitarias-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> El cliente primero: foto real</summary>
+<div class="leccion-texto"><p>En el anuncio, el cliente va primero: foto real del producto, datos reales, nada inventado. La foto real es lo que hace que el anuncio se crea. Si no tienes foto real del cliente, no haces el anuncio todavía. Por ejemplo, el anuncio de la Pastelería Dulce Hogar lleva la foto real de un pastel que sí se vende, no una foto de stock.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige la mejor foto real de tu cliente para un anuncio y anota por qué (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 El cliente primero: foto real
+En el anuncio, el cliente va primero: foto real del producto, datos reales, nada inventado. La foto real es lo que hace que el anuncio se crea. Si no tienes foto real del cliente, no haces el anuncio todavía. Por ejemplo, el anuncio de la Pastelería Dulce Hogar lleva la foto real de un pastel que sí se vende, no una foto de stock.
+Ejercicio: elige la mejor foto real de tu cliente para un anuncio y anota por qué (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-5.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.4</span> Cierre: qué se vendió y qué se aprendió <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="campanas-publicitarias-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> Cierre: qué se vendió y qué se aprendió <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 Cierre: qué se vendió y qué se aprendió
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="campanas-publicitarias" data-leccion="campanas-publicitarias-5.4">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="campanas-publicitarias"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Qué es una campaña?", "opciones": ["Un post suelto que se publica un día", "Varias piezas, en un orden y con un objetivo", "Una foto bonita sin texto", "Publicar lo mismo todos los días"], "correcta": 1, "explicacion": "El post solo no vende nada; la campaña sí, porque cada pieza empuja a la siguiente."}, {"id": "a2", "tipo": "vf", "leccion": "1.2", "pregunta": "Las decisiones de una campaña se toman por corazonada.", "correcta": false, "explicacion": "Falso: se toman por vistas en Facebook e Instagram. Tu gusto no decide; deciden los números."}, {"id": "a3", "tipo": "completar", "leccion": "1.3", "pregunta": "El ranking se hace con las ___ de Facebook e Instagram: sumas, ordenas de mayor a menor y listo.", "opciones": ["vistas", "reacciones", "veces compartido", "visitas al perfil"], "correcta": 0, "explicacion": "No se mide con likes ni con comentarios, se mide con vistas."}, {"id": "a4", "tipo": "opcion", "leccion": "1.4", "pregunta": "¿Cada cuánto se re-mide el ranking de una campaña?", "opciones": ["Una sola vez al inicio", "Cada semana", "Cada año", "Nunca, los números no cambian"], "correcta": 1, "explicacion": "Los números de hoy no mandan la próxima semana. Ponle fecha fija a la re-medición y no la saltes."}, {"id": "a5", "tipo": "relacionar", "leccion": "2.1", "pregunta": "Relaciona cada parte de una pieza con su regla.", "pares": [["Producto ganador", "El que más vistas tiene es el que sale en las piezas"], ["Texto corto", "Lleva el dato real, nada inventado"], ["Foto real", "El cliente tiene que ver lo que va a comprar"], ["Video con música", "Muestra lo que la foto no alcanza"]], "explicacion": "Cada pieza lleva texto corto con el dato real, foto real del producto y, si se puede, video con música."}, {"id": "a6", "tipo": "opcion", "leccion": "3.1", "pregunta": "Un negocio de tours arma una campaña. ¿Cuál es el ritmo que hace campaña a una serie de posts?", "opciones": ["7 piezas, una al día", "7 piezas el mismo día", "1 pieza por semana", "3 piezas en un día"], "correcta": 0, "explicacion": "Siete días, siete piezas, una hora fija: el ritmo es lo que hace campaña a una serie de posts."}, {"id": "a7", "tipo": "vf", "leccion": "3.2", "pregunta": "Una serie de posts se sostiene solo si cada pieza está confirmada antes de programarse.", "correcta": true, "explicacion": "Verdadero: una pieza con una promoción sin confirmar no sale. El número del post no importa; lo que importa es que cada pieza esté verificada."}, {"id": "a8", "tipo": "completar", "leccion": "3.4", "pregunta": "Una serie de episodios sale a ritmo de ___ al día: tres piezas diarias, todos los días.", "opciones": ["3", "1", "10", "7"], "correcta": 0, "explicacion": "Tres al día no se improvisan: se programan."}, {"id": "a9", "tipo": "opcion", "leccion": "4.1", "pregunta": "Una pieza programada lleva una promoción sin confirmar. ¿Qué se hace?", "opciones": ["Se publica a ver qué pasa", "No se publica: se confirma o se borra", "Se publica solo la foto", "Se cambia el precio al azar"], "correcta": 1, "explicacion": "Nunca se publica un precio o promo sin confirmar."}, {"id": "a10", "tipo": "vf", "leccion": "4.2", "pregunta": "La tarjeta de aprobación vence en unos 30 minutos: si vence, no se publica y se vuelve a pedir.", "correcta": true, "explicacion": "Verdadero: una tarjeta por página o plataforma. La tarjeta es tu freno de mano."}, {"id": "a11", "tipo": "completar", "leccion": "4.3", "pregunta": "Cuando aparece el error ___, es que se llegó al tope diario: no se reintenta ese día.", "opciones": ["429", "404", "200", "500"], "correcta": 0, "explicacion": "El 429 es una señal de parar, no de insistir: reintentar quema la cuota y puede duplicar publicaciones."}, {"id": "a12", "tipo": "ordenar", "leccion": "4.1", "pregunta": "Ordena qué hacer antes de publicar una pieza con precio.", "pasos": ["Revisa la pieza programada", "Confirma el precio o la promo", "Si no está confirmado, se confirma o se borra", "Solo entonces se publica"], "explicacion": "Nada sale con un precio sin confirmar ni sin tu sí."}]</script></section>
 <h2>Cierre — Una campaña es un sistema</h2>
 <p>Una campaña no es suerte: es medir por vistas, armar piezas con datos reales, programarlas, aprobarlas y revisar qué funcionó.</p>
-<p>Las lecciones de este curso se van completando con trabajo real. Cuando una lección tenga su texto, deja de estar pendiente.</p>
+<p>Las lecciones de este curso se van completando con ejemplos que se puedan probar. Cuando una lección tenga su texto, deja de estar pendiente.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>

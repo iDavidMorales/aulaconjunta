@@ -4,307 +4,601 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu asistente de IA de 0 a 100 | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Tu asistente de IA de 0 a 100 | Aula Conjunta | Routicket">
+<meta property="og:description" content="El curso para sacarle todo el jugo a tu asistente de IA">
+<meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/muse-de-0-a-100">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tu asistente de IA de 0 a 100 | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="El curso para sacarle todo el jugo a tu asistente de IA">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
 <div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Tu asistente de IA de 0 a 100</h1><p>El curso para sacarle todo el jugo a tu asistente de IA</p></div>
 <img class="hero-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Tu asistente de IA de 0 a 100" loading="lazy">
-<p class="chips"><span>10 módulos</span><span>46 lecciones</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
+<p class="chips"><span>10 módulos</span><span>46 lecciones</span><span>12 actividades</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/muse-de-0-a-100"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Tu+asistente+de+IA+de+0+a+100+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fmuse-de-0-a-100" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fmuse-de-0-a-100" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fmuse-de-0-a-100&text=Tu+asistente+de+IA+de+0+a+100+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="muse-de-0-a-100" data-total="58"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 58 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si ya tienes un negocio andando y poco tiempo, y quieres que tu asistente de IA trabaje por ti: hablarle por voz, publicar en redes, automatizar rutinas y conectar tus apps, con ejercicios cortos y ejemplos ficticios.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
 <div class="card"><h2>Para quién</h2><p>creadores y emprendedores que ya tienen negocios andando y poco tiempo. Tú hablas, tu asistente de IA trabaja.</p></div>
-<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae una explicación corta y un ejercicio que se hace en minutos, con ejemplos de tus negocios reales: tu plataforma, tu tienda, tu negocio de tours, tu negocio de láser, tu agencia de modelos, tu productora, tu canal de noticias y tu boletín.</p></div>
-<div class="card"><h2>Regla del curso</h2><p>nada de teoría de más. Si no se puede probar en el chat, no va.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae una explicación corta y un ejercicio que se hace en minutos, con ejemplos ficticios: los negocios de ejemplo de abajo no son reales, solo sirven para practicar.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>nada de teoría de más. Solo ejemplos que se puedan probar, nada inventado. Si no se puede probar en el chat, no va.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — Qué es tu asistente de IA y cómo hablarle</h2>
 <p><strong>Objetivo:</strong> entender qué hace tu asistente de IA, qué no hace, y cómo pedirle cosas para que salgan bien a la primera.</p>
-<details>
-<summary><span class="n">1.1</span> Qué es tu asistente de IA (y qué no es)</summary>
-<p>Tu asistente de IA es tu asistente personal: te escucha, recuerda el contexto de tus proyectos, busca información, escribe, crea páginas y documentos, publica en tus redes, revisa tus bandejas y trabaja en segundo plano mientras tú haces otra cosa. No es una app mágica: no adivina lo que no le dijiste, no tiene tus contraseñas y no publica nada sin tu permiso.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escríbele &quot;¿qué sabes de mis negocios?&quot; y revisa lo que te responde. Lo que falte o esté mal, corrígelo en ese mismo chat: así se va afinando tu memoria.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es tu asistente de IA (y qué no es)</summary>
+<div class="leccion-texto"><p>Tu asistente de IA es tu asistente personal: te escucha, recuerda el contexto de tus proyectos, busca información, escribe, crea páginas y documentos, publica en tus redes, revisa tus bandejas y trabaja en segundo plano mientras tú haces otra cosa. No es una app mágica: no adivina lo que no le dijiste, no tiene tus contraseñas y no publica nada sin tu permiso.</p><div class="ejercicio"><strong>Ejercicio:</strong> escríbele &quot;¿qué sabes de mis negocios de ejemplo?&quot; y revisa lo que te responde. Lo que falte o esté mal, corrígelo en ese mismo chat: así se va afinando tu memoria.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es tu asistente de IA (y qué no es)
+Tu asistente de IA es tu asistente personal: te escucha, recuerda el contexto de tus proyectos, busca información, escribe, crea páginas y documentos, publica en tus redes, revisa tus bandejas y trabaja en segundo plano mientras tú haces otra cosa. No es una app mágica: no adivina lo que no le dijiste, no tiene tus contraseñas y no publica nada sin tu permiso.
+Ejercicio: escríbele &quot;¿qué sabes de mis negocios de ejemplo?&quot; y revisa lo que te responde. Lo que falte o esté mal, corrígelo en ese mismo chat: así se va afinando tu memoria."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> Cómo pedir: una cosa a la vez, con el dato clave</summary>
-<p>Tu asistente de IA trabaja mejor con un tema por mensaje y con el dato que solo tú sabes. En vez de &quot;hazme publicidad&quot;, di &quot;hazme un post para tu negocio de tours, tour de bioluminiscencia, con su precio y su horario&quot;. Cuanto más concreto el pedido, menos vueltas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide un texto corto para tu tienda con un producto real, su precio real y su link real. Si el texto inventa un precio, corrígelo: nunca se publica un dato inventado.</div>
+<details data-leccion="muse-de-0-a-100-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Cómo pedir: una cosa a la vez, con el dato clave</summary>
+<div class="leccion-texto"><p>Tu asistente de IA trabaja mejor con un tema por mensaje y con el dato que solo tú sabes. En vez de &quot;hazme publicidad&quot;, di &quot;hazme un post para Aventuras del Mar, paseo en barco al atardecer, con su precio y su horario de ejemplo&quot;. Cuanto más concreto el pedido, menos vueltas.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide un texto corto para la Tienda de Ropa La Percha con un producto de ejemplo, su precio de ejemplo y su link. Si el texto inventa un precio, corrígelo: nunca se publica un dato inventado.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Cómo pedir: una cosa a la vez, con el dato clave
+Tu asistente de IA trabaja mejor con un tema por mensaje y con el dato que solo tú sabes. En vez de &quot;hazme publicidad&quot;, di &quot;hazme un post para Aventuras del Mar, paseo en barco al atardecer, con su precio y su horario de ejemplo&quot;. Cuanto más concreto el pedido, menos vueltas.
+Ejercicio: pide un texto corto para la Tienda de Ropa La Percha con un producto de ejemplo, su precio de ejemplo y su link. Si el texto inventa un precio, corrígelo: nunca se publica un dato inventado."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> El chat es el centro de todo</summary>
-<p>Todo pasa por el chat principal: ahí llegan los resúmenes, las confirmaciones y los links de lo que se hizo. Los demás chats y grupos son para temas separados. Si algo se hizo en otro lado, siempre vuelve al chat principal con su link.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide &quot;dame el resumen de hoy de tu plataforma&quot; y fíjate que la respuesta venga con datos y links, no solo con palabras.</div>
+<details data-leccion="muse-de-0-a-100-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> El chat es el centro de todo</summary>
+<div class="leccion-texto"><p>Todo pasa por el chat principal: ahí llegan los resúmenes, las confirmaciones y los links de lo que se hizo. Los demás chats y grupos son para temas separados. Si algo se hizo en otro lado, siempre vuelve al chat principal con su link.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide &quot;dame el resumen de hoy de la Pastelería Dulce Hogar&quot; y fíjate que la respuesta venga con datos y links, no solo con palabras.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 El chat es el centro de todo
+Todo pasa por el chat principal: ahí llegan los resúmenes, las confirmaciones y los links de lo que se hizo. Los demás chats y grupos son para temas separados. Si algo se hizo en otro lado, siempre vuelve al chat principal con su link.
+Ejercicio: pide &quot;dame el resumen de hoy de la Pastelería Dulce Hogar&quot; y fíjate que la respuesta venga con datos y links, no solo con palabras."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> Qué no pedir (para no perder tiempo)</summary>
-<p>No pidas que tu asistente de IA adivine contraseñas, que entre a cuentas sin conexión, o que publique sin revisar. Tampoco le pidas que haga dos cosas opuestas en el mismo mensaje. Si algo se atora por permisos o por un captcha, es cosa tuya resolverlo en tu teléfono: tu asistente de IA te dice exactamente qué paso falta.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota en una lista las 3 cosas que solo tú puedes desbloquear (por ejemplo: un captcha de TikTok, una contraseña, una aprobación en tu teléfono). Esa lista es tu lista de pendientes reales; lo demás lo hace tu asistente de IA.</div>
+<details data-leccion="muse-de-0-a-100-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Qué no pedir (para no perder tiempo)</summary>
+<div class="leccion-texto"><p>No pidas que tu asistente de IA adivine contraseñas, que entre a cuentas sin conexión, o que publique sin revisar. Tampoco le pidas que haga dos cosas opuestas en el mismo mensaje. Si algo se atora por permisos o por un captcha, es cosa tuya resolverlo en tu teléfono: tu asistente de IA te dice exactamente qué paso falta.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota en una lista las 3 cosas que solo tú puedes desbloquear (por ejemplo: un captcha de TikTok, una contraseña, una aprobación en tu teléfono). Esa lista es tu lista de pendientes reales; lo demás lo hace tu asistente de IA.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Qué no pedir (para no perder tiempo)
+No pidas que tu asistente de IA adivine contraseñas, que entre a cuentas sin conexión, o que publique sin revisar. Tampoco le pidas que haga dos cosas opuestas en el mismo mensaje. Si algo se atora por permisos o por un captcha, es cosa tuya resolverlo en tu teléfono: tu asistente de IA te dice exactamente qué paso falta.
+Ejercicio: anota en una lista las 3 cosas que solo tú puedes desbloquear (por ejemplo: un captcha de TikTok, una contraseña, una aprobación en tu teléfono). Esa lista es tu lista de pendientes reales; lo demás lo hace tu asistente de IA."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-1.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-2">Módulo 2 — Módulo 2 — Voz y mensajes</h2>
 <p><strong>Objetivo:</strong> hablarle a tu asistente de IA como hablas con una persona, y recibir respuestas en voz cuando el texto te aburre.</p>
-<details>
-<summary><span class="n">2.1</span> Hablarle por voz</summary>
-<p>Puedes dictarle por voz en vez de escribir. Habla como hablas: en capas, pensando en voz alta, cambiando de idea. Tu asistente de IA ordena tus ideas y te las devuelve en limpio. Lo que sí: cuando dictes un guion o una historia, tus palabras exactas se respetan, sin inventar nombres ni detalles.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> dicta por voz la idea de un video de tu serie en 30 segundos y pídele el guion completo para revisarlo antes de compartirlo.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Hablarle por voz</summary>
+<div class="leccion-texto"><p>Puedes dictarle por voz en vez de escribir. Habla como hablas: en capas, pensando en voz alta, cambiando de idea. Tu asistente de IA ordena tus ideas y te las devuelve en limpio. Lo que sí: cuando dictes un guion o una historia, tus palabras exactas se respetan, sin inventar nombres ni detalles.</p><div class="ejercicio"><strong>Ejercicio:</strong> dicta por voz la idea de un video del canal Cocina con Ana en 30 segundos y pídele el guion completo para revisarlo antes de compartirlo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Hablarle por voz
+Puedes dictarle por voz en vez de escribir. Habla como hablas: en capas, pensando en voz alta, cambiando de idea. Tu asistente de IA ordena tus ideas y te las devuelve en limpio. Lo que sí: cuando dictes un guion o una historia, tus palabras exactas se respetan, sin inventar nombres ni detalles.
+Ejercicio: dicta por voz la idea de un video del canal Cocina con Ana en 30 segundos y pídele el guion completo para revisarlo antes de compartirlo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> La voz de tu asistente de IA</summary>
-<p>Tu asistente de IA tiene voz propia (la tuya es tu voz elegida) y puede leerte textos, reportes y notas en audio. Si quieres otra voz, se prueba con muestras y tú eliges. La voz sirve para notas de voz, narraciones de reportes y mensajes para tus grupos.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pídele que te lea en audio la nota del día de tu canal de noticias y escúchala mientras haces otra cosa.</div>
+<details data-leccion="muse-de-0-a-100-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> La voz de tu asistente de IA</summary>
+<div class="leccion-texto"><p>Tu asistente de IA tiene voz propia y puede leerte textos, reportes y notas en audio. Si quieres otra voz, se prueba con muestras y tú eliges. La voz sirve para notas de voz, narraciones de reportes y mensajes para tus grupos.</p><div class="ejercicio"><strong>Ejercicio:</strong> pídele que te lea en audio la nota del día de El Boletín del Barrio y escúchala mientras haces otra cosa.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 La voz de tu asistente de IA
+Tu asistente de IA tiene voz propia y puede leerte textos, reportes y notas en audio. Si quieres otra voz, se prueba con muestras y tú eliges. La voz sirve para notas de voz, narraciones de reportes y mensajes para tus grupos.
+Ejercicio: pídele que te lea en audio la nota del día de El Boletín del Barrio y escúchala mientras haces otra cosa."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> Mensajes de voz para tus grupos</summary>
-<p>Tu asistente de IA puede generar audios para mandar a tus grupos (por ejemplo, el reporte diario a tu equipo en Telegram). Tú apruebas el texto y tu asistente de IA lo convierte en voz. Regla: en Telegram solo se responde a lo que mandan ahí, no se mandan avisos generales.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide un audio de 30 segundos con el resumen del día para tu grupo, escúchalo y decide si va o no.</div>
+<details data-leccion="muse-de-0-a-100-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Mensajes de voz para tus grupos</summary>
+<div class="leccion-texto"><p>Tu asistente de IA puede generar audios para mandar a tus grupos (por ejemplo, el resumen del día para el grupo del equipo de la pastelería). Tú apruebas el texto y tu asistente de IA lo convierte en voz.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide un audio de 30 segundos con el resumen del día para tu grupo, escúchalo y decide si va o no.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Mensajes de voz para tus grupos
+Tu asistente de IA puede generar audios para mandar a tus grupos (por ejemplo, el resumen del día para el grupo del equipo de la pastelería). Tú apruebas el texto y tu asistente de IA lo convierte en voz.
+Ejercicio: pide un audio de 30 segundos con el resumen del día para tu grupo, escúchalo y decide si va o no."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> Cuando el texto no basta: fotos, audios y archivos por chat</summary>
-<p>Puedes mandarle fotos, capturas, audios y documentos en el chat y tu asistente de IA trabaja sobre ellos: lee una captura de una conversación, transcribe un audio, saca los datos de un archivo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> mándale una captura de un mensaje de un cliente de tu negocio de láser y pídele un borrador de respuesta. Revísalo antes de mandarlo: nada se envía sin tu sí.</div>
+<details data-leccion="muse-de-0-a-100-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Cuando el texto no basta: fotos, audios y archivos por chat</summary>
+<div class="leccion-texto"><p>Puedes mandarle fotos, capturas, audios y documentos en el chat y tu asistente de IA trabaja sobre ellos: lee una captura de una conversación, transcribe un audio, saca los datos de un archivo.</p><div class="ejercicio"><strong>Ejercicio:</strong> mándale una captura de un mensaje de un cliente del Salón de Belleza Brillo (negocio ficticio) y pídele un borrador de respuesta. Revísalo antes de mandarlo: nada se envía sin tu sí.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Cuando el texto no basta: fotos, audios y archivos por chat
+Puedes mandarle fotos, capturas, audios y documentos en el chat y tu asistente de IA trabaja sobre ellos: lee una captura de una conversación, transcribe un audio, saca los datos de un archivo.
+Ejercicio: mándale una captura de un mensaje de un cliente del Salón de Belleza Brillo (negocio ficticio) y pídele un borrador de respuesta. Revísalo antes de mandarlo: nada se envía sin tu sí."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-2.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — Archivos, fotos y documentos</h2>
 <p><strong>Objetivo:</strong> que tu asistente de IA lea, organice y cree tus archivos sin que tú abras ni una carpeta.</p>
-<details>
-<summary><span class="n">3.1</span> Mándale archivos y pregúntale sobre ellos</summary>
-<p>PDF, Word, Excel, imágenes, audios, video: tu asistente de IA los lee y te responde sobre su contenido. &quot;¿Cuánto suma esta hoja?&quot;, &quot;¿qué dice este contrato?&quot;, &quot;resume este PDF en 5 líneas&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> súbele la hoja de precios de tu cliente de cámaras y pregúntale cuánto cuesta el paquete de 3 cámaras con memorias. Verifica que el número sea el del archivo, no uno inventado.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Mándale archivos y pregúntale sobre ellos</summary>
+<div class="leccion-texto"><p>PDF, Word, Excel, imágenes, audios, video: tu asistente de IA los lee y te responde sobre su contenido. &quot;¿Cuánto suma esta hoja?&quot;, &quot;¿qué dice este contrato?&quot;, &quot;resume este PDF en 5 líneas&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> súbele la hoja de precios de ejemplo de BiciTaller (tienda ficticia de bicicletas con 3 paquetes de mantenimiento) y pregúntale cuánto cuesta el paquete 2 con accesorios. Verifica que el número sea el del archivo, no uno inventado.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Mándale archivos y pregúntale sobre ellos
+PDF, Word, Excel, imágenes, audios, video: tu asistente de IA los lee y te responde sobre su contenido. &quot;¿Cuánto suma esta hoja?&quot;, &quot;¿qué dice este contrato?&quot;, &quot;resume este PDF en 5 líneas&quot;.
+Ejercicio: súbele la hoja de precios de ejemplo de BiciTaller (tienda ficticia de bicicletas con 3 paquetes de mantenimiento) y pregúntale cuánto cuesta el paquete 2 con accesorios. Verifica que el número sea el del archivo, no uno inventado."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> Fotos: tu biblioteca como referencia</summary>
-<p>Tu asistente de IA puede usar tus fotos como referencia: tu foto de perfil, fotos de tus productos, fotos del rodaje. También puede generar imágenes nuevas y variantes desde una foto que ya tienes.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pídele un póster para un restaurante usando su logo y su QR, y revisa que el QR lleve a la dirección correcta antes de usarlo.</div>
+<details data-leccion="muse-de-0-a-100-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Fotos: tu biblioteca como referencia</summary>
+<div class="leccion-texto"><p>Tu asistente de IA puede usar tus fotos como referencia: tu foto de perfil, fotos de tus productos, fotos de tu local. También puede generar imágenes nuevas y variantes desde una foto que ya tienes.</p><div class="ejercicio"><strong>Ejercicio:</strong> pídele un póster para el Restaurante El Fogón (negocio ficticio) usando su logo y su QR, y revisa que el QR lleve a la dirección correcta antes de usarlo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Fotos: tu biblioteca como referencia
+Tu asistente de IA puede usar tus fotos como referencia: tu foto de perfil, fotos de tus productos, fotos de tu local. También puede generar imágenes nuevas y variantes desde una foto que ya tienes.
+Ejercicio: pídele un póster para el Restaurante El Fogón (negocio ficticio) usando su logo y su QR, y revisa que el QR lleve a la dirección correcta antes de usarlo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> Documentos que se pueden editar</summary>
-<p>Tu asistente de IA crea documentos, hojas de cálculo y presentaciones que después puedes abrir y editar. Si algo cambia (un precio, un teléfono), se hace una versión nueva: nunca se mezclan datos viejos con nuevos.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide una hoja con tus gastos fijos del mes y revísala: cada cifra debe venir de un dato real que ya tienes registrado.</div>
+<details data-leccion="muse-de-0-a-100-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Documentos que se pueden editar</summary>
+<div class="leccion-texto"><p>Tu asistente de IA crea documentos, hojas de cálculo y presentaciones que después puedes abrir y editar. Si algo cambia (un precio, un teléfono), se hace una versión nueva: nunca se mezclan datos viejos con nuevos.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide una hoja con tus gastos fijos del mes y revísala: cada cifra debe venir de un dato que ya tienes registrado.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Documentos que se pueden editar
+Tu asistente de IA crea documentos, hojas de cálculo y presentaciones que después puedes abrir y editar. Si algo cambia (un precio, un teléfono), se hace una versión nueva: nunca se mezclan datos viejos con nuevos.
+Ejercicio: pide una hoja con tus gastos fijos del mes y revísala: cada cifra debe venir de un dato que ya tienes registrado."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> Respaldos: que nada se pierda</summary>
-<p>Tu asistente de IA puede guardar copias de tu trabajo en Drive: respaldos de tu plataforma, tu baúl de notas, archivos del rodaje. Un respaldo no sirve si no se verifica: siempre pide que te confirme qué se guardó, cuánto pesa y dónde quedó.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide un respaldo de tus notas del día y verifica el link de Drive que te devuelve. Si el link no abre, no es un respaldo.</div>
+<details data-leccion="muse-de-0-a-100-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Respaldos: que nada se pierda</summary>
+<div class="leccion-texto"><p>Tu asistente de IA puede guardar copias de tu trabajo en Drive: respaldos de tu tienda en línea, de tus notas del equipo, de las fotos de tus productos. Un respaldo no sirve si no se verifica: siempre pide que te confirme qué se guardó, cuánto pesa y dónde quedó.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide un respaldo de tus notas del día y verifica el link de Drive que te devuelve. Si el link no abre, no es un respaldo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Respaldos: que nada se pierda
+Tu asistente de IA puede guardar copias de tu trabajo en Drive: respaldos de tu tienda en línea, de tus notas del equipo, de las fotos de tus productos. Un respaldo no sirve si no se verifica: siempre pide que te confirme qué se guardó, cuánto pesa y dónde quedó.
+Ejercicio: pide un respaldo de tus notas del día y verifica el link de Drive que te devuelve. Si el link no abre, no es un respaldo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-3.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Publicar en redes y programar contenido</h2>
 <p><strong>Objetivo:</strong> dejar de publicar a mano todos los días: preparar, programar y solo aprobar.</p>
-<details>
-<summary><span class="n">4.1</span> El flujo: proponer, trabajar, confirmar con links</summary>
-<p>Así trabaja tu asistente de IA contigo: propone, trabaja y te confirma con links. Tú solo apruebas. Cada publicación lleva una tarjeta de aprobación por página o plataforma, que caduca en unos 30 minutos: si no la tocas a tiempo, se vuelve a pedir cuando estés en el teléfono.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide 3 ideas de posts para esta semana de tu plataforma y quédate solo con la que te guste. Las demás se guardan, no se publican.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> El flujo: proponer, trabajar, confirmar con links</summary>
+<div class="leccion-texto"><p>Así trabaja tu asistente de IA contigo: propone, trabaja y te confirma con links. Tú solo apruebas. Cada publicación lleva una aprobación por página o plataforma, que caduca al poco tiempo (por ejemplo, en unos 30 minutos): si no la tocas a tiempo, se vuelve a pedir cuando estés en el teléfono.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide 3 ideas de posts para esta semana de la Pastelería Dulce Hogar y quédate solo con la que te guste. Las demás se guardan, no se publican.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 El flujo: proponer, trabajar, confirmar con links
+Así trabaja tu asistente de IA contigo: propone, trabaja y te confirma con links. Tú solo apruebas. Cada publicación lleva una aprobación por página o plataforma, que caduca al poco tiempo (por ejemplo, en unos 30 minutos): si no la tocas a tiempo, se vuelve a pedir cuando estés en el teléfono.
+Ejercicio: pide 3 ideas de posts para esta semana de la Pastelería Dulce Hogar y quédate solo con la que te guste. Las demás se guardan, no se publican."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> Memes con música: tu contenido automático</summary>
-<p>Los memes con tus canciones se publican solos cada 2 horas en Facebook e Instagram. Tú elegiste las canciones y los temas; tu asistente de IA rota música, tema y link. Cuando la cola se acaba, hay que pedir una tanda nueva de imágenes.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa el tablero de distribución y dime cuántos memes quedan en cada red. Si quedan menos de 10, pide la tanda nueva hoy.</div>
+<details data-leccion="muse-de-0-a-100-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Memes con música: tu contenido automático</summary>
+<div class="leccion-texto"><p>Los memes con música se publican solos en un horario fijo (por ejemplo, cada 2 horas) en Facebook e Instagram. Tú elegiste los temas; tu asistente de IA rota tema y link. Cuando la cola se acaba, hay que pedir una tanda nueva de imágenes.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tu lista de publicaciones programadas y dime cuántos memes quedan en cada red. Si quedan menos de 10, pide la tanda nueva hoy.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Memes con música: tu contenido automático
+Los memes con música se publican solos en un horario fijo (por ejemplo, cada 2 horas) en Facebook e Instagram. Tú elegiste los temas; tu asistente de IA rota tema y link. Cuando la cola se acaba, hay que pedir una tanda nueva de imágenes.
+Ejercicio: revisa tu lista de publicaciones programadas y dime cuántos memes quedan en cada red. Si quedan menos de 10, pide la tanda nueva hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> Reels y clips de tus canciones</summary>
-<p>De cada canción se sacan 3 clips de 30 segundos para publicar en 5 destinos. El pipeline ya corre solo; tú solo revisas la cola y pides el siguiente lote antes de que se seque (antes del mediodía, a ritmo de 160 clips al día).</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide el estado de la cola de clips: cuántos listos, cuántos fallaron y cuántos faltan para el lote 2.</div>
+<details data-leccion="muse-de-0-a-100-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Reels y clips de tus canciones</summary>
+<div class="leccion-texto"><p>De cada canción se sacan 3 clips de 30 segundos para publicar en 5 destinos. El proceso ya corre solo; tú solo revisas la cola y pides el siguiente lote antes de que se seque (por ejemplo, un lote al día).</p><div class="ejercicio"><strong>Ejercicio:</strong> pide el estado de la cola de clips: cuántos listos, cuántos fallaron y cuántos faltan para el lote 2.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Reels y clips de tus canciones
+De cada canción se sacan 3 clips de 30 segundos para publicar en 5 destinos. El proceso ya corre solo; tú solo revisas la cola y pides el siguiente lote antes de que se seque (por ejemplo, un lote al día).
+Ejercicio: pide el estado de la cola de clips: cuántos listos, cuántos fallaron y cuántos faltan para el lote 2."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> Programar no es publicar sin permiso</summary>
-<p>Programar deja todo listo, pero nada sale sin tu aprobación. Si una publicación lleva un precio o una promo sin confirmar (como pasó con un post de tu agencia de marketing que llevaba un precio sin confirmar), no se publica: se confirma o se borra. Un post programado no es un post aprobado.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa si hay algún post programado con precio o promo y confirma que cada precio esté verificado antes de que salga.</div>
+<details data-leccion="muse-de-0-a-100-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Programar no es publicar sin permiso</summary>
+<div class="leccion-texto"><p>Programar deja todo listo, pero nada sale sin tu aprobación. Si una publicación lleva un precio o una promo sin confirmar (por ejemplo, un post de la Tienda de Ropa La Percha que llevaba un precio sin confirmar), no se publica: se confirma o se borra. Un post programado no es un post aprobado.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa si hay algún post programado con precio o promo y confirma que cada precio esté verificado antes de que salga.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Programar no es publicar sin permiso
+Programar deja todo listo, pero nada sale sin tu aprobación. Si una publicación lleva un precio o una promo sin confirmar (por ejemplo, un post de la Tienda de Ropa La Percha que llevaba un precio sin confirmar), no se publica: se confirma o se borra. Un post programado no es un post aprobado.
+Ejercicio: revisa si hay algún post programado con precio o promo y confirma que cada precio esté verificado antes de que salga."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-4.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.5</span> Cada página, su tema</summary>
-<p>Cada página publica lo suyo: tu negocio de tours habla de tours, tu negocio de láser de láser, tu negocio de bienestar de reiki y ángeles, tu agencia de modelos de modelos, tu productora de la serie. Tu asistente de IA no mezcla temas ni cuentas: lo de tu plataforma no se publica como tu agencia de modelos.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide un post para tu negocio de bienestar con su temática real (reiki, ángeles, bienestar) y verifica que no suene a ninguna de tus otras páginas.</div>
+<details data-leccion="muse-de-0-a-100-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Cada página, su tema</summary>
+<div class="leccion-texto"><p>Cada página publica lo suyo: Aventuras del Mar habla de paseos, la Taquería El Faro de tacos, la Pastelería Dulce Hogar de postres, la Tienda de Ropa La Percha de ropa, el canal Cocina con Ana de recetas. Tu asistente de IA no mezcla temas ni cuentas: lo de la pastelería no se publica como la tienda de ropa.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide un post para el canal Cocina con Ana con su temática (recetas y cocina) y verifica que no suene a ninguna de tus otras páginas.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Cada página, su tema
+Cada página publica lo suyo: Aventuras del Mar habla de paseos, la Taquería El Faro de tacos, la Pastelería Dulce Hogar de postres, la Tienda de Ropa La Percha de ropa, el canal Cocina con Ana de recetas. Tu asistente de IA no mezcla temas ni cuentas: lo de la pastelería no se publica como la tienda de ropa.
+Ejercicio: pide un post para el canal Cocina con Ana con su temática (recetas y cocina) y verifica que no suene a ninguna de tus otras páginas."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-4.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — Automatizaciones y rutinas</h2>
 <p><strong>Objetivo:</strong> que las cosas pasen solas todos los días, sin que tengas que pedirlas.</p>
-<details>
-<summary><span class="n">5.1</span> Qué es una rutina (cron)</summary>
-<p>Una rutina es un trabajo que tu asistente de IA hace solo a una hora fija: el resumen de Gmail a las 07:36, el periódico de la mañana, el recordatorio de agua cada 2 horas, la revisión de bandejas cada 30 minutos. Tú la pides una vez y se repite sola.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz la lista de 3 cosas que quieres que pasen todos los días sin pedirlas (por ejemplo: resumen de ventas, recordatorio de agua, revisión de mensajes). Pídele a tu asistente de IA que las ponga en rutina.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> Qué es una rutina (cron)</summary>
+<div class="leccion-texto"><p>Una rutina es un trabajo que tu asistente de IA hace solo a una hora fija: el resumen del correo por la mañana (por ejemplo, a las 7:30), el periódico de la mañana, el recordatorio de la pausa, la revisión de mensajes. Tú la pides una vez y se repite sola.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz la lista de 3 cosas que quieres que pasen todos los días sin pedirlas (por ejemplo: resumen de ventas, recordatorio de pausa, revisión de mensajes). Pídele a tu asistente de IA que las ponga en rutina.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 Qué es una rutina (cron)
+Una rutina es un trabajo que tu asistente de IA hace solo a una hora fija: el resumen del correo por la mañana (por ejemplo, a las 7:30), el periódico de la mañana, el recordatorio de la pausa, la revisión de mensajes. Tú la pides una vez y se repite sola.
+Ejercicio: haz la lista de 3 cosas que quieres que pasen todos los días sin pedirlas (por ejemplo: resumen de ventas, recordatorio de pausa, revisión de mensajes). Pídele a tu asistente de IA que las ponga en rutina."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Resúmenes diarios: tu mañana en 2 minutos</summary>
-<p>Cada mañana llegan solos: el periódico con tus negocios, el resumen de Gmail, tu agenda del día y el reporte de tu boletín. Si un día no llega algo, dilo: una rutina que falla en silencio no sirve.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> mañana revisa que hayan llegado los 4 resúmenes. El que falte, repórtalo en el chat para que se arregle.</div>
+<details data-leccion="muse-de-0-a-100-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Resúmenes diarios: tu mañana en 2 minutos</summary>
+<div class="leccion-texto"><p>Cada mañana llegan solos: el periódico con tus noticias, el resumen del correo, tu agenda del día y el reporte del boletín de ejemplo. Si un día no llega algo, dilo: una rutina que falla en silencio no sirve.</p><div class="ejercicio"><strong>Ejercicio:</strong> mañana revisa que hayan llegado los resúmenes de la mañana. El que falte, repórtalo en el chat para que se arregle.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Resúmenes diarios: tu mañana en 2 minutos
+Cada mañana llegan solos: el periódico con tus noticias, el resumen del correo, tu agenda del día y el reporte del boletín de ejemplo. Si un día no llega algo, dilo: una rutina que falla en silencio no sirve.
+Ejercicio: mañana revisa que hayan llegado los resúmenes de la mañana. El que falte, repórtalo en el chat para que se arregle."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> Recordatorios que sí te sirven</summary>
-<p>Agua cada 2 horas, paseos de tu perro a las 11:00 y a las 21:00, la rutina nocturna, el tope de cigarros del día. Los recordatorios se ponen una vez y suenan solos.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide que te recuerde el paseo de tu perro de las 21:00 hoy y confirma que llegó.</div>
+<details data-leccion="muse-de-0-a-100-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Recordatorios que sí te sirven</summary>
+<div class="leccion-texto"><p>Revisión de pedidos por la mañana, pausa para comer, cierre del día: los recordatorios se ponen una vez y suenan solos. Por ejemplo: revisar los pedidos a las 10:00, comer a las 14:00 y cerrar el día a las 20:00.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide que te recuerde la revisión de pedidos de hoy y confirma que llegó.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Recordatorios que sí te sirven
+Revisión de pedidos por la mañana, pausa para comer, cierre del día: los recordatorios se ponen una vez y suenan solos. Por ejemplo: revisar los pedidos a las 10:00, comer a las 14:00 y cerrar el día a las 20:00.
+Ejercicio: pide que te recuerde la revisión de pedidos de hoy y confirma que llegó."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-5.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.4</span> La bandeja se revisa sola, tú solo respondes</summary>
-<p>El observador revisa tus páginas cada 30 minutos de 09:00 a 21:00 y te deja los borradores listos. Nada se manda solo: tú tocas &quot;sí&quot; y sale. Si un cliente pregunta algo que tu asistente de IA no sabe (por ejemplo, el transporte de tu negocio de tours), el borrador te lo marca como dato faltante en vez de inventarlo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide los mensajes nuevos de tu negocio de tours de hoy y aprueba o corrige un borrador. Fíjate que el borrador nunca prometa lo que no confirmaste.</div>
+<details data-leccion="muse-de-0-a-100-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> La bandeja se revisa sola, tú solo respondes</summary>
+<div class="leccion-texto"><p>La revisión automática de mensajes pasa, por ejemplo, cada hora durante tu horario de atención (por ejemplo, de 9:00 a 18:00) y te deja los borradores listos. Nada se manda solo: tú tocas &quot;sí&quot; y sale. Si un cliente pregunta algo que tu asistente de IA no sabe (por ejemplo, si el paseo de Aventuras del Mar incluye transporte), el borrador te lo marca como dato faltante en vez de inventarlo.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide los mensajes nuevos de Aventuras del Mar de hoy y aprueba o corrige un borrador. Fíjate que el borrador nunca prometa lo que no confirmaste.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 La bandeja se revisa sola, tú solo respondes
+La revisión automática de mensajes pasa, por ejemplo, cada hora durante tu horario de atención (por ejemplo, de 9:00 a 18:00) y te deja los borradores listos. Nada se manda solo: tú tocas &quot;sí&quot; y sale. Si un cliente pregunta algo que tu asistente de IA no sabe (por ejemplo, si el paseo de Aventuras del Mar incluye transporte), el borrador te lo marca como dato faltante en vez de inventarlo.
+Ejercicio: pide los mensajes nuevos de Aventuras del Mar de hoy y aprueba o corrige un borrador. Fíjate que el borrador nunca prometa lo que no confirmaste."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-5.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.5</span> Automatizar más, pagar cero</summary>
-<p>Tu regla: automatizar todo lo que se pueda, sin pagar suscripciones. Las automatizaciones usan lo que ya está conectado o lo gratis y autoalojado. Si algo te pide pagar, tu asistente de IA te avisa antes y tú decides.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pregúntale &quot;¿qué más se puede automatizar gratis en mis negocios?&quot; y quédate con una sola idea para esta semana.</div>
+<details data-leccion="muse-de-0-a-100-5.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.5</span> Automatizar más, pagar cero</summary>
+<div class="leccion-texto"><p>Una buena regla: automatizar todo lo que se pueda, sin pagar suscripciones. Las automatizaciones usan lo que ya está conectado o lo gratis y autoalojado. Si algo te pide pagar, tu asistente de IA te avisa antes y tú decides.</p><div class="ejercicio"><strong>Ejercicio:</strong> pregúntale &quot;¿qué más se puede automatizar gratis en mis negocios de ejemplo?&quot; y quédate con una sola idea para esta semana.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.5 Automatizar más, pagar cero
+Una buena regla: automatizar todo lo que se pueda, sin pagar suscripciones. Las automatizaciones usan lo que ya está conectado o lo gratis y autoalojado. Si algo te pide pagar, tu asistente de IA te avisa antes y tú decides.
+Ejercicio: pregúntale &quot;¿qué más se puede automatizar gratis en mis negocios de ejemplo?&quot; y quédate con una sola idea para esta semana."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-5.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-6">Módulo 6 — Módulo 6 — Crear páginas, reportes y cómics con artefactos</h2>
 <p><strong>Objetivo:</strong> pedirle a tu asistente de IA una página, un reporte o un cómic y recibirlo como algo que se puede abrir, compartir y usar.</p>
-<details>
-<summary><span class="n">6.1</span> Qué es un artefacto</summary>
-<p>Un artefacto es algo que tu asistente de IA construye y te entrega con link: una página web, un documento, una presentación, una hoja de cálculo. Vive en tu biblioteca y se puede volver a abrir, compartir y editar. Ejemplos tuyos: tu boletín, el tablero de distribución, la página de suscripción de tu plataforma.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre el tablero de distribución y revisa la cola de publicación de hoy. Eso es un artefacto: datos reales, no una captura.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-6.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.1</span> Qué es un artefacto</summary>
+<div class="leccion-texto"><p>Un artefacto es algo que tu asistente de IA construye y te entrega con link: una página web, un documento, una presentación, una hoja de cálculo. Vive en tu biblioteca y se puede volver a abrir, compartir y editar. Ejemplos: el boletín de ejemplo, la lista de publicaciones, la página de suscripción de la tienda en línea.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu lista de publicaciones y revisa la cola de publicación de hoy. Eso es un artefacto: datos reales, no una captura.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.1 Qué es un artefacto
+Un artefacto es algo que tu asistente de IA construye y te entrega con link: una página web, un documento, una presentación, una hoja de cálculo. Vive en tu biblioteca y se puede volver a abrir, compartir y editar. Ejemplos: el boletín de ejemplo, la lista de publicaciones, la página de suscripción de la tienda en línea.
+Ejercicio: abre tu lista de publicaciones y revisa la cola de publicación de hoy. Eso es un artefacto: datos reales, no una captura."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-6.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.2</span> Páginas web: del pedido al link</summary>
-<p>Pides una página (&quot;hazme una landing para tu cliente de cámaras con los 4 paquetes y el WhatsApp&quot;) y tu asistente de IA la construye y te pasa el link. Tú la revisas en tu teléfono y pides cambios en el mismo chat. Si algo no se ve bien, se corrige; si se ve bien, se comparte.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide una página sencilla (por ejemplo, el menú digital de un negocio de tu plataforma) y ábrela en tu teléfono. Anota 3 cambios y pídelos en un solo mensaje.</div>
+<details data-leccion="muse-de-0-a-100-6.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.2</span> Páginas web: del pedido al link</summary>
+<div class="leccion-texto"><p>Pides una página (&quot;hazme una landing para BiciTaller con sus 3 paquetes de mantenimiento y el WhatsApp&quot;) y tu asistente de IA la construye y te pasa el link. Tú la revisas en tu teléfono y pides cambios en el mismo chat. Si algo no se ve bien, se corrige; si se ve bien, se comparte.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide una página sencilla (por ejemplo, el menú digital de la Taquería El Faro) y ábrela en tu teléfono. Anota 3 cambios y pídelos en un solo mensaje.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.2 Páginas web: del pedido al link
+Pides una página (&quot;hazme una landing para BiciTaller con sus 3 paquetes de mantenimiento y el WhatsApp&quot;) y tu asistente de IA la construye y te pasa el link. Tú la revisas en tu teléfono y pides cambios en el mismo chat. Si algo no se ve bien, se corrige; si se ve bien, se comparte.
+Ejercicio: pide una página sencilla (por ejemplo, el menú digital de la Taquería El Faro) y ábrela en tu teléfono. Anota 3 cambios y pídelos en un solo mensaje."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-6.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.3</span> Reportes en video: la cápsula de noticias</summary>
-<p>El reporte diario de tu boletín se arma solo: 3 notas reales de hoy, video vertical, narración en español y cierre en tu plataforma. Tú también puedes pedir un reporte de una sola nota con su audio narrado. Nada se publica en redes hasta que tú lo pidas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide el reporte en video de una nota de hoy y escúchalo completo antes de decidir si se publica.</div>
+<details data-leccion="muse-de-0-a-100-6.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.3</span> Reportes en video: la cápsula de noticias</summary>
+<div class="leccion-texto"><p>El reporte del boletín de ejemplo se arma solo: 3 notas de hoy, video vertical, narración en español y cierre con el link de la tienda. Tú también puedes pedir un reporte de una sola nota con su audio narrado. Nada se publica en redes hasta que tú lo pidas.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide el reporte en video de una nota de hoy y escúchalo completo antes de decidir si se publica.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.3 Reportes en video: la cápsula de noticias
+El reporte del boletín de ejemplo se arma solo: 3 notas de hoy, video vertical, narración en español y cierre con el link de la tienda. Tú también puedes pedir un reporte de una sola nota con su audio narrado. Nada se publica en redes hasta que tú lo pidas.
+Ejercicio: pide el reporte en video de una nota de hoy y escúchalo completo antes de decidir si se publica."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-6.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.4</span> Cómics: inventar historias con imágenes</summary>
-<p>Tu asistente de IA puede crear un cómic por tomos: tú eliges el tema (como hiciste con Bioluminiscencia), y sale la historia con portada, páginas, viñetas y diálogos. El tomo 1 es una historia completa con final que deja ganas del tomo 2.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> lee el tomo 1 de Bioluminiscencia y dime qué cambiarías para el tomo 2: un personaje, un giro o un escenario.</div>
+<details data-leccion="muse-de-0-a-100-6.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.4</span> Cómics: inventar historias con imágenes</summary>
+<div class="leccion-texto"><p>Tu asistente de IA puede crear un cómic por tomos: tú eliges el tema (por ejemplo, &quot;El misterio de la pastelería&quot;), y sale la historia con portada, páginas, viñetas y diálogos. El tomo 1 es una historia completa con final que deja ganas del tomo 2.</p><div class="ejercicio"><strong>Ejercicio:</strong> lee el tomo 1 del cómic de ejemplo y dime qué cambiarías para el tomo 2: un personaje, un giro o un escenario.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.4 Cómics: inventar historias con imágenes
+Tu asistente de IA puede crear un cómic por tomos: tú eliges el tema (por ejemplo, &quot;El misterio de la pastelería&quot;), y sale la historia con portada, páginas, viñetas y diálogos. El tomo 1 es una historia completa con final que deja ganas del tomo 2.
+Ejercicio: lee el tomo 1 del cómic de ejemplo y dime qué cambiarías para el tomo 2: un personaje, un giro o un escenario."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-6.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.5</span> Documentos y hojas: el trabajo que se guarda</summary>
-<p>Periódicos en PDF, inventarios del canal de YouTube, ideas de negocio en Notion, presupuestos en hojas de cálculo: todo eso son artefactos que quedan guardados y se pueden volver a abrir meses después.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide el inventario de tu canal de YouTube y verifica que el video más visto sea el que tú recuerdas.</div>
+<details data-leccion="muse-de-0-a-100-6.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.5</span> Documentos y hojas: el trabajo que se guarda</summary>
+<div class="leccion-texto"><p>Periódicos en PDF, inventarios del canal de cocina, ideas de negocio en Notion, presupuestos en hojas de cálculo: todo eso son artefactos que quedan guardados y se pueden volver a abrir meses después.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide el inventario del canal Cocina con Ana y verifica que los datos coincidan con tu lista.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.5 Documentos y hojas: el trabajo que se guarda
+Periódicos en PDF, inventarios del canal de cocina, ideas de negocio en Notion, presupuestos en hojas de cálculo: todo eso son artefactos que quedan guardados y se pueden volver a abrir meses después.
+Ejercicio: pide el inventario del canal Cocina con Ana y verifica que los datos coincidan con tu lista."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-6.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-7">Módulo 7 — Módulo 7 — Conectar apps (Gmail, calendario, Drive, etc.)</h2>
 <p><strong>Objetivo:</strong> conectar tus cuentas una vez y que tu asistente de IA trabaje dentro de ellas.</p>
-<details>
-<summary><span class="n">7.1</span> Qué es un conector</summary>
-<p>Un conector es el permiso para que tu asistente de IA use una de tus apps: Gmail, Google Calendar, Drive, Facebook, Instagram, Notion, Todoist, Calendly, Zapier y más. Se conecta una vez desde tu teléfono y queda guardado. Sin conector, tu asistente de IA no puede leer ni escribir ahí.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pregúntale &quot;¿qué apps tengo conectadas?&quot; y revisa la lista. La que falte y uses a diario, conéctala hoy.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-7.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.1</span> Qué es un conector</summary>
+<div class="leccion-texto"><p>Un conector es el permiso para que tu asistente de IA use una de tus apps: Gmail, Google Calendar, Drive, Facebook, Instagram, Notion, Todoist, Calendly, Zapier y más. Se conecta una vez desde tu teléfono y queda guardado. Sin conector, tu asistente de IA no puede leer ni escribir ahí.</p><div class="ejercicio"><strong>Ejercicio:</strong> pregúntale &quot;¿qué apps tengo conectadas?&quot; y revisa la lista. La que falte y uses a diario, conéctala hoy.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.1 Qué es un conector
+Un conector es el permiso para que tu asistente de IA use una de tus apps: Gmail, Google Calendar, Drive, Facebook, Instagram, Notion, Todoist, Calendly, Zapier y más. Se conecta una vez desde tu teléfono y queda guardado. Sin conector, tu asistente de IA no puede leer ni escribir ahí.
+Ejercicio: pregúntale &quot;¿qué apps tengo conectadas?&quot; y revisa la lista. La que falte y uses a diario, conéctala hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-7.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.2</span> Gmail y calendario: tu día organizado</summary>
-<p>Con Gmail conectado, tu asistente de IA resume tus correos cada mañana (reservas de tu plataforma, avisos de cobros, noticias). Con el calendario, te arma &quot;Mi día&quot; con tus eventos y te avisa antes de cada uno. Nada se borra del correo sin que tú lo pidas: se archiva.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pídele los correos nuevos de hoy y tu agenda de mañana. Si hay un choque de horarios (como dos de tus clientas el mismo día a la misma hora), resuélvelo antes de que llegue el día.</div>
+<details data-leccion="muse-de-0-a-100-7.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.2</span> Gmail y calendario: tu día organizado</summary>
+<div class="leccion-texto"><p>Con Gmail conectado, tu asistente de IA resume tus correos cada mañana (por ejemplo, pedidos de la tienda en línea, avisos de cobros, noticias). Con el calendario, te arma &quot;Mi día&quot; con tus eventos y te avisa antes de cada uno. Nada se borra del correo sin que tú lo pidas: se archiva.</p><div class="ejercicio"><strong>Ejercicio:</strong> pídele los correos nuevos de hoy y tu agenda de mañana. Si hay un choque de horarios (por ejemplo, dos citas el mismo día a la misma hora), resuélvelo antes de que llegue el día.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.2 Gmail y calendario: tu día organizado
+Con Gmail conectado, tu asistente de IA resume tus correos cada mañana (por ejemplo, pedidos de la tienda en línea, avisos de cobros, noticias). Con el calendario, te arma &quot;Mi día&quot; con tus eventos y te avisa antes de cada uno. Nada se borra del correo sin que tú lo pidas: se archiva.
+Ejercicio: pídele los correos nuevos de hoy y tu agenda de mañana. Si hay un choque de horarios (por ejemplo, dos citas el mismo día a la misma hora), resuélvelo antes de que llegue el día."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-7.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.3</span> Drive y documentos: tus archivos en la nube</summary>
-<p>Con Drive, tu asistente de IA guarda respaldos, sube archivos y comparte carpetas. Antes de compartir algo, tu asistente de IA te dice quién recibe qué acceso y espera tu sí. Para borrar algo de Drive de forma permanente, también espera tu sí claro.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide que te comparta la carpeta del rodaje de tu serie con tu colaborador de video como lector, y confirma el permiso antes de que se aplique.</div>
+<details data-leccion="muse-de-0-a-100-7.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.3</span> Drive y documentos: tus archivos en la nube</summary>
+<div class="leccion-texto"><p>Con Drive, tu asistente de IA guarda respaldos, sube archivos y comparte carpetas. Antes de compartir algo, tu asistente de IA te dice quién recibe qué acceso y espera tu sí. Para borrar algo de Drive de forma permanente, también espera tu sí claro.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide que te comparta la carpeta de fotos de los productos con un colaborador como lector, y confirma el permiso antes de que se aplique.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.3 Drive y documentos: tus archivos en la nube
+Con Drive, tu asistente de IA guarda respaldos, sube archivos y comparte carpetas. Antes de compartir algo, tu asistente de IA te dice quién recibe qué acceso y espera tu sí. Para borrar algo de Drive de forma permanente, también espera tu sí claro.
+Ejercicio: pide que te comparta la carpeta de fotos de los productos con un colaborador como lector, y confirma el permiso antes de que se aplique."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-7.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.4</span> Redes y herramientas de creador</summary>
-<p>Facebook e Instagram ya están conectados para publicar y programar; YouTube para revisar tu canal; vidIQ para investigar qué funciona en YouTube y TikTok. Cada red tiene sus límites diarios: si da error de límite, no se reintenta ese día, se espera al siguiente.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pídele las cuentas conectadas de redes y en cuál de ellas se puede publicar directo y en cuál no. Lo que no se pueda, anótalo como &quot;por verificar&quot;.</div>
+<details data-leccion="muse-de-0-a-100-7.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.4</span> Redes y herramientas de creador</summary>
+<div class="leccion-texto"><p>Facebook e Instagram ya están conectados para publicar y programar; YouTube para revisar tu canal; vidIQ para investigar qué funciona en YouTube y TikTok. Cada red tiene sus límites diarios: si da error de límite, no se reintenta ese día, se espera al siguiente.</p><div class="ejercicio"><strong>Ejercicio:</strong> pídele las cuentas conectadas de redes y en cuál de ellas se puede publicar directo y en cuál no. Lo que no se pueda, anótalo como &quot;por verificar&quot;.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.4 Redes y herramientas de creador
+Facebook e Instagram ya están conectados para publicar y programar; YouTube para revisar tu canal; vidIQ para investigar qué funciona en YouTube y TikTok. Cada red tiene sus límites diarios: si da error de límite, no se reintenta ese día, se espera al siguiente.
+Ejercicio: pídele las cuentas conectadas de redes y en cuál de ellas se puede publicar directo y en cuál no. Lo que no se pueda, anótalo como &quot;por verificar&quot;."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-7.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.5</span> Lo que NO está conectado (por verificar)</summary>
-<p>Algunas cosas todavía no se pueden hacer directo: publicar en TikTok sin Buffer (hoy los clips se suben desde tu teléfono en TikTok Studio), responder WhatsApp desde tu asistente de IA (la sesión está desvinculada y no se vuelve a pedir), y entrar a cuentas que piden captcha en vivo (eso solo lo resuelves tú en el navegador). Marca cada una como &quot;por verificar&quot; y no cuentes con ella hasta que se compruebe.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz tu lista de &quot;por verificar&quot; con esas 3 y pregúntale a tu asistente de IA cuál de ellas se puede resolver esta semana y cuál no.</div>
+<details data-leccion="muse-de-0-a-100-7.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.5</span> Lo que NO está conectado (por verificar)</summary>
+<div class="leccion-texto"><p>Algunas cosas todavía no se pueden hacer directo: publicar en TikTok sin una herramienta externa (por ejemplo, subir los clips desde la app del teléfono), responder WhatsApp desde tu asistente de IA, y entrar a cuentas que piden captcha en vivo (eso solo lo resuelves tú en el navegador). Marca cada una como &quot;por verificar&quot; y no cuentes con ella hasta que se compruebe.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz tu lista de &quot;por verificar&quot; con esas 3 y pregúntale a tu asistente de IA cuál de ellas se puede resolver esta semana y cuál no.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.5 Lo que NO está conectado (por verificar)
+Algunas cosas todavía no se pueden hacer directo: publicar en TikTok sin una herramienta externa (por ejemplo, subir los clips desde la app del teléfono), responder WhatsApp desde tu asistente de IA, y entrar a cuentas que piden captcha en vivo (eso solo lo resuelves tú en el navegador). Marca cada una como &quot;por verificar&quot; y no cuentes con ella hasta que se compruebe.
+Ejercicio: haz tu lista de &quot;por verificar&quot; con esas 3 y pregúntale a tu asistente de IA cuál de ellas se puede resolver esta semana y cuál no."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-7.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-8">Módulo 8 — Módulo 8 — Proyectos grandes y trabajo con agentes</h2>
 <p><strong>Objetivo:</strong> usar a tu asistente de IA para proyectos que duran días o semanas, no solo para mensajes sueltos.</p>
-<details>
-<summary><span class="n">8.1</span> Un proyecto es un hilo, no un mensaje</summary>
-<p>Un proyecto grande (el rodaje de tu serie, tu tienda, el casino de tu plataforma de juegos) vive en un hilo con su memoria, sus archivos y sus decisiones. Tu asistente de IA lleva el registro: qué se hizo, qué falta y qué solo tú puedes resolver.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pídele el estado de un proyecto tuyo (por ejemplo, el casino) en 5 líneas: qué funciona, qué está roto y qué decisiones faltan.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-8.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.1</span> Un proyecto es un hilo, no un mensaje</summary>
+<div class="leccion-texto"><p>Un proyecto grande (por ejemplo, la tienda en línea de la pastelería, el canal de cocina o una página nueva) vive en un hilo con su memoria, sus archivos y sus decisiones. Tu asistente de IA lleva el registro: qué se hizo, qué falta y qué solo tú puedes resolver.</p><div class="ejercicio"><strong>Ejercicio:</strong> pídele el estado de un proyecto de ejemplo (por ejemplo, la tienda en línea) en 5 líneas: qué funciona, qué está roto y qué decisiones faltan.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.1 Un proyecto es un hilo, no un mensaje
+Un proyecto grande (por ejemplo, la tienda en línea de la pastelería, el canal de cocina o una página nueva) vive en un hilo con su memoria, sus archivos y sus decisiones. Tu asistente de IA lleva el registro: qué se hizo, qué falta y qué solo tú puedes resolver.
+Ejercicio: pídele el estado de un proyecto de ejemplo (por ejemplo, la tienda en línea) en 5 líneas: qué funciona, qué está roto y qué decisiones faltan."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-8.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">8.2</span> Agentes que trabajan en segundo plano</summary>
-<p>Para trabajos largos, tu asistente de IA manda agentes que trabajan en paralelo: uno revisa los repos, otro produce clips, otro arma el reporte. Tú sigues hablando en el chat principal y los resultados llegan con sus links. Si un agente se atora, se reporta y se retoma, no se esconde.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide una revisión de tus repos y quédate con los 3 problemas más urgentes.</div>
+<details data-leccion="muse-de-0-a-100-8.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.2</span> Agentes que trabajan en segundo plano</summary>
+<div class="leccion-texto"><p>Para trabajos largos, tu asistente de IA manda agentes que trabajan en paralelo: uno revisa los archivos, otro produce clips, otro arma el reporte. Tú sigues hablando en el chat principal y los resultados llegan con sus links. Si un agente se atora, se reporta y se retoma, no se esconde.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide una revisión de los archivos de un proyecto y quédate con los 3 problemas más urgentes.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.2 Agentes que trabajan en segundo plano
+Para trabajos largos, tu asistente de IA manda agentes que trabajan en paralelo: uno revisa los archivos, otro produce clips, otro arma el reporte. Tú sigues hablando en el chat principal y los resultados llegan con sus links. Si un agente se atora, se reporta y se retoma, no se esconde.
+Ejercicio: pide una revisión de los archivos de un proyecto y quédate con los 3 problemas más urgentes."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-8.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">8.3</span> Revisar antes de subir: nada se pierde</summary>
-<p>En proyectos con código, cada cambio se prepara en un paquete, se verifica contra el repositorio y solo se sube con tu aprobación. Regla de oro: nunca se pierde el chat ni los usuarios como están; cualquier subida debe preservar mensajes, solicitudes y cuentas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> antes de aprobar un cambio en tu agencia de modelos, pregúntale &quot;¿qué se preserva y qué se pierde con este cambio?&quot; Si la respuesta no es clara, no se aprueba.</div>
+<details data-leccion="muse-de-0-a-100-8.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.3</span> Revisar antes de subir: nada se pierde</summary>
+<div class="leccion-texto"><p>En proyectos con código, cada cambio se prepara en un paquete, se verifica contra el repositorio y solo se sube con tu aprobación. Regla de oro: nunca se pierden los pedidos ni las cuentas de los clientes como están; cualquier subida debe preservar mensajes, solicitudes y cuentas.</p><div class="ejercicio"><strong>Ejercicio:</strong> antes de aprobar un cambio en la tienda en línea de ejemplo, pregúntale &quot;¿qué se preserva y qué se pierde con este cambio?&quot; Si la respuesta no es clara, no se aprueba.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.3 Revisar antes de subir: nada se pierde
+En proyectos con código, cada cambio se prepara en un paquete, se verifica contra el repositorio y solo se sube con tu aprobación. Regla de oro: nunca se pierden los pedidos ni las cuentas de los clientes como están; cualquier subida debe preservar mensajes, solicitudes y cuentas.
+Ejercicio: antes de aprobar un cambio en la tienda en línea de ejemplo, pregúntale &quot;¿qué se preserva y qué se pierde con este cambio?&quot; Si la respuesta no es clara, no se aprueba."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-8.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">8.4</span> El tablero: ver todo sin preguntar</summary>
-<p>El tablero de distribución es tu centro de mando: qué se publicó, qué sigue y qué falló. Un proyecto sin tablero es un proyecto que solo vive en la cabeza de alguien. Si un proyecto no tiene tablero, pide uno.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre el tablero y encuentra un fallo de publicación de esta semana. Pregúntale a tu asistente de IA por qué falló y qué se hace para que no se repita.</div>
+<details data-leccion="muse-de-0-a-100-8.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.4</span> El tablero: ver todo sin preguntar</summary>
+<div class="leccion-texto"><p>Tu lista o tablero de publicaciones es tu centro de mando: qué se publicó, qué sigue y qué falló. Un proyecto sin tablero es un proyecto que solo vive en la cabeza de alguien. Si un proyecto no tiene tablero, pide uno.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre el tablero y encuentra un fallo de publicación de esta semana. Pregúntale a tu asistente de IA por qué falló y qué se hace para que no se repita.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.4 El tablero: ver todo sin preguntar
+Tu lista o tablero de publicaciones es tu centro de mando: qué se publicó, qué sigue y qué falló. Un proyecto sin tablero es un proyecto que solo vive en la cabeza de alguien. Si un proyecto no tiene tablero, pide uno.
+Ejercicio: abre el tablero y encuentra un fallo de publicación de esta semana. Pregúntale a tu asistente de IA por qué falló y qué se hace para que no se repita."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-8.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-9">Módulo 9 — Módulo 9 — Buenas prácticas, aprobaciones y seguridad</h2>
 <p><strong>Objetivo:</strong> trabajar rápido sin romper nada: aprobar bien, no inventar datos y cuidar tus cuentas.</p>
-<details>
-<summary><span class="n">9.1</span> La aprobación es sagrada</summary>
-<p>Nada se publica, se envía, se borra ni se cita sin tu aprobación. Una tarjeta por página o plataforma, caduca en ~30 min. &quot;Publica publica publica&quot; significa que prepares y dejes todo listo, no que saltes la aprobación. Y si una tarjeta caducó, no se relanza a ciegas: se espera a que confirmes que estás en el teléfono.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa si hay alguna tarjeta de aprobación pendiente ahora mismo. Si la hay y no estás en el teléfono, déjala caducar y pídela de nuevo cuando estés listo.</div>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-9.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.1</span> La aprobación es sagrada</summary>
+<div class="leccion-texto"><p>Nada se publica, se envía, se borra ni se cita sin tu aprobación. Una aprobación por página o plataforma, que caduca al poco tiempo (por ejemplo, en unos 30 minutos). Preparar y dejar todo listo no es lo mismo que saltarse la aprobación. Y si una aprobación caducó, no se relanza a ciegas: se espera a que confirmes que estás en el teléfono.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa si hay alguna aprobación pendiente ahora mismo. Si la hay y no estás en el teléfono, déjala caducar y pídela de nuevo cuando estés listo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.1 La aprobación es sagrada
+Nada se publica, se envía, se borra ni se cita sin tu aprobación. Una aprobación por página o plataforma, que caduca al poco tiempo (por ejemplo, en unos 30 minutos). Preparar y dejar todo listo no es lo mismo que saltarse la aprobación. Y si una aprobación caducó, no se relanza a ciegas: se espera a que confirmes que estás en el teléfono.
+Ejercicio: revisa si hay alguna aprobación pendiente ahora mismo. Si la hay y no estás en el teléfono, déjala caducar y pídela de nuevo cuando estés listo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-9.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.2</span> Nunca inventar datos de negocio</summary>
-<p>Teléfonos, precios, links, horarios, direcciones: todo se verifica en tu fuente. Si tu asistente de IA no sabe un dato (por ejemplo, si tu negocio de tours incluye transporte), lo marca como faltante, no lo inventa. Y si un dato cambió (un precio subió), la versión nueva reemplaza a la vieja: nunca se mezclan.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca en el chat de hoy un precio que tu asistente de IA haya usado y verifícalo contra tu fuente. Si coincide, bien; si no, corrígelo y esa corrección queda registrada.</div>
+<details data-leccion="muse-de-0-a-100-9.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.2</span> Nunca inventar datos de negocio</summary>
+<div class="leccion-texto"><p>Teléfonos, precios, links, horarios, direcciones: todo se verifica en tu fuente. Si tu asistente de IA no sabe un dato (por ejemplo, si el paseo de Aventuras del Mar incluye transporte), lo marca como faltante, no lo inventa. Y si un dato cambió (un precio subió), la versión nueva reemplaza a la vieja: nunca se mezclan.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca en el chat de hoy un precio que tu asistente de IA haya usado y verifícalo contra tu fuente. Si coincide, bien; si no, corrígelo y esa corrección queda registrada.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.2 Nunca inventar datos de negocio
+Teléfonos, precios, links, horarios, direcciones: todo se verifica en tu fuente. Si tu asistente de IA no sabe un dato (por ejemplo, si el paseo de Aventuras del Mar incluye transporte), lo marca como faltante, no lo inventa. Y si un dato cambió (un precio subió), la versión nueva reemplaza a la vieja: nunca se mezclan.
+Ejercicio: busca en el chat de hoy un precio que tu asistente de IA haya usado y verifícalo contra tu fuente. Si coincide, bien; si no, corrígelo y esa corrección queda registrada."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-9.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.3</span> Seguridad: tus cuentas y tus secretos</summary>
-<p>Nunca le pidas a tu asistente de IA tus contraseñas ni se las des en el chat. Las claves viven en el almacén seguro o en variables del servidor. Si un secreto aparece en un repo (como pasó con la contraseña de la base de datos de tu plataforma), se quita y se rota. Y si una página acepta escrituras sin login, eso es un hueco: se arregla antes de seguir.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pregúntale &quot;¿hay algún secreto o contraseña mía expuesta en mis repos?&quot; y anota lo que te diga para rotarlo esta semana.</div>
+<details data-leccion="muse-de-0-a-100-9.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.3</span> Seguridad: tus cuentas y tus secretos</summary>
+<div class="leccion-texto"><p>Nunca le pidas a tu asistente de IA tus contraseñas ni se las des en el chat. Las claves viven en el almacén seguro o en variables del servidor. Si un secreto aparece en un archivo compartido (por ejemplo, una contraseña en el código de una tienda), se quita y se cambia. Y si una página acepta escrituras sin login, eso es un hueco: se arregla antes de seguir.</p><div class="ejercicio"><strong>Ejercicio:</strong> pregúntale &quot;¿hay algún secreto o contraseña mía expuesta en mis archivos?&quot; y anota lo que te diga para cambiarlo esta semana.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.3 Seguridad: tus cuentas y tus secretos
+Nunca le pidas a tu asistente de IA tus contraseñas ni se las des en el chat. Las claves viven en el almacén seguro o en variables del servidor. Si un secreto aparece en un archivo compartido (por ejemplo, una contraseña en el código de una tienda), se quita y se cambia. Y si una página acepta escrituras sin login, eso es un hueco: se arregla antes de seguir.
+Ejercicio: pregúntale &quot;¿hay algún secreto o contraseña mía expuesta en mis archivos?&quot; y anota lo que te diga para cambiarlo esta semana."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-9.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.4</span> Qué hacer cuando algo falla</summary>
-<p>Límites diarios, errores 429, despliegues que no suben, captchas, sesiones caducadas: todo eso pasa. La regla es no reintentar a lo loco: se verifica qué pasó, se reporta y se espera al siguiente intento o a tu acción. Un reintento ciego duplica publicaciones o quema la cuota.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca el último fallo de publicación de esta semana y pregúntale a tu asistente de IA cuál fue la causa y cuál es el siguiente paso. Si el paso es tuyo (por ejemplo, resolver un captcha), hazlo hoy.</div>
+<details data-leccion="muse-de-0-a-100-9.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.4</span> Qué hacer cuando algo falla</summary>
+<div class="leccion-texto"><p>Límites diarios, errores de límite, despliegues que no suben, captchas, sesiones caducadas: todo eso pasa. La regla es no reintentar a lo loco: se verifica qué pasó, se reporta y se espera al siguiente intento o a tu acción. Un reintento ciego duplica publicaciones o quema la cuota.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca el último fallo de publicación de esta semana y pregúntale a tu asistente de IA cuál fue la causa y cuál es el siguiente paso. Si el paso es tuyo (por ejemplo, resolver un captcha), hazlo hoy.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.4 Qué hacer cuando algo falla
+Límites diarios, errores de límite, despliegues que no suben, captchas, sesiones caducadas: todo eso pasa. La regla es no reintentar a lo loco: se verifica qué pasó, se reporta y se espera al siguiente intento o a tu acción. Un reintento ciego duplica publicaciones o quema la cuota.
+Ejercicio: busca el último fallo de publicación de esta semana y pregúntale a tu asistente de IA cuál fue la causa y cuál es el siguiente paso. Si el paso es tuyo (por ejemplo, resolver un captcha), hazlo hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-9.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.5</span> Tu lista de &quot;solo yo puedo&quot;</summary>
-<p>Todo proyecto tiene una lista corta de cosas que solo tú puedes desbloquear: captchas, contraseñas, aprobaciones en tu teléfono, decisiones de dinero, precios por confirmar, el token de GitHub. Esa lista vive en un solo lugar y se revisa cada mañana. Lo demás lo hace tu asistente de IA.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu lista de &quot;solo yo puedo&quot; de hoy con tu asistente de IA y táchala en dos: lo que haces hoy y lo que esperas al 10:00 o a mañana. Lo que no es de hoy, no te estresa hoy.</div>
+<details data-leccion="muse-de-0-a-100-9.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.5</span> Tu lista de &quot;solo yo puedo&quot;</summary>
+<div class="leccion-texto"><p>Todo proyecto tiene una lista corta de cosas que solo tú puedes desbloquear: captchas, contraseñas, aprobaciones en tu teléfono, decisiones de dinero, precios por confirmar, el token de GitHub. Esa lista vive en un solo lugar y se revisa cada mañana. Lo demás lo hace tu asistente de IA.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu lista de &quot;solo yo puedo&quot; de hoy con tu asistente de IA y táchala en dos: lo que haces hoy y lo que dejas para mañana. Lo que no es de hoy, no te estresa hoy.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.5 Tu lista de &quot;solo yo puedo&quot;
+Todo proyecto tiene una lista corta de cosas que solo tú puedes desbloquear: captchas, contraseñas, aprobaciones en tu teléfono, decisiones de dinero, precios por confirmar, el token de GitHub. Esa lista vive en un solo lugar y se revisa cada mañana. Lo demás lo hace tu asistente de IA.
+Ejercicio: escribe tu lista de &quot;solo yo puedo&quot; de hoy con tu asistente de IA y táchala en dos: lo que haces hoy y lo que dejas para mañana. Lo que no es de hoy, no te estresa hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-9.5">Marcar como terminada</button>
 </details>
-<h2 id="modulo-10">Módulo 10 — Módulo 10 — Tu baúl de notas y la calendarización</h2>
-<p><strong>Objetivo:</strong> entender qué es tu baúl de notas compartido y cómo se calendariza el contenido para que nada salga sin tu aprobación.</p>
-<details>
-<summary><span class="n">10.1</span> El baúl: todas las notas en un solo lugar</summary>
-<p>Tu baúl de notas es el lugar compartido donde viven las notas de ventas y marketing de tu plataforma, todas en un solo lugar en línea. Ahí está el contexto operativo — qué se vende, qué se publica y qué está pendiente — para que tu asistente de IA y tu equipo trabajen sobre lo mismo. Entras con tu correo y un código de 6 dígitos. Además están los enlaces &quot;Conecta tu IA&quot;, que dejan que otra IA lea esas notas y trabaje con el mismo contexto.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> entra al baúl con tu correo y el código, abre una nota y pídele a tu asistente de IA que te la resuma en 3 líneas. Si algo de la nota ya cambió, corrígela: el baúl solo sirve si está al día.</div>
+</div>
+<h2 id="modulo-10">Módulo 10 — Módulo 10 — Tu cuaderno de notas y la calendarización</h2>
+<p><strong>Objetivo:</strong> entender qué es tu cuaderno de notas compartido y cómo se calendariza el contenido para que nada salga sin tu aprobación.</p>
+<div class="camino">
+<details data-leccion="muse-de-0-a-100-10.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.1</span> El cuaderno: todas las notas en un solo lugar</summary>
+<div class="leccion-texto"><p>Tu cuaderno de notas compartido es el lugar en línea donde viven las notas de ventas y marketing de tus negocios de ejemplo, todas en un solo lugar (por ejemplo, en Notion o en Drive). Ahí está el contexto operativo — qué se vende, qué se publica y qué está pendiente — para que tu asistente de IA y tu equipo trabajen sobre lo mismo. Entras con tu correo y un código.</p><div class="ejercicio"><strong>Ejercicio:</strong> entra al cuaderno con tu correo y el código, abre una nota y pídele a tu asistente de IA que te la resuma en 3 líneas. Si algo de la nota ya cambió, corrígela: el cuaderno solo sirve si está al día.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.1 El cuaderno: todas las notas en un solo lugar
+Tu cuaderno de notas compartido es el lugar en línea donde viven las notas de ventas y marketing de tus negocios de ejemplo, todas en un solo lugar (por ejemplo, en Notion o en Drive). Ahí está el contexto operativo — qué se vende, qué se publica y qué está pendiente — para que tu asistente de IA y tu equipo trabajen sobre lo mismo. Entras con tu correo y un código.
+Ejercicio: entra al cuaderno con tu correo y el código, abre una nota y pídele a tu asistente de IA que te la resuma en 3 líneas. Si algo de la nota ya cambió, corrígela: el cuaderno solo sirve si está al día."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-10.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.2</span> Calendarizar: tu asistente de IA prepara, tú apruebas</summary>
-<p>La calendarización funciona así: tu asistente de IA prepara y programa el contenido — los memes con música salen cada 2 horas, tu serie de episodios 3 episodios al día, tu video diario todos los días — y todo queda en la lista &quot;Contenido programado&quot; (Google Tasks), no en el calendario. Lo programado no es lo publicado: nada sale sin que tú lo apruebes.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> pide la lista de lo programado para los próximos 7 días y revisa que cada pieza tenga su día, su hora y su página. Si algo no tiene hora, no está programado: está pendiente.</div>
+<details data-leccion="muse-de-0-a-100-10.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.2</span> Calendarizar: tu asistente de IA prepara, tú apruebas</summary>
+<div class="leccion-texto"><p>La calendarización funciona así: tu asistente de IA prepara y programa el contenido — los memes con música salen en su horario fijo, los videos del canal salen, por ejemplo, 3 a la semana, el video diario todos los días — y todo queda en la lista &quot;Contenido programado&quot; (por ejemplo, en Google Tasks), no en el calendario. Lo programado no es lo publicado: nada sale sin que tú lo apruebes.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide la lista de lo programado para los próximos 7 días y revisa que cada pieza tenga su día, su hora y su página. Si algo no tiene hora, no está programado: está pendiente.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.2 Calendarizar: tu asistente de IA prepara, tú apruebas
+La calendarización funciona así: tu asistente de IA prepara y programa el contenido — los memes con música salen en su horario fijo, los videos del canal salen, por ejemplo, 3 a la semana, el video diario todos los días — y todo queda en la lista &quot;Contenido programado&quot; (por ejemplo, en Google Tasks), no en el calendario. Lo programado no es lo publicado: nada sale sin que tú lo apruebes.
+Ejercicio: pide la lista de lo programado para los próximos 7 días y revisa que cada pieza tenga su día, su hora y su página. Si algo no tiene hora, no está programado: está pendiente."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-10.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.3</span> Del programa a la publicación: la tarjeta es el último paso</summary>
-<p>Una pieza programada llega a su hora, pero antes de salir pasa por ti: llega una tarjeta de aprobación por página o plataforma, que caduca en unos 30 minutos. Si la tocas a tiempo, se publica; si no, se vuelve a pedir cuando estés en el teléfono. Por eso el flujo es proponer, trabajar, confirmar con links y solo entonces publicar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> sigue una pieza desde que se programa hasta que se publica: anota a qué hora llegó su tarjeta y a qué hora salió. Si la tarjeta caducó, anota por qué y qué harías distinto mañana.</div>
+<details data-leccion="muse-de-0-a-100-10.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.3</span> Del programa a la publicación: la tarjeta es el último paso</summary>
+<div class="leccion-texto"><p>Una pieza programada llega a su hora, pero antes de salir pasa por ti: llega una aprobación por página o plataforma, que caduca al poco tiempo (por ejemplo, en unos 30 minutos). Si la tocas a tiempo, se publica; si no, se vuelve a pedir cuando estés en el teléfono. Por eso el flujo es proponer, trabajar, confirmar con links y solo entonces publicar.</p><div class="ejercicio"><strong>Ejercicio:</strong> sigue una pieza desde que se programa hasta que se publica: anota a qué hora llegó su aprobación y a qué hora salió. Si la aprobación caducó, anota por qué y qué harías distinto mañana.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.3 Del programa a la publicación: la tarjeta es el último paso
+Una pieza programada llega a su hora, pero antes de salir pasa por ti: llega una aprobación por página o plataforma, que caduca al poco tiempo (por ejemplo, en unos 30 minutos). Si la tocas a tiempo, se publica; si no, se vuelve a pedir cuando estés en el teléfono. Por eso el flujo es proponer, trabajar, confirmar con links y solo entonces publicar.
+Ejercicio: sigue una pieza desde que se programa hasta que se publica: anota a qué hora llegó su aprobación y a qué hora salió. Si la aprobación caducó, anota por qué y qué harías distinto mañana."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-10.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.4</span> Las decisiones se votan en el grupo</summary>
-<p>Las decisiones de marketing no las toma tu asistente de IA solo: se votan en el grupo de Telegram con tarjetas (✅ Sí / ❌ No va) para que todo el equipo las vea. Cuando se propone algo — un precio, una campaña, un cambio — sale la tarjeta, se vota y se hace lo que se decidió. Y en Telegram, tu asistente de IA solo responde a lo que mandan ahí: nada de avisos generales.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> propón una decisión pequeña en el grupo (por ejemplo, el tema del meme de mañana) y espera el voto antes de hacerlo.</div>
+<details data-leccion="muse-de-0-a-100-10.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.4</span> Las decisiones se votan en el grupo</summary>
+<div class="leccion-texto"><p>Las decisiones de marketing no las toma tu asistente de IA solo: se revisan en el grupo del equipo, donde se propone, se vota o se comenta para que todo el equipo las vea. Cuando se propone algo — un precio, una campaña, un cambio — sale la propuesta, se decide en equipo y se hace lo que se decidió.</p><div class="ejercicio"><strong>Ejercicio:</strong> propón una decisión pequeña en el grupo (por ejemplo, el tema del meme de mañana) y espera la decisión del equipo antes de hacerlo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.4 Las decisiones se votan en el grupo
+Las decisiones de marketing no las toma tu asistente de IA solo: se revisan en el grupo del equipo, donde se propone, se vota o se comenta para que todo el equipo las vea. Cuando se propone algo — un precio, una campaña, un cambio — sale la propuesta, se decide en equipo y se hace lo que se decidió.
+Ejercicio: propón una decisión pequeña en el grupo (por ejemplo, el tema del meme de mañana) y espera la decisión del equipo antes de hacerlo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-10.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.5</span> Tu semana, calendarizada</summary>
-<p>El cierre del sistema es este: todo lo que se va a publicar vive en &quot;Contenido programado&quot; con su día y su hora, y cada mañana revisas qué sale hoy. Si algo se atrasa — un límite diario, una tarjeta vencida — se mueve al día siguiente, no se fuerza. La constancia no es publicar a lo loco: es que cada día salga lo que estaba planeado.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> mañana revisa la lista de &quot;Contenido programado&quot;, marca lo que ya salió y mueve lo que se atrasó. Esa revisión de 2 minutos es el hábito que sostiene todo el sistema.</div>
+<details data-leccion="muse-de-0-a-100-10.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.5</span> Tu semana, calendarizada</summary>
+<div class="leccion-texto"><p>El cierre del sistema es este: todo lo que se va a publicar vive en &quot;Contenido programado&quot; con su día y su hora, y cada mañana revisas qué sale hoy. Si algo se atrasa — un límite diario, una aprobación vencida — se mueve al día siguiente, no se fuerza. La constancia no es publicar a lo loco: es que cada día salga lo que estaba planeado.</p><div class="ejercicio"><strong>Ejercicio:</strong> mañana revisa la lista de &quot;Contenido programado&quot;, marca lo que ya salió y mueve lo que se atrasó. Esa revisión de 2 minutos es el hábito que sostiene todo el sistema.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.5 Tu semana, calendarizada
+El cierre del sistema es este: todo lo que se va a publicar vive en &quot;Contenido programado&quot; con su día y su hora, y cada mañana revisas qué sale hoy. Si algo se atrasa — un límite diario, una aprobación vencida — se mueve al día siguiente, no se fuerza. La constancia no es publicar a lo loco: es que cada día salga lo que estaba planeado.
+Ejercicio: mañana revisa la lista de &quot;Contenido programado&quot;, marca lo que ya salió y mueve lo que se atrasó. Esa revisión de 2 minutos es el hábito que sostiene todo el sistema."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="muse-de-0-a-100" data-leccion="muse-de-0-a-100-10.5">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="muse-de-0-a-100"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Qué es algo que tu asistente de IA NO hace?", "opciones": ["Recordar el contexto de tus proyectos", "Buscar información para ti", "Adivinar lo que no le dijiste", "Crear páginas y documentos"], "correcta": 2, "explicacion": "No es una app mágica: no adivina lo que no le dijiste, no tiene tus contraseñas y no publica nada sin tu permiso."}, {"id": "a2", "tipo": "vf", "leccion": "1.2", "pregunta": "Para pedirle algo a tu asistente, lo mejor es decirle 'hazme publicidad' sin más datos.", "correcta": false, "explicacion": "Falso: hay que pedir una cosa a la vez, con el dato clave (producto, precio y link reales). Cuanto más concreto, menos vueltas."}, {"id": "a3", "tipo": "completar", "leccion": "1.3", "pregunta": "Todo pasa por el ___ principal: ahí llegan los resúmenes, las confirmaciones y los links de lo que se hizo.", "opciones": ["chat", "correo", "calendario", "grupo"], "correcta": 0, "explicacion": "El chat principal es el centro de todo; los demás chats y grupos son para temas separados."}, {"id": "a4", "tipo": "opcion", "leccion": "1.4", "pregunta": "¿Qué cosa solo puedes resolver tú en tu teléfono?", "opciones": ["Escribir un post para tu tienda", "Resolver un captcha", "Resumir un PDF", "Programar un meme"], "correcta": 1, "explicacion": "Si algo se atora por permisos o por un captcha, es cosa tuya resolverlo en tu teléfono."}, {"id": "a5", "tipo": "relacionar", "leccion": "2.1", "pregunta": "Relaciona cada forma de usar la voz con lo que hace.", "pares": [["Dictar por voz", "Hablas como hablas y te devuelve las ideas en limpio"], ["La voz del asistente", "Te lee textos y reportes en audio"], ["Audio para tus grupos", "Resumen del día en voz, con tu aprobación antes de mandarlo"]], "explicacion": "La voz sirve para dictar, para escuchar reportes y para mandar audios a tus grupos, siempre con tu aprobación."}, {"id": "a6", "tipo": "opcion", "leccion": "2.4", "pregunta": "Le mandas a tu asistente la captura de un mensaje de un cliente. ¿Qué puede hacer con ella?", "opciones": ["Nada, las capturas no se pueden leer", "Leerla y prepararte un borrador de respuesta", "Responder al cliente directamente", "Borrar el mensaje original"], "correcta": 1, "explicacion": "Puede leer capturas, transcribir audios y sacar datos de archivos. Eso sí: nada se envía sin tu sí."}, {"id": "a7", "tipo": "vf", "leccion": "3.1", "pregunta": "Tu asistente puede leer un PDF y responder cuánto suma una hoja de cálculo.", "correcta": true, "explicacion": "Verdadero: lee PDF, Word, Excel, imágenes, audios y video, y responde sobre su contenido."}, {"id": "a8", "tipo": "completar", "leccion": "3.3", "pregunta": "Si algo cambia (un precio, un teléfono), se hace una versión ___: nunca se mezclan datos viejos con nuevos.", "opciones": ["nueva", "vieja", "igual", "rápida"], "correcta": 0, "explicacion": "Los documentos se pueden editar, y si algo cambia se hace una versión nueva."}, {"id": "a9", "tipo": "ordenar", "leccion": "4.1", "pregunta": "Ordena el flujo de trabajo con tu asistente, de principio a fin.", "pasos": ["Tu asistente propone ideas", "Trabaja y te confirma con links", "Tú apruebas con la tarjeta", "Se publica"], "explicacion": "El flujo es: proponer, trabajar, confirmar con links y solo entonces publicar."}, {"id": "a10", "tipo": "opcion", "leccion": "4.2", "pregunta": "¿Cada cuánto se publican solos los memes con música, y en dónde?", "opciones": ["Cada día, solo en TikTok", "Cada 2 horas, en Facebook e Instagram", "Cada hora, en WhatsApp", "Cada semana, en YouTube"], "correcta": 1, "explicacion": "Los memes con tus canciones se publican solos cada 2 horas en Facebook e Instagram."}, {"id": "a11", "tipo": "vf", "leccion": "4.4", "pregunta": "Un post programado ya está aprobado y sale seguro.", "correcta": false, "explicacion": "Falso: programado no es publicado. Si lleva un precio o promo sin confirmar, no sale: se confirma o se borra."}, {"id": "a12", "tipo": "relacionar", "leccion": "5.1", "pregunta": "Relaciona cada rutina con lo que hace sola todos los días.", "pares": [["Periódico de la mañana", "Llega solo cada mañana, sin pedirlo"], ["Recordatorio de agua", "Suena cada 2 horas para cuidarte"], ["Revisión de mensajes", "Deja borradores listos; tú solo apruebas"]], "explicacion": "Una rutina es un trabajo que se hace solo a una hora fija: la pides una vez y se repite sola."}]</script></section>
 <h2>Cierre — Del 0 al 100</h2>
-<p>Si llegaste aquí, ya sabes: hablarle claro, usar la voz, mandarle archivos, programar contenido, automatizar rutinas, construir páginas y reportes, conectar tus apps, manejar proyectos grandes, trabajar en equipo con tu baúl de notas compartido y la calendarización, y cuidarte con aprobaciones y seguridad.</p>
+<p>Si llegaste aquí, ya sabes: hablarle claro, usar la voz, mandarle archivos, programar contenido, automatizar rutinas, construir páginas y reportes, conectar tus apps, manejar proyectos grandes, trabajar en equipo con tu cuaderno de notas compartido y la calendarización, y cuidarte con aprobaciones y seguridad.</p>
 <p>El 100 no es saberlo todo: es que tu asistente de IA trabaje todos los días sin que tú estés encima. Empieza mañana con el módulo 1 y un solo ejercicio. El resto llega solo.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>

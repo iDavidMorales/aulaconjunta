@@ -4,167 +4,373 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inglés desde cero | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Inglés desde cero | Aula Conjunta | Routicket">
+<meta property="og:description" content="Empieza desde cero: leer, escribir, escuchar y hablar inglés, lección a lección, con frases que sí vas a usar.">
+<meta property="og:image" content="https://aulaconjunta.vercel.app/img/ingles-desde-cero.webp">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/ingles-desde-cero">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inglés desde cero | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Empieza desde cero: leer, escribir, escuchar y hablar inglés, lección a lección, con frases que sí vas a usar.">
+<meta name="twitter:image" content="https://aulaconjunta.vercel.app/img/ingles-desde-cero.webp">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
 <div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Inglés desde cero</h1><p>Empieza desde cero: leer, escribir, escuchar y hablar inglés, lección a lección, con frases que sí vas a usar.</p></div>
 <img class="hero-img" src="img/ingles-desde-cero.webp" alt="Inglés desde cero" loading="lazy">
-<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
+<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/ingles-desde-cero"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Ingl%C3%A9s+desde+cero+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fingles-desde-cero" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fingles-desde-cero" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fingles-desde-cero&text=Ingl%C3%A9s+desde+cero+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="ingles-desde-cero" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si empiezas desde cero y quieres aprender inglés poco a poco, practicando las 4 cosas: leer, escribir, escuchar y hablar, con frases que sí vas a usar. No necesitas saber nada de inglés para empezar.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
 <div class="card"><h2>Para quién</h2><p>quien empieza desde cero y quiere aprender inglés poco a poco, practicando las 4 cosas: leer, escribir, escuchar y hablar. No necesitas saber nada de inglés para empezar.</p></div>
 <div class="card"><h2>Cómo usarlo</h2><p>una lección a la vez, en orden. Cada lección trae su explicación en español, sus frases en inglés y un ejercicio para practicar: lee en voz alta, escribe y escucha. Repite las frases hasta que salgan solas.</p></div>
 <div class="card"><h2>Regla del curso</h2><p>todo se practica hablando: leer en silencio no basta. Si no lo dijiste en voz alta, no cuenta.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — Saludos y presentaciones</h2>
 <p><strong>Objetivo:</strong> saludar, presentarte y decir de dónde eres, en inglés, sin trabarte.</p>
-<details>
-<summary><span class="n">1.1</span> Hello, good morning: saludos</summary>
-<p>Hello es &quot;hola&quot;. Good morning es &quot;buenos días&quot; (en la mañana), good afternoon es &quot;buenas tardes&quot; y good evening es &quot;buenas noches&quot; (al llegar). Para despedirte: goodbye o bye, y see you tomorrow es &quot;hasta mañana&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> lee en voz alta 5 veces: Hello! Good morning! Good afternoon! Good evening! Goodbye! Luego escríbelas de memoria (5 minutos).</div>
+<div class="camino">
+<details data-leccion="ingles-desde-cero-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Hello, good morning: saludos</summary>
+<div class="leccion-texto"><p>Hello es &quot;hola&quot;. Good morning es &quot;buenos días&quot; (en la mañana), good afternoon es &quot;buenas tardes&quot; y good evening es &quot;buenas noches&quot; (al llegar). Para despedirte: goodbye o bye, y see you tomorrow es &quot;hasta mañana&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> lee en voz alta 5 veces: Hello! Good morning! Good afternoon! Good evening! Goodbye! Luego escríbelas de memoria (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Hello, good morning: saludos
+Hello es &quot;hola&quot;. Good morning es &quot;buenos días&quot; (en la mañana), good afternoon es &quot;buenas tardes&quot; y good evening es &quot;buenas noches&quot; (al llegar). Para despedirte: goodbye o bye, y see you tomorrow es &quot;hasta mañana&quot;.
+Ejercicio: lee en voz alta 5 veces: Hello! Good morning! Good afternoon! Good evening! Goodbye! Luego escríbelas de memoria (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> What&#x27;s your name?: tu nombre</summary>
-<p>What&#x27;s your name? es &quot;¿cómo te llamas?&quot;. Se responde: My name is... y tu nombre. Por ejemplo: My name is David. Para preguntar por el otro: And you? (&quot;¿y tú?&quot;). I am se acorta a I&#x27;m: I&#x27;m David.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta: What&#x27;s your name? My name is... I&#x27;m... Repítelo 5 veces con tu nombre real, luego escríbelo (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> What&#x27;s your name?: tu nombre</summary>
+<div class="leccion-texto"><p>What&#x27;s your name? es &quot;¿cómo te llamas?&quot;. Se responde: My name is... y tu nombre. Por ejemplo: My name is Ana. Para preguntar por el otro: And you? (&quot;¿y tú?&quot;). I am se acorta a I&#x27;m: I&#x27;m Ana.</p><div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta: What&#x27;s your name? My name is... I&#x27;m... Repítelo 5 veces con tu nombre real, luego escríbelo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 What&#x27;s your name?: tu nombre
+What&#x27;s your name? es &quot;¿cómo te llamas?&quot;. Se responde: My name is... y tu nombre. Por ejemplo: My name is Ana. Para preguntar por el otro: And you? (&quot;¿y tú?&quot;). I am se acorta a I&#x27;m: I&#x27;m Ana.
+Ejercicio: practica en voz alta: What&#x27;s your name? My name is... I&#x27;m... Repítelo 5 veces con tu nombre real, luego escríbelo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> Where are you from?: de dónde eres</summary>
-<p>Where are you from? es &quot;¿de dónde eres?&quot;. Se responde: I&#x27;m from Mexico. I am from Playa del Carmen. From es &quot;de&quot;. Para preguntar por la otra persona: Where are you from? y escucha su respuesta.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> di en voz alta 5 veces: I&#x27;m from Mexico. I&#x27;m from Playa del Carmen. Luego escribe tu respuesta completa: My name is... I&#x27;m from... (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Where are you from?: de dónde eres</summary>
+<div class="leccion-texto"><p>Where are you from? es &quot;¿de dónde eres?&quot;. Se responde: I&#x27;m from Mexico. I live in Mérida. From es &quot;de&quot;. Para preguntar por la otra persona: Where are you from? y escucha su respuesta.</p><div class="ejercicio"><strong>Ejercicio:</strong> di en voz alta 5 veces: I&#x27;m from Mexico. I live in Mérida. Luego escribe tu respuesta completa: My name is... I&#x27;m from... (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Where are you from?: de dónde eres
+Where are you from? es &quot;¿de dónde eres?&quot;. Se responde: I&#x27;m from Mexico. I live in Mérida. From es &quot;de&quot;. Para preguntar por la otra persona: Where are you from? y escucha su respuesta.
+Ejercicio: di en voz alta 5 veces: I&#x27;m from Mexico. I live in Mérida. Luego escribe tu respuesta completa: My name is... I&#x27;m from... (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> Numbers 1 to 20: los números</summary>
-<p>One (1), two (2), three (3), four (4), five (5), six (6), seven (7), eight (8), nine (9), ten (10), eleven (11), twelve (12), thirteen (13), fourteen (14), fifteen (15), sixteen (16), seventeen (17), eighteen (18), nineteen (19), twenty (20). Con los números das tu edad: I am thirty years old.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> cuenta del 1 al 20 en voz alta, 3 veces. Luego escribe los números del 1 al 10 en inglés, de memoria (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Numbers 1 to 20: los números</summary>
+<div class="leccion-texto"><p>One (1), two (2), three (3), four (4), five (5), six (6), seven (7), eight (8), nine (9), ten (10), eleven (11), twelve (12), thirteen (13), fourteen (14), fifteen (15), sixteen (16), seventeen (17), eighteen (18), nineteen (19), twenty (20). Con los números das tu edad: por ejemplo, I am twenty-five years old.</p><div class="ejercicio"><strong>Ejercicio:</strong> cuenta del 1 al 20 en voz alta, 3 veces. Luego escribe los números del 1 al 10 en inglés, de memoria (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Numbers 1 to 20: los números
+One (1), two (2), three (3), four (4), five (5), six (6), seven (7), eight (8), nine (9), ten (10), eleven (11), twelve (12), thirteen (13), fourteen (14), fifteen (15), sixteen (16), seventeen (17), eighteen (18), nineteen (19), twenty (20). Con los números das tu edad: por ejemplo, I am twenty-five years old.
+Ejercicio: cuenta del 1 al 20 en voz alta, 3 veces. Luego escribe los números del 1 al 10 en inglés, de memoria (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-1.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-2">Módulo 2 — Módulo 2 — Tu día a día</h2>
 <p><strong>Objetivo:</strong> hablar de los días, la hora, la comida y las compras, con frases que usas todos los días.</p>
-<details>
-<summary><span class="n">2.1</span> Days and months: días y meses</summary>
-<p>Monday (lunes), Tuesday (martes), Wednesday (miércoles), Thursday (jueves), Friday (viernes), Saturday (sábado), Sunday (domingo). Los meses: January, February, March, April, May, June, July, August, September, October, November, December. Today is Monday es &quot;hoy es lunes&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> di en voz alta: Today is... (con el día de hoy) 5 veces. Escribe los 7 días en inglés, de memoria (5 minutos).</div>
+<div class="camino">
+<details data-leccion="ingles-desde-cero-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Days and months: días y meses</summary>
+<div class="leccion-texto"><p>Monday (lunes), Tuesday (martes), Wednesday (miércoles), Thursday (jueves), Friday (viernes), Saturday (sábado), Sunday (domingo). Los meses: January, February, March, April, May, June, July, August, September, October, November, December. Today is Monday es &quot;hoy es lunes&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> di en voz alta: Today is... (con el día de hoy) 5 veces. Escribe los 7 días en inglés, de memoria (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Days and months: días y meses
+Monday (lunes), Tuesday (martes), Wednesday (miércoles), Thursday (jueves), Friday (viernes), Saturday (sábado), Sunday (domingo). Los meses: January, February, March, April, May, June, July, August, September, October, November, December. Today is Monday es &quot;hoy es lunes&quot;.
+Ejercicio: di en voz alta: Today is... (con el día de hoy) 5 veces. Escribe los 7 días en inglés, de memoria (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> What time is it?: la hora</summary>
-<p>What time is it? es &quot;¿qué hora es?&quot;. It is three o&#x27;clock es &quot;son las tres&quot;. It is half past five es &quot;son las cinco y media&quot;. In the morning es &quot;en la mañana&quot;, in the afternoon &quot;en la tarde&quot;, at night &quot;en la noche&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> mira tu reloj y di en voz alta: It is... o&#x27;clock. Repítelo con 3 horas distintas. Escríbelas (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> What time is it?: la hora</summary>
+<div class="leccion-texto"><p>What time is it? es &quot;¿qué hora es?&quot;. It is three o&#x27;clock es &quot;son las tres&quot;. It is half past five es &quot;son las cinco y media&quot;. In the morning es &quot;en la mañana&quot;, in the afternoon &quot;en la tarde&quot;, at night &quot;en la noche&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> mira tu reloj y di en voz alta: It is... o&#x27;clock. Repítelo con 3 horas distintas. Escríbelas (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 What time is it?: la hora
+What time is it? es &quot;¿qué hora es?&quot;. It is three o&#x27;clock es &quot;son las tres&quot;. It is half past five es &quot;son las cinco y media&quot;. In the morning es &quot;en la mañana&quot;, in the afternoon &quot;en la tarde&quot;, at night &quot;en la noche&quot;.
+Ejercicio: mira tu reloj y di en voz alta: It is... o&#x27;clock. Repítelo con 3 horas distintas. Escríbelas (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> Food and ordering: comida y pedidos</summary>
-<p>I would like a coffee es &quot;quisiera un café&quot;. The menu, please es &quot;el menú, por favor&quot;. How much is it? es &quot;¿cuánto cuesta?&quot;. Water es agua, food es comida, breakfast es desayuno, lunch es comida (mediodía) y dinner es cena.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta: I would like a coffee, please. How much is it? Repítelo 5 veces y escríbelo (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Food and ordering: comida y pedidos</summary>
+<div class="leccion-texto"><p>I would like a coffee es &quot;quisiera un café&quot;. The menu, please es &quot;el menú, por favor&quot;. How much is it? es &quot;¿cuánto cuesta?&quot;. Water es agua, food es comida, breakfast es desayuno, lunch es comida (mediodía) y dinner es cena.</p><div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta: I would like a coffee, please. How much is it? Repítelo 5 veces y escríbelo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Food and ordering: comida y pedidos
+I would like a coffee es &quot;quisiera un café&quot;. The menu, please es &quot;el menú, por favor&quot;. How much is it? es &quot;¿cuánto cuesta?&quot;. Water es agua, food es comida, breakfast es desayuno, lunch es comida (mediodía) y dinner es cena.
+Ejercicio: practica en voz alta: I would like a coffee, please. How much is it? Repítelo 5 veces y escríbelo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> Shopping phrases: de compras</summary>
-<p>How much is this? es &quot;¿cuánto cuesta esto?&quot;. I want this one es &quot;quiero este&quot;. Do you have...? es &quot;¿tienes...?&quot;. Thank you es &quot;gracias&quot;, you&#x27;re welcome es &quot;de nada&quot;, please es &quot;por favor&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> arma en voz alta un mini diálogo de compras: How much is this? — It&#x27;s ten dollars. — Thank you! Repítelo 3 veces y escríbelo (10 minutos).</div>
+<details data-leccion="ingles-desde-cero-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Shopping phrases: de compras</summary>
+<div class="leccion-texto"><p>How much is this? es &quot;¿cuánto cuesta esto?&quot;. I want this one es &quot;quiero este&quot;. Do you have...? es &quot;¿tienes...?&quot;. Thank you es &quot;gracias&quot;, you&#x27;re welcome es &quot;de nada&quot;, please es &quot;por favor&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> arma en voz alta un mini diálogo de compras: How much is this? — It&#x27;s ten dollars. — Thank you! Repítelo 3 veces y escríbelo (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Shopping phrases: de compras
+How much is this? es &quot;¿cuánto cuesta esto?&quot;. I want this one es &quot;quiero este&quot;. Do you have...? es &quot;¿tienes...?&quot;. Thank you es &quot;gracias&quot;, you&#x27;re welcome es &quot;de nada&quot;, please es &quot;por favor&quot;.
+Ejercicio: arma en voz alta un mini diálogo de compras: How much is this? — It&#x27;s ten dollars. — Thank you! Repítelo 3 veces y escríbelo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-2.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — Hablar de ti</h2>
 <p><strong>Objetivo:</strong> contar quién eres, qué haces y qué te gusta, con frases simples en presente.</p>
-<details>
-<summary><span class="n">3.1</span> I am, I work: quién eres y qué haces</summary>
-<p>I am a teacher es &quot;soy maestro&quot;. I work in Playa del Carmen es &quot;trabajo en Playa del Carmen&quot;. I live in Mexico es &quot;vivo en México&quot;. El verbo to be (ser/estar): I am, you are, he is, she is, we are, they are.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases de ti: I am... I work... I live in... Luego dílas en voz alta 3 veces (10 minutos).</div>
+<div class="camino">
+<details data-leccion="ingles-desde-cero-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> I am, I work: quién eres y qué haces</summary>
+<div class="leccion-texto"><p>I am a teacher es &quot;soy maestro&quot;. Por ejemplo: I work in a restaurant es &quot;trabajo en un restaurante&quot;. I live in Mexico es &quot;vivo en México&quot;. El verbo to be (ser/estar): I am, you are, he is, she is, we are, they are.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases de ti: I am... I work... I live in... Luego dílas en voz alta 3 veces (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 I am, I work: quién eres y qué haces
+I am a teacher es &quot;soy maestro&quot;. Por ejemplo: I work in a restaurant es &quot;trabajo en un restaurante&quot;. I live in Mexico es &quot;vivo en México&quot;. El verbo to be (ser/estar): I am, you are, he is, she is, we are, they are.
+Ejercicio: escribe 3 frases de ti: I am... I work... I live in... Luego dílas en voz alta 3 veces (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> My routine: tu rutina</summary>
-<p>I wake up at seven es &quot;me levanto a las siete&quot;. I eat breakfast es &quot;desayuno&quot;. I work in the morning es &quot;trabajo en la mañana&quot;. I go to sleep at eleven es &quot;me duermo a las once&quot;. Every day es &quot;todos los días&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu rutina en 4 frases en inglés (I wake up... I eat... I work... I go to sleep...). Díla en voz alta 3 veces (10 minutos).</div>
+<details data-leccion="ingles-desde-cero-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> My routine: tu rutina</summary>
+<div class="leccion-texto"><p>I wake up at seven es &quot;me levanto a las siete&quot;. I eat breakfast es &quot;desayuno&quot;. I work in the morning es &quot;trabajo en la mañana&quot;. I go to sleep at eleven es &quot;me duermo a las once&quot;. Every day es &quot;todos los días&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu rutina en 4 frases en inglés (I wake up... I eat... I work... I go to sleep...). Díla en voz alta 3 veces (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 My routine: tu rutina
+I wake up at seven es &quot;me levanto a las siete&quot;. I eat breakfast es &quot;desayuno&quot;. I work in the morning es &quot;trabajo en la mañana&quot;. I go to sleep at eleven es &quot;me duermo a las once&quot;. Every day es &quot;todos los días&quot;.
+Ejercicio: escribe tu rutina en 4 frases en inglés (I wake up... I eat... I work... I go to sleep...). Díla en voz alta 3 veces (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> My family and friends: tu gente</summary>
-<p>My mother es &quot;mi mamá&quot;, my father es &quot;mi papá&quot;, my friend es &quot;mi amigo/a&quot;, my dog es &quot;mi perro&quot;. This is my friend es &quot;este es mi amigo&quot;. I have a dog es &quot;tengo un perro&quot;. Have es &quot;tener&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases de tu gente: This is my... I have a... Dílas en voz alta 3 veces (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> My family and friends: tu gente</summary>
+<div class="leccion-texto"><p>My mother es &quot;mi mamá&quot;, my father es &quot;mi papá&quot;, my friend es &quot;mi amigo/a&quot;, my dog es &quot;mi perro&quot;. This is my friend es &quot;este es mi amigo&quot;. I have a dog es &quot;tengo un perro&quot;. Have es &quot;tener&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases de tu gente: This is my... I have a... Dílas en voz alta 3 veces (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 My family and friends: tu gente
+My mother es &quot;mi mamá&quot;, my father es &quot;mi papá&quot;, my friend es &quot;mi amigo/a&quot;, my dog es &quot;mi perro&quot;. This is my friend es &quot;este es mi amigo&quot;. I have a dog es &quot;tengo un perro&quot;. Have es &quot;tener&quot;.
+Ejercicio: escribe 3 frases de tu gente: This is my... I have a... Dílas en voz alta 3 veces (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> Likes and dislikes: lo que te gusta</summary>
-<p>I like music es &quot;me gusta la música&quot;. I love the beach es &quot;me encanta la playa&quot;. I don&#x27;t like Mondays es &quot;no me gustan los lunes&quot;. Like es &quot;gustar&quot;, love es &quot;encantar&quot;, don&#x27;t like es &quot;no gustar&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases: I like... I love... I don&#x27;t like... Dílas en voz alta 3 veces (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Likes and dislikes: lo que te gusta</summary>
+<div class="leccion-texto"><p>I like music es &quot;me gusta la música&quot;. I love the beach es &quot;me encanta la playa&quot;. I don&#x27;t like Mondays es &quot;no me gustan los lunes&quot;. Like es &quot;gustar&quot;, love es &quot;encantar&quot;, don&#x27;t like es &quot;no gustar&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases: I like... I love... I don&#x27;t like... Dílas en voz alta 3 veces (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Likes and dislikes: lo que te gusta
+I like music es &quot;me gusta la música&quot;. I love the beach es &quot;me encanta la playa&quot;. I don&#x27;t like Mondays es &quot;no me gustan los lunes&quot;. Like es &quot;gustar&quot;, love es &quot;encantar&quot;, don&#x27;t like es &quot;no gustar&quot;.
+Ejercicio: escribe 3 frases: I like... I love... I don&#x27;t like... Dílas en voz alta 3 veces (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-3.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Escuchar y entender</h2>
 <p><strong>Objetivo:</strong> entender lo que te dicen y responder, aunque sea con frases cortas.</p>
-<details>
-<summary><span class="n">4.1</span> Listen and repeat: escucha y repite</summary>
-<p>Escuchar y repetir es como se aprende a hablar: escucha una frase, repítela en voz alta y compárala. No importa si sale con acento: importa que se entienda. Escucha videos cortos en inglés y repite lo que oyes.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca un video corto en inglés, escucha una frase y repítela en voz alta 5 veces. Escribe la frase (10 minutos).</div>
+<div class="camino">
+<details data-leccion="ingles-desde-cero-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Listen and repeat: escucha y repite</summary>
+<div class="leccion-texto"><p>Escuchar y repetir es como se aprende a hablar: escucha una frase, repítela en voz alta y compárala. No importa si sale con acento: importa que se entienda. Escucha videos cortos en inglés y repite lo que oyes.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca un video corto en inglés, escucha una frase y repítela en voz alta 5 veces. Escribe la frase (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Listen and repeat: escucha y repite
+Escuchar y repetir es como se aprende a hablar: escucha una frase, repítela en voz alta y compárala. No importa si sale con acento: importa que se entienda. Escucha videos cortos en inglés y repite lo que oyes.
+Ejercicio: busca un video corto en inglés, escucha una frase y repítela en voz alta 5 veces. Escribe la frase (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> Questions you hear everywhere: preguntas de todos los días</summary>
-<p>How are you? es &quot;¿cómo estás?&quot; y se responde: I&#x27;m fine, thank you. And you? Do you speak English? es &quot;¿hablas inglés?&quot;. Can you help me? es &quot;¿me puedes ayudar?&quot;. Where is the bathroom? es &quot;¿dónde está el baño?&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta las 4 preguntas y sus respuestas, 3 veces cada una. Escríbelas (10 minutos).</div>
+<details data-leccion="ingles-desde-cero-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Questions you hear everywhere: preguntas de todos los días</summary>
+<div class="leccion-texto"><p>How are you? es &quot;¿cómo estás?&quot; y se responde: I&#x27;m fine, thank you. And you? Do you speak English? es &quot;¿hablas inglés?&quot;. Can you help me? es &quot;¿me puedes ayudar?&quot;. Where is the bathroom? es &quot;¿dónde está el baño?&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta las 4 preguntas y sus respuestas, 3 veces cada una. Escríbelas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Questions you hear everywhere: preguntas de todos los días
+How are you? es &quot;¿cómo estás?&quot; y se responde: I&#x27;m fine, thank you. And you? Do you speak English? es &quot;¿hablas inglés?&quot;. Can you help me? es &quot;¿me puedes ayudar?&quot;. Where is the bathroom? es &quot;¿dónde está el baño?&quot;.
+Ejercicio: practica en voz alta las 4 preguntas y sus respuestas, 3 veces cada una. Escríbelas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> Understanding directions: direcciones</summary>
-<p>Go straight es &quot;sigue derecho&quot;. Turn left es &quot;gira a la izquierda&quot;, turn right es &quot;gira a la derecha&quot;. Here es &quot;aquí&quot;, there es &quot;allá&quot;, near es &quot;cerca&quot;, far es &quot;lejos&quot;. Where is...? es &quot;¿dónde está...?&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> di en voz alta: Go straight. Turn left. Turn right. Repite 3 veces y escribe las 3 frases (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Understanding directions: direcciones</summary>
+<div class="leccion-texto"><p>Go straight es &quot;sigue derecho&quot;. Turn left es &quot;gira a la izquierda&quot;, turn right es &quot;gira a la derecha&quot;. Here es &quot;aquí&quot;, there es &quot;allá&quot;, near es &quot;cerca&quot;, far es &quot;lejos&quot;. Where is...? es &quot;¿dónde está...?&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> di en voz alta: Go straight. Turn left. Turn right. Repite 3 veces y escribe las 3 frases (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Understanding directions: direcciones
+Go straight es &quot;sigue derecho&quot;. Turn left es &quot;gira a la izquierda&quot;, turn right es &quot;gira a la derecha&quot;. Here es &quot;aquí&quot;, there es &quot;allá&quot;, near es &quot;cerca&quot;, far es &quot;lejos&quot;. Where is...? es &quot;¿dónde está...?&quot;.
+Ejercicio: di en voz alta: Go straight. Turn left. Turn right. Repite 3 veces y escribe las 3 frases (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> Phone and messages: teléfono y mensajes</summary>
-<p>Can I have your number? es &quot;¿me das tu número?&quot;. My number is... es &quot;mi número es...&quot;. Send me a message es &quot;mándame un mensaje&quot;. Call me later es &quot;llámame luego&quot;. Please, slowly es &quot;por favor, despacio&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu número en inglés: My number is... Practica en voz alta: Call me later, please. Send me a message. (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Phone and messages: teléfono y mensajes</summary>
+<div class="leccion-texto"><p>Can I have your number? es &quot;¿me das tu número?&quot;. My number is... es &quot;mi número es...&quot;. Send me a message es &quot;mándame un mensaje&quot;. Call me later es &quot;llámame luego&quot;. Please, slowly es &quot;por favor, despacio&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu número en inglés: My number is... Practica en voz alta: Call me later, please. Send me a message. (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Phone and messages: teléfono y mensajes
+Can I have your number? es &quot;¿me das tu número?&quot;. My number is... es &quot;mi número es...&quot;. Send me a message es &quot;mándame un mensaje&quot;. Call me later es &quot;llámame luego&quot;. Please, slowly es &quot;por favor, despacio&quot;.
+Ejercicio: escribe tu número en inglés: My number is... Practica en voz alta: Call me later, please. Send me a message. (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-4.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — Tu primera conversación</h2>
 <p><strong>Objetivo:</strong> juntar todo lo que aprendiste en tu primera conversación completa en inglés.</p>
-<details>
-<summary><span class="n">5.1</span> Putting it together: todo junto</summary>
-<p>Ya sabes saludar, presentarte, hablar de ti y preguntar: ahora junta las piezas. Una conversación es saludo + presentación + 2 o 3 preguntas + despedida. No tiene que ser perfecta: tiene que entenderse.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu presentación completa en 5 líneas: saludo, nombre, de dónde eres, qué haces y despedida. Léela en voz alta 3 veces (10 minutos).</div>
+<div class="camino">
+<details data-leccion="ingles-desde-cero-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> Putting it together: todo junto</summary>
+<div class="leccion-texto"><p>Ya sabes saludar, presentarte, hablar de ti y preguntar: ahora junta las piezas. Una conversación es saludo + presentación + 2 o 3 preguntas + despedida. No tiene que ser perfecta: tiene que entenderse.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu presentación completa en 5 líneas: saludo, nombre, de dónde eres, qué haces y despedida. Léela en voz alta 3 veces (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 Putting it together: todo junto
+Ya sabes saludar, presentarte, hablar de ti y preguntar: ahora junta las piezas. Una conversación es saludo + presentación + 2 o 3 preguntas + despedida. No tiene que ser perfecta: tiene que entenderse.
+Ejercicio: escribe tu presentación completa en 5 líneas: saludo, nombre, de dónde eres, qué haces y despedida. Léela en voz alta 3 veces (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Small talk: plática corta</summary>
-<p>Small talk es la plática corta: del clima, del día, del lugar. Nice day, isn&#x27;t it? es &quot;qué buen día, ¿no?&quot;. What do you do? es &quot;¿a qué te dedicas?&quot;. How long are you here? es &quot;¿cuánto tiempo llevas aquí?&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases de small talk y practícalas en voz alta con alguien o frente al espejo (10 minutos).</div>
+<details data-leccion="ingles-desde-cero-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Small talk: plática corta</summary>
+<div class="leccion-texto"><p>Small talk es la plática corta: del clima, del día, del lugar. Nice day, isn&#x27;t it? es &quot;qué buen día, ¿no?&quot;. What do you do? es &quot;¿a qué te dedicas?&quot;. How long are you here? es &quot;¿cuánto tiempo llevas aquí?&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 frases de small talk y practícalas en voz alta con alguien o frente al espejo (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Small talk: plática corta
+Small talk es la plática corta: del clima, del día, del lugar. Nice day, isn&#x27;t it? es &quot;qué buen día, ¿no?&quot;. What do you do? es &quot;¿a qué te dedicas?&quot;. How long are you here? es &quot;¿cuánto tiempo llevas aquí?&quot;.
+Ejercicio: escribe 3 frases de small talk y practícalas en voz alta con alguien o frente al espejo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> Asking for help: pedir ayuda</summary>
-<p>Excuse me, can you help me? es &quot;disculpa, ¿me puedes ayudar?&quot;. I don&#x27;t understand es &quot;no entiendo&quot;. Can you repeat that, please? es &quot;¿puedes repetir, por favor?&quot;. I&#x27;m learning English es &quot;estoy aprendiendo inglés&quot;.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta: Excuse me, can you help me? I don&#x27;t understand. Can you repeat that, please? 3 veces cada una (5 minutos).</div>
+<details data-leccion="ingles-desde-cero-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Asking for help: pedir ayuda</summary>
+<div class="leccion-texto"><p>Excuse me, can you help me? es &quot;disculpa, ¿me puedes ayudar?&quot;. I don&#x27;t understand es &quot;no entiendo&quot;. Can you repeat that, please? es &quot;¿puedes repetir, por favor?&quot;. I&#x27;m learning English es &quot;estoy aprendiendo inglés&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> practica en voz alta: Excuse me, can you help me? I don&#x27;t understand. Can you repeat that, please? 3 veces cada una (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Asking for help: pedir ayuda
+Excuse me, can you help me? es &quot;disculpa, ¿me puedes ayudar?&quot;. I don&#x27;t understand es &quot;no entiendo&quot;. Can you repeat that, please? es &quot;¿puedes repetir, por favor?&quot;. I&#x27;m learning English es &quot;estoy aprendiendo inglés&quot;.
+Ejercicio: practica en voz alta: Excuse me, can you help me? I don&#x27;t understand. Can you repeat that, please? 3 veces cada una (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-5.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.4</span> Your first full conversation: tu primera conversación completa</summary>
-<p>Tu primera conversación completa usa todo: saludas, te presentas, preguntas, respondes y te despides. Grábate en audio y escúchate: así oyes qué mejorar. Cada vez sale mejor.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> graba en audio tu primera conversación completa (saludo, presentación, 3 preguntas y despedida). Escúchala y repítela una vez más.</div>
+<details data-leccion="ingles-desde-cero-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> Your first full conversation: tu primera conversación completa</summary>
+<div class="leccion-texto"><p>Tu primera conversación completa usa todo: saludas, te presentas, preguntas, respondes y te despides. Grábate en audio y escúchate: así oyes qué mejorar. Cada vez sale mejor.</p><div class="ejercicio"><strong>Ejercicio:</strong> graba en audio tu primera conversación completa (saludo, presentación, 3 preguntas y despedida). Escúchala y repítela una vez más.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 Your first full conversation: tu primera conversación completa
+Tu primera conversación completa usa todo: saludas, te presentas, preguntas, respondes y te despides. Grábate en audio y escúchate: así oyes qué mejorar. Cada vez sale mejor.
+Ejercicio: graba en audio tu primera conversación completa (saludo, presentación, 3 preguntas y despedida). Escúchala y repítela una vez más."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="ingles-desde-cero" data-leccion="ingles-desde-cero-5.4">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="ingles-desde-cero"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "completar", "leccion": "1.1", "pregunta": "'___' es 'hola' en inglés.", "opciones": ["Hello", "Goodbye", "Please", "Thank you"], "correcta": 0, "explicacion": "'Hello' es 'hola'. 'Goodbye' es 'adiós'."}, {"id": "a2", "tipo": "opcion", "leccion": "1.2", "pregunta": "¿Qué significa 'What's your name?'?", "opciones": ["¿Dónde vives?", "¿Cómo te llamas?", "¿Cuántos años tienes?", "¿De dónde eres?"], "correcta": 1, "explicacion": "'What's your name?' es '¿Cómo te llamas?'."}, {"id": "a3", "tipo": "relacionar", "leccion": "1.4", "pregunta": "Relaciona cada número en inglés con su número.", "pares": [["One", "1"], ["Five", "5"], ["Ten", "10"], ["Twenty", "20"]], "explicacion": "One es 1, Five es 5, Ten es 10 y Twenty es 20."}, {"id": "a4", "tipo": "completar", "leccion": "1.3", "pregunta": "'I'm ___ Mexico.' — 'Soy de México'.", "opciones": ["from", "to", "in", "at"], "correcta": 0, "explicacion": "'From' es 'de': 'I'm from Mexico' es 'Soy de México'."}, {"id": "a5", "tipo": "vf", "leccion": "2.1", "pregunta": "'Today is Monday' es 'hoy es lunes'.", "correcta": true, "explicacion": "Verdadero: 'Today is Monday' es 'hoy es lunes'."}, {"id": "a6", "tipo": "opcion", "leccion": "2.2", "pregunta": "¿Qué significa 'It is half past five'?", "opciones": ["Son las cinco en punto", "Son las cinco y media", "Son las seis y media", "Son las cuatro y media"], "correcta": 1, "explicacion": "'Half past five' es 'las cinco y media'."}, {"id": "a7", "tipo": "relacionar", "leccion": "2.3", "pregunta": "Relaciona cada frase en inglés con lo que significa.", "pares": [["I would like a coffee", "Quisiera un café"], ["How much is it?", "¿Cuánto cuesta?"], ["Thank you", "Gracias"], ["Please", "Por favor"]], "explicacion": "Frases que sí vas a usar: pedir, preguntar el precio, dar las gracias y pedir por favor."}, {"id": "a8", "tipo": "completar", "leccion": "3.1", "pregunta": "'I ___ a teacher.' — 'Yo soy maestro'.", "opciones": ["am", "are", "is", "be"], "correcta": 0, "explicacion": "Con 'I' va 'am': 'I am a teacher'."}, {"id": "a9", "tipo": "ordenar", "leccion": "5.1", "pregunta": "Ordena una conversación en inglés, de principio a fin.", "pasos": ["Saludo", "Presentación", "Preguntas", "Despedida"], "explicacion": "Primero saludas, luego te presentas, después preguntas y al final te despides."}, {"id": "a10", "tipo": "opcion", "leccion": "4.2", "pregunta": "¿Cómo se responde 'How are you?'?", "opciones": ["Yes, please", "I'm fine, thank you. And you?", "Goodbye", "I don't know"], "correcta": 1, "explicacion": "'I'm fine, thank you. And you?' es 'Estoy bien, gracias. ¿Y tú?'."}, {"id": "a11", "tipo": "completar", "leccion": "4.3", "pregunta": "'___ left' es 'gira a la izquierda'.", "opciones": ["Turn", "Go", "Here", "Near"], "correcta": 0, "explicacion": "'Turn left' es 'gira a la izquierda'."}, {"id": "a12", "tipo": "vf", "leccion": "5.3", "pregunta": "'I don't understand' es 'no entiendo'.", "correcta": true, "explicacion": "Verdadero: 'I don't understand' es 'no entiendo'."}]</script></section>
 <h2>Cierre — You did it: lo lograste</h2>
 <p>Ya saludas, te presentas, hablas de ti, entiendes lo que te dicen y tienes tu primera conversación. El inglés no se aprende en un día: se aprende hablando todos los días, aunque sea 5 minutos.</p>
 <p>Sigue: habla un poco cada día, escucha videos cortos y repite. You did it: lo lograste.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>

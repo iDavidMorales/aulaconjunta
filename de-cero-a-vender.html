@@ -4,386 +4,729 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De cero a vender con tu negocio | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="De cero a vender con tu negocio | Aula Conjunta | Routicket">
+<meta property="og:description" content="De acercarte a la tecnología a tu primera venta: habla con tu asistente de IA, crea tu contenido y tu marca, vende y automatiza, a tu ritmo y con tu negocio real.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/de-cero-a-vender">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="De cero a vender con tu negocio | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="De acercarte a la tecnología a tu primera venta: habla con tu asistente de IA, crea tu contenido y tu marca, vende y automatiza, a tu ritmo y con tu negocio real.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
 <div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>De cero a vender con tu negocio</h1><p>De acercarte a la tecnología a tu primera venta: habla con tu asistente de IA, crea tu contenido y tu marca, vende y automatiza, a tu ritmo y con tu negocio real.</p></div>
 <img class="hero-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="De cero a vender con tu negocio" loading="lazy">
-<p class="chips"><span>12 módulos</span><span>61 lecciones</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
+<p class="chips"><span>12 módulos</span><span>61 lecciones</span><span>12 actividades</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/de-cero-a-vender"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=De+cero+a+vender+con+tu+negocio+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fde-cero-a-vender" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fde-cero-a-vender" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fde-cero-a-vender&text=De+cero+a+vender+con+tu+negocio+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="de-cero-a-vender" data-total="73"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 73 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si empiezas desde cero y quieres aprender poco a poco, a tu ritmo, usando la tecnología para vender. No necesitas saber nada de tecnología para empezar: cada módulo terminado es un logro marcado.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
 <div class="card"><h2>Para quién</h2><p>negocios y colaboradores que empiezan desde cero y quieren aprender poco a poco, a su ritmo, usando la tecnología para vender. No necesitas saber nada de tecnología para empezar.</p></div>
 <div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su explicación corta y un ejercicio que se hace en minutos, con tu propio negocio real. Lo único que no se salta es el módulo 1, porque todo lo demás usa a tu asistente de IA.</p></div>
 <div class="card"><h2>Regla del curso</h2><p>solo lo que se puede probar con tu negocio real. Si no se puede probar, no va. Cada módulo terminado es un logro marcado.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — Cómo usar Muse</h2>
 <p><strong>Objetivo:</strong> perderle el miedo a la tecnología y aprender a pedirle cosas a tu asistente de IA para que salgan bien a la primera.</p>
-<details>
-<summary><span class="n">1.1</span> Qué es tu asistente de IA (y qué no es)</summary>
-<p>Tu asistente de IA te ayuda a escribir, ordenar ideas, preparar publicaciones y revisar cosas de tu negocio. No hace solo lo que necesita tu teléfono o tu aprobación: captchas, contraseñas y publicar son cosa tuya.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea qué le pedirías hoy a tu asistente y qué nunca le pedirías (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es tu asistente de IA (y qué no es)</summary>
+<div class="leccion-texto"><p>Tu asistente de IA te ayuda a escribir, ordenar ideas, preparar publicaciones y revisar cosas de tu negocio. No hace solo lo que necesita tu teléfono o tu aprobación: captchas, contraseñas y publicar son cosa tuya.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea qué le pedirías hoy a tu asistente y qué nunca le pedirías (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es tu asistente de IA (y qué no es)
+Tu asistente de IA te ayuda a escribir, ordenar ideas, preparar publicaciones y revisar cosas de tu negocio. No hace solo lo que necesita tu teléfono o tu aprobación: captchas, contraseñas y publicar son cosa tuya.
+Ejercicio: escribe en una línea qué le pedirías hoy a tu asistente y qué nunca le pedirías (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> Cómo pedir: una cosa a la vez, con el dato clave</summary>
-<p>Del &quot;hazme publicidad&quot; al pedido concreto: una cosa a la vez, con el producto, el precio y el link reales. Cuando el pedido trae el dato clave, el resultado sale bien a la primera.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma un pedido que hayas hecho antes y escríbelo de nuevo con el dato clave incluido (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Cómo pedir: una cosa a la vez, con el dato clave</summary>
+<div class="leccion-texto"><p>Del &quot;hazme publicidad&quot; al pedido concreto: una cosa a la vez, con el producto, el precio y el link reales. Cuando el pedido trae el dato clave, el resultado sale bien a la primera.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma un pedido que hayas hecho antes y escríbelo de nuevo con el dato clave incluido (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Cómo pedir: una cosa a la vez, con el dato clave
+Del &quot;hazme publicidad&quot; al pedido concreto: una cosa a la vez, con el producto, el precio y el link reales. Cuando el pedido trae el dato clave, el resultado sale bien a la primera.
+Ejercicio: toma un pedido que hayas hecho antes y escríbelo de nuevo con el dato clave incluido (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> Hablarle por voz</summary>
-<p>Dicta como hablas: tu asistente ordena tus ideas y te las devuelve en limpio. Hablar es más rápido que escribir, y lo que dices por voz queda listo para usarse.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> dicta por voz lo que quieres publicar hoy y revisa el texto que te devuelve (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Hablarle por voz</summary>
+<div class="leccion-texto"><p>Dicta como hablas: tu asistente ordena tus ideas y te las devuelve en limpio. Hablar es más rápido que escribir, y lo que dices por voz queda listo para usarse.</p><div class="ejercicio"><strong>Ejercicio:</strong> dicta por voz lo que quieres publicar hoy y revisa el texto que te devuelve (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Hablarle por voz
+Dicta como hablas: tu asistente ordena tus ideas y te las devuelve en limpio. Hablar es más rápido que escribir, y lo que dices por voz queda listo para usarse.
+Ejercicio: dicta por voz lo que quieres publicar hoy y revisa el texto que te devuelve (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> Fotos, audios y archivos por chat</summary>
-<p>Mándale una captura, una foto o un documento por el chat y trabaja sobre eso: que te lo explique, que lo ordene o que te prepare algo con eso. No tienes que escribir todo desde cero.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> mándale una foto de tu negocio por chat y pídele que te diga qué ve en ella (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Fotos, audios y archivos por chat</summary>
+<div class="leccion-texto"><p>Mándale una captura, una foto o un documento por el chat y trabaja sobre eso: que te lo explique, que lo ordene o que te prepare algo con eso. No tienes que escribir todo desde cero.</p><div class="ejercicio"><strong>Ejercicio:</strong> mándale una foto de tu negocio por chat y pídele que te diga qué ve en ella (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Fotos, audios y archivos por chat
+Mándale una captura, una foto o un documento por el chat y trabaja sobre eso: que te lo explique, que lo ordene o que te prepare algo con eso. No tienes que escribir todo desde cero.
+Ejercicio: mándale una foto de tu negocio por chat y pídele que te diga qué ve en ella (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-1.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.5</span> Qué no pedir (para no perder tiempo)</summary>
-<p>Captchas, contraseñas y aprobaciones son cosa tuya; lo demás lo hace tu asistente. Saber qué no pedir te ahorra vueltas: no pierdes tiempo esperando algo que solo tú puedes hacer.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escríbele &quot;¿qué sabes de mi negocio?&quot; y corrige lo que esté mal. Esa corrección ya es tu primer avance.</div>
+<details data-leccion="de-cero-a-vender-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Qué no pedir (para no perder tiempo)</summary>
+<div class="leccion-texto"><p>Captchas, contraseñas y aprobaciones son cosa tuya; lo demás lo hace tu asistente. Saber qué no pedir te ahorra vueltas: no pierdes tiempo esperando algo que solo tú puedes hacer.</p><div class="ejercicio"><strong>Ejercicio:</strong> escríbele &quot;¿qué sabes de mi negocio?&quot; y corrige lo que esté mal. Esa corrección ya es tu primer avance.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Qué no pedir (para no perder tiempo)
+Captchas, contraseñas y aprobaciones son cosa tuya; lo demás lo hace tu asistente. Saber qué no pedir te ahorra vueltas: no pierdes tiempo esperando algo que solo tú puedes hacer.
+Ejercicio: escríbele &quot;¿qué sabes de mi negocio?&quot; y corrige lo que esté mal. Esa corrección ya es tu primer avance."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-1.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-2">Módulo 2 — Módulo 2 — Vincula tus perfiles</h2>
 <p><strong>Objetivo:</strong> conectar Instagram, Facebook, X (Twitter) y YouTube una sola vez, para que el contenido y los mensajes empiecen a fluir desde un solo lugar.</p>
-<details>
-<summary><span class="n">2.1</span> Instagram: cómo vincular tu cuenta</summary>
-<p>Vincular tu Instagram es darle permiso a la herramienta para que vea tu cuenta y publique o responda por ti donde tú lo permitas. Tú decides qué permiso das y qué pasa después.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre los permisos de tu Instagram y anota cuáles tienes dados y cuáles no (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Instagram: cómo vincular tu cuenta</summary>
+<div class="leccion-texto"><p>Vincular tu Instagram es darle permiso a la herramienta para que vea tu cuenta y publique o responda por ti donde tú lo permitas. Tú decides qué permiso das y qué pasa después.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre los permisos de tu Instagram y anota cuáles tienes dados y cuáles no (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Instagram: cómo vincular tu cuenta
+Vincular tu Instagram es darle permiso a la herramienta para que vea tu cuenta y publique o responda por ti donde tú lo permitas. Tú decides qué permiso das y qué pasa después.
+Ejercicio: abre los permisos de tu Instagram y anota cuáles tienes dados y cuáles no (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> Facebook: tu página y tu perfil</summary>
-<p>En Facebook hay que distinguir tu perfil personal de tu página: la página es la que se vincula para publicar y responder a clientes. Cada una sirve para una cosa y no se mezclan.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota cuál es tu página de Facebook y cuál es tu perfil, en una línea cada uno (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Facebook: tu página y tu perfil</summary>
+<div class="leccion-texto"><p>En Facebook hay que distinguir tu perfil personal de tu página: la página es la que se vincula para publicar y responder a clientes. Cada una sirve para una cosa y no se mezclan.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota cuál es tu página de Facebook y cuál es tu perfil, en una línea cada uno (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Facebook: tu página y tu perfil
+En Facebook hay que distinguir tu perfil personal de tu página: la página es la que se vincula para publicar y responder a clientes. Cada una sirve para una cosa y no se mezclan.
+Ejercicio: anota cuál es tu página de Facebook y cuál es tu perfil, en una línea cada uno (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> X (Twitter): tu cuenta para difundir y responder</summary>
-<p>Tu cuenta de X sirve para difundir y responder rápido: ahí lo que manda es el texto corto y la conversación. Vincularla te deja publicar y contestar sin entrar a cada rato.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe un mensaje corto de tu negocio como si fuera para X, en menos de 2 líneas (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> X (Twitter): tu cuenta para difundir y responder</summary>
+<div class="leccion-texto"><p>Tu cuenta de X sirve para difundir y responder rápido: ahí lo que manda es el texto corto y la conversación. Vincularla te deja publicar y contestar sin entrar a cada rato.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe un mensaje corto de tu negocio como si fuera para X, en menos de 2 líneas (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 X (Twitter): tu cuenta para difundir y responder
+Tu cuenta de X sirve para difundir y responder rápido: ahí lo que manda es el texto corto y la conversación. Vincularla te deja publicar y contestar sin entrar a cada rato.
+Ejercicio: escribe un mensaje corto de tu negocio como si fuera para X, en menos de 2 líneas (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> YouTube: tu canal para subir tus videos</summary>
-<p>Tu canal de YouTube es donde viven tus videos: ahí se suben, se ordenan y se encuentran. Vincularlo te deja llevar tus videos a tus otras redes sin subirlos dos veces.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca tu video más reciente en YouTube y anota su título y su fecha (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> YouTube: tu canal para subir tus videos</summary>
+<div class="leccion-texto"><p>Tu canal de YouTube es donde viven tus videos: ahí se suben, se ordenan y se encuentran. Vincularlo te deja llevar tus videos a tus otras redes sin subirlos dos veces.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca tu video más reciente en YouTube y anota su título y su fecha (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 YouTube: tu canal para subir tus videos
+Tu canal de YouTube es donde viven tus videos: ahí se suben, se ordenan y se encuentran. Vincularlo te deja llevar tus videos a tus otras redes sin subirlos dos veces.
+Ejercicio: busca tu video más reciente en YouTube y anota su título y su fecha (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-2.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.5</span> Tu lista de &quot;solo yo puedo&quot;</summary>
-<p>Hay pasos que necesitan tu teléfono y nadie más los puede hacer: códigos, captchas y aprobaciones. Haz tu lista de &quot;solo yo puedo&quot; para saber qué ya quedó listo y qué siempre tendrás que hacer tú.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> vincula una red hoy y marca el logro. Mañana, la siguiente.</div>
+<details data-leccion="de-cero-a-vender-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Tu lista de &quot;solo yo puedo&quot;</summary>
+<div class="leccion-texto"><p>Hay pasos que necesitan tu teléfono y nadie más los puede hacer: códigos, captchas y aprobaciones. Haz tu lista de &quot;solo yo puedo&quot; para saber qué ya quedó listo y qué siempre tendrás que hacer tú.</p><div class="ejercicio"><strong>Ejercicio:</strong> vincula una red hoy y marca el logro. Mañana, la siguiente.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Tu lista de &quot;solo yo puedo&quot;
+Hay pasos que necesitan tu teléfono y nadie más los puede hacer: códigos, captchas y aprobaciones. Haz tu lista de &quot;solo yo puedo&quot; para saber qué ya quedó listo y qué siempre tendrás que hacer tú.
+Ejercicio: vincula una red hoy y marca el logro. Mañana, la siguiente."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-2.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — Tu propio portal</h2>
 <p><strong>Objetivo:</strong> crear tu sitio (portal) con una plantilla, sin saber programar, y dejarlo listo para que te encuentren.</p>
-<details>
-<summary><span class="n">3.1</span> Las partes de un sitio, con su nombre correcto</summary>
-<p>Un sitio tiene partes con su nombre: header (arriba), footer (abajo), container (el contenido), menú, slider, carrito, botones y anclas. Saber cómo se llama cada parte es lo que te deja pedir cambios sin enredarte.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre tu sitio o uno que te guste y señala dónde está el header, el menú y el footer (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Las partes de un sitio, con su nombre correcto</summary>
+<div class="leccion-texto"><p>Un sitio tiene partes con su nombre: header (arriba), footer (abajo), container (el contenido), menú, slider, carrito, botones y anclas. Saber cómo se llama cada parte es lo que te deja pedir cambios sin enredarte.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu sitio o uno que te guste y señala dónde está el header, el menú y el footer (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Las partes de un sitio, con su nombre correcto
+Un sitio tiene partes con su nombre: header (arriba), footer (abajo), container (el contenido), menú, slider, carrito, botones y anclas. Saber cómo se llama cada parte es lo que te deja pedir cambios sin enredarte.
+Ejercicio: abre tu sitio o uno que te guste y señala dónde está el header, el menú y el footer (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> Elige tu plantilla</summary>
-<p>Cada plantilla trae sus partes ya armadas: unas son para tienda, otras para mostrar tu trabajo, otras para reservas. Elige según tu negocio y lo que quieres que haga tu sitio. Las plantillas que entran aquí se confirman antes de elegir.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe qué quieres que haga tu sitio: vender, mostrar, reservar o informar (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Elige tu plantilla</summary>
+<div class="leccion-texto"><p>Cada plantilla trae sus partes ya armadas: unas son para tienda, otras para mostrar tu trabajo, otras para reservas. Elige según tu negocio y lo que quieres que haga tu sitio. Las plantillas que entran aquí se confirman antes de elegir.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe qué quieres que haga tu sitio: vender, mostrar, reservar o informar (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Elige tu plantilla
+Cada plantilla trae sus partes ya armadas: unas son para tienda, otras para mostrar tu trabajo, otras para reservas. Elige según tu negocio y lo que quieres que haga tu sitio. Las plantillas que entran aquí se confirman antes de elegir.
+Ejercicio: escribe qué quieres que haga tu sitio: vender, mostrar, reservar o informar (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> Súbelo con GitHub</summary>
-<p>GitHub es donde se guardan los archivos de tu sitio: ahí van las páginas, las fotos y los textos. No todo va: hay archivos que no se suben y es mejor saber cuáles antes de subir nada.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de los archivos de tu sitio: cuáles van y cuáles no (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Súbelo con GitHub</summary>
+<div class="leccion-texto"><p>GitHub es donde se guardan los archivos de tu sitio: ahí van las páginas, las fotos y los textos. No todo va: hay archivos que no se suben y es mejor saber cuáles antes de subir nada.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de los archivos de tu sitio: cuáles van y cuáles no (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Súbelo con GitHub
+GitHub es donde se guardan los archivos de tu sitio: ahí van las páginas, las fotos y los textos. No todo va: hay archivos que no se suben y es mejor saber cuáles antes de subir nada.
+Ejercicio: haz una lista de los archivos de tu sitio: cuáles van y cuáles no (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> Publícalo con Vercel</summary>
-<p>Vercel es lo que pone tu sitio en línea con su link: subes tus archivos y te devuelve una dirección que cualquiera puede abrir. Así tu sitio deja de estar solo en tu computadora.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre el link de tu sitio publicado en tu teléfono y revisa que cargue completo (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Publícalo con Vercel</summary>
+<div class="leccion-texto"><p>Vercel es lo que pone tu sitio en línea con su link: subes tus archivos y te devuelve una dirección que cualquiera puede abrir. Así tu sitio deja de estar solo en tu computadora.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre el link de tu sitio publicado en tu teléfono y revisa que cargue completo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Publícalo con Vercel
+Vercel es lo que pone tu sitio en línea con su link: subes tus archivos y te devuelve una dirección que cualquiera puede abrir. Así tu sitio deja de estar solo en tu computadora.
+Ejercicio: abre el link de tu sitio publicado en tu teléfono y revisa que cargue completo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-3.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.5</span> Tu dominio</summary>
-<p>Tu dominio es tu dirección propia en internet: se compra y se conecta a tu sitio para que la gente te encuentre por tu nombre y no por un link genérico. Sin dominio, tu sitio existe; con dominio, tu sitio es tuyo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre tu sitio ya publicado en tu teléfono y anota 3 cosas que le cambiarías.</div>
+<details data-leccion="de-cero-a-vender-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Tu dominio</summary>
+<div class="leccion-texto"><p>Tu dominio es tu dirección propia en internet: se compra y se conecta a tu sitio para que la gente te encuentre por tu nombre y no por un link genérico. Sin dominio, tu sitio existe; con dominio, tu sitio es tuyo.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu sitio ya publicado en tu teléfono y anota 3 cosas que le cambiarías.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Tu dominio
+Tu dominio es tu dirección propia en internet: se compra y se conecta a tu sitio para que la gente te encuentre por tu nombre y no por un link genérico. Sin dominio, tu sitio existe; con dominio, tu sitio es tuyo.
+Ejercicio: abre tu sitio ya publicado en tu teléfono y anota 3 cosas que le cambiarías."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-3.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Crea tu contenido</h2>
 <p><strong>Objetivo:</strong> saber qué publicar en cada red y cómo hacerlo con lo que ya tienes: tu teléfono y tu asistente de IA.</p>
-<details>
-<summary><span class="n">4.1</span> Qué contenido va en cada cuenta</summary>
-<p>Reels en una cuenta, publicidad en otra, fotos y video en otra: cada cuenta tiene su contenido y no se publica lo mismo en todas. Decide primero qué va en cada cuenta y luego crea solo lo que toca.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de tus cuentas y escribe en una línea qué contenido va en cada una (10 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Qué contenido va en cada cuenta</summary>
+<div class="leccion-texto"><p>Reels en una cuenta, publicidad en otra, fotos y video en otra: cada cuenta tiene su contenido y no se publica lo mismo en todas. Decide primero qué va en cada cuenta y luego crea solo lo que toca.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de tus cuentas y escribe en una línea qué contenido va en cada una (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Qué contenido va en cada cuenta
+Reels en una cuenta, publicidad en otra, fotos y video en otra: cada cuenta tiene su contenido y no se publica lo mismo en todas. Decide primero qué va en cada cuenta y luego crea solo lo que toca.
+Ejercicio: haz una lista de tus cuentas y escribe en una línea qué contenido va en cada una (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> El guion de un video en 10 pasos</summary>
-<p>Un video corto lleva su guion: intro, bienvenida, hablar de la comunidad, agradecer a tus suscriptores, hablar de tus productos, recordar que se suscriban y un mensaje final. Con el guion escrito, grabar es rápido.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe el guion de tu próximo video en 10 pasos, un paso por línea (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> El guion de un video en 10 pasos</summary>
+<div class="leccion-texto"><p>Un video corto lleva su guion: intro, bienvenida, hablar de la comunidad, agradecer a tus suscriptores, hablar de tus productos, recordar que se suscriban y un mensaje final. Con el guion escrito, grabar es rápido.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el guion de tu próximo video en 10 pasos, un paso por línea (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 El guion de un video en 10 pasos
+Un video corto lleva su guion: intro, bienvenida, hablar de la comunidad, agradecer a tus suscriptores, hablar de tus productos, recordar que se suscriban y un mensaje final. Con el guion escrito, grabar es rápido.
+Ejercicio: escribe el guion de tu próximo video en 10 pasos, un paso por línea (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> Genera tus videos</summary>
-<p>De una idea a un video corto con tu asistente: le das la idea, el guion y el estilo, y te devuelve el video o los pasos para hacerlo. No necesitas grabar de cero cada vez.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> dale una idea a tu asistente y pídele el guion de un video corto de tu negocio (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Genera tus videos</summary>
+<div class="leccion-texto"><p>De una idea a un video corto con tu asistente: le das la idea, el guion y el estilo, y te devuelve el video o los pasos para hacerlo. No necesitas grabar de cero cada vez.</p><div class="ejercicio"><strong>Ejercicio:</strong> dale una idea a tu asistente y pídele el guion de un video corto de tu negocio (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Genera tus videos
+De una idea a un video corto con tu asistente: le das la idea, el guion y el estilo, y te devuelve el video o los pasos para hacerlo. No necesitas grabar de cero cada vez.
+Ejercicio: dale una idea a tu asistente y pídele el guion de un video corto de tu negocio (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> Edita tus fotos</summary>
-<p>Cambia una foto, quítale el fondo o haz una variante para otra red: una misma foto sirve para varias cuentas si la adaptas a cada una. Editar es adaptar, no empezar de nuevo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma una foto de tu negocio y haz una variante para otra red (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Edita tus fotos</summary>
+<div class="leccion-texto"><p>Cambia una foto, quítale el fondo o haz una variante para otra red: una misma foto sirve para varias cuentas si la adaptas a cada una. Editar es adaptar, no empezar de nuevo.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma una foto de tu negocio y haz una variante para otra red (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Edita tus fotos
+Cambia una foto, quítale el fondo o haz una variante para otra red: una misma foto sirve para varias cuentas si la adaptas a cada una. Editar es adaptar, no empezar de nuevo.
+Ejercicio: toma una foto de tu negocio y haz una variante para otra red (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-4.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.5</span> Tu semana de contenido</summary>
-<p>Planea 7 días en 10 minutos y deja todo programado: qué se publica, dónde y cuándo. Nada sale sin que tú lo apruebes, pero ya no piensas cada mañana qué poner.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> graba o genera tu primer video corto de tu negocio y guárdalo como borrador.</div>
+<details data-leccion="de-cero-a-vender-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Tu semana de contenido</summary>
+<div class="leccion-texto"><p>Planea 7 días en 10 minutos y deja todo programado: qué se publica, dónde y cuándo. Nada sale sin que tú lo apruebes, pero ya no piensas cada mañana qué poner.</p><div class="ejercicio"><strong>Ejercicio:</strong> graba o genera tu primer video corto de tu negocio y guárdalo como borrador.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Tu semana de contenido
+Planea 7 días en 10 minutos y deja todo programado: qué se publica, dónde y cuándo. Nada sale sin que tú lo apruebes, pero ya no piensas cada mañana qué poner.
+Ejercicio: graba o genera tu primer video corto de tu negocio y guárdalo como borrador."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-4.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — Tu marca: logotipo y colores</h2>
 <p><strong>Objetivo:</strong> diseñar un logotipo que sí sea tuyo y elegir los colores de tu marca con criterio, no a ciegas.</p>
-<details>
-<summary><span class="n">5.1</span> Qué dice tu marca de ti</summary>
-<p>Antes de dibujar nada, tu negocio en 3 palabras: lo que eres, lo que vendes y cómo te sientes. Esas 3 palabras mandan en todo lo demás: el logo, los colores y lo que publicas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe las 3 palabras de tu negocio en una línea (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> Qué dice tu marca de ti</summary>
+<div class="leccion-texto"><p>Antes de dibujar nada, tu negocio en 3 palabras: lo que eres, lo que vendes y cómo te sientes. Esas 3 palabras mandan en todo lo demás: el logo, los colores y lo que publicas.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe las 3 palabras de tu negocio en una línea (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 Qué dice tu marca de ti
+Antes de dibujar nada, tu negocio en 3 palabras: lo que eres, lo que vendes y cómo te sientes. Esas 3 palabras mandan en todo lo demás: el logo, los colores y lo que publicas.
+Ejercicio: escribe las 3 palabras de tu negocio en una línea (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Los elementos de tu logotipo</summary>
-<p>Un logotipo lleva piezas: el nombre, un símbolo y una forma. Cada pieza se elige con criterio: que se lea, que se reconozca y que no se confunda con otro negocio.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> dibuja en papel 2 ideas de símbolo para tu negocio, sin preocuparte de que queden bonitas (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Los elementos de tu logotipo</summary>
+<div class="leccion-texto"><p>Un logotipo lleva piezas: el nombre, un símbolo y una forma. Cada pieza se elige con criterio: que se lea, que se reconozca y que no se confunda con otro negocio.</p><div class="ejercicio"><strong>Ejercicio:</strong> dibuja en papel 2 ideas de símbolo para tu negocio, sin preocuparte de que queden bonitas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Los elementos de tu logotipo
+Un logotipo lleva piezas: el nombre, un símbolo y una forma. Cada pieza se elige con criterio: que se lea, que se reconozca y que no se confunda con otro negocio.
+Ejercicio: dibuja en papel 2 ideas de símbolo para tu negocio, sin preocuparte de que queden bonitas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> Cómo diseñar tu logotipo</summary>
-<p>Del boceto en papel a la versión digital, con tu asistente: le describes tu boceto, tus palabras y tus colores, y te devuelve versiones para elegir. Tú decides cuál queda; el asistente dibuja.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> describe tu logotipo en 3 líneas y pídele a tu asistente una primera versión (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Cómo diseñar tu logotipo</summary>
+<div class="leccion-texto"><p>Del boceto en papel a la versión digital, con tu asistente: le describes tu boceto, tus palabras y tus colores, y te devuelve versiones para elegir. Tú decides cuál queda; el asistente dibuja.</p><div class="ejercicio"><strong>Ejercicio:</strong> describe tu logotipo en 3 líneas y pídele a tu asistente una primera versión (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Cómo diseñar tu logotipo
+Del boceto en papel a la versión digital, con tu asistente: le describes tu boceto, tus palabras y tus colores, y te devuelve versiones para elegir. Tú decides cuál queda; el asistente dibuja.
+Ejercicio: describe tu logotipo en 3 líneas y pídele a tu asistente una primera versión (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-5.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.4</span> Cómo elegir los colores de tu marca</summary>
-<p>Cada color transmite algo y no todos combinan: elige 2 o 3 colores principales que vayan con tus 3 palabras y que no choquen entre sí. Menos colores, más claro: con 2 o 3 basta.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige tus 2 colores principales y anota qué transmite cada uno (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> Cómo elegir los colores de tu marca</summary>
+<div class="leccion-texto"><p>Cada color transmite algo y no todos combinan: elige 2 o 3 colores principales que vayan con tus 3 palabras y que no choquen entre sí. Menos colores, más claro: con 2 o 3 basta.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige tus 2 colores principales y anota qué transmite cada uno (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 Cómo elegir los colores de tu marca
+Cada color transmite algo y no todos combinan: elige 2 o 3 colores principales que vayan con tus 3 palabras y que no choquen entre sí. Menos colores, más claro: con 2 o 3 basta.
+Ejercicio: elige tus 2 colores principales y anota qué transmite cada uno (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-5.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.5</span> Tu identidad en todos lados igual</summary>
-<p>Que tu logo y tus colores se vean igual en Instagram, Facebook, tu portal y tus volantes: la misma marca en todos lados, para que la gente te reconozca sin leer tu nombre.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige tus 3 palabras y tus 2 colores principales, y genera la primera versión de tu logo.</div>
+<details data-leccion="de-cero-a-vender-5.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.5</span> Tu identidad en todos lados igual</summary>
+<div class="leccion-texto"><p>Que tu logo y tus colores se vean igual en Instagram, Facebook, tu portal y tus volantes: la misma marca en todos lados, para que la gente te reconozca sin leer tu nombre.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige tus 3 palabras y tus 2 colores principales, y genera la primera versión de tu logo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.5 Tu identidad en todos lados igual
+Que tu logo y tus colores se vean igual en Instagram, Facebook, tu portal y tus volantes: la misma marca en todos lados, para que la gente te reconozca sin leer tu nombre.
+Ejercicio: elige tus 3 palabras y tus 2 colores principales, y genera la primera versión de tu logo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-5.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-6">Módulo 6 — Módulo 6 — Redes 2.0: que te vean en todos lados</h2>
 <p><strong>Objetivo:</strong> que la información de tu negocio esté al día y se vea igual en todas partes.</p>
-<details>
-<summary><span class="n">6.1</span> Dónde te busca la gente</summary>
-<p>La gente te busca en Google Maps, Facebook, Instagram y TikTok: esos son tus medios de difusión. Si en uno de ellos no estás o estás mal, te pierdes clientes que ya te estaban buscando.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca tu negocio en Google Maps y anota si aparece y con qué datos (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-6.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.1</span> Dónde te busca la gente</summary>
+<div class="leccion-texto"><p>La gente te busca en Google Maps, Facebook, Instagram y TikTok: esos son tus medios de difusión. Si en uno de ellos no estás o estás mal, te pierdes clientes que ya te estaban buscando.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca tu negocio en Google Maps y anota si aparece y con qué datos (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.1 Dónde te busca la gente
+La gente te busca en Google Maps, Facebook, Instagram y TikTok: esos son tus medios de difusión. Si en uno de ellos no estás o estás mal, te pierdes clientes que ya te estaban buscando.
+Ejercicio: busca tu negocio en Google Maps y anota si aparece y con qué datos (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-6.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.2</span> Actualiza tu información prioritaria</summary>
-<p>Horarios, teléfono, dirección y link: iguales en Maps y Facebook. Un dato viejo o distinto en cada lado confunde al cliente y te hace perder ventas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> compara tu horario y tu teléfono en Maps y en Facebook y corrige lo que no coincida (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-6.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.2</span> Actualiza tu información prioritaria</summary>
+<div class="leccion-texto"><p>Horarios, teléfono, dirección y link: iguales en Maps y Facebook. Un dato viejo o distinto en cada lado confunde al cliente y te hace perder ventas.</p><div class="ejercicio"><strong>Ejercicio:</strong> compara tu horario y tu teléfono en Maps y en Facebook y corrige lo que no coincida (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.2 Actualiza tu información prioritaria
+Horarios, teléfono, dirección y link: iguales en Maps y Facebook. Un dato viejo o distinto en cada lado confunde al cliente y te hace perder ventas.
+Ejercicio: compara tu horario y tu teléfono en Maps y en Facebook y corrige lo que no coincida (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-6.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.3</span> Crea tu página de Instagram</summary>
-<p>Tu página de Instagram lleva tu perfil, tu bio y tu primer contenido: quién eres, qué vendes y dónde encontrarte. Sin bio clara, la gente llega y no sabe qué ofreces.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu bio de Instagram en 2 líneas: qué vendes y dónde estás (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-6.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.3</span> Crea tu página de Instagram</summary>
+<div class="leccion-texto"><p>Tu página de Instagram lleva tu perfil, tu bio y tu primer contenido: quién eres, qué vendes y dónde encontrarte. Sin bio clara, la gente llega y no sabe qué ofreces.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu bio de Instagram en 2 líneas: qué vendes y dónde estás (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.3 Crea tu página de Instagram
+Tu página de Instagram lleva tu perfil, tu bio y tu primer contenido: quién eres, qué vendes y dónde encontrarte. Sin bio clara, la gente llega y no sabe qué ofreces.
+Ejercicio: escribe tu bio de Instagram en 2 líneas: qué vendes y dónde estás (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-6.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.4</span> TikTok: tu vitrina de videos cortos</summary>
-<p>TikTok es tu vitrina de videos cortos: ahí te descubren por el video, no por tu nombre. Un video corto y claro vale más que una página llena de texto.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> graba o elige un video corto de tu negocio para TikTok y anota su tema en una línea (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-6.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.4</span> TikTok: tu vitrina de videos cortos</summary>
+<div class="leccion-texto"><p>TikTok es tu vitrina de videos cortos: ahí te descubren por el video, no por tu nombre. Un video corto y claro vale más que una página llena de texto.</p><div class="ejercicio"><strong>Ejercicio:</strong> graba o elige un video corto de tu negocio para TikTok y anota su tema en una línea (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.4 TikTok: tu vitrina de videos cortos
+TikTok es tu vitrina de videos cortos: ahí te descubren por el video, no por tu nombre. Un video corto y claro vale más que una página llena de texto.
+Ejercicio: graba o elige un video corto de tu negocio para TikTok y anota su tema en una línea (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-6.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.5</span> Volantes, dinámicas y promociones</summary>
-<p>Volantes, dinámicas y promociones se hacen para que te vean y te escriban: un volante claro, una dinámica sencilla y una promo con fecha. Hazlos y compártelos donde está tu gente.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> arma un volante sencillo de tu negocio con tu logo, tu promo y tu contacto (15 minutos).</div>
+<details data-leccion="de-cero-a-vender-6.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.5</span> Volantes, dinámicas y promociones</summary>
+<div class="leccion-texto"><p>Volantes, dinámicas y promociones se hacen para que te vean y te escriban: un volante claro, una dinámica sencilla y una promo con fecha. Hazlos y compártelos donde está tu gente.</p><div class="ejercicio"><strong>Ejercicio:</strong> arma un volante sencillo de tu negocio con tu logo, tu promo y tu contacto (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.5 Volantes, dinámicas y promociones
+Volantes, dinámicas y promociones se hacen para que te vean y te escriban: un volante claro, una dinámica sencilla y una promo con fecha. Hazlos y compártelos donde está tu gente.
+Ejercicio: arma un volante sencillo de tu negocio con tu logo, tu promo y tu contacto (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-6.5">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">6.6</span> Congruencia multiplataforma</summary>
-<p>Que en todos lados se entienda que eres el mismo negocio: mismo nombre, mismo logo, mismos colores y misma información. La congruencia es lo que hace que te reconozcan en cualquier red.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca tu negocio en Google Maps y corrige un dato que esté mal o viejo.</div>
+<details data-leccion="de-cero-a-vender-6.6">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.6</span> Congruencia multiplataforma</summary>
+<div class="leccion-texto"><p>Que en todos lados se entienda que eres el mismo negocio: mismo nombre, mismo logo, mismos colores y misma información. La congruencia es lo que hace que te reconozcan en cualquier red.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca tu negocio en Google Maps y corrige un dato que esté mal o viejo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.6 Congruencia multiplataforma
+Que en todos lados se entienda que eres el mismo negocio: mismo nombre, mismo logo, mismos colores y misma información. La congruencia es lo que hace que te reconozcan en cualquier red.
+Ejercicio: busca tu negocio en Google Maps y corrige un dato que esté mal o viejo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-6.6">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-7">Módulo 7 — Módulo 7 — Tu tienda y tus primeros productos</h2>
 <p><strong>Objetivo:</strong> agregar tus primeros productos a tu tienda y dejarla lista para vender.</p>
-<details>
-<summary><span class="n">7.1</span> Tu primer producto</summary>
-<p>Tu primer producto lleva foto, nombre, precio real y descripción corta. Sin foto no se vende, sin precio real no se compra: el cliente decide con lo que ve.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma la foto de tu primer producto y escríbele su nombre, su precio real y una descripción de una línea (10 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-7.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.1</span> Tu primer producto</summary>
+<div class="leccion-texto"><p>Tu primer producto lleva foto, nombre, precio real y descripción corta. Sin foto no se vende, sin precio real no se compra: el cliente decide con lo que ve.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma la foto de tu primer producto y escríbele su nombre, su precio real y una descripción de una línea (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.1 Tu primer producto
+Tu primer producto lleva foto, nombre, precio real y descripción corta. Sin foto no se vende, sin precio real no se compra: el cliente decide con lo que ve.
+Ejercicio: toma la foto de tu primer producto y escríbele su nombre, su precio real y una descripción de una línea (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-7.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.2</span> Tus primeros 5 productos</summary>
-<p>Con 5 productos ya tienes una tienda: ordénalos para que el cliente encuentre rápido lo que busca. Los más vendidos arriba, el resto después.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz la lista de tus primeros 5 productos en el orden en que los vería el cliente (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-7.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.2</span> Tus primeros 5 productos</summary>
+<div class="leccion-texto"><p>Con 5 productos ya tienes una tienda: ordénalos para que el cliente encuentre rápido lo que busca. Los más vendidos arriba, el resto después.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz la lista de tus primeros 5 productos en el orden en que los vería el cliente (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.2 Tus primeros 5 productos
+Con 5 productos ya tienes una tienda: ordénalos para que el cliente encuentre rápido lo que busca. Los más vendidos arriba, el resto después.
+Ejercicio: haz la lista de tus primeros 5 productos en el orden en que los vería el cliente (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-7.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.3</span> El carrito y el pedido</summary>
-<p>El carrito y el pedido son cómo compra un cliente, paso a paso: elige, agrega, revisa y paga. Si un paso se traba, la venta se pierde: pruébalo tú mismo antes de que lo pruebe un cliente.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz un pedido de prueba en tu tienda y anota en qué paso te atoraste, si es que te atoraste (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-7.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.3</span> El carrito y el pedido</summary>
+<div class="leccion-texto"><p>El carrito y el pedido son cómo compra un cliente, paso a paso: elige, agrega, revisa y paga. Si un paso se traba, la venta se pierde: pruébalo tú mismo antes de que lo pruebe un cliente.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz un pedido de prueba en tu tienda y anota en qué paso te atoraste, si es que te atoraste (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.3 El carrito y el pedido
+El carrito y el pedido son cómo compra un cliente, paso a paso: elige, agrega, revisa y paga. Si un paso se traba, la venta se pierde: pruébalo tú mismo antes de que lo pruebe un cliente.
+Ejercicio: haz un pedido de prueba en tu tienda y anota en qué paso te atoraste, si es que te atoraste (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-7.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.4</span> Cupones y cuponera</summary>
-<p>Tu primer cupón y tu primera promo de regalo: un descuento claro, con fecha y con condición. El cupón es lo que hace que el cliente que duda, compre hoy.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu primer cupón: qué descuenta, hasta cuándo y con qué condición (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-7.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.4</span> Cupones y cuponera</summary>
+<div class="leccion-texto"><p>Tu primer cupón y tu primera promo de regalo: un descuento claro, con fecha y con condición. El cupón es lo que hace que el cliente que duda, compre hoy.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu primer cupón: qué descuenta, hasta cuándo y con qué condición (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.4 Cupones y cuponera
+Tu primer cupón y tu primera promo de regalo: un descuento claro, con fecha y con condición. El cupón es lo que hace que el cliente que duda, compre hoy.
+Ejercicio: escribe tu primer cupón: qué descuenta, hasta cuándo y con qué condición (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-7.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">7.5</span> Tus propios códigos</summary>
-<p>Genera tu primer código QR —tu portal, tu menú o tu promo— y tu primer cupón con código. El código es el puente entre lo físico y tu tienda: lo escanean y llegan directo a comprar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> agrega un producto real con su precio real y haz un pedido de prueba tú mismo.</div>
+<details data-leccion="de-cero-a-vender-7.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.5</span> Tus propios códigos</summary>
+<div class="leccion-texto"><p>Genera tu primer código QR —tu portal, tu menú o tu promo— y tu primer cupón con código. El código es el puente entre lo físico y tu tienda: lo escanean y llegan directo a comprar.</p><div class="ejercicio"><strong>Ejercicio:</strong> agrega un producto real con su precio real y haz un pedido de prueba tú mismo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.5 Tus propios códigos
+Genera tu primer código QR —tu portal, tu menú o tu promo— y tu primer cupón con código. El código es el puente entre lo físico y tu tienda: lo escanean y llegan directo a comprar.
+Ejercicio: agrega un producto real con su precio real y haz un pedido de prueba tú mismo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-7.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-8">Módulo 8 — Módulo 8 — Campañas y publicidad</h2>
 <p><strong>Objetivo:</strong> armar tu primera campaña: una promo con su público y su presupuesto, sin quemar dinero.</p>
-<details>
-<summary><span class="n">8.1</span> Cómo hacer una promo</summary>
-<p>Una promo lleva qué ofreces, a quién, por cuánto tiempo y a qué precio. Sin fecha de fin no es promo: es solo un precio. Escríbelo todo antes de publicarla.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu próxima promo en 4 líneas: qué, para quién, hasta cuándo y a qué precio (10 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-8.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.1</span> Cómo hacer una promo</summary>
+<div class="leccion-texto"><p>Una promo lleva qué ofreces, a quién, por cuánto tiempo y a qué precio. Sin fecha de fin no es promo: es solo un precio. Escríbelo todo antes de publicarla.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu próxima promo en 4 líneas: qué, para quién, hasta cuándo y a qué precio (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.1 Cómo hacer una promo
+Una promo lleva qué ofreces, a quién, por cuánto tiempo y a qué precio. Sin fecha de fin no es promo: es solo un precio. Escríbelo todo antes de publicarla.
+Ejercicio: escribe tu próxima promo en 4 líneas: qué, para quién, hasta cuándo y a qué precio (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-8.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">8.2</span> Cómo vender con un embudo</summary>
-<p>Del que te ve, al que te escribe, al que te compra: el embudo es el camino del cliente. Cada paso tiene su mensaje: el que te ve necesita conocerte, el que te escribe necesita confianza, el que compra necesita que sea fácil.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> dibuja tu embudo en 3 pasos: ver, escribir, comprar, y anota qué le dices al cliente en cada paso (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-8.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.2</span> Cómo vender con un embudo</summary>
+<div class="leccion-texto"><p>Del que te ve, al que te escribe, al que te compra: el embudo es el camino del cliente. Cada paso tiene su mensaje: el que te ve necesita conocerte, el que te escribe necesita confianza, el que compra necesita que sea fácil.</p><div class="ejercicio"><strong>Ejercicio:</strong> dibuja tu embudo en 3 pasos: ver, escribir, comprar, y anota qué le dices al cliente en cada paso (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.2 Cómo vender con un embudo
+Del que te ve, al que te escribe, al que te compra: el embudo es el camino del cliente. Cada paso tiene su mensaje: el que te ve necesita conocerte, el que te escribe necesita confianza, el que compra necesita que sea fácil.
+Ejercicio: dibuja tu embudo en 3 pasos: ver, escribir, comprar, y anota qué le dices al cliente en cada paso (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-8.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">8.3</span> Encuentra tu target</summary>
-<p>Tu target es quién es tu cliente y dónde está: qué edad tiene, dónde vive y qué le interesa. Sin target, le hablas a todos y no le llegas a nadie.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> describe a tu cliente ideal en 3 líneas: edad, lugar e intereses (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-8.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.3</span> Encuentra tu target</summary>
+<div class="leccion-texto"><p>Tu target es quién es tu cliente y dónde está: qué edad tiene, dónde vive y qué le interesa. Sin target, le hablas a todos y no le llegas a nadie.</p><div class="ejercicio"><strong>Ejercicio:</strong> describe a tu cliente ideal en 3 líneas: edad, lugar e intereses (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.3 Encuentra tu target
+Tu target es quién es tu cliente y dónde está: qué edad tiene, dónde vive y qué le interesa. Sin target, le hablas a todos y no le llegas a nadie.
+Ejercicio: describe a tu cliente ideal en 3 líneas: edad, lugar e intereses (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-8.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">8.4</span> Segmentar tu publicidad</summary>
-<p>Segmentar es elegir a quién le llega tu publicidad: edad, lugar e intereses, paso a paso. Un anuncio bien segmentado llega a menos gente, pero a la gente correcta.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> arma tu primer segmento: edad, lugar y 2 intereses de tu cliente (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-8.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.4</span> Segmentar tu publicidad</summary>
+<div class="leccion-texto"><p>Segmentar es elegir a quién le llega tu publicidad: edad, lugar e intereses, paso a paso. Un anuncio bien segmentado llega a menos gente, pero a la gente correcta.</p><div class="ejercicio"><strong>Ejercicio:</strong> arma tu primer segmento: edad, lugar y 2 intereses de tu cliente (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.4 Segmentar tu publicidad
+Segmentar es elegir a quién le llega tu publicidad: edad, lugar e intereses, paso a paso. Un anuncio bien segmentado llega a menos gente, pero a la gente correcta.
+Ejercicio: arma tu primer segmento: edad, lugar y 2 intereses de tu cliente (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-8.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">8.5</span> Pagos de publicidad</summary>
-<p>Límites de pago, cambios de tarjeta y cuánto gastar sin sustos: la publicidad se paga con tarjeta y tiene su límite. Ponle un tope a tu campaña antes de lanzarla y revisa el gasto cada día.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> arma tu primera promo de una semana con su público y su presupuesto escrito.</div>
+<details data-leccion="de-cero-a-vender-8.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.5</span> Pagos de publicidad</summary>
+<div class="leccion-texto"><p>Límites de pago, cambios de tarjeta y cuánto gastar sin sustos: la publicidad se paga con tarjeta y tiene su límite. Ponle un tope a tu campaña antes de lanzarla y revisa el gasto cada día.</p><div class="ejercicio"><strong>Ejercicio:</strong> arma tu primera promo de una semana con su público y su presupuesto escrito.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.5 Pagos de publicidad
+Límites de pago, cambios de tarjeta y cuánto gastar sin sustos: la publicidad se paga con tarjeta y tiene su límite. Ponle un tope a tu campaña antes de lanzarla y revisa el gasto cada día.
+Ejercicio: arma tu primera promo de una semana con su público y su presupuesto escrito."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-8.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-9">Módulo 9 — Módulo 9 — Ventas y clientes: tu primera venta</h2>
 <p><strong>Objetivo:</strong> generar la primera venta y atender bien al primer cliente, para que vuelva y recomiende.</p>
-<details>
-<summary><span class="n">9.1</span> Tu primera venta, paso a paso</summary>
-<p>Qué pasa desde que el cliente te escribe hasta que paga: te escribe, le respondes con el dato real, confirma, paga y recibe. Cada paso tiene su momento y su mensaje.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe los pasos de tu primera venta, del mensaje al pago, en 5 líneas (10 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-9.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.1</span> Tu primera venta, paso a paso</summary>
+<div class="leccion-texto"><p>Qué pasa desde que el cliente te escribe hasta que paga: te escribe, le respondes con el dato real, confirma, paga y recibe. Cada paso tiene su momento y su mensaje.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe los pasos de tu primera venta, del mensaje al pago, en 5 líneas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.1 Tu primera venta, paso a paso
+Qué pasa desde que el cliente te escribe hasta que paga: te escribe, le respondes con el dato real, confirma, paga y recibe. Cada paso tiene su momento y su mensaje.
+Ejercicio: escribe los pasos de tu primera venta, del mensaje al pago, en 5 líneas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-9.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.2</span> Cómo responderle a tus clientes</summary>
-<p>Corto, formal (usted), máximo 2 frases, con el dato real. La respuesta corta y formal no es fría: es respeto y es lo que el cliente necesita para decidir.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe una respuesta a un cliente que pregunta tu precio, en 2 frases y de usted (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-9.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.2</span> Cómo responderle a tus clientes</summary>
+<div class="leccion-texto"><p>Corto, formal (usted), máximo 2 frases, con el dato real. La respuesta corta y formal no es fría: es respeto y es lo que el cliente necesita para decidir.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe una respuesta a un cliente que pregunta tu precio, en 2 frases y de usted (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.2 Cómo responderle a tus clientes
+Corto, formal (usted), máximo 2 frases, con el dato real. La respuesta corta y formal no es fría: es respeto y es lo que el cliente necesita para decidir.
+Ejercicio: escribe una respuesta a un cliente que pregunta tu precio, en 2 frases y de usted (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-9.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.3</span> Contestar los mensajes en redes</summary>
-<p>Qué responder, qué no prometer y cuándo pasarlo a una persona: responde lo que sabes, no prometas lo que no está confirmado, y cuando el cliente necesita más, lo atiende una persona. Nunca dejes un mensaje sin contestar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma un mensaje real de tus redes y escribe tu respuesta: corta, formal y con el dato real (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-9.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.3</span> Contestar los mensajes en redes</summary>
+<div class="leccion-texto"><p>Qué responder, qué no prometer y cuándo pasarlo a una persona: responde lo que sabes, no prometas lo que no está confirmado, y cuando el cliente necesita más, lo atiende una persona. Nunca dejes un mensaje sin contestar.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma un mensaje real de tus redes y escribe tu respuesta: corta, formal y con el dato real (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.3 Contestar los mensajes en redes
+Qué responder, qué no prometer y cuándo pasarlo a una persona: responde lo que sabes, no prometas lo que no está confirmado, y cuando el cliente necesita más, lo atiende una persona. Nunca dejes un mensaje sin contestar.
+Ejercicio: toma un mensaje real de tus redes y escribe tu respuesta: corta, formal y con el dato real (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-9.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.4</span> Después de la venta</summary>
-<p>Confirmar, agradecer y pedir una reseña: la venta no termina cuando pagan. Confirma que llegó bien, agradece y pide que te cuenten cómo les fue. Un cliente contento que lo cuenta vale más que un anuncio.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu mensaje de después de la venta en 3 líneas: confirmar, agradecer y pedir reseña (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-9.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.4</span> Después de la venta</summary>
+<div class="leccion-texto"><p>Confirmar, agradecer y pedir una reseña: la venta no termina cuando pagan. Confirma que llegó bien, agradece y pide que te cuenten cómo les fue. Un cliente contento que lo cuenta vale más que un anuncio.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu mensaje de después de la venta en 3 líneas: confirmar, agradecer y pedir reseña (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.4 Después de la venta
+Confirmar, agradecer y pedir una reseña: la venta no termina cuando pagan. Confirma que llegó bien, agradece y pide que te cuenten cómo les fue. Un cliente contento que lo cuenta vale más que un anuncio.
+Ejercicio: escribe tu mensaje de después de la venta en 3 líneas: confirmar, agradecer y pedir reseña (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-9.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">9.5</span> Qué hacer si algo sale mal</summary>
-<p>Un reclamo, un retraso o un error, sin pelear con el cliente: escucha, reconoce lo que pasó y ofrece una solución. El cliente que se va contento después de un problema es el que más recomienda.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe la respuesta a un cliente real (o inventa uno) y revísala: ¿es corta, formal y con el dato real?</div>
+<details data-leccion="de-cero-a-vender-9.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.5</span> Qué hacer si algo sale mal</summary>
+<div class="leccion-texto"><p>Un reclamo, un retraso o un error, sin pelear con el cliente: escucha, reconoce lo que pasó y ofrece una solución. El cliente que se va contento después de un problema es el que más recomienda.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe la respuesta a un cliente real (o inventa uno) y revísala: ¿es corta, formal y con el dato real?</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.5 Qué hacer si algo sale mal
+Un reclamo, un retraso o un error, sin pelear con el cliente: escucha, reconoce lo que pasó y ofrece una solución. El cliente que se va contento después de un problema es el que más recomienda.
+Ejercicio: escribe la respuesta a un cliente real (o inventa uno) y revísala: ¿es corta, formal y con el dato real?"><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-9.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-10">Módulo 10 — Módulo 10 — Mensajes automáticos con IA</h2>
 <p><strong>Objetivo:</strong> que los mensajes rutinarios se contesten solos con datos verificados, y que solo lleguen a ti los que necesitan una decisión.</p>
-<details>
-<summary><span class="n">10.1</span> Qué mensajes se pueden automatizar</summary>
-<p>Los que siempre preguntan lo mismo: precio, horario, ubicación. Si la pregunta se repite y la respuesta es siempre la misma, se puede automatizar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota las 5 preguntas que más te hacen tus clientes (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-10.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.1</span> Qué mensajes se pueden automatizar</summary>
+<div class="leccion-texto"><p>Los que siempre preguntan lo mismo: precio, horario, ubicación. Si la pregunta se repite y la respuesta es siempre la misma, se puede automatizar.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota las 5 preguntas que más te hacen tus clientes (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.1 Qué mensajes se pueden automatizar
+Los que siempre preguntan lo mismo: precio, horario, ubicación. Si la pregunta se repite y la respuesta es siempre la misma, se puede automatizar.
+Ejercicio: anota las 5 preguntas que más te hacen tus clientes (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-10.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.2</span> Tus respuestas listas</summary>
-<p>Escribe tus 5 respuestas más usadas, cortas y con datos reales. Una respuesta automática solo sirve si el dato es real: precio, horario y ubicación confirmados.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tus 5 respuestas más usadas, cada una en 2 frases como máximo (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-10.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.2</span> Tus respuestas listas</summary>
+<div class="leccion-texto"><p>Escribe tus 5 respuestas más usadas, cortas y con datos reales. Una respuesta automática solo sirve si el dato es real: precio, horario y ubicación confirmados.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tus 5 respuestas más usadas, cada una en 2 frases como máximo (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.2 Tus respuestas listas
+Escribe tus 5 respuestas más usadas, cortas y con datos reales. Una respuesta automática solo sirve si el dato es real: precio, horario y ubicación confirmados.
+Ejercicio: escribe tus 5 respuestas más usadas, cada una en 2 frases como máximo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-10.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.3</span> Automatiza con las aplicaciones de IA</summary>
-<p>Cómo se conecta la respuesta automática y qué hace cuando no sabe: responde lo que sabe con datos reales y pasa a una persona lo que no sabe. Nunca inventa una respuesta.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige una de tus respuestas listas y anota qué pasa si el cliente pregunta algo distinto (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-10.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.3</span> Automatiza con las aplicaciones de IA</summary>
+<div class="leccion-texto"><p>Cómo se conecta la respuesta automática y qué hace cuando no sabe: responde lo que sabe con datos reales y pasa a una persona lo que no sabe. Nunca inventa una respuesta.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige una de tus respuestas listas y anota qué pasa si el cliente pregunta algo distinto (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.3 Automatiza con las aplicaciones de IA
+Cómo se conecta la respuesta automática y qué hace cuando no sabe: responde lo que sabe con datos reales y pasa a una persona lo que no sabe. Nunca inventa una respuesta.
+Ejercicio: elige una de tus respuestas listas y anota qué pasa si el cliente pregunta algo distinto (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-10.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.4</span> Lo que nunca se automatiza</summary>
-<p>Precios por confirmar, quejas y cotizaciones a medida nunca se automatizan: esos mensajes los atiende una persona. Automatizarlos es perder clientes.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> haz tu lista de &quot;nunca automático&quot;: 3 temas que siempre atiende una persona (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-10.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.4</span> Lo que nunca se automatiza</summary>
+<div class="leccion-texto"><p>Precios por confirmar, quejas y cotizaciones a medida nunca se automatizan: esos mensajes los atiende una persona. Automatizarlos es perder clientes.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz tu lista de &quot;nunca automático&quot;: 3 temas que siempre atiende una persona (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.4 Lo que nunca se automatiza
+Precios por confirmar, quejas y cotizaciones a medida nunca se automatizan: esos mensajes los atiende una persona. Automatizarlos es perder clientes.
+Ejercicio: haz tu lista de &quot;nunca automático&quot;: 3 temas que siempre atiende una persona (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-10.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">10.5</span> Revisa y mejora</summary>
-<p>Cada semana, un mensaje automático que se corrige: revisa qué respondieron tus automáticos y corrige el que salió mal. La automatización se mejora, no se deja sola.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tus 3 preguntas más frecuentes con su respuesta correcta y déjalas listas para automatizar.</div>
+<details data-leccion="de-cero-a-vender-10.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.5</span> Revisa y mejora</summary>
+<div class="leccion-texto"><p>Cada semana, un mensaje automático que se corrige: revisa qué respondieron tus automáticos y corrige el que salió mal. La automatización se mejora, no se deja sola.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tus 3 preguntas más frecuentes con su respuesta correcta y déjalas listas para automatizar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.5 Revisa y mejora
+Cada semana, un mensaje automático que se corrige: revisa qué respondieron tus automáticos y corrige el que salió mal. La automatización se mejora, no se deja sola.
+Ejercicio: escribe tus 3 preguntas más frecuentes con su respuesta correcta y déjalas listas para automatizar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-10.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-11">Módulo 11 — Módulo 11 — La IA busca clientes por ti</h2>
 <p><strong>Objetivo:</strong> usar las mismas herramientas para encontrar gente que puede ser tu cliente, en vez de esperar a que lleguen solos.</p>
-<details>
-<summary><span class="n">11.1</span> Dónde están tus clientes</summary>
-<p>En qué redes y grupos se mueven tus clientes: ahí es donde hay que estar. Si tu cliente está en un grupo o en una red, tu negocio también tiene que estar ahí.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota 3 redes o grupos donde se mueve tu cliente (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-11.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">11.1</span> Dónde están tus clientes</summary>
+<div class="leccion-texto"><p>En qué redes y grupos se mueven tus clientes: ahí es donde hay que estar. Si tu cliente está en un grupo o en una red, tu negocio también tiene que estar ahí.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 redes o grupos donde se mueve tu cliente (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="11.1 Dónde están tus clientes
+En qué redes y grupos se mueven tus clientes: ahí es donde hay que estar. Si tu cliente está en un grupo o en una red, tu negocio también tiene que estar ahí.
+Ejercicio: anota 3 redes o grupos donde se mueve tu cliente (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-11.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">11.2</span> Escuchar antes de hablar</summary>
-<p>Cómo ver quién reacciona, comenta o pregunta por lo que vendes: antes de hablarle a nadie, mira quién ya mostró interés. El que reaccionó ya te dijo que le interesa.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa quién reaccionó a tu última publicación y anota 3 nombres (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-11.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">11.2</span> Escuchar antes de hablar</summary>
+<div class="leccion-texto"><p>Cómo ver quién reacciona, comenta o pregunta por lo que vendes: antes de hablarle a nadie, mira quién ya mostró interés. El que reaccionó ya te dijo que le interesa.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa quién reaccionó a tu última publicación y anota 3 nombres (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="11.2 Escuchar antes de hablar
+Cómo ver quién reacciona, comenta o pregunta por lo que vendes: antes de hablarle a nadie, mira quién ya mostró interés. El que reaccionó ya te dijo que le interesa.
+Ejercicio: revisa quién reaccionó a tu última publicación y anota 3 nombres (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-11.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">11.3</span> Escribirle directo al que mostró interés</summary>
-<p>Qué decirle en el primer mensaje sin sonar a spam: corto, por su nombre y con algo de verdad sobre lo que le interesó. No vendas en el primer mensaje: saluda y ofrece ayuda.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tu primer mensaje para alguien que reaccionó a tu contenido, en 2 líneas (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-11.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">11.3</span> Escribirle directo al que mostró interés</summary>
+<div class="leccion-texto"><p>Qué decirle en el primer mensaje sin sonar a spam: corto, por su nombre y con algo de verdad sobre lo que le interesó. No vendas en el primer mensaje: saluda y ofrece ayuda.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu primer mensaje para alguien que reaccionó a tu contenido, en 2 líneas (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="11.3 Escribirle directo al que mostró interés
+Qué decirle en el primer mensaje sin sonar a spam: corto, por su nombre y con algo de verdad sobre lo que le interesó. No vendas en el primer mensaje: saluda y ofrece ayuda.
+Ejercicio: escribe tu primer mensaje para alguien que reaccionó a tu contenido, en 2 líneas (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-11.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">11.4</span> Tus comentarios y mensajes como imán</summary>
-<p>Comentar en perfiles afines para que te descubran: un comentario útil en el perfil correcto te trae gente que no te conocía. Comenta donde está tu cliente, no donde estás tú.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca 3 perfiles afines a tu negocio y escribe un comentario útil para cada uno (10 minutos).</div>
+<details data-leccion="de-cero-a-vender-11.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">11.4</span> Tus comentarios y mensajes como imán</summary>
+<div class="leccion-texto"><p>Comentar en perfiles afines para que te descubran: un comentario útil en el perfil correcto te trae gente que no te conocía. Comenta donde está tu cliente, no donde estás tú.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca 3 perfiles afines a tu negocio y escribe un comentario útil para cada uno (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="11.4 Tus comentarios y mensajes como imán
+Comentar en perfiles afines para que te descubran: un comentario útil en el perfil correcto te trae gente que no te conocía. Comenta donde está tu cliente, no donde estás tú.
+Ejercicio: busca 3 perfiles afines a tu negocio y escribe un comentario útil para cada uno (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-11.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">11.5</span> De interesado a cliente</summary>
-<p>El seguimiento corto: un mensaje, una respuesta, una venta. Al interesado no se le persigue: se le escribe una vez, se le responde y se le deja decidir.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> busca 5 perfiles afines a tu negocio y escríbele a uno que haya reaccionado a algo tuyo.</div>
+<details data-leccion="de-cero-a-vender-11.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">11.5</span> De interesado a cliente</summary>
+<div class="leccion-texto"><p>El seguimiento corto: un mensaje, una respuesta, una venta. Al interesado no se le persigue: se le escribe una vez, se le responde y se le deja decidir.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca 5 perfiles afines a tu negocio y escríbele a uno que haya reaccionado a algo tuyo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="11.5 De interesado a cliente
+El seguimiento corto: un mensaje, una respuesta, una venta. Al interesado no se le persigue: se le escribe una vez, se le responde y se le deja decidir.
+Ejercicio: busca 5 perfiles afines a tu negocio y escríbele a uno que haya reaccionado a algo tuyo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-11.5">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-12">Módulo 12 — Módulo 12 — Mide, celebra y sigue</h2>
 <p><strong>Objetivo:</strong> ver tu avance en un solo lugar, celebrar cada logro y saber qué sigue, sin sentir que no avanzas.</p>
-<details>
-<summary><span class="n">12.1</span> Tu tablero de progreso</summary>
-<p>Qué módulos llevas, qué logros marcaste y qué falta: todo en un solo lugar. Cuando ves tu avance junto, se nota lo que ya hiciste y lo que sigue.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre tu tablero y marca los módulos que ya terminaste (5 minutos).</div>
+<div class="camino">
+<details data-leccion="de-cero-a-vender-12.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">12.1</span> Tu tablero de progreso</summary>
+<div class="leccion-texto"><p>Qué módulos llevas, qué logros marcaste y qué falta: todo en un solo lugar. Cuando ves tu avance junto, se nota lo que ya hiciste y lo que sigue.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu tablero y marca los módulos que ya terminaste (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="12.1 Tu tablero de progreso
+Qué módulos llevas, qué logros marcaste y qué falta: todo en un solo lugar. Cuando ves tu avance junto, se nota lo que ya hiciste y lo que sigue.
+Ejercicio: abre tu tablero y marca los módulos que ya terminaste (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-12.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">12.2</span> Tus números sin miedo</summary>
-<p>Seguidores, mensajes, ventas: qué mirar cada semana. No necesitas mirar todo: 3 números por semana te dicen si vas bien o hay que cambiar algo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota tus 3 números de esta semana: seguidores, mensajes y ventas (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-12.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">12.2</span> Tus números sin miedo</summary>
+<div class="leccion-texto"><p>Seguidores, mensajes, ventas: qué mirar cada semana. No necesitas mirar todo: 3 números por semana te dicen si vas bien o hay que cambiar algo.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota tus 3 números de esta semana: seguidores, mensajes y ventas (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="12.2 Tus números sin miedo
+Seguidores, mensajes, ventas: qué mirar cada semana. No necesitas mirar todo: 3 números por semana te dicen si vas bien o hay que cambiar algo.
+Ejercicio: anota tus 3 números de esta semana: seguidores, mensajes y ventas (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-12.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">12.3</span> Qué mejorar esta semana</summary>
-<p>Una sola cosa, no diez: cada semana elige una sola mejora y hazla. Diez mejoras a la vez no se hacen; una sí.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige tu única mejora de esta semana y escríbela en una línea (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-12.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">12.3</span> Qué mejorar esta semana</summary>
+<div class="leccion-texto"><p>Una sola cosa, no diez: cada semana elige una sola mejora y hazla. Diez mejoras a la vez no se hacen; una sí.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige tu única mejora de esta semana y escríbela en una línea (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="12.3 Qué mejorar esta semana
+Una sola cosa, no diez: cada semana elige una sola mejora y hazla. Diez mejoras a la vez no se hacen; una sí.
+Ejercicio: elige tu única mejora de esta semana y escríbela en una línea (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-12.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">12.4</span> Celebra y comparte tu logro</summary>
-<p>Publica tu avance y motiva a otros negocios: cuando terminas un módulo o haces tu primera venta, cuéntalo. Tu avance le sirve a otro negocio que va empezando.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> publica tu avance de esta semana en una línea, con tu logro (5 minutos).</div>
+<details data-leccion="de-cero-a-vender-12.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">12.4</span> Celebra y comparte tu logro</summary>
+<div class="leccion-texto"><p>Publica tu avance y motiva a otros negocios: cuando terminas un módulo o haces tu primera venta, cuéntalo. Tu avance le sirve a otro negocio que va empezando.</p><div class="ejercicio"><strong>Ejercicio:</strong> publica tu avance de esta semana en una línea, con tu logro (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="12.4 Celebra y comparte tu logro
+Publica tu avance y motiva a otros negocios: cuando terminas un módulo o haces tu primera venta, cuéntalo. Tu avance le sirve a otro negocio que va empezando.
+Ejercicio: publica tu avance de esta semana en una línea, con tu logro (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-12.4">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">12.5</span> Qué sigue después</summary>
-<p>Otros cursos: plantillas a fondo, distribución de música y más. Terminar este programa no es el final: es la puerta a lo que sigue.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre tu tablero y marca todo lo que ya hiciste. Lo que falte, es tu plan de la próxima semana.</div>
+<details data-leccion="de-cero-a-vender-12.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">12.5</span> Qué sigue después</summary>
+<div class="leccion-texto"><p>Otros cursos: plantillas a fondo, publicación en redes y más. Terminar este programa no es el final: es la puerta a lo que sigue.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu tablero y marca todo lo que ya hiciste. Lo que falte, es tu plan de la próxima semana.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="12.5 Qué sigue después
+Otros cursos: plantillas a fondo, publicación en redes y más. Terminar este programa no es el final: es la puerta a lo que sigue.
+Ejercicio: abre tu tablero y marca todo lo que ya hiciste. Lo que falte, es tu plan de la próxima semana."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="de-cero-a-vender" data-leccion="de-cero-a-vender-12.5">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="de-cero-a-vender"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Qué es algo que tu asistente de IA NO hace?", "opciones": ["Buscar información para ti", "Resolver captchas", "Crear páginas y documentos", "Recordar el contexto"], "correcta": 1, "explicacion": "Los captchas, las contraseñas y las aprobaciones son cosa tuya: tu asistente no los toca."}, {"id": "a2", "tipo": "completar", "leccion": "1.2", "pregunta": "Un pedido trae una cosa a la vez, con el producto, el ___ y el link reales.", "opciones": ["precio", "color", "meme", "video"], "correcta": 0, "explicacion": "Un pedido con el dato clave (producto, precio y link) se hace de una vez; un pedido vago da vueltas."}, {"id": "a3", "tipo": "vf", "leccion": "1.3", "pregunta": "Hablar por voz es más lento que escribir.", "correcta": false, "explicacion": "Falso: hablar es más rápido que escribir, y dictar es la forma más rápida de pedir algo."}, {"id": "a4", "tipo": "opcion", "leccion": "1.5", "pregunta": "¿Qué nunca le pides a tu asistente?", "opciones": ["Un resumen de un PDF", "Captchas, contraseñas y aprobaciones", "Una publicación para tus redes", "Un recordatorio"], "correcta": 1, "explicacion": "Captchas, contraseñas y aprobaciones son cosa tuya."}, {"id": "a5", "tipo": "relacionar", "leccion": "3.1", "pregunta": "Relaciona cada parte de una tienda en línea con dónde está.", "pares": [["Header", "Arriba"], ["Footer", "Abajo"], ["Container", "El contenido"], ["Carrito", "Donde se junta la compra"]], "explicacion": "Header arriba, footer abajo, container el contenido y carrito donde se junta la compra: así se llama cada parte."}, {"id": "a6", "tipo": "completar", "leccion": "3.4", "pregunta": "Vercel es lo que pone tu sitio en ___ con su link.", "opciones": ["línea", "papel", "televisión", "radio"], "correcta": 0, "explicacion": "Vercel publica tu sitio en línea con su propio link."}, {"id": "a7", "tipo": "vf", "leccion": "3.5", "pregunta": "Sin dominio, tu sitio no existe.", "correcta": false, "explicacion": "Falso: sin dominio tu sitio existe; con dominio, es tuyo."}, {"id": "a8", "tipo": "opcion", "leccion": "4.2", "pregunta": "¿Qué lleva el guion de un video corto para tu negocio?", "opciones": ["Solo la intro", "Intro, bienvenida, comunidad, gracias, productos, suscripción y mensaje final", "Solo música", "Solo el precio"], "correcta": 1, "explicacion": "El guion en 10 pasos va de la intro al mensaje final: cada parte tiene su lugar."}, {"id": "a9", "tipo": "ordenar", "leccion": "7.1", "pregunta": "Ordena cómo se arma una tienda que vende.", "pasos": ["Primer producto con foto, nombre, precio y descripción", "5 productos ordenados", "Carrito y pedido paso a paso"], "explicacion": "Primero un producto bien puesto, luego cinco ordenados, y al final el carrito y el pedido."}, {"id": "a10", "tipo": "completar", "leccion": "8.2", "pregunta": "Del que te ve, al que te escribe, al que te compra: el ___ es el camino del cliente.", "opciones": ["embudo", "anuncio", "meme", "video"], "correcta": 0, "explicacion": "El embudo es el camino: del que te ve, al que te escribe, al que te compra."}, {"id": "a11", "tipo": "vf", "leccion": "9.2", "pregunta": "Responder a un cliente: corto, formal (usted), máximo 2 frases.", "correcta": true, "explicacion": "Verdadero: corto, formal y por su nombre. La respuesta formal no es fría: es respeto."}, {"id": "a12", "tipo": "opcion", "leccion": "10.4", "pregunta": "¿Qué nunca se automatiza?", "opciones": ["Las publicaciones programadas", "Precios por confirmar, quejas y cotizaciones a medida", "Los recordatorios", "Los resúmenes"], "correcta": 1, "explicacion": "Lo que necesita tu ojo no se automatiza: precios por confirmar, quejas y cotizaciones a medida."}]</script></section>
 <h2>Cierre — De cero a vender</h2>
 <p>Empezaste sin saber nada de tecnología y terminaste con tu portal, tu contenido, tu marca, tu tienda, tu primera venta y tus mensajes automáticos. Cada logro marcado es un paso que ya diste.</p>
 <p>Lo que sigue es seguir: una mejora por semana, un logro a la vez. Tu negocio ya vende; ahora que crezca.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>

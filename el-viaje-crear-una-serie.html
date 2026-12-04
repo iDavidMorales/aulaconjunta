@@ -4,159 +4,362 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crear una serie | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Crear una serie | Aula Conjunta | Routicket">
+<meta property="og:description" content="De la idea al rodaje: guiones con tus palabras exactas, producción con tu equipo y el detrás de cámaras.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/el-viaje-crear-una-serie">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crear una serie | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="De la idea al rodaje: guiones con tus palabras exactas, producción con tu equipo y el detrás de cámaras.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
-<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Crear una serie</h1><p>De la idea al rodaje: guiones con tus palabras exactas, producción con tu productora y el detrás de cámaras.</p></div>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Crear una serie</h1><p>De la idea al rodaje: guiones con tus palabras exactas, producción con tu equipo y el detrás de cámaras.</p></div>
 <img class="hero-img" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Crear una serie" loading="lazy">
-<p class="chips"><span>5 módulos</span><span>19 lecciones</span><span>3 pendientes de desarrollar</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
-<div class="card"><h2>Para quién</h2><p>creadores que quieren hacer una serie y no un video suelto, con el proceso real de tu serie.</p></div>
+<p class="chips"><span>5 módulos</span><span>19 lecciones</span><span>12 actividades</span><span>3 pendientes de desarrollar</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/el-viaje-crear-una-serie"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Crear+una+serie+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fel-viaje-crear-una-serie" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fel-viaje-crear-una-serie" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fel-viaje-crear-una-serie&text=Crear+una+serie+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="el-viaje-crear-una-serie" data-total="31"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 31 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres hacer una serie y no un video suelto: de la idea y el guion al rodaje, con ejemplos ficticios de una serie corta.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
+<div class="card"><h2>Para quién</h2><p>creadores que quieren hacer una serie y no un video suelto, con un método general y ejemplos ficticios.</p></div>
 <div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con tu trabajo con tu asistente de IA.</p></div>
-<div class="card"><h2>Regla del curso</h2><p>solo lo que ya se hizo de verdad: nada de teoría de más y nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — La idea y el guion</h2>
 <p><strong>Objetivo:</strong> pasar de la idea hablada a un guion que se puede filmar.</p>
-<details>
-<summary><span class="n">1.1</span> La idea y el protagonista</summary>
-<p>Una serie no es un video suelto: es un sistema. Empieza por la idea y por quién la protagoniza, no por la cámara. Si eso no está claro, nada de lo demás se sostiene.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Escribe en dos líneas de qué va tu serie y quién es el protagonista, y léelas en voz alta.</div>
+<div class="camino">
+<details data-leccion="el-viaje-crear-una-serie-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> La idea y el protagonista</summary>
+<div class="leccion-texto"><p>Una serie no es un video suelto: es un sistema. Empieza por la idea y por quién la protagoniza, no por la cámara. Si eso no está claro, nada de lo demás se sostiene. Por ejemplo, en la serie ficticia de este curso la idea es &quot;qué pasa cuando Marina intenta abrir su puesto de comida en un pueblo costero&quot;, y la protagonista es Marina.</p><div class="ejercicio"><strong>Ejercicio:</strong> Escribe en dos líneas de qué va tu serie y quién es el protagonista, y léelas en voz alta.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 La idea y el protagonista
+Una serie no es un video suelto: es un sistema. Empieza por la idea y por quién la protagoniza, no por la cámara. Si eso no está claro, nada de lo demás se sostiene. Por ejemplo, en la serie ficticia de este curso la idea es &quot;qué pasa cuando Marina intenta abrir su puesto de comida en un pueblo costero&quot;, y la protagonista es Marina.
+Ejercicio: Escribe en dos líneas de qué va tu serie y quién es el protagonista, y léelas en voz alta."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> Dictar el guion con tus palabras exactas</summary>
-<p>Dicta el guion con tus palabras exactas, como lo dirías tú. No inventes nombres ni detalles que no son: lo que no sabes, se pregunta o se deja fuera. Tu voz es lo que hace que el guion suene a ti y no a cualquiera.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Graba un audio de 2 minutos dictando la primera escena con tus palabras y pásalo a texto tal cual.</div>
+<details data-leccion="el-viaje-crear-una-serie-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Dictar el guion con tus palabras exactas</summary>
+<div class="leccion-texto"><p>Dicta el guion con tus palabras exactas, como lo dirías tú. No inventes nombres ni detalles que no son: lo que no sabes, se pregunta o se deja fuera. Tu voz es lo que hace que el guion suene a ti y no a cualquiera. Por ejemplo, si dictas la primera escena de la serie ficticia, di las frases de Marina tal como las dirías tú, sin copiar el diálogo de otra serie.</p><div class="ejercicio"><strong>Ejercicio:</strong> Graba un audio de 2 minutos dictando la primera escena con tus palabras y pásalo a texto tal cual.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Dictar el guion con tus palabras exactas
+Dicta el guion con tus palabras exactas, como lo dirías tú. No inventes nombres ni detalles que no son: lo que no sabes, se pregunta o se deja fuera. Tu voz es lo que hace que el guion suene a ti y no a cualquiera. Por ejemplo, si dictas la primera escena de la serie ficticia, di las frases de Marina tal como las dirías tú, sin copiar el diálogo de otra serie.
+Ejercicio: Graba un audio de 2 minutos dictando la primera escena con tus palabras y pásalo a texto tal cual."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> El guion: sus páginas y sus tomas</summary>
-<p>Tu guion tiene sus páginas y sus tomas, y cada toma se puede filmar. Si una toma no se entiende al leerla, no se va a entender al grabarla. Léelo completo una vez antes de seguir.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Lee tu guion entero y marca las tomas que no se entiendan al leerlas.</div>
+<details data-leccion="el-viaje-crear-una-serie-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> El guion: sus páginas y sus tomas</summary>
+<div class="leccion-texto"><p>Tu guion tiene sus páginas y sus tomas, y cada toma se puede filmar. Si una toma no se entiende al leerla, no se va a entender al grabarla. Léelo completo una vez antes de seguir. Por ejemplo, en el guion ficticio, una toma puede decir: &quot;Marina abre el puesto al amanecer; Tomás pasa con su caja de herramientas&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> Lee tu guion entero y marca las tomas que no se entiendan al leerlas.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 El guion: sus páginas y sus tomas
+Tu guion tiene sus páginas y sus tomas, y cada toma se puede filmar. Si una toma no se entiende al leerla, no se va a entender al grabarla. Léelo completo una vez antes de seguir. Por ejemplo, en el guion ficticio, una toma puede decir: &quot;Marina abre el puesto al amanecer; Tomás pasa con su caja de herramientas&quot;.
+Ejercicio: Lee tu guion entero y marca las tomas que no se entiendan al leerlas."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> Revisar el guion antes de compartirlo</summary>
-<p>El guion completo se revisa antes de compartirlo con nadie. Revisar no es dudar: es que lo que salga de tus manos ya diga lo que quieres decir. Nadie recibe un guion sin revisar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Revisa tu guion completo una vez y anota los 3 cambios que sí o sí van antes de compartirlo.</div>
+<details data-leccion="el-viaje-crear-una-serie-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Revisar el guion antes de compartirlo</summary>
+<div class="leccion-texto"><p>El guion completo se revisa antes de compartirlo con nadie. Revisar no es dudar: es que lo que salga de tus manos ya diga lo que quieres decir. Nadie recibe un guion sin revisar.</p><div class="ejercicio"><strong>Ejercicio:</strong> Revisa tu guion completo una vez y anota los 3 cambios que sí o sí van antes de compartirlo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Revisar el guion antes de compartirlo
+El guion completo se revisa antes de compartirlo con nadie. Revisar no es dudar: es que lo que salga de tus manos ya diga lo que quieres decir. Nadie recibe un guion sin revisar.
+Ejercicio: Revisa tu guion completo una vez y anota los 3 cambios que sí o sí van antes de compartirlo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-1.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-2">Módulo 2 — Módulo 2 — El rodaje</h2>
 <p><strong>Objetivo:</strong> lo que pasa el día del rodaje: quién viene, quién cobra y qué se graba.</p>
-<details>
-<summary><span class="n">2.1</span> El día del rodaje</summary>
-<p>El día del rodaje anota quién vino y qué se pagó, por ejemplo el dinero de transporte. Lo que no se anota ese día, después se olvida o se discute. Tu libreta del rodaje es parte del rodaje.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Haz tu lista del día antes de que empiece el rodaje: quién viene, qué se graba y qué se paga.</div>
+<div class="camino">
+<details data-leccion="el-viaje-crear-una-serie-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> El día del rodaje</summary>
+<div class="leccion-texto"><p>El día del rodaje anota quién vino y qué se pagó, por ejemplo el dinero de transporte. Lo que no se anota ese día, después se olvida o se discute. Tu libreta del rodaje es parte del rodaje. Por ejemplo, en el rodaje ficticio de la serie del pueblo costero, la lista anota a las tres personas del equipo y el transporte del día.</p><div class="ejercicio"><strong>Ejercicio:</strong> Haz tu lista del día antes de que empiece el rodaje: quién viene, qué se graba y qué se paga.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 El día del rodaje
+El día del rodaje anota quién vino y qué se pagó, por ejemplo el dinero de transporte. Lo que no se anota ese día, después se olvida o se discute. Tu libreta del rodaje es parte del rodaje. Por ejemplo, en el rodaje ficticio de la serie del pueblo costero, la lista anota a las tres personas del equipo y el transporte del día.
+Ejercicio: Haz tu lista del día antes de que empiece el rodaje: quién viene, qué se graba y qué se paga."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> Quién vino y quién cobró</summary>
-<p>Anota quién vino y qué se pagó, persona por persona. No es desconfianza: es que todos queden claros y nadie cobre dos veces ni se quede sin cobrar. Al final del día, la lista tiene que cuadrar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Al terminar el rodaje, escribe la lista de quién vino y qué se pagó, y guárdala con el material del día.</div>
+<details data-leccion="el-viaje-crear-una-serie-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Quién vino y quién cobró</summary>
+<div class="leccion-texto"><p>Anota quién vino y qué se pagó, persona por persona. No es desconfianza: es que todos queden claros y nadie cobre dos veces ni se quede sin cobrar. Al final del día, la lista tiene que cuadrar.</p><div class="ejercicio"><strong>Ejercicio:</strong> Al terminar el rodaje, escribe la lista de quién vino y qué se pagó, y guárdala con el material del día.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Quién vino y quién cobró
+Anota quién vino y qué se pagó, persona por persona. No es desconfianza: es que todos queden claros y nadie cobre dos veces ni se quede sin cobrar. Al final del día, la lista tiene que cuadrar.
+Ejercicio: Al terminar el rodaje, escribe la lista de quién vino y qué se pagó, y guárdala con el material del día."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> El póster: varias versiones rechazadas</summary>
-<p>Varias versiones del póster se rechazaron antes de aprobar una, y eso está bien. Un póster no se aprueba porque ya se hizo: se aprueba cuando representa la serie. Rechazar es parte del trabajo, no un fracaso.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Mira tu póster actual y escribe en una línea qué no te convence; si no te convence, se hace otra versión.</div>
+<details data-leccion="el-viaje-crear-una-serie-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> El póster: varias versiones rechazadas</summary>
+<div class="leccion-texto"><p>Varias versiones del póster se rechazaron antes de aprobar una, y eso está bien. Un póster no se aprueba porque ya se hizo: se aprueba cuando representa la serie. Rechazar es parte del trabajo, no un fracaso. Por ejemplo, en la serie ficticia se probaron varios pósters de Marina junto al mar antes de elegir uno.</p><div class="ejercicio"><strong>Ejercicio:</strong> Mira tu póster actual y escribe en una línea qué no te convence; si no te convence, se hace otra versión.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 El póster: varias versiones rechazadas
+Varias versiones del póster se rechazaron antes de aprobar una, y eso está bien. Un póster no se aprueba porque ya se hizo: se aprueba cuando representa la serie. Rechazar es parte del trabajo, no un fracaso. Por ejemplo, en la serie ficticia se probaron varios pósters de Marina junto al mar antes de elegir uno.
+Ejercicio: Mira tu póster actual y escribe en una línea qué no te convence; si no te convence, se hace otra versión."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> La claqueta de tu productora</summary>
-<p>Tu claqueta digital funciona sin internet, así que no dependes de la señal para llevar el orden del rodaje. Úsala en cada toma: sin claqueta, después no sabes qué es cada clip.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Prueba tu claqueta sin internet antes del rodaje y marca 3 tomas de prueba.</div>
+<details data-leccion="el-viaje-crear-una-serie-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> La claqueta de tu productora</summary>
+<div class="leccion-texto"><p>Tu claqueta digital funciona sin internet, así que no dependes de la señal para llevar el orden del rodaje. Úsala en cada toma: sin claqueta, después no sabes qué es cada clip. Por ejemplo, en el rodaje ficticio la claqueta marca cada toma de la escena del puesto de Marina, aunque no haya señal en la playa.</p><div class="ejercicio"><strong>Ejercicio:</strong> Prueba tu claqueta sin internet antes del rodaje y marca 3 tomas de prueba.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 La claqueta de tu productora
+Tu claqueta digital funciona sin internet, así que no dependes de la señal para llevar el orden del rodaje. Úsala en cada toma: sin claqueta, después no sabes qué es cada clip. Por ejemplo, en el rodaje ficticio la claqueta marca cada toma de la escena del puesto de Marina, aunque no haya señal en la playa.
+Ejercicio: Prueba tu claqueta sin internet antes del rodaje y marca 3 tomas de prueba."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-2.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — Después del rodaje</h2>
 <p><strong>Objetivo:</strong> convertir el material en capítulos, reels y la siguiente entrega.</p>
-<details>
-<summary><span class="n">3.1</span> Detrás de cámaras en Reel</summary>
-<p>Una serie lleva un detrás de cámaras, no solo el capítulo. Grábalo el mismo día del rodaje, con lo que pasa de verdad: eso es lo que la gente comparte. El detrás de cámaras se publica como Reel.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Graba 3 clips cortos del detrás de cámaras en tu próximo rodaje y súbelos como Reel.</div>
+<div class="camino">
+<details data-leccion="el-viaje-crear-una-serie-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Detrás de cámaras en Reel</summary>
+<div class="leccion-texto"><p>Una serie lleva un detrás de cámaras, no solo el capítulo. Grábalo el mismo día del rodaje, con lo que pasa de verdad: eso es lo que la gente comparte. El detrás de cámaras se publica como Reel. Por ejemplo, en la serie ficticia el detrás de cámaras muestra cómo se armó el puesto de Marina en la plaza.</p><div class="ejercicio"><strong>Ejercicio:</strong> Graba 3 clips cortos del detrás de cámaras en tu próximo rodaje y súbelos como Reel.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Detrás de cámaras en Reel
+Una serie lleva un detrás de cámaras, no solo el capítulo. Grábalo el mismo día del rodaje, con lo que pasa de verdad: eso es lo que la gente comparte. El detrás de cámaras se publica como Reel. Por ejemplo, en la serie ficticia el detrás de cámaras muestra cómo se armó el puesto de Marina en la plaza.
+Ejercicio: Graba 3 clips cortos del detrás de cámaras en tu próximo rodaje y súbelos como Reel."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> Los capítulos en tu sección de guiones</summary>
-<p>Los capítulos viven como ejemplos en tu sección de guiones: ahí queda guardado cómo se hizo cada uno. Si alguien quiere entender tu serie, ahí la encuentra ordenada.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Guarda tu último capítulo en tu sección de guiones con su título y su fecha.</div>
+<details data-leccion="el-viaje-crear-una-serie-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Los capítulos en tu sección de guiones</summary>
+<div class="leccion-texto"><p>Los capítulos viven como ejemplos en tu sección de guiones: ahí queda guardado cómo se hizo cada uno. Si alguien quiere entender tu serie, ahí la encuentra ordenada. Por ejemplo, el capítulo ficticio &quot;Marina abre el puesto&quot; queda guardado con su título y su fecha en esa sección.</p><div class="ejercicio"><strong>Ejercicio:</strong> Guarda tu último capítulo en tu sección de guiones con su título y su fecha.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Los capítulos en tu sección de guiones
+Los capítulos viven como ejemplos en tu sección de guiones: ahí queda guardado cómo se hizo cada uno. Si alguien quiere entender tu serie, ahí la encuentra ordenada. Por ejemplo, el capítulo ficticio &quot;Marina abre el puesto&quot; queda guardado con su título y su fecha en esa sección.
+Ejercicio: Guarda tu último capítulo en tu sección de guiones con su título y su fecha."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> Tu otra serie: publicar episodio por episodio</summary>
-<p>Tu otra serie se publica episodio por episodio, como una serie de TV. No sueltes todo junto: cada episodio deja ganas del siguiente y te da tiempo de hacer el que sigue.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Escribe la lista de episodios que vienen y en qué fecha sale cada uno.</div>
+<details data-leccion="el-viaje-crear-una-serie-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Tu otra serie: publicar episodio por episodio</summary>
+<div class="leccion-texto"><p>Tu otra serie se publica episodio por episodio, como una serie de TV. No sueltes todo junto: cada episodio deja ganas del siguiente y te da tiempo de hacer el que sigue. Por ejemplo, una segunda serie ficticia, sobre Lucía y sus postres de la plaza, también se publicaría episodio por episodio.</p><div class="ejercicio"><strong>Ejercicio:</strong> Escribe la lista de episodios que vienen y en qué fecha sale cada uno.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Tu otra serie: publicar episodio por episodio
+Tu otra serie se publica episodio por episodio, como una serie de TV. No sueltes todo junto: cada episodio deja ganas del siguiente y te da tiempo de hacer el que sigue. Por ejemplo, una segunda serie ficticia, sobre Lucía y sus postres de la plaza, también se publicaría episodio por episodio.
+Ejercicio: Escribe la lista de episodios que vienen y en qué fecha sale cada uno."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> La música de la serie <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="el-viaje-crear-una-serie-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> La música de la serie <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 La música de la serie
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-3.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Tu productora y el equipo</h2>
 <p><strong>Objetivo:</strong> trabajar con el equipo sin perder archivos ni versiones.</p>
-<details>
-<summary><span class="n">4.1</span> Tu productora y tu colaborador de video</summary>
-<p>Tu serie la haces con tu productora y tu colaborador de video: cada quien sabe qué parte le toca. Lo importante es que nada se pierda entre una mano y otra: verifica antes de subir.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Escribe quién guarda el material original y quién guarda la copia, y díselo a tu equipo.</div>
+<div class="camino">
+<details data-leccion="el-viaje-crear-una-serie-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Tu productora y tu colaborador de video</summary>
+<div class="leccion-texto"><p>Tu serie la haces con tu productora y tu colaborador de video: cada quien sabe qué parte le toca. Lo importante es que nada se pierda entre una mano y otra: verifica antes de subir. Por ejemplo, en la producción ficticia una persona guarda el material original y otra guarda la copia, y ambas lo saben antes del rodaje.</p><div class="ejercicio"><strong>Ejercicio:</strong> Escribe quién guarda el material original y quién guarda la copia, y díselo a tu equipo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Tu productora y tu colaborador de video
+Tu serie la haces con tu productora y tu colaborador de video: cada quien sabe qué parte le toca. Lo importante es que nada se pierda entre una mano y otra: verifica antes de subir. Por ejemplo, en la producción ficticia una persona guarda el material original y otra guarda la copia, y ambas lo saben antes del rodaje.
+Ejercicio: Escribe quién guarda el material original y quién guarda la copia, y díselo a tu equipo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> /tareas y el panel <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="el-viaje-crear-una-serie-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Las tareas y el panel <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Las tareas y el panel
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> Cuando un archivo se pierde</summary>
-<p>Una vez un guardado sobrescribió el trabajo de otro y se perdieron videos. No fue mala suerte: fue subir sin verificar. Antes de subir, revisa qué versión está en vivo y qué versión vas a guardar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Antes de tu próxima subida, revisa la versión que está en vivo y anota qué cambia con la tuya.</div>
+<details data-leccion="el-viaje-crear-una-serie-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Cuando un archivo se pierde</summary>
+<div class="leccion-texto"><p>Por ejemplo, en una producción ficticia, un guardado sobrescribió el trabajo de otra persona y se perdieron videos. No fue mala suerte: fue subir sin verificar. Antes de subir, revisa qué versión está en vivo y qué versión vas a guardar.</p><div class="ejercicio"><strong>Ejercicio:</strong> Antes de tu próxima subida, revisa la versión que está en vivo y anota qué cambia con la tuya.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Cuando un archivo se pierde
+Por ejemplo, en una producción ficticia, un guardado sobrescribió el trabajo de otra persona y se perdieron videos. No fue mala suerte: fue subir sin verificar. Antes de subir, revisa qué versión está en vivo y qué versión vas a guardar.
+Ejercicio: Antes de tu próxima subida, revisa la versión que está en vivo y anota qué cambia con la tuya."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> Publicar el capítulo: aprobación primero</summary>
-<p>Publicar el capítulo va con aprobación primero: nada sale sin tu sí. Revisa el capítulo como revisas el guion, y solo entonces se publica. Programado no es publicado.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Revisa el capítulo completo una vez antes de aprobar su publicación.</div>
+<details data-leccion="el-viaje-crear-una-serie-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Publicar el capítulo: aprobación primero</summary>
+<div class="leccion-texto"><p>Publicar el capítulo va con aprobación primero: nada sale sin tu sí. Revisa el capítulo como revisas el guion, y solo entonces se publica. Programado no es publicado.</p><div class="ejercicio"><strong>Ejercicio:</strong> Revisa el capítulo completo una vez antes de aprobar su publicación.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Publicar el capítulo: aprobación primero
+Publicar el capítulo va con aprobación primero: nada sale sin tu sí. Revisa el capítulo como revisas el guion, y solo entonces se publica. Programado no es publicado.
+Ejercicio: Revisa el capítulo completo una vez antes de aprobar su publicación."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-4.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — La serie en tus páginas</h2>
 <p><strong>Objetivo:</strong> que la serie se vea, se comparta y traiga al siguiente capítulo.</p>
-<details>
-<summary><span class="n">5.1</span> La serie en tus páginas</summary>
-<p>Que la serie se vea, se comparta y traiga al siguiente capítulo: ese es el trabajo después del rodaje. Publica el capítulo donde está tu gente y deja claro cuándo viene el siguiente.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Publica el capítulo y escribe en el texto cuándo sale el siguiente.</div>
+<div class="camino">
+<details data-leccion="el-viaje-crear-una-serie-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> La serie en tus páginas</summary>
+<div class="leccion-texto"><p>Que la serie se vea, se comparta y traiga al siguiente capítulo: ese es el trabajo después del rodaje. Publica el capítulo donde está tu gente y deja claro cuándo viene el siguiente. Por ejemplo, el capítulo ficticio de Marina se publica en tus páginas y en el texto se dice cuándo sale el siguiente.</p><div class="ejercicio"><strong>Ejercicio:</strong> Publica el capítulo y escribe en el texto cuándo sale el siguiente.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 La serie en tus páginas
+Que la serie se vea, se comparta y traiga al siguiente capítulo: ese es el trabajo después del rodaje. Publica el capítulo donde está tu gente y deja claro cuándo viene el siguiente. Por ejemplo, el capítulo ficticio de Marina se publica en tus páginas y en el texto se dice cuándo sale el siguiente.
+Ejercicio: Publica el capítulo y escribe en el texto cuándo sale el siguiente."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Reacciones: escribirles directo <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="el-viaje-crear-una-serie-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Reacciones: escribirles directo <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Reacciones: escribirles directo
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> Qué sigue después del capítulo</summary>
-<p>Cada capítulo deja ganas del siguiente: así se arma una serie. Cuando termines un capítulo, ya tienes que saber qué pasa en el siguiente, aunque sea en una línea.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Escribe en una línea qué pasa en el siguiente capítulo.</div>
+<details data-leccion="el-viaje-crear-una-serie-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Qué sigue después del capítulo</summary>
+<div class="leccion-texto"><p>Cada capítulo deja ganas del siguiente: así se arma una serie. Cuando termines un capítulo, ya tienes que saber qué pasa en el siguiente, aunque sea en una línea. Por ejemplo, al terminar el capítulo ficticio en que Marina abre el puesto, la línea del siguiente puede ser: &quot;Tomás le trae su primera clienta&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> Escribe en una línea qué pasa en el siguiente capítulo.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Qué sigue después del capítulo
+Cada capítulo deja ganas del siguiente: así se arma una serie. Cuando termines un capítulo, ya tienes que saber qué pasa en el siguiente, aunque sea en una línea. Por ejemplo, al terminar el capítulo ficticio en que Marina abre el puesto, la línea del siguiente puede ser: &quot;Tomás le trae su primera clienta&quot;.
+Ejercicio: Escribe en una línea qué pasa en el siguiente capítulo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="el-viaje-crear-una-serie" data-leccion="el-viaje-crear-una-serie-5.3">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="el-viaje-crear-una-serie"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Por dónde empieza una serie?", "opciones": ["Por la cámara", "Por la idea y por quién la protagoniza", "Por el póster", "Por la música"], "correcta": 1, "explicacion": "Una serie no es un video suelto: es un sistema. Si la idea y el protagonista no están claros, nada de lo demás se sostiene."}, {"id": "a2", "tipo": "vf", "leccion": "1.2", "pregunta": "Al dictar el guion puedes inventar nombres y detalles que no son.", "correcta": false, "explicacion": "Falso: no inventes nombres ni detalles que no son; lo que no sabes, se pregunta o se deja fuera."}, {"id": "a3", "tipo": "completar", "leccion": "1.3", "pregunta": "Si una toma no se entiende al ___, no se va a entender al grabarla.", "opciones": ["leerla", "filmarla", "editarla", "publicarla"], "correcta": 0, "explicacion": "Tu guion tiene sus páginas y sus tomas, y cada toma se puede filmar. Léelo completo una vez antes de seguir."}, {"id": "a4", "tipo": "opcion", "leccion": "1.4", "pregunta": "¿Cuándo se revisa el guion?", "opciones": ["Después de publicarlo", "Completo, antes de compartirlo con nadie", "Nunca, se comparte tal cual", "Solo si alguien se queja"], "correcta": 1, "explicacion": "Revisar no es dudar: es que lo que salga de tus manos ya diga lo que quieres decir."}, {"id": "a5", "tipo": "relacionar", "leccion": "2.1", "pregunta": "Relaciona cada cosa del rodaje con su regla. Ejemplo ficticio: la serie de Marina, una pescadora que quiere abrir un puesto de comida.", "pares": [["Libreta del rodaje", "Anota quién vino y qué se pagó, persona por persona"], ["Póster", "Se aprueba cuando representa la serie, no porque ya se hizo"], ["Claqueta", "Lleva el orden del rodaje y funciona sin internet"]], "explicacion": "Lo que no se anota el día del rodaje, después se olvida o se discute."}, {"id": "a6", "tipo": "completar", "leccion": "2.4", "pregunta": "Tu claqueta digital funciona sin ___: no dependes de la señal para llevar el orden del rodaje.", "opciones": ["internet", "batería", "cámara", "guion"], "correcta": 0, "explicacion": "Úsala en cada toma: sin claqueta, después no sabes qué es cada clip."}, {"id": "a7", "tipo": "vf", "leccion": "3.1", "pregunta": "El detrás de cámaras se graba el mismo día del rodaje, con lo que pasa de verdad.", "correcta": true, "explicacion": "Verdadero: una serie lleva un detrás de cámaras, no solo el capítulo, y se publica como Reel."}, {"id": "a8", "tipo": "opcion", "leccion": "3.3", "pregunta": "¿Cómo se publica una serie como las de televisión?", "opciones": ["Todo junto el mismo día", "Episodio por episodio", "Solo el primer episodio", "Sin orden, como salga"], "correcta": 1, "explicacion": "No sueltes todo junto: cada episodio deja ganas del siguiente y te da tiempo de hacer el que sigue."}, {"id": "a9", "tipo": "ordenar", "leccion": "1.1", "pregunta": "Ordena los primeros pasos para crear una serie.", "pasos": ["Empieza por la idea y el protagonista", "Dicta el guion con tus palabras exactas", "Lee el guion completo", "Revisa el guion antes de compartirlo"], "explicacion": "De la idea hablada a un guion que se puede filmar, y revisado antes de compartirlo."}, {"id": "a10", "tipo": "completar", "leccion": "4.3", "pregunta": "Antes de subir, revisa qué versión está en ___ y qué versión vas a guardar.", "opciones": ["vivo", "papel", "tu cabeza", "la nube"], "correcta": 0, "explicacion": "Un guardado puede sobrescribir el trabajo de otra persona y se pierden videos. No fue mala suerte: fue subir sin verificar."}, {"id": "a11", "tipo": "vf", "leccion": "4.4", "pregunta": "Programado ya es publicado: si un capítulo tiene fecha, ya salió.", "correcta": false, "explicacion": "Falso: publicar el capítulo va con aprobación primero. Programado no es publicado."}, {"id": "a12", "tipo": "opcion", "leccion": "5.3", "pregunta": "¿Qué deja cada capítulo de una serie?", "opciones": ["Nada, cada capítulo se olvida", "Ganas del siguiente capítulo", "El final de la serie", "Un póster nuevo"], "correcta": 1, "explicacion": "Cuando termines un capítulo, ya tienes que saber qué pasa en el siguiente, aunque sea en una línea."}]</script></section>
 <h2>Cierre — Una serie es un sistema, no un video</h2>
 <p>Una serie no es un video largo: es un guion con tus palabras, un rodaje con su equipo, un detrás de cámaras y un capítulo que deja ganas del siguiente.</p>
 <p>Las lecciones de este curso se van completando con tu trabajo con tu asistente de IA. Cuando una lección tenga su texto, deja de estar pendiente.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>

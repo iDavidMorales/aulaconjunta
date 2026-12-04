@@ -4,162 +4,368 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Videos y Reels | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Videos y Reels | Aula Conjunta | Routicket">
+<meta property="og:description" content="Memes con música, clips de canciones, Shorts y video diario: video todos los días sin grabar todos los días.">
+<meta property="og:image" content="https://aulaconjunta.vercel.app/img/videos-y-reels.webp">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/videos-y-reels">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Videos y Reels | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Memes con música, clips de canciones, Shorts y video diario: video todos los días sin grabar todos los días.">
+<meta name="twitter:image" content="https://aulaconjunta.vercel.app/img/videos-y-reels.webp">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
-<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Videos y Reels</h1><p>Memes con música, clips de tus canciones, Shorts y tu video diario: video todos los días sin grabar todos los días.</p></div>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Videos y Reels</h1><p>Memes con música, clips de canciones, Shorts y video diario: video todos los días sin grabar todos los días.</p></div>
 <img class="hero-img" src="img/videos-y-reels.webp" alt="Videos y Reels" loading="lazy">
-<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>5 pendientes de desarrollar</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
-<div class="card"><h2>Para quién</h2><p>creadores que quieren video diario sin vivir con la cámara prendida, con un sistema que ya funciona en la práctica.</p></div>
-<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con trabajo real.</p></div>
-<div class="card"><h2>Regla del curso</h2><p>solo lo que ya se hizo de verdad: nada de teoría de más y nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
+<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>5 pendientes de desarrollar</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/videos-y-reels"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Videos+y+Reels+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-y-reels" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-y-reels" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-y-reels&text=Videos+y+Reels+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="videos-y-reels" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres video todos los días sin vivir con la cámara prendida: videos cortos con música, clips y un sistema de rotación.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
+<div class="card"><h2>Para quién</h2><p>creadores que quieren video diario sin vivir con la cámara prendida, con un sistema que se puede probar en la práctica.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con ejemplos que se puedan probar.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — Memes con música</h2>
-<p><strong>Objetivo:</strong> entender el contenido automático que sale solo cada 2 horas.</p>
-<details>
-<summary><span class="n">1.1</span> Memes con música cada 2 horas</summary>
-<p>Los memes con música se publican solos cada 2 horas en Facebook e Instagram: no los subes a mano, salen solos de la cola. Cada 2 horas, un meme nuevo, sin que tengas que estar pendiente. El sistema trabaja mientras tú haces otra cosa.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota a qué horas saldrían hoy 3 memes si el primero sale a las 9:00 (2 minutos).</div>
+<p><strong>Objetivo:</strong> entender el contenido automático que sale solo, por ejemplo cada 2 horas.</p>
+<div class="camino">
+<details data-leccion="videos-y-reels-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Memes con música cada 2 horas</summary>
+<div class="leccion-texto"><p>Los memes con música se pueden publicar solos, por ejemplo cada 2 horas, en Facebook e Instagram: no los subes a mano, salen solos de la cola. Cada 2 horas, un meme nuevo, sin que tengas que estar pendiente. El sistema trabaja mientras tú haces otra cosa.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota a qué horas saldrían hoy 3 memes si el primero sale a las 9:00 (2 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Memes con música cada 2 horas
+Los memes con música se pueden publicar solos, por ejemplo cada 2 horas, en Facebook e Instagram: no los subes a mano, salen solos de la cola. Cada 2 horas, un meme nuevo, sin que tengas que estar pendiente. El sistema trabaja mientras tú haces otra cosa.
+Ejercicio: anota a qué horas saldrían hoy 3 memes si el primero sale a las 9:00 (2 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> Las 12 canciones de la rotación</summary>
-<p>La rotación de memes usa 12 canciones tuyas, y dos quedan fuera: no todas entran. Las 12 rotan y las 2 que quedan fuera esperan su turno. Si una canción no está en la rotación, su meme no sale.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe tus 12 canciones de la rotación y marca las 2 que quedan fuera (5 minutos).</div>
+<details data-leccion="videos-y-reels-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Las canciones de la rotación</summary>
+<div class="leccion-texto"><p>La rotación de memes usa las canciones de un músico independiente: por ejemplo, una lista de 12 canciones, y dos quedan fuera: no todas entran. Las de la lista rotan y las que quedan fuera esperan su turno. Si una canción no está en la rotación, su meme no sale.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe las canciones de tu rotación y marca las que quedan fuera (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Las canciones de la rotación
+La rotación de memes usa las canciones de un músico independiente: por ejemplo, una lista de 12 canciones, y dos quedan fuera: no todas entran. Las de la lista rotan y las que quedan fuera esperan su turno. Si una canción no está en la rotación, su meme no sale.
+Ejercicio: escribe las canciones de tu rotación y marca las que quedan fuera (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> Temas y links</summary>
-<p>Los memes llevan los temas y los links de la rotación: 5 temas y 4 links, igual que el resto del marketing. El meme no va solo: lleva tema y link. Así cada meme también empuja un proyecto.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma un meme y asígnale un tema de los 5 y un link de los 4 (3 minutos).</div>
+<details data-leccion="videos-y-reels-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Temas y links</summary>
+<div class="leccion-texto"><p>Los memes llevan los temas y los links de la rotación, por ejemplo 5 temas y 4 links, igual que el resto del marketing. El meme no va solo: lleva tema y link. Así cada meme también empuja un proyecto. Por ejemplo, un meme de la Taquería El Faro puede llevar el tema &quot;el producto&quot; y el link de la taquería.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma un meme y asígnale un tema de los 5 y un link de los 4 (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Temas y links
+Los memes llevan los temas y los links de la rotación, por ejemplo 5 temas y 4 links, igual que el resto del marketing. El meme no va solo: lleva tema y link. Así cada meme también empuja un proyecto. Por ejemplo, un meme de la Taquería El Faro puede llevar el tema &quot;el producto&quot; y el link de la taquería.
+Ejercicio: toma un meme y asígnale un tema de los 5 y un link de los 4 (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> Cuando la cola se acaba <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="videos-y-reels-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Cuando la cola se acaba <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Cuando la cola se acaba
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-1.4">Marcar como terminada</button>
 </details>
-<h2 id="modulo-2">Módulo 2 — Módulo 2 — Clips de tus canciones</h2>
-<p><strong>Objetivo:</strong> convertir cada canción en clips cortos para 5 destinos.</p>
-<details>
-<summary><span class="n">2.1</span> Clips: 3 por canción, 30 segundos</summary>
-<p>Cada canción da 3 clips de 30 segundos: cortos, directos y listos para las redes. Treinta segundos alcanzan para enganchar; más es demasiado. Tres clips por canción multiplican tu música sin grabar nada nuevo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma una canción tuya y marca 3 momentos de 30 segundos que sirvan de clip (10 minutos).</div>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — Clips de canciones</h2>
+<p><strong>Objetivo:</strong> convertir cada canción en clips cortos para varios destinos.</p>
+<div class="camino">
+<details data-leccion="videos-y-reels-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Clips: 3 por canción, 30 segundos</summary>
+<div class="leccion-texto"><p>Cada canción da 3 clips de 30 segundos: cortos, directos y listos para las redes. Treinta segundos alcanzan para enganchar; más es demasiado. Tres clips por canción multiplican la música sin grabar nada nuevo. Por ejemplo, un músico independiente toma una de sus canciones y saca 3 momentos de 30 segundos.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma una canción y marca 3 momentos de 30 segundos que sirvan de clip (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Clips: 3 por canción, 30 segundos
+Cada canción da 3 clips de 30 segundos: cortos, directos y listos para las redes. Treinta segundos alcanzan para enganchar; más es demasiado. Tres clips por canción multiplican la música sin grabar nada nuevo. Por ejemplo, un músico independiente toma una de sus canciones y saca 3 momentos de 30 segundos.
+Ejercicio: toma una canción y marca 3 momentos de 30 segundos que sirvan de clip (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> El pipeline y la cola</summary>
-<p>Los clips se hacen con un pipeline y una cola: entran las canciones, salen los clips, y la cola los va soltando en orden. Tú no persigues cada clip: el pipeline lo mueve. Si la cola se atasca, se revisa el pipeline, no se empuja a mano.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> dibuja tu pipeline en 3 pasos: canción, clip, publicación (5 minutos).</div>
+<details data-leccion="videos-y-reels-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> El pipeline y la cola</summary>
+<div class="leccion-texto"><p>Los clips se hacen con un pipeline y una cola: entran las canciones, salen los clips, y la cola los va soltando en orden. Tú no persigues cada clip: el pipeline lo mueve. Si la cola se atasca, se revisa el pipeline, no se empuja a mano.</p><div class="ejercicio"><strong>Ejercicio:</strong> dibuja tu pipeline en 3 pasos: canción, clip, publicación (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 El pipeline y la cola
+Los clips se hacen con un pipeline y una cola: entran las canciones, salen los clips, y la cola los va soltando en orden. Tú no persigues cada clip: el pipeline lo mueve. Si la cola se atasca, se revisa el pipeline, no se empuja a mano.
+Ejercicio: dibuja tu pipeline en 3 pasos: canción, clip, publicación (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> 5 destinos por clip</summary>
-<p>Cada clip va a 5 destinos: un clip, cinco salidas. No haces un clip por red, haces un clip y lo repartes. Cinco destinos significa que tu música llega a cinco públicos distintos con el mismo trabajo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe los 5 destinos de tus clips en una lista (3 minutos).</div>
+<details data-leccion="videos-y-reels-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Varios destinos por clip</summary>
+<div class="leccion-texto"><p>Cada clip va a varios destinos, por ejemplo 5: un clip, cinco salidas. No haces un clip por red, haces un clip y lo repartes. Varios destinos significa que la música llega a varios públicos distintos con el mismo trabajo.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe los destinos de tus clips en una lista (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Varios destinos por clip
+Cada clip va a varios destinos, por ejemplo 5: un clip, cinco salidas. No haces un clip por red, haces un clip y lo repartes. Varios destinos significa que la música llega a varios públicos distintos con el mismo trabajo.
+Ejercicio: escribe los destinos de tus clips en una lista (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> Ritmo: clips todos los días <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="videos-y-reels-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Ritmo: clips todos los días <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Ritmo: clips todos los días
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-2.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — Tu video diario y Shorts</h2>
 <p><strong>Objetivo:</strong> el video corto diario: un tema, un video, todos los días.</p>
-<details>
-<summary><span class="n">3.1</span> Tu video diario: un tema al día</summary>
-<p>Tu video diario es un tema al día: un video corto, todos los días, sin falta. Un tema, un video: no dos, no cero. El hábito diario es lo que construye la audiencia.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe el tema de tu video diario de mañana en una línea (3 minutos).</div>
+<div class="camino">
+<details data-leccion="videos-y-reels-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Tu video diario: un tema al día</summary>
+<div class="leccion-texto"><p>Tu video diario es un tema al día: un video corto, todos los días, sin falta. Un tema, un video: no dos, no cero. El hábito diario es lo que construye la audiencia.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el tema de tu video diario de mañana en una línea (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Tu video diario: un tema al día
+Tu video diario es un tema al día: un video corto, todos los días, sin falta. Un tema, un video: no dos, no cero. El hábito diario es lo que construye la audiencia.
+Ejercicio: escribe el tema de tu video diario de mañana en una línea (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> Shorts de YouTube</summary>
-<p>Los Shorts son el video corto de YouTube: verticales, rápidos y con un tema al día. El Short es la versión corta de tu video diario para YouTube. Un tema, un Short, todos los días.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma el tema de hoy y escribe el título de su Short en una línea (3 minutos).</div>
+<details data-leccion="videos-y-reels-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Shorts de YouTube</summary>
+<div class="leccion-texto"><p>Los Shorts son el video corto de YouTube: verticales, rápidos y con un tema al día. El Short es la versión corta de tu video diario para YouTube. Un tema, un Short, todos los días.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma el tema de hoy y escribe el título de su Short en una línea (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Shorts de YouTube
+Los Shorts son el video corto de YouTube: verticales, rápidos y con un tema al día. El Short es la versión corta de tu video diario para YouTube. Un tema, un Short, todos los días.
+Ejercicio: toma el tema de hoy y escribe el título de su Short en una línea (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> Reels en Facebook e Instagram</summary>
-<p>Los Reels van a Facebook e Instagram: mismo video corto, dos redes. El Reel es donde tu video diario se encuentra con el público de cada red. No subes el Reel a mano cada vez: sigue el ritmo diario.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa tu último Reel y anota en qué red tuvo más vistas, Facebook o Instagram (5 minutos).</div>
+<details data-leccion="videos-y-reels-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Reels en Facebook e Instagram</summary>
+<div class="leccion-texto"><p>Los Reels van a Facebook e Instagram: mismo video corto, dos redes. El Reel es donde tu video diario se encuentra con el público de cada red. No subes el Reel a mano cada vez: sigue el ritmo diario.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tu último Reel y anota en qué red tuvo más vistas, Facebook o Instagram (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Reels en Facebook e Instagram
+Los Reels van a Facebook e Instagram: mismo video corto, dos redes. El Reel es donde tu video diario se encuentra con el público de cada red. No subes el Reel a mano cada vez: sigue el ritmo diario.
+Ejercicio: revisa tu último Reel y anota en qué red tuvo más vistas, Facebook o Instagram (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> El límite diario de Instagram</summary>
-<p>Instagram tiene un límite diario, y cuando aparece el error 429 es que se llegó al tope: no se reintenta. Reintentar quema la cuota y puede duplicar el video. El límite se respeta: mañana será otro día.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota cuántos videos publicaste hoy en Instagram para no chocar con el límite (3 minutos).</div>
+<details data-leccion="videos-y-reels-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> El límite diario de Instagram</summary>
+<div class="leccion-texto"><p>Instagram tiene un límite diario, y cuando aparece un error de límite es que se llegó al tope: no se reintenta. Reintentar quema la cuota y puede duplicar el video. El límite se respeta: mañana será otro día.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota cuántos videos publicaste hoy en Instagram para no chocar con el límite (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 El límite diario de Instagram
+Instagram tiene un límite diario, y cuando aparece un error de límite es que se llegó al tope: no se reintenta. Reintentar quema la cuota y puede duplicar el video. El límite se respeta: mañana será otro día.
+Ejercicio: anota cuántos videos publicaste hoy en Instagram para no chocar con el límite (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-3.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Otros videos que ya existen</h2>
-<p><strong>Objetivo:</strong> reutilizar lo que ya se grabó: detrás de cámaras, tienda y tu boletín.</p>
-<details>
-<summary><span class="n">4.1</span> Tu serie: detrás de cámaras en Reel</summary>
-<p>El rodaje de tu serie también da contenido: el detrás de cámaras sale en Reel. No necesitas grabar aparte: la cámara ya estaba ahí. Un Reel detrás de cámaras acerca a la audiencia al rodaje.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> piensa en un momento del rodaje que sirva de Reel y descríbelo en una línea (5 minutos).</div>
+<p><strong>Objetivo:</strong> reutilizar lo que ya se grabó: detrás de cámaras, tienda y boletín.</p>
+<div class="camino">
+<details data-leccion="videos-y-reels-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Detrás de cámaras en Reel</summary>
+<div class="leccion-texto"><p>El detrás de cámaras también da contenido: sale en Reel. No necesitas grabar aparte: la cámara ya estaba ahí. Un Reel detrás de cámaras acerca a la audiencia al trabajo. Por ejemplo, un músico independiente puede sacar un Reel del ensayo, o la Taquería El Faro uno de la cocina preparando el servicio.</p><div class="ejercicio"><strong>Ejercicio:</strong> piensa en un momento detrás de cámaras que sirva de Reel y descríbelo en una línea (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Detrás de cámaras en Reel
+El detrás de cámaras también da contenido: sale en Reel. No necesitas grabar aparte: la cámara ya estaba ahí. Un Reel detrás de cámaras acerca a la audiencia al trabajo. Por ejemplo, un músico independiente puede sacar un Reel del ensayo, o la Taquería El Faro uno de la cocina preparando el servicio.
+Ejercicio: piensa en un momento detrás de cámaras que sirva de Reel y descríbelo en una línea (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> Videos con música de la tienda</summary>
-<p>Tu tienda también tiene videos con música de sus productos: el video muestra el producto mejor que la foto. Usa videos recientes, con música, y deja que el producto se vea. El video de la tienda es una pieza de marketing más.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige un producto de tu tienda y anota qué mostraría su video en 30 segundos (5 minutos).</div>
+<details data-leccion="videos-y-reels-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Videos con música de la tienda</summary>
+<div class="leccion-texto"><p>Una tienda también tiene videos con música de sus productos: el video muestra el producto mejor que la foto. Usa videos recientes, con música, y deja que el producto se vea. El video de la tienda es una pieza de marketing más. Por ejemplo, la tienda de ropa en línea muestra una prenda en movimiento, con música, en 30 segundos.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige un producto de tu tienda y anota qué mostraría su video en 30 segundos (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Videos con música de la tienda
+Una tienda también tiene videos con música de sus productos: el video muestra el producto mejor que la foto. Usa videos recientes, con música, y deja que el producto se vea. El video de la tienda es una pieza de marketing más. Por ejemplo, la tienda de ropa en línea muestra una prenda en movimiento, con música, en 30 segundos.
+Ejercicio: elige un producto de tu tienda y anota qué mostraría su video en 30 segundos (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> La cápsula de tu boletín</summary>
-<p>Tu boletín también tiene su cápsula de video: un video corto que resume lo del boletín. La cápsula lleva el boletín a las redes, donde está el público. Un boletín, una cápsula.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe en 2 líneas de qué hablaría la cápsula de tu próximo boletín (5 minutos).</div>
+<details data-leccion="videos-y-reels-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> La cápsula del boletín</summary>
+<div class="leccion-texto"><p>Un boletín también tiene su cápsula de video: un video corto que resume lo del boletín. La cápsula lleva el boletín a las redes, donde está el público. Un boletín, una cápsula. Por ejemplo, el boletín de la tienda de ropa en línea resume las prendas nuevas en una cápsula de video.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en 2 líneas de qué hablaría la cápsula de tu próximo boletín (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 La cápsula del boletín
+Un boletín también tiene su cápsula de video: un video corto que resume lo del boletín. La cápsula lleva el boletín a las redes, donde está el público. Un boletín, una cápsula. Por ejemplo, el boletín de la tienda de ropa en línea resume las prendas nuevas en una cápsula de video.
+Ejercicio: escribe en 2 líneas de qué hablaría la cápsula de tu próximo boletín (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> Qué video va a cada red</summary>
-<p>Los memes van a Facebook e Instagram, los Shorts a YouTube y los Reels a Facebook e Instagram: cada video tiene su red. No todo va a todas partes: el formato manda. Mira el formato y sabrás dónde va.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma 3 videos tuyos y asigna cada uno a su red (5 minutos).</div>
+<details data-leccion="videos-y-reels-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Qué video va a cada red</summary>
+<div class="leccion-texto"><p>Los memes van a Facebook e Instagram, los Shorts a YouTube y los Reels a Facebook e Instagram: cada video tiene su red. No todo va a todas partes: el formato manda. Mira el formato y sabrás dónde va.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma 3 videos tuyos y asigna cada uno a su red (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Qué video va a cada red
+Los memes van a Facebook e Instagram, los Shorts a YouTube y los Reels a Facebook e Instagram: cada video tiene su red. No todo va a todas partes: el formato manda. Mira el formato y sabrás dónde va.
+Ejercicio: toma 3 videos tuyos y asigna cada uno a su red (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-4.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — Cuando algo falla</h2>
 <p><strong>Objetivo:</strong> que un fallo no duplique publicaciones ni queme la cuota del día.</p>
-<details>
-<summary><span class="n">5.1</span> Si un video falla, no se reintenta a lo loco</summary>
-<p>Si un video falla, no se reintenta a lo loco: si es el error 429, es el límite diario y no se reintenta ese día. Reintentar a lo loco duplica publicaciones y quema la cuota. Un fallo se anota y se sigue con lo siguiente.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> escribe qué harías si un video te da error 429, en 2 líneas (3 minutos).</div>
+<div class="camino">
+<details data-leccion="videos-y-reels-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> Si un video falla, no se reintenta a lo loco</summary>
+<div class="leccion-texto"><p>Si un video falla, no se reintenta a lo loco: si es un error de límite diario, no se reintenta ese día. Reintentar a lo loco duplica publicaciones y quema la cuota. Un fallo se anota y se sigue con lo siguiente.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe qué harías si un video te da un error de límite diario, en 2 líneas (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 Si un video falla, no se reintenta a lo loco
+Si un video falla, no se reintenta a lo loco: si es un error de límite diario, no se reintenta ese día. Reintentar a lo loco duplica publicaciones y quema la cuota. Un fallo se anota y se sigue con lo siguiente.
+Ejercicio: escribe qué harías si un video te da un error de límite diario, en 2 líneas (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Duplicados: cómo se detectan <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="videos-y-reels-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Duplicados: cómo se detectan <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Duplicados: cómo se detectan
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> Tu tablero de distribución <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="videos-y-reels-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Tu lista de publicaciones <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Tu lista de publicaciones
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-5.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.4</span> Pedir la tanda nueva a tiempo <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="videos-y-reels-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> Pedir la tanda nueva a tiempo <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 Pedir la tanda nueva a tiempo
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-y-reels" data-leccion="videos-y-reels-5.4">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="videos-y-reels"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Cada cuánto se publican solos los memes con música en Facebook e Instagram?", "opciones": ["Cada 30 minutos", "Cada 2 horas", "Una vez al día", "Cada semana"], "correcta": 1, "explicacion": "Cada 2 horas, un meme nuevo, sin que tengas que estar pendiente."}, {"id": "a2", "tipo": "completar", "leccion": "1.2", "pregunta": "La rotación de memes usa ___ canciones, y dos quedan fuera: no todas entran.", "opciones": ["12", "5", "20", "3"], "correcta": 0, "explicacion": "Las 12 rotan y las 2 que quedan fuera esperan su turno."}, {"id": "a3", "tipo": "vf", "leccion": "1.3", "pregunta": "Los memes llevan los temas y los links de la rotación, igual que el resto del marketing.", "correcta": true, "explicacion": "Verdadero: el meme no va solo; lleva tema y link, y así cada meme también empuja un proyecto."}, {"id": "a4", "tipo": "opcion", "leccion": "2.1", "pregunta": "¿Cuántos clips salen de cada canción y de cuánto tiempo?", "opciones": ["1 clip de 2 minutos", "3 clips de 30 segundos", "5 clips de 10 segundos", "10 clips de 1 minuto"], "correcta": 1, "explicacion": "Treinta segundos alcanzan para enganchar; más es demasiado."}, {"id": "a5", "tipo": "relacionar", "leccion": "2.2", "pregunta": "Relaciona cada parte del sistema de clips con lo que hace.", "pares": [["Pipeline", "Entran las canciones, salen los clips"], ["Cola", "Va soltando los clips en orden"], ["5 destinos", "Un clip, cinco salidas"]], "explicacion": "Tú no persigues cada clip: el pipeline lo mueve y la cola lo va soltando en orden."}, {"id": "a6", "tipo": "completar", "leccion": "3.1", "pregunta": "Tu video diario es un ___ al día: un video corto, todos los días, sin falta.", "opciones": ["tema", "meme", "anuncio", "directo"], "correcta": 0, "explicacion": "Un tema, un video: no dos, no cero. El hábito diario es lo que construye la audiencia."}, {"id": "a7", "tipo": "opcion", "leccion": "3.2", "pregunta": "¿Qué son los Shorts?", "opciones": ["El video largo de YouTube", "El video corto de YouTube: verticales y rápidos", "Un anuncio de televisión", "Un video solo para Facebook"], "correcta": 1, "explicacion": "El Short es la versión corta de tu video diario para YouTube."}, {"id": "a8", "tipo": "vf", "leccion": "3.4", "pregunta": "Si Instagram te da error 429, hay que reintentarlo varias veces hasta que salga.", "correcta": false, "explicacion": "Falso: el 429 es el límite diario y no se reintenta. Reintentar quema la cuota y puede duplicar el video."}, {"id": "a9", "tipo": "ordenar", "leccion": "4.4", "pregunta": "Ordena cómo decidir dónde va cada video.", "pasos": ["Mira el formato del video", "Memes y Reels van a Facebook e Instagram", "Shorts van a YouTube"], "explicacion": "No todo va a todas partes: el formato manda. Mira el formato y sabrás dónde va."}, {"id": "a10", "tipo": "opcion", "leccion": "4.1", "pregunta": "El rodaje de una serie también da contenido. ¿Dónde sale el detrás de cámaras?", "opciones": ["Solo en la televisión", "En Reel", "Solo en el cine", "En un DVD"], "correcta": 1, "explicacion": "No necesitas grabar aparte: la cámara ya estaba ahí. Un Reel detrás de cámaras acerca a la audiencia al rodaje."}, {"id": "a11", "tipo": "completar", "leccion": "5.1", "pregunta": "Si un video falla con error 429, es el ___ diario y no se reintenta ese día.", "opciones": ["límite", "premio", "sorteo", "estreno"], "correcta": 0, "explicacion": "Un fallo se anota y se sigue con lo siguiente."}, {"id": "a12", "tipo": "vf", "leccion": "3.3", "pregunta": "Los Reels van a Facebook e Instagram: mismo video corto, dos redes.", "correcta": true, "explicacion": "Verdadero: el Reel es donde tu video diario se encuentra con el público de cada red."}]</script></section>
 <h2>Cierre — Video diario, sin grabar a diario</h2>
-<p>El video diario no sale de grabar todos los días: sale de un sistema — memes que rotan solos, clips que se sacan de tus canciones y un tema al día.</p>
-<p>Las lecciones de este curso se van completando con trabajo real. Cuando una lección tenga su texto, deja de estar pendiente.</p>
+<p>El video diario no sale de grabar todos los días: sale de un sistema — memes que rotan solos, clips que se sacan de las canciones y un tema al día.</p>
+<p>Las lecciones de este curso se van completando con ejemplos que se puedan probar. Cuando una lección tenga su texto, deja de estar pendiente.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>

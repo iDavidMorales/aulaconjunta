@@ -4,165 +4,371 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boletín y noticias diarias | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Boletín y noticias diarias | Aula Conjunta | Routicket">
+<meta property="og:description" content="Un boletín y su cápsula de video: 3 notas reales del día, todos los días.">
+<meta property="og:image" content="https://aulaconjunta.vercel.app/img/boletin-y-noticias-diarias.webp">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/boletin-y-noticias-diarias">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boletín y noticias diarias | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Un boletín y su cápsula de video: 3 notas reales del día, todos los días.">
+<meta name="twitter:image" content="https://aulaconjunta.vercel.app/img/boletin-y-noticias-diarias.webp">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
-<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Boletín y noticias diarias</h1><p>Tu boletín y su cápsula de video: 3 notas reales del día, todos los días.</p></div>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Boletín y noticias diarias</h1><p>Un boletín y su cápsula de video: 3 notas reales del día, todos los días.</p></div>
 <img class="hero-img" src="img/boletin-y-noticias-diarias.webp" alt="Boletín y noticias diarias" loading="lazy">
-<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>2 pendientes de desarrollar</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
+<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>2 pendientes de desarrollar</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/boletin-y-noticias-diarias"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Bolet%C3%ADn+y+noticias+diarias+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fboletin-y-noticias-diarias" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fboletin-y-noticias-diarias" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fboletin-y-noticias-diarias&text=Bolet%C3%ADn+y+noticias+diarias+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="boletin-y-noticias-diarias" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres mantener informada a tu comunidad todos los días, sin inventar noticias: tu boletín y su cápsula de video con 3 notas reales del día.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
 <div class="card"><h2>Para quién</h2><p>quien quiere enterarse y mantener informada a su comunidad todos los días, sin inventar noticias.</p></div>
-<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con tu trabajo real con tu asistente de IA.</p></div>
-<div class="card"><h2>Regla del curso</h2><p>solo lo que ya se hizo de verdad: nada de teoría de más y nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con ejemplos de práctica.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — El Boletín</h2>
-<p><strong>Objetivo:</strong> qué es tu boletín y qué lleva cada edición.</p>
-<details>
-<summary><span class="n">1.1</span> Tu boletín, edición tras edición</summary>
-<p>Tu boletín sale edición tras edición, todos los días, y cada edición queda registrada en tu canal. No es un resumen suelto: es un archivo que crece día a día. Esa constancia es lo que hace que la gente lo espere.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa las últimas 3 ediciones en tu canal y confirma que estén guardadas en orden.</div>
+<p><strong>Objetivo:</strong> qué es un boletín y qué lleva cada edición.</p>
+<div class="camino">
+<details data-leccion="boletin-y-noticias-diarias-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> El boletín, edición tras edición</summary>
+<div class="leccion-texto"><p>Un boletín sale edición tras edición, todos los días, y cada edición queda registrada en el canal donde se publica. No es un resumen suelto: es un archivo que crece día a día. Esa constancia es lo que hace que la gente lo espere.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa las últimas 3 ediciones en tu canal y confirma que estén guardadas en orden.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 El boletín, edición tras edición
+Un boletín sale edición tras edición, todos los días, y cada edición queda registrada en el canal donde se publica. No es un resumen suelto: es un archivo que crece día a día. Esa constancia es lo que hace que la gente lo espere.
+Ejercicio: revisa las últimas 3 ediciones en tu canal y confirma que estén guardadas en orden."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> 3 notas reales del día</summary>
-<p>Cada edición lleva 3 notas reales del día, ni más ni menos. Tres es el número que cabe en 30 segundos y que la gente sí se acuerda. Si una nota no es real o no es del día, no entra.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige las 3 notas reales de hoy y escríbelas en una línea cada una.</div>
+<details data-leccion="boletin-y-noticias-diarias-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> 3 notas reales del día</summary>
+<div class="leccion-texto"><p>Cada edición lleva 3 notas reales del día, ni más ni menos. Tres es el número que cabe en 30 segundos y que la gente sí se acuerda. Si una nota no es real o no es del día, no entra.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige las 3 notas reales de hoy y escríbelas en una línea cada una.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 3 notas reales del día
+Cada edición lleva 3 notas reales del día, ni más ni menos. Tres es el número que cabe en 30 segundos y que la gente sí se acuerda. Si una nota no es real o no es del día, no entra.
+Ejercicio: elige las 3 notas reales de hoy y escríbelas en una línea cada una."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> Fuente y fecha en cada nota</summary>
-<p>Cada nota lleva su fuente y su fecha, siempre. Sin fuente no se sabe de dónde salió, y sin fecha no se sabe si es de hoy o de hace un mes. Fuente y fecha son lo que hace que el boletín sea confiable.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> toma una nota de hoy y anota su fuente y su fecha en una línea.</div>
+<details data-leccion="boletin-y-noticias-diarias-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Fuente y fecha en cada nota</summary>
+<div class="leccion-texto"><p>Cada nota lleva su fuente y su fecha, siempre. Sin fuente no se sabe de dónde salió, y sin fecha no se sabe si es de hoy o de hace un mes. Fuente y fecha son lo que hace que el boletín sea confiable.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma una nota de hoy y anota su fuente y su fecha en una línea.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Fuente y fecha en cada nota
+Cada nota lleva su fuente y su fecha, siempre. Sin fuente no se sabe de dónde salió, y sin fecha no se sabe si es de hoy o de hace un mes. Fuente y fecha son lo que hace que el boletín sea confiable.
+Ejercicio: toma una nota de hoy y anota su fuente y su fecha en una línea."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> Nada inventado, nada de violencia</summary>
-<p>Nada inventado y nada de violencia en el boletín. Si no está verificado, no se publica, y si es violencia, no va. Tu boletín es para informar, no para asustar ni para rellenar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa las notas de hoy y descarta las que no puedas verificar o sean violencia.</div>
+<details data-leccion="boletin-y-noticias-diarias-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Nada inventado, nada de violencia</summary>
+<div class="leccion-texto"><p>Nada inventado y nada de violencia en el boletín. Si no está verificado, no se publica, y si es violencia, no va. El boletín es para informar, no para asustar ni para rellenar.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa las notas de hoy y descarta las que no puedas verificar o sean violencia.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Nada inventado, nada de violencia
+Nada inventado y nada de violencia en el boletín. Si no está verificado, no se publica, y si es violencia, no va. El boletín es para informar, no para asustar ni para rellenar.
+Ejercicio: revisa las notas de hoy y descarta las que no puedas verificar o sean violencia."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-1.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-2">Módulo 2 — Módulo 2 — La cápsula de video</h2>
 <p><strong>Objetivo:</strong> convertir las 3 notas en un video vertical de 30 segundos.</p>
-<details>
-<summary><span class="n">2.1</span> La cápsula: vertical 9:16, 30 segundos</summary>
-<p>La cápsula es un video vertical en 9:16 y dura 30 segundos: 3 notas de 10 segundos cada una. Vertical porque se ve en el teléfono, y 30 segundos porque la gente no ve más. El formato no se negocia.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> arma una cápsula de prueba de 30 segundos con 3 notas de 10 segundos.</div>
+<div class="camino">
+<details data-leccion="boletin-y-noticias-diarias-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> La cápsula: vertical 9:16, 30 segundos</summary>
+<div class="leccion-texto"><p>La cápsula es un video vertical en 9:16 y dura 30 segundos: 3 notas de 10 segundos cada una. Vertical porque se ve en el teléfono, y 30 segundos porque la gente no ve más. El formato no se negocia.</p><div class="ejercicio"><strong>Ejercicio:</strong> arma una cápsula de prueba de 30 segundos con 3 notas de 10 segundos.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 La cápsula: vertical 9:16, 30 segundos
+La cápsula es un video vertical en 9:16 y dura 30 segundos: 3 notas de 10 segundos cada una. Vertical porque se ve en el teléfono, y 30 segundos porque la gente no ve más. El formato no se negocia.
+Ejercicio: arma una cápsula de prueba de 30 segundos con 3 notas de 10 segundos."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> Narración en off</summary>
-<p>La cápsula lleva narración en off, sin presentador hablando a cámara todo el tiempo. La voz guía las 3 notas mientras se ven las imágenes. La narración tiene que ser clara y pareja, para que las 3 notas se entiendan.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> graba la narración de 30 segundos de la cápsula de hoy y escúchala antes de publicar.</div>
+<details data-leccion="boletin-y-noticias-diarias-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Narración en off</summary>
+<div class="leccion-texto"><p>La cápsula lleva narración en off, sin presentador hablando a cámara todo el tiempo. La voz guía las 3 notas mientras se ven las imágenes. La narración tiene que ser clara y pareja, para que las 3 notas se entiendan.</p><div class="ejercicio"><strong>Ejercicio:</strong> graba la narración de 30 segundos de la cápsula de hoy y escúchala antes de publicar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Narración en off
+La cápsula lleva narración en off, sin presentador hablando a cámara todo el tiempo. La voz guía las 3 notas mientras se ven las imágenes. La narración tiene que ser clara y pareja, para que las 3 notas se entiendan.
+Ejercicio: graba la narración de 30 segundos de la cápsula de hoy y escúchala antes de publicar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> El logo chico, nunca deformado</summary>
-<p>El logo va chico arriba en la cápsula, y nunca deformado. Se tiene que ver, pero no tapar la nota. Si el logo se estira o se ve borroso, se arregla antes de publicar.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa la última cápsula y confirma que el logo se vea chico, arriba y sin deformar.</div>
+<details data-leccion="boletin-y-noticias-diarias-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> El logo chico, nunca deformado</summary>
+<div class="leccion-texto"><p>El logo va chico arriba en la cápsula, y nunca deformado. Se tiene que ver, pero no tapar la nota. Si el logo se estira o se ve borroso, se arregla antes de publicar.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa la última cápsula y confirma que el logo se vea chico, arriba y sin deformar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 El logo chico, nunca deformado
+El logo va chico arriba en la cápsula, y nunca deformado. Se tiene que ver, pero no tapar la nota. Si el logo se estira o se ve borroso, se arregla antes de publicar.
+Ejercicio: revisa la última cápsula y confirma que el logo se vea chico, arriba y sin deformar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> Nunca &quot;EN VIVO&quot; en pantalla</summary>
-<p>Nunca va &quot;EN VIVO&quot; en pantalla en la cápsula, porque no es en vivo: es grabado. Ponerlo engaña a quien lo ve y te quita confianza. Lo grabado se presenta como grabado.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa tu plantilla de cápsula y quita cualquier texto de &quot;EN VIVO&quot; que tenga.</div>
+<details data-leccion="boletin-y-noticias-diarias-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Nunca &quot;EN VIVO&quot; en pantalla</summary>
+<div class="leccion-texto"><p>Nunca va &quot;EN VIVO&quot; en pantalla en la cápsula, porque no es en vivo: es grabado. Ponerlo engaña a quien lo ve y te quita confianza. Lo grabado se presenta como grabado.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tu plantilla de cápsula y quita cualquier texto de &quot;EN VIVO&quot; que tenga.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Nunca &quot;EN VIVO&quot; en pantalla
+Nunca va &quot;EN VIVO&quot; en pantalla en la cápsula, porque no es en vivo: es grabado. Ponerlo engaña a quien lo ve y te quita confianza. Lo grabado se presenta como grabado.
+Ejercicio: revisa tu plantilla de cápsula y quita cualquier texto de &quot;EN VIVO&quot; que tenga."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-2.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — La mañana de noticias</h2>
-<p><strong>Objetivo:</strong> tu mañana informada: periódico, correo y tu canal de noticias.</p>
-<details>
-<summary><span class="n">3.1</span> El periódico de la mañana</summary>
-<p>Tu mañana empieza con el periódico de la mañana. Ahí salen las notas del día, y de ahí eliges las 3 del boletín. Leer el periódico primero es lo que hace que tus notas sean del día y no de ayer.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> lee el periódico de hoy y marca 3 notas que podrían ir en el boletín.</div>
+<p><strong>Objetivo:</strong> una mañana informada: noticias, correo y el canal del boletín.</p>
+<div class="camino">
+<details data-leccion="boletin-y-noticias-diarias-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> El periódico de la mañana</summary>
+<div class="leccion-texto"><p>La mañana empieza leyendo las noticias del día, por ejemplo en un periódico. Ahí salen las notas del día, y de ahí eliges las 3 del boletín. Leer las noticias primero es lo que hace que tus notas sean del día y no de ayer.</p><div class="ejercicio"><strong>Ejercicio:</strong> lee las noticias de hoy y marca 3 notas que podrían ir en el boletín.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 El periódico de la mañana
+La mañana empieza leyendo las noticias del día, por ejemplo en un periódico. Ahí salen las notas del día, y de ahí eliges las 3 del boletín. Leer las noticias primero es lo que hace que tus notas sean del día y no de ayer.
+Ejercicio: lee las noticias de hoy y marca 3 notas que podrían ir en el boletín."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> El resumen de Gmail</summary>
-<p>Además del periódico, revisas el resumen de correo. Ahí llegan noticias y avisos que no salen en el periódico, y a veces está la nota que te faltaba. El correo es tu segunda fuente de la mañana.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa tu resumen de correo de hoy y anota una nota que no hayas visto en el periódico.</div>
+<details data-leccion="boletin-y-noticias-diarias-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> El resumen de correo</summary>
+<div class="leccion-texto"><p>Además de las noticias, revisas el resumen de tu correo. Ahí llegan noticias y avisos que no salen en el periódico, y a veces está la nota que te faltaba. El correo es tu segunda fuente de la mañana.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tu resumen de correo de hoy y anota una nota que no hayas visto en el periódico.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 El resumen de correo
+Además de las noticias, revisas el resumen de tu correo. Ahí llegan noticias y avisos que no salen en el periódico, y a veces está la nota que te faltaba. El correo es tu segunda fuente de la mañana.
+Ejercicio: revisa tu resumen de correo de hoy y anota una nota que no hayas visto en el periódico."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> Tu canal de noticias: el registro</summary>
-<p>Cada edición del boletín queda registrada en tu canal. Eso es tu archivo: si alguien te pregunta por una edición, sabes dónde está. El registro también te muestra que el hábito no se rompió.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa tu canal y confirma que la edición de hoy ya quedó registrada.</div>
+<details data-leccion="boletin-y-noticias-diarias-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> El canal del boletín: el registro</summary>
+<div class="leccion-texto"><p>Cada edición del boletín queda registrada en el canal donde se publica. Eso es tu archivo: si alguien te pregunta por una edición, sabes dónde está. El registro también te muestra que el hábito no se rompió.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tu canal y confirma que la edición de hoy ya quedó registrada.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 El canal del boletín: el registro
+Cada edición del boletín queda registrada en el canal donde se publica. Eso es tu archivo: si alguien te pregunta por una edición, sabes dónde está. El registro también te muestra que el hábito no se rompió.
+Ejercicio: revisa tu canal y confirma que la edición de hoy ya quedó registrada."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> El reporte en video de una sola nota</summary>
-<p>A veces una nota merece su propio reporte en video, sola. No todo cabe en los 10 segundos de la cápsula: cuando una nota lo vale, se le da su video aparte. Un solo tema, bien contado.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> elige una nota de hoy y graba un reporte corto de solo esa nota.</div>
+<details data-leccion="boletin-y-noticias-diarias-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> El reporte en video de una sola nota</summary>
+<div class="leccion-texto"><p>A veces una nota merece su propio reporte en video, sola. No todo cabe en los 10 segundos de la cápsula: cuando una nota lo vale, se le da su video aparte. Un solo tema, bien contado.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige una nota de hoy y graba un reporte corto de solo esa nota.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 El reporte en video de una sola nota
+A veces una nota merece su propio reporte en video, sola. No todo cabe en los 10 segundos de la cápsula: cuando una nota lo vale, se le da su video aparte. Un solo tema, bien contado.
+Ejercicio: elige una nota de hoy y graba un reporte corto de solo esa nota."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-3.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Publicar el Boletín</h2>
 <p><strong>Objetivo:</strong> que el Boletín salga solo cuando tú lo pides, en el canal correcto.</p>
-<details>
-<summary><span class="n">4.1</span> Publicar: solo cuando tú lo pides</summary>
-<p>El boletín se publica solo cuando tú lo pides, no en automático. Tú revisas las 3 notas y das el visto bueno, y hasta entonces sale. Publicar sin que lo pidas es como mandar algo que no revisaste.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> antes de publicar hoy, revisa las 3 notas y da el visto bueno en voz alta.</div>
+<div class="camino">
+<details data-leccion="boletin-y-noticias-diarias-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Publicar: solo cuando tú lo pides</summary>
+<div class="leccion-texto"><p>El boletín se publica solo cuando tú lo pides, no en automático. Tú revisas las 3 notas y das el visto bueno, y hasta entonces sale. Publicar sin que lo pidas es como mandar algo que no revisaste.</p><div class="ejercicio"><strong>Ejercicio:</strong> antes de publicar hoy, revisa las 3 notas y da el visto bueno en voz alta.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Publicar: solo cuando tú lo pides
+El boletín se publica solo cuando tú lo pides, no en automático. Tú revisas las 3 notas y das el visto bueno, y hasta entonces sale. Publicar sin que lo pidas es como mandar algo que no revisaste.
+Ejercicio: antes de publicar hoy, revisa las 3 notas y da el visto bueno en voz alta."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> El límite diario de Instagram</summary>
-<p>Instagram tiene un límite diario de publicaciones, y hay que contarlo. Si te pasas, el boletín no sale y se rompe el día. Por eso se publica con orden, no a lo loco.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> anota cuántas publicaciones llevas hoy en Instagram antes de subir el boletín.</div>
+<details data-leccion="boletin-y-noticias-diarias-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> El límite diario de Instagram</summary>
+<div class="leccion-texto"><p>Instagram tiene un límite diario de publicaciones, y hay que contarlo. Si te pasas, el boletín no sale y se rompe el día. Por eso se publica con orden, no a lo loco.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota cuántas publicaciones llevas hoy en Instagram antes de subir el boletín.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 El límite diario de Instagram
+Instagram tiene un límite diario de publicaciones, y hay que contarlo. Si te pasas, el boletín no sale y se rompe el día. Por eso se publica con orden, no a lo loco.
+Ejercicio: anota cuántas publicaciones llevas hoy en Instagram antes de subir el boletín."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> Tu lista de correo y los suscriptores</summary>
-<p>El boletín también vive en tu lista de correo, con sus suscriptores. El correo no depende del algoritmo: llega directo a quien se suscribió. Cuidar la lista es cuidar a tu gente.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> revisa cuántos suscriptores tiene tu lista hoy y anota el número.</div>
+<details data-leccion="boletin-y-noticias-diarias-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> La lista de correo y los suscriptores</summary>
+<div class="leccion-texto"><p>El boletín también vive en una lista de correo, con sus suscriptores. El correo no depende del algoritmo: llega directo a quien se suscribió. Cuidar la lista es cuidar a tu gente.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa cuántos suscriptores tiene tu lista hoy y anota el número.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 La lista de correo y los suscriptores
+El boletín también vive en una lista de correo, con sus suscriptores. El correo no depende del algoritmo: llega directo a quien se suscribió. Cuidar la lista es cuidar a tu gente.
+Ejercicio: revisa cuántos suscriptores tiene tu lista hoy y anota el número."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> La edición del día siguiente <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="boletin-y-noticias-diarias-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> La edición del día siguiente <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 La edición del día siguiente
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-4.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — El archivo y el hábito</h2>
 <p><strong>Objetivo:</strong> que el Boletín quede guardado y el hábito diario se sostenga.</p>
-<details>
-<summary><span class="n">5.1</span> El tablero y el archivo</summary>
-<p>El tablero y el archivo guardan todas las ediciones del boletín en un solo lugar. Ahí ves qué salió cada día y qué notas ya usaste. Sin archivo, repites notas y no te das cuenta.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> abre tu tablero y revisa que las ediciones de esta semana estén archivadas.</div>
+<div class="camino">
+<details data-leccion="boletin-y-noticias-diarias-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> El tablero y el archivo</summary>
+<div class="leccion-texto"><p>El tablero y el archivo guardan todas las ediciones del boletín en un solo lugar. Ahí ves qué salió cada día y qué notas ya usaste. Sin archivo, repites notas y no te das cuenta.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu tablero y revisa que las ediciones de esta semana estén archivadas.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 El tablero y el archivo
+El tablero y el archivo guardan todas las ediciones del boletín en un solo lugar. Ahí ves qué salió cada día y qué notas ya usaste. Sin archivo, repites notas y no te das cuenta.
+Ejercicio: abre tu tablero y revisa que las ediciones de esta semana estén archivadas."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Qué nota va y qué nota no</summary>
-<p>No toda nota va al boletín: van las reales, del día, con fuente y fecha. No van las inventadas, las violentas ni las que no puedes verificar. Decidir qué no va es tan importante como elegir qué va.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> de 5 notas de hoy, marca 3 que van y 2 que no, y escribe por qué.</div>
+<details data-leccion="boletin-y-noticias-diarias-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Qué nota va y qué nota no</summary>
+<div class="leccion-texto"><p>No toda nota va al boletín: van las reales, del día, con fuente y fecha. No van las inventadas, las violentas ni las que no puedes verificar. Decidir qué no va es tan importante como elegir qué va.</p><div class="ejercicio"><strong>Ejercicio:</strong> de 5 notas de hoy, marca 3 que van y 2 que no, y escribe por qué.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Qué nota va y qué nota no
+No toda nota va al boletín: van las reales, del día, con fuente y fecha. No van las inventadas, las violentas ni las que no puedes verificar. Decidir qué no va es tan importante como elegir qué va.
+Ejercicio: de 5 notas de hoy, marca 3 que van y 2 que no, y escribe por qué."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> Tu voz en el boletín <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="boletin-y-noticias-diarias-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Tu voz en el boletín <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Tu voz en el boletín
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-5.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.4</span> Cierre: el hábito diario</summary>
-<p>El boletín es un hábito diario: 3 notas reales, un video de 30 segundos y publicar solo cuando tú lo pides. El día que se rompe el hábito, cuesta retomarlo. Por eso se hace todos los días, aunque sea corto.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> marca en tu calendario los próximos 7 días del boletín y no falles ninguno.</div>
+<details data-leccion="boletin-y-noticias-diarias-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> Cierre: el hábito diario</summary>
+<div class="leccion-texto"><p>El boletín es un hábito diario: 3 notas reales, un video de 30 segundos y publicar solo cuando tú lo pides. El día que se rompe el hábito, cuesta retomarlo. Por eso se hace todos los días, aunque sea corto.</p><div class="ejercicio"><strong>Ejercicio:</strong> marca en tu calendario los próximos 7 días del boletín y no falles ninguno.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 Cierre: el hábito diario
+El boletín es un hábito diario: 3 notas reales, un video de 30 segundos y publicar solo cuando tú lo pides. El día que se rompe el hábito, cuesta retomarlo. Por eso se hace todos los días, aunque sea corto.
+Ejercicio: marca en tu calendario los próximos 7 días del boletín y no falles ninguno."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="boletin-y-noticias-diarias" data-leccion="boletin-y-noticias-diarias-5.4">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="boletin-y-noticias-diarias"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.2", "pregunta": "¿Cuántas notas reales del día lleva cada edición del boletín?", "opciones": ["1 nota", "3 notas", "10 notas", "20 notas"], "correcta": 1, "explicacion": "Tres notas reales del día, ni más ni menos: ni una hoja llena ni un post vacío."}, {"id": "a2", "tipo": "completar", "leccion": "1.3", "pregunta": "Cada nota lleva su ___ y su fecha, siempre.", "opciones": ["fuente", "foto", "música", "precio"], "correcta": 0, "explicacion": "Sin fuente, una nota es un rumor."}, {"id": "a3", "tipo": "vf", "leccion": "1.4", "pregunta": "Si una nota no está verificada, se publica igual para rellenar la edición.", "correcta": false, "explicacion": "Falso: si no está verificada, no va. Publicar un rumor es peor que publicar menos."}, {"id": "a4", "tipo": "opcion", "leccion": "2.1", "pregunta": "¿Cómo es la cápsula de video del boletín?", "opciones": ["Horizontal, 5 minutos, 10 notas", "Vertical 9:16, 30 segundos, 3 notas de 10 segundos", "Cuadrada, 2 minutos, 1 nota", "Vertical, 3 minutos, sin notas"], "correcta": 1, "explicacion": "Treinta segundos no alcanzan para todo: alcanzan para tres notas de diez segundos cada una."}, {"id": "a5", "tipo": "relacionar", "leccion": "2.2", "pregunta": "Relaciona cada parte de la cápsula con su regla.", "pares": [["Narración en off", "La voz guía las 3 notas mientras se ven las imágenes"], ["Logo", "Chico arriba, nunca deformado"], ["'EN VIVO'", "Nunca va en pantalla porque es grabado"]], "explicacion": "La cápsula es breve y clara: narración en off, logo chico y nunca dice 'EN VIVO' porque es grabada."}, {"id": "a6", "tipo": "completar", "leccion": "2.2", "pregunta": "La cápsula lleva narración en ___, sin presentador a cámara todo el tiempo.", "opciones": ["off", "vivo", "inglés", "silencio"], "correcta": 0, "explicacion": "La voz en off guía las notas; el presentador no necesita salir en todo el video."}, {"id": "a7", "tipo": "vf", "leccion": "3.1", "pregunta": "Tu mañana empieza con el periódico de la mañana: leerlo es el primer paso del boletín.", "correcta": true, "explicacion": "Verdadero: sin leer primero, no hay notas que elegir."}, {"id": "a8", "tipo": "opcion", "leccion": "4.1", "pregunta": "¿Cuándo se publica el boletín?", "opciones": ["Solo, a una hora fija", "Solo cuando tú lo pides", "Cada hora sin parar", "Nunca, se queda en borrador"], "correcta": 1, "explicacion": "Nada se publica solo: el boletín sale cuando tú lo pides."}, {"id": "a9", "tipo": "ordenar", "leccion": "1.1", "pregunta": "Ordena cómo se arma una edición del boletín.", "pasos": ["Lee el periódico de la mañana", "Elige 3 notas reales del día", "Anota fuente y fecha de cada nota", "Descarta lo no verificado o violento"], "explicacion": "Leer, elegir, anotar fuente y fecha, y descartar lo que no va: en ese orden."}, {"id": "a10", "tipo": "completar", "leccion": "5.2", "pregunta": "No toda nota va al boletín: van las reales, del día, con ___ y fecha.", "opciones": ["fuente", "opinión", "rumor", "foto"], "correcta": 0, "explicacion": "La regla es simple: si no tiene fuente, no va."}, {"id": "a11", "tipo": "vf", "leccion": "5.4", "pregunta": "El boletín es un hábito diario: 3 notas y un video de 30 segundos.", "correcta": true, "explicacion": "Verdadero: no es un proyecto de un día, es un hábito."}, {"id": "a12", "tipo": "opcion", "leccion": "4.2", "pregunta": "Instagram tiene un límite diario de publicaciones. ¿Qué pasa si te pasas?", "opciones": ["El boletín sale igual", "El boletín no sale", "Se publica dos veces", "Se borra la cuenta"], "correcta": 1, "explicacion": "Si te pasas del límite, el boletín no sale: por eso hay que contar las publicaciones del día."}]</script></section>
 <h2>Cierre — Noticias todos los días</h2>
-<p>Tu boletín no es un resumen: es 3 notas reales, un video de 30 segundos y un hábito diario que no se rompe.</p>
-<p>Las lecciones de este curso se van completando con tu trabajo real con tu asistente de IA. Cuando una lección tenga su texto, deja de estar pendiente.</p>
+<p>Un boletín no es un resumen: es 3 notas reales, un video de 30 segundos y un hábito diario que no se rompe.</p>
+<p>Las lecciones de este curso se van completando con la práctica y los ejemplos del estudiante. Cuando una lección tenga su texto, deja de estar pendiente.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>

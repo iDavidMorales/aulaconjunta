@@ -4,164 +4,370 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automatización con tu asistente de IA | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Automatización con tu asistente de IA | Aula Conjunta | Routicket">
+<meta property="og:description" content="Tu cuaderno de notas compartido, las rutinas, la bandeja automática y la calendarización: que las cosas pasen solas, sin pagar nada.">
+<meta property="og:image" content="https://aulaconjunta.vercel.app/img/automatizacion-con-muse.webp">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/automatizacion-con-muse">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automatización con tu asistente de IA | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Tu cuaderno de notas compartido, las rutinas, la bandeja automática y la calendarización: que las cosas pasen solas, sin pagar nada.">
+<meta name="twitter:image" content="https://aulaconjunta.vercel.app/img/automatizacion-con-muse.webp">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
 <style>
-body{font-family:Roboto,Arial,sans-serif;background:#F7F5F0;color:#121F3D;margin:0}
-header{background:#121F3D;color:#fff;padding:18px 20px}
-header a{color:#fff;text-decoration:none}
-header .brand{font-size:22px;font-weight:700}
-header .brand small{display:block;font-size:13px;color:#97CA3F;font-weight:400}
-header nav{margin-top:8px;font-size:14px}
-header nav a{margin-right:16px;color:#dfe6f2}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-.hero h1{font-size:32px;margin:6px 0}
-.eyebrow{color:#5b7a1e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.chips span{display:inline-block;background:#e8eef7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
-.card{background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:18px;margin:16px 0}
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:20px}
-.card h2 a{color:#121F3D;text-decoration:none}
-.card p{color:#3c4a63}
-.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:12px 0}
-.btn{display:inline-block;background:#97CA3F;color:#121F3D;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid #121F3D;color:#121F3D;border-radius:10px;padding:10px 18px;text-decoration:none}
-details{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 16px;margin:10px 0}
-details summary{cursor:pointer;font-weight:700}
-details summary .n{color:#5b7a1e}
-.leccion{border-top:1px solid #eee;padding:10px 0}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
 .leccion h4{margin:0 0 4px}
-.pendiente{color:#8a6d00;background:#fff4cc;border-radius:6px;padding:2px 8px;font-size:12px}
-.ejercicio{background:#fff8e1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
-.nota{background:#eef4ff;border:1px solid #cdd9f2;border-radius:10px;padding:14px 16px}
-footer{color:#6b7686;font-size:13px;text-align:center;padding:24px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Aula Conjunta<small>Routicket</small></a>
-  <nav><a href="index.html">Catálogo</a><a href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a><a href="https://routicket.com">Routicket</a></nav>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+  </div>
 </header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
 <main>
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
-<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Automatización con tu asistente de IA</h1><p>Tu baúl de notas, las rutinas, la bandeja automática y la calendarización: que las cosas pasen solas, sin pagar nada.</p></div>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Automatización con tu asistente de IA</h1><p>Tu cuaderno de notas compartido, las rutinas, la bandeja automática y la calendarización: que las cosas pasen solas, sin pagar nada.</p></div>
 <img class="hero-img" src="img/automatizacion-con-muse.webp" alt="Automatización con tu asistente de IA" loading="lazy">
-<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>3 pendientes de desarrollar</span><span>Precio por confirmar</span><span>Sin cuenta por ahora</span></p>
+<p class="chips"><span>5 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>3 pendientes de desarrollar</span><span>Precio por confirmar</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/automatizacion-con-muse"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Automatizaci%C3%B3n+con+tu+asistente+de+IA+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fautomatizacion-con-muse" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fautomatizacion-con-muse" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fautomatizacion-con-muse&text=Automatizaci%C3%B3n+con+tu+asistente+de+IA+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="automatizacion-con-muse" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si ya trabajas con tu asistente de IA y quieres que las cosas pasen solas todos los días: tus notas, rutinas, bandeja y calendarización, sin pagar nada.</p></div>
+<div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
 <div class="card"><h2>Para quién</h2><p>quien ya trabaja con su asistente de IA y quiere que las cosas pasen solas todos los días.</p></div>
 <div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su título y su tema; el texto completo de cada lección se desarrolla después, con tu trabajo con tu asistente de IA.</p></div>
-<div class="card"><h2>Regla del curso</h2><p>solo lo que ya se hizo de verdad: nada de teoría de más y nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
-<div class="nota"><strong>Tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket. Por ahora puedes leer todo el curso sin cuenta.</strong></div>
-<h2 id="modulo-1">Módulo 1 — Módulo 1 — Tu baúl de notas</h2>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Tu cuaderno de notas</h2>
 <p><strong>Objetivo:</strong> que todo el equipo trabaje sobre las mismas notas, en un solo lugar.</p>
-<details>
-<summary><span class="n">1.1</span> Tu baúl de notas</summary>
-<p>Tu baúl de notas compartido tiene todas las notas de ventas y marketing en un solo lugar. Si no está en el baúl, no existe para el equipo: ahí se busca todo primero.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Abre tu baúl y busca una nota de ventas: si la encuentras en menos de 1 minuto, está bien ordenado.</div>
+<div class="camino">
+<details data-leccion="automatizacion-con-muse-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Tu cuaderno de notas</summary>
+<div class="leccion-texto"><p>Tu cuaderno de notas compartido tiene todas las notas de ventas y marketing en un solo lugar. Si no está en el cuaderno, no existe para el equipo: ahí se busca todo primero. Por ejemplo, en la &quot;Taquería El Faro&quot; ficticia, las notas de ventas y de marketing del equipo viven en un solo cuaderno compartido.</p><div class="ejercicio"><strong>Ejercicio:</strong> Abre tu cuaderno y busca una nota de ventas: si la encuentras en menos de 1 minuto, está bien ordenado.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Tu cuaderno de notas
+Tu cuaderno de notas compartido tiene todas las notas de ventas y marketing en un solo lugar. Si no está en el cuaderno, no existe para el equipo: ahí se busca todo primero. Por ejemplo, en la &quot;Taquería El Faro&quot; ficticia, las notas de ventas y de marketing del equipo viven en un solo cuaderno compartido.
+Ejercicio: Abre tu cuaderno y busca una nota de ventas: si la encuentras en menos de 1 minuto, está bien ordenado."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-1.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.2</span> Correo + código de 6 dígitos</summary>
-<p>Entras con correo y un código de 6 dígitos: así de simple, y así de seguro. Nadie entra al baúl sin ese código, y eso es lo que protege tus notas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Entra a tu baúl con tu correo y tu código y revisa que tu sesión siga activa.</div>
+<details data-leccion="automatizacion-con-muse-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Correo + código de 6 dígitos</summary>
+<div class="leccion-texto"><p>Entras con correo y un código de acceso: así de simple, y así de seguro. Nadie entra al cuaderno sin ese código, y eso es lo que protege tus notas. Por ejemplo, el equipo ficticio de la &quot;Taquería El Faro&quot; entra a su cuaderno compartido con su correo y su código, y nadie más puede entrar.</p><div class="ejercicio"><strong>Ejercicio:</strong> Entra a tu cuaderno con tu correo y tu código y revisa que tu sesión siga activa.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Correo + código de 6 dígitos
+Entras con correo y un código de acceso: así de simple, y así de seguro. Nadie entra al cuaderno sin ese código, y eso es lo que protege tus notas. Por ejemplo, el equipo ficticio de la &quot;Taquería El Faro&quot; entra a su cuaderno compartido con su correo y su código, y nadie más puede entrar.
+Ejercicio: Entra a tu cuaderno con tu correo y tu código y revisa que tu sesión siga activa."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-1.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.3</span> Conecta tu IA</summary>
-<p>Con enlaces para que otra IA lea las mismas notas: tu baúl no es solo para ti, es para que cualquier IA que trabaje contigo lea lo mismo. Todos trabajan sobre las mismas notas, no sobre versiones distintas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Copia el enlace de una nota y pásaselo a tu asistente para que la lea.</div>
+<details data-leccion="automatizacion-con-muse-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Conecta tu IA</summary>
+<div class="leccion-texto"><p>Con enlaces para que otra IA lea las mismas notas: tu cuaderno no es solo para ti, es para que cualquier IA que trabaje contigo lea lo mismo. Todos trabajan sobre las mismas notas, no sobre versiones distintas.</p><div class="ejercicio"><strong>Ejercicio:</strong> Copia el enlace de una nota y pásaselo a tu asistente para que la lea.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Conecta tu IA
+Con enlaces para que otra IA lea las mismas notas: tu cuaderno no es solo para ti, es para que cualquier IA que trabaje contigo lea lo mismo. Todos trabajan sobre las mismas notas, no sobre versiones distintas.
+Ejercicio: Copia el enlace de una nota y pásaselo a tu asistente para que la lea."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-1.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">1.4</span> El baúl solo sirve si está al día</summary>
-<p>El baúl solo sirve si está al día: notas viejas son decisiones viejas. Si algo cambió y no se actualizó en el baúl, el equipo trabaja con información que ya no es verdad.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Actualiza hoy la nota más vieja de tu baúl.</div>
+<details data-leccion="automatizacion-con-muse-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> El cuaderno solo sirve si está al día</summary>
+<div class="leccion-texto"><p>El cuaderno solo sirve si está al día: notas viejas son decisiones viejas. Si algo cambió y no se actualizó en el cuaderno, el equipo trabaja con información que ya no es verdad. Por ejemplo, si la &quot;Pastelería Dulce Hogar&quot; ficticia cambia un precio y no lo actualiza en el cuaderno, el equipo sigue trabajando con el precio viejo.</p><div class="ejercicio"><strong>Ejercicio:</strong> Actualiza hoy la nota más vieja de tu cuaderno.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 El cuaderno solo sirve si está al día
+El cuaderno solo sirve si está al día: notas viejas son decisiones viejas. Si algo cambió y no se actualizó en el cuaderno, el equipo trabaja con información que ya no es verdad. Por ejemplo, si la &quot;Pastelería Dulce Hogar&quot; ficticia cambia un precio y no lo actualiza en el cuaderno, el equipo sigue trabajando con el precio viejo.
+Ejercicio: Actualiza hoy la nota más vieja de tu cuaderno."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-1.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-2">Módulo 2 — Módulo 2 — Rutinas</h2>
 <p><strong>Objetivo:</strong> pedir algo una vez y que pase solo todos los días.</p>
-<details>
-<summary><span class="n">2.1</span> Qué es una rutina (cron)</summary>
-<p>Una rutina es pedir algo una vez y que pase solo todos los días. No es magia: es una lista con su hora, y tu asistente la cumple. Si lo pides todos los días, es rutina.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Escribe una cosa que pides todos los días y conviértela en rutina con su hora.</div>
+<div class="camino">
+<details data-leccion="automatizacion-con-muse-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Qué es una rutina (cron)</summary>
+<div class="leccion-texto"><p>Una rutina es pedir algo una vez y que pase solo todos los días. No es magia: es una lista con su hora, y tu asistente la cumple. Si lo pides todos los días, es rutina.</p><div class="ejercicio"><strong>Ejercicio:</strong> Escribe una cosa que pides todos los días y conviértela en rutina con su hora.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Qué es una rutina (cron)
+Una rutina es pedir algo una vez y que pase solo todos los días. No es magia: es una lista con su hora, y tu asistente la cumple. Si lo pides todos los días, es rutina.
+Ejercicio: Escribe una cosa que pides todos los días y conviértela en rutina con su hora."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-2.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.2</span> Tu mañana: periódico, Gmail y agenda</summary>
-<p>Tu mañana: periódico, resumen de correo y agenda. Pídelo una vez y llega solo cada mañana, sin que tengas que acordarte. Tu día empieza informado, no buscando qué pasó.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Revisa tu resumen de mañana y anota una cosa que te faltó.</div>
+<details data-leccion="automatizacion-con-muse-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Tu mañana: periódico, Gmail y agenda</summary>
+<div class="leccion-texto"><p>Tu mañana: periódico, resumen de correo y agenda. Pídelo una vez y llega solo cada mañana, sin que tengas que acordarte. Tu día empieza informado, no buscando qué pasó. Por ejemplo, la dueña ficticia de la &quot;Cafetería El Balcón&quot; recibe cada mañana un resumen con las noticias, su correo y su agenda del día.</p><div class="ejercicio"><strong>Ejercicio:</strong> Revisa tu resumen de mañana y anota una cosa que te faltó.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Tu mañana: periódico, Gmail y agenda
+Tu mañana: periódico, resumen de correo y agenda. Pídelo una vez y llega solo cada mañana, sin que tengas que acordarte. Tu día empieza informado, no buscando qué pasó. Por ejemplo, la dueña ficticia de la &quot;Cafetería El Balcón&quot; recibe cada mañana un resumen con las noticias, su correo y su agenda del día.
+Ejercicio: Revisa tu resumen de mañana y anota una cosa que te faltó."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-2.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.3</span> Agua, tu perro y la noche</summary>
-<p>Agua cada 2 horas, paseos de tu perro a las 11:00 y a las 21:00, y tu rutina nocturna. Las rutinas también cuidan tu cuerpo, no solo tu trabajo: si no están en la lista, se olvidan.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Revisa hoy que tu recordatorio de agua y tus paseos estén en la lista.</div>
+<details data-leccion="automatizacion-con-muse-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Agua, pausa y noche</summary>
+<div class="leccion-texto"><p>Las rutinas también cuidan tu cuerpo, no solo tu trabajo: si no están en la lista, se olvidan. Por ejemplo, en una rutina ficticia puede haber un recordatorio para tomar agua durante el día, una pausa para caminar y una revisión nocturna para cerrar el día.</p><div class="ejercicio"><strong>Ejercicio:</strong> Revisa hoy que tus recordatorios de cuidado personal estén en la lista.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Agua, pausa y noche
+Las rutinas también cuidan tu cuerpo, no solo tu trabajo: si no están en la lista, se olvidan. Por ejemplo, en una rutina ficticia puede haber un recordatorio para tomar agua durante el día, una pausa para caminar y una revisión nocturna para cerrar el día.
+Ejercicio: Revisa hoy que tus recordatorios de cuidado personal estén en la lista."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-2.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">2.4</span> Cuando una rutina falla</summary>
-<p>Si una rutina falla en silencio, repórtala: una rutina que no avisa que falló es peor que no tenerla. Tú no tienes que cazar el fallo: lo reportas y se arregla.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Revisa tus rutinas de hoy y reporta la que no llegó.</div>
+<details data-leccion="automatizacion-con-muse-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Cuando una rutina falla</summary>
+<div class="leccion-texto"><p>Si una rutina falla en silencio, repórtala: una rutina que no avisa que falló es peor que no tenerla. Tú no tienes que cazar el fallo: lo reportas y se arregla.</p><div class="ejercicio"><strong>Ejercicio:</strong> Revisa tus rutinas de hoy y reporta la que no llegó.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Cuando una rutina falla
+Si una rutina falla en silencio, repórtala: una rutina que no avisa que falló es peor que no tenerla. Tú no tienes que cazar el fallo: lo reportas y se arregla.
+Ejercicio: Revisa tus rutinas de hoy y reporta la que no llegó."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-2.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-3">Módulo 3 — Módulo 3 — La bandeja automática</h2>
 <p><strong>Objetivo:</strong> que los mensajes se revisen solos y tú solo apruebes respuestas.</p>
-<details>
-<summary><span class="n">3.1</span> La bandeja: revisión cada 30 minutos</summary>
-<p>El observador revisa tus páginas cada 30 minutos de 09:00 a 21:00 y deja borradores listos. Tú no estás pegado a la bandeja: la bandeja se revisa sola y tú solo apruebas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Revisa los borradores que dejó el observador hoy y aprueba el primero.</div>
+<div class="camino">
+<details data-leccion="automatizacion-con-muse-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> La bandeja: revisión a intervalos regulares</summary>
+<div class="leccion-texto"><p>El observador revisa tus páginas a intervalos regulares durante el día y deja borradores listos. Tú no estás pegado a la bandeja: la bandeja se revisa sola y tú solo apruebas. Por ejemplo, en la &quot;Taquería El Faro&quot; ficticia, el sistema revisa los mensajes cada cierto tiempo —por ejemplo, cada hora, si así se configura— y deja los borradores listos para revisar.</p><div class="ejercicio"><strong>Ejercicio:</strong> Revisa los borradores que dejó el observador hoy y aprueba el primero.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 La bandeja: revisión a intervalos regulares
+El observador revisa tus páginas a intervalos regulares durante el día y deja borradores listos. Tú no estás pegado a la bandeja: la bandeja se revisa sola y tú solo apruebas. Por ejemplo, en la &quot;Taquería El Faro&quot; ficticia, el sistema revisa los mensajes cada cierto tiempo —por ejemplo, cada hora, si así se configura— y deja los borradores listos para revisar.
+Ejercicio: Revisa los borradores que dejó el observador hoy y aprueba el primero."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-3.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.2</span> Borradores, nunca envío solo</summary>
-<p>Borradores, nunca envío solo: nada se manda sin que tú lo veas. El borrador te ahorra el trabajo de escribir, pero la decisión de enviar siempre es tuya.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Lee un borrador de hoy y mándalo solo si está como tú lo dirías.</div>
+<details data-leccion="automatizacion-con-muse-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Borradores, nunca envío solo</summary>
+<div class="leccion-texto"><p>Borradores, nunca envío solo: nada se manda sin que tú lo veas. El borrador te ahorra el trabajo de escribir, pero la decisión de enviar siempre es tuya.</p><div class="ejercicio"><strong>Ejercicio:</strong> Lee un borrador de hoy y mándalo solo si está como tú lo dirías.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Borradores, nunca envío solo
+Borradores, nunca envío solo: nada se manda sin que tú lo veas. El borrador te ahorra el trabajo de escribir, pero la decisión de enviar siempre es tuya.
+Ejercicio: Lee un borrador de hoy y mándalo solo si está como tú lo dirías."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-3.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.3</span> Responder formal y por nombre <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="automatizacion-con-muse-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Responder formal y por nombre <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Responder formal y por nombre
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-3.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">3.4</span> Lo que tu asistente no sabe, lo marca <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="automatizacion-con-muse-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Lo que tu asistente no sabe, lo marca <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Lo que tu asistente no sabe, lo marca
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-3.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-4">Módulo 4 — Módulo 4 — Calendarizar</h2>
 <p><strong>Objetivo:</strong> que todo lo que se publica tenga su día y su hora, y nada salga sin tu sí.</p>
-<details>
-<summary><span class="n">4.1</span> Calendarizar: Contenido programado</summary>
-<p>Calendarizar es tu lista &quot;Contenido programado&quot;: tareas, no eventos de calendario. Cada pieza tiene su día y su hora, y la lista te dice qué sale y cuándo, sin mezclarlo con tus citas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Abre tu lista de Contenido programado y confirma qué sale mañana.</div>
+<div class="camino">
+<details data-leccion="automatizacion-con-muse-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Calendarizar: Contenido programado</summary>
+<div class="leccion-texto"><p>Calendarizar es tener una lista de contenido programado: tareas, no eventos de calendario. Cada pieza tiene su día y su hora, y la lista te dice qué sale y cuándo, sin mezclarlo con tus citas. Por ejemplo, la &quot;Pastelería Dulce Hogar&quot; ficticia lleva en su lista qué publicación sale cada día y a qué hora.</p><div class="ejercicio"><strong>Ejercicio:</strong> Abre tu lista de contenido programado y confirma qué sale mañana.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Calendarizar: Contenido programado
+Calendarizar es tener una lista de contenido programado: tareas, no eventos de calendario. Cada pieza tiene su día y su hora, y la lista te dice qué sale y cuándo, sin mezclarlo con tus citas. Por ejemplo, la &quot;Pastelería Dulce Hogar&quot; ficticia lleva en su lista qué publicación sale cada día y a qué hora.
+Ejercicio: Abre tu lista de contenido programado y confirma qué sale mañana."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-4.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.2</span> Programado no es publicado</summary>
-<p>Programado no es publicado: que algo tenga fecha no significa que ya salió. Revisa antes de darlo por hecho, porque un programado que no se publicó es un hueco en tu semana.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Revisa si lo de ayer sí se publicó; si no, muévelo a hoy.</div>
+<details data-leccion="automatizacion-con-muse-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Programado no es publicado</summary>
+<div class="leccion-texto"><p>Programado no es publicado: que algo tenga fecha no significa que ya salió. Revisa antes de darlo por hecho, porque un programado que no se publicó es un hueco en tu semana.</p><div class="ejercicio"><strong>Ejercicio:</strong> Revisa si lo de ayer sí se publicó; si no, muévelo a hoy.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Programado no es publicado
+Programado no es publicado: que algo tenga fecha no significa que ya salió. Revisa antes de darlo por hecho, porque un programado que no se publicó es un hueco en tu semana.
+Ejercicio: Revisa si lo de ayer sí se publicó; si no, muévelo a hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-4.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.3</span> La tarjeta de aprobación</summary>
-<p>La tarjeta de aprobación dura ~30 minutos: si no la tocas a tiempo, se vence y hay que lanzarla de nuevo. Cuando te llegue, decide en ese momento: sí o no, y listo.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Cuando te llegue tu próxima tarjeta de aprobación, respóndela en menos de 30 minutos.</div>
+<details data-leccion="automatizacion-con-muse-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> La tarjeta de aprobación</summary>
+<div class="leccion-texto"><p>La tarjeta de aprobación dura un rato limitado: si no la tocas a tiempo, se vence y hay que lanzarla de nuevo. Por ejemplo, en un sistema ficticio puede durar unos 30 minutos. Cuando te llegue, decide en ese momento: sí o no, y listo.</p><div class="ejercicio"><strong>Ejercicio:</strong> Cuando te llegue tu próxima tarjeta de aprobación, respóndela pronto, antes de que se venza.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 La tarjeta de aprobación
+La tarjeta de aprobación dura un rato limitado: si no la tocas a tiempo, se vence y hay que lanzarla de nuevo. Por ejemplo, en un sistema ficticio puede durar unos 30 minutos. Cuando te llegue, decide en ese momento: sí o no, y listo.
+Ejercicio: Cuando te llegue tu próxima tarjeta de aprobación, respóndela pronto, antes de que se venza."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-4.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">4.4</span> Mover lo que se atrasa</summary>
-<p>Lo que se atrasa se mueve al día siguiente, no se fuerza. Forzar una pieza atrasada es publicarla mal o sin revisar. Moverla es cuidarla.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Mueve al día siguiente la pieza que se atrasó hoy.</div>
+<details data-leccion="automatizacion-con-muse-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Mover lo que se atrasa</summary>
+<div class="leccion-texto"><p>Lo que se atrasa se mueve al día siguiente, no se fuerza. Forzar una pieza atrasada es publicarla mal o sin revisar. Moverla es cuidarla.</p><div class="ejercicio"><strong>Ejercicio:</strong> Mueve al día siguiente la pieza que se atrasó hoy.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Mover lo que se atrasa
+Lo que se atrasa se mueve al día siguiente, no se fuerza. Forzar una pieza atrasada es publicarla mal o sin revisar. Moverla es cuidarla.
+Ejercicio: Mueve al día siguiente la pieza que se atrasó hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-4.4">Marcar como terminada</button>
 </details>
+</div>
 <h2 id="modulo-5">Módulo 5 — Módulo 5 — Automatizar más, pagar cero</h2>
 <p><strong>Objetivo:</strong> seguir automatizando sin suscripciones de pago.</p>
-<details>
-<summary><span class="n">5.1</span> Automatizar más, pagar cero</summary>
-<p>Automatizar más, pagar cero: automatiza todo lo que se pueda sin pagar suscripciones. Si algo se puede hacer gratis, se hace gratis: pagar es el último recurso, no el primero.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Escribe 3 cosas que haces a mano todos los días y elige una para automatizar.</div>
+<div class="camino">
+<details data-leccion="automatizacion-con-muse-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> Automatizar más, pagar cero</summary>
+<div class="leccion-texto"><p>Automatizar más, pagar cero: automatiza todo lo que se pueda sin pagar suscripciones. Si algo se puede hacer gratis, se hace gratis: pagar es el último recurso, no el primero.</p><div class="ejercicio"><strong>Ejercicio:</strong> Escribe 3 cosas que haces a mano todos los días y elige una para automatizar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 Automatizar más, pagar cero
+Automatizar más, pagar cero: automatiza todo lo que se pueda sin pagar suscripciones. Si algo se puede hacer gratis, se hace gratis: pagar es el último recurso, no el primero.
+Ejercicio: Escribe 3 cosas que haces a mano todos los días y elige una para automatizar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-5.1">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.2</span> Lo gratis y lo autoalojado</summary>
-<p>Lo gratis y lo autoalojado: esas son tus dos opciones para automatizar sin pagar. Lo gratis que ya está conectado se usa; lo autoalojado se monta en tu propio espacio. Nada de suscripciones nuevas.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Haz tu lista de herramientas gratis y autoalojadas que ya usas.</div>
+<details data-leccion="automatizacion-con-muse-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Lo gratis y lo autoalojado</summary>
+<div class="leccion-texto"><p>Lo gratis y lo autoalojado: esas son tus dos opciones para automatizar sin pagar. Lo gratis que ya está conectado se usa; lo autoalojado se monta en tu propio espacio. Nada de suscripciones nuevas. Por ejemplo, una lista ficticia puede incluir una hoja de cálculo gratuita, un cuaderno de notas compartido y una herramienta gratuita que ya usas.</p><div class="ejercicio"><strong>Ejercicio:</strong> Haz tu lista de herramientas gratis y autoalojadas que ya usas.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Lo gratis y lo autoalojado
+Lo gratis y lo autoalojado: esas son tus dos opciones para automatizar sin pagar. Lo gratis que ya está conectado se usa; lo autoalojado se monta en tu propio espacio. Nada de suscripciones nuevas. Por ejemplo, una lista ficticia puede incluir una hoja de cálculo gratuita, un cuaderno de notas compartido y una herramienta gratuita que ya usas.
+Ejercicio: Haz tu lista de herramientas gratis y autoalojadas que ya usas."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-5.2">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.3</span> n8n: la investigación</summary>
-<p>Una herramienta gratuita de automatización se está evaluando: todavía no es tu herramienta, es una investigación. No la prometas ni la instales en producción hasta que la evaluación diga que sirve.</p>
-<div class="ejercicio"><strong>Ejercicio:</strong> Escribe qué quieres que resuelva la herramienta que se está evaluando.</div>
+<details data-leccion="automatizacion-con-muse-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Una herramienta gratuita en evaluación</summary>
+<div class="leccion-texto"><p>Una herramienta gratuita de automatización se está evaluando: todavía no es tu herramienta, es una investigación. No la prometas ni la instales en producción hasta que la evaluación diga que sirve. Por ejemplo, la &quot;Cafetería El Balcón&quot; ficticia está evaluando una herramienta gratuita para automatizar sus recordatorios, y todavía no decide si le sirve.</p><div class="ejercicio"><strong>Ejercicio:</strong> Escribe qué quieres que resuelva la herramienta que se está evaluando.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Una herramienta gratuita en evaluación
+Una herramienta gratuita de automatización se está evaluando: todavía no es tu herramienta, es una investigación. No la prometas ni la instales en producción hasta que la evaluación diga que sirve. Por ejemplo, la &quot;Cafetería El Balcón&quot; ficticia está evaluando una herramienta gratuita para automatizar sus recordatorios, y todavía no decide si le sirve.
+Ejercicio: Escribe qué quieres que resuelva la herramienta que se está evaluando."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-5.3">Marcar como terminada</button>
 </details>
-<details>
-<summary><span class="n">5.4</span> Qué pedir esta semana <span class="pendiente">Pendiente de desarrollar</span></summary>
-<p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p>
+<details data-leccion="automatizacion-con-muse-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> Qué pedir esta semana <span class="pendiente">Pendiente de desarrollar</span></summary>
+<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 Qué pedir esta semana
+Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="automatizacion-con-muse" data-leccion="automatizacion-con-muse-5.4">Marcar como terminada</button>
 </details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="automatizacion-con-muse"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Dónde se busca todo primero, antes de preguntar algo?", "opciones": ["En el correo", "En el baúl de notas", "En el grupo de chat", "En el navegador"], "correcta": 1, "explicacion": "Tu baúl tiene el contexto completo. Si buscas ahí primero, te ahorras preguntas que ya tienen respuesta."}, {"id": "a2", "tipo": "completar", "leccion": "1.2", "pregunta": "Para entrar a tu baúl de notas usas tu correo y un código de ___ dígitos.", "opciones": ["6", "4", "8", "10"], "correcta": 0, "explicacion": "La entrada es con correo y un código de 6 dígitos."}, {"id": "a3", "tipo": "vf", "leccion": "1.4", "pregunta": "El baúl de notas sirve aunque sus notas estén viejas y nadie las ordene.", "correcta": false, "explicacion": "Falso: un baúl con notas viejas no ayuda. La información vive solo si alguien la actualiza."}, {"id": "a4", "tipo": "opcion", "leccion": "2.1", "pregunta": "¿Qué es una rutina (cron)?", "opciones": ["Una alarma que solo suena una vez", "Pedir algo una vez y que pase solo todos los días", "Un mensaje que se borra solo", "Un grupo de chat automático"], "correcta": 1, "explicacion": "Una rutina es un trabajo que se hace solo a una hora fija: la pides una vez y se repite sola."}, {"id": "a5", "tipo": "relacionar", "leccion": "2.2", "pregunta": "Relaciona cada rutina con lo que hace sola.", "pares": [["Periódico de la mañana", "Te informa cada mañana sin que busques qué pasó"], ["Recordatorio de agua", "Cuida tu cuerpo, no solo tu trabajo"], ["Rutina nocturna", "Cierra el día en dos pasos, sin promesas"]], "explicacion": "Las rutinas trabajan por ti: el periódico te informa, el agua te cuida y la noche te cierra el día."}, {"id": "a6", "tipo": "completar", "leccion": "3.1", "pregunta": "El observador revisa tus páginas cada ___ minutos y deja borradores listos para que solo apruebes.", "opciones": ["30", "5", "60", "120"], "correcta": 0, "explicacion": "El observador revisa cada 30 minutos y deja el borrador listo para enviar; nada se manda solo."}, {"id": "a7", "tipo": "vf", "leccion": "3.2", "pregunta": "Los borradores que prepara el observador se envían solos, sin que los veas.", "correcta": false, "explicacion": "Falso: nada se envía sin tu sí. El borrador queda listo y tú decides."}, {"id": "a8", "tipo": "opcion", "leccion": "4.1", "pregunta": "¿Qué es calendarizar una publicación?", "opciones": ["Ponerla en el calendario de tu teléfono", "Apuntarla en una lista de contenido programado, con día y hora", "Enviarla en ese momento", "Guardarla en un grupo de chat"], "correcta": 1, "explicacion": "Calendarizar es una lista de tareas: cada pieza tiene su día y su hora, y se mueve si se atrasa."}, {"id": "a9", "tipo": "completar", "leccion": "4.3", "pregunta": "La tarjeta de aprobación dura unos ___ minutos: si no la tocas a tiempo, se vence y hay que pedirla otra vez.", "opciones": ["30", "5", "60", "10"], "correcta": 0, "explicacion": "Una tarjeta por página o plataforma, y se vence en unos 30 minutos."}, {"id": "a10", "tipo": "ordenar", "leccion": "4.1", "pregunta": "Ordena qué pasa con una pieza calendarizada.", "pasos": ["Cada pieza tiene su día y su hora", "Programado no es publicado: revisa que salió", "Si se atrasa, se mueve al día siguiente"], "explicacion": "Calendarizar es una lista, no una publicación: hay que revisar que salió y moverla si se atrasa."}, {"id": "a11", "tipo": "vf", "leccion": "5.1", "pregunta": "La regla es automatizar todo lo que se pueda, sin pagar suscripciones.", "correcta": true, "explicacion": "Verdadero: solo opciones gratis o lo que ya está conectado sin costo."}, {"id": "a12", "tipo": "opcion", "leccion": "5.3", "pregunta": "¿En qué está la herramienta n8n para automatizar?", "opciones": ["Ya instalada y funcionando en producción", "En investigación, evaluándose", "Descartada para siempre", "De pago, ya contratada"], "correcta": 1, "explicacion": "n8n está en investigación: se evalúa si conviene antes de instalarla."}]</script></section>
 <h2>Cierre — Que pase solo</h2>
 <p>Automatizar no es poner robots: es pedir una vez lo que quieres todos los días, y que pase solo, con tu aprobación al final.</p>
 <p>Las lecciones de este curso se van completando con tu trabajo con tu asistente de IA. Cuando una lección tenga su texto, deja de estar pendiente.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
-<footer>Aula Conjunta · Routicket — Contenido generado desde los .md de cada curso. Sin cuenta por ahora: tu avance se guardará en tu cuenta cuando llegue el acceso con Routicket.</footer>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
 </body>
 </html>
