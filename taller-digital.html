@@ -110,6 +110,11 @@ footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
 .actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
 .actividad.completada{border-color:var(--verde)}
 .actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
 .actividad h3{margin:4px 0 12px;font-size:17px}
 .actividad .opciones{display:grid;gap:10px}
 .actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
@@ -216,78 +221,378 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
 <div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Taller Digital</h1><p>Te ayudo a que puedas tener tus propias cosas: tu sitio web y tu tienda en línea, todo apoyado con Routicket.</p></div>
 <img class="hero-img" src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Taller Digital" loading="lazy">
-<p class="chips"><span>1 módulos</span><span>8 lecciones</span><span>4 actividades</span><span>7 pendientes de desarrollar</span><span>Precio por confirmar</span></p>
+<p class="chips"><span>1 módulos</span><span>8 lecciones</span><span>12 actividades</span><span>Precio por confirmar</span></p>
 <div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/taller-digital"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Taller+Digital+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Ftaller-digital" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Ftaller-digital" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Ftaller-digital&text=Taller+Digital+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
-<div class="progreso" id="progreso-curso" data-curso="taller-digital" data-total="12"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 12 pasos terminados (0%) · 0 puntos</p></div>
+<div class="progreso" id="progreso-curso" data-curso="taller-digital" data-total="20"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 20 pasos terminados (0%) · 0 puntos</p></div>
 <div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres tener tu propio sitio web y tu tienda en línea, apoyado con Routicket: las bases, el registro, el catálogo y el hosting.</p></div>
 <div class="galeria"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"><img class="foto-apoyo" src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy"></div>
 <div class="card"><h2>Para quién</h2><p>personas que quieren tener su propio sitio web y su tienda en línea, apoyados con Routicket.</p></div>
-<div class="card"><h2>Cómo usarlo</h2><p>una lección a la vez, en orden. La introducción está abierta; las demás se van abriendo con el curso.</p></div>
-<div class="card"><h2>Regla del curso</h2><p>solo lo que trae el curso de Routicket. Las lecciones sin texto quedan pendientes de desarrollar, no se rellenan.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>una lección a la vez, en orden. Todas las lecciones están desarrolladas con contenido general.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo lo que trae el curso de Routicket, ampliado con contenido general y ejemplos ficticios. Nada de precios ni datos reales de negocios.</p></div>
 <div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
 <h2 id="modulo-1">Módulo 1 — Módulo 1 — Taller Digital</h2>
 <p><strong>Objetivo:</strong> entender las bases del taller: qué es un sitio web, cómo crear tu tienda en línea y tu catálogo digital.</p>
 <div class="camino">
 <details data-leccion="taller-digital-1.1">
 <summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Introducción</summary>
-<div class="leccion-texto"><p>Hablaremos sobre las bases iniciales del taller y como nos ayudara para ir entendiendo de que va el temario.</p></div>
+<div class="leccion-texto"><p>Hablaremos sobre las bases iniciales del taller y como nos ayudara para ir entendiendo de que va el temario.</p>
+<p>Un sitio web es tu lugar propio en internet: ahí la gente te encuentra, ve lo que ofreces y te contacta sin depender de que una red social le muestre tu publicación. Una tienda en línea es ese mismo lugar, pero con catálogo y forma de pedir: el cliente ve el producto, lo elige y te lo pide. Routicket te apoya en ese camino: es la plataforma donde tu negocio aparece en el directorio, en el mapa y en el catálogo, y desde donde se conectan tus productos con tu sitio.</p>
+<p>El taller tiene un orden: primero entender qué es un sitio web y para qué sirve, luego crear tu tienda en línea, después armar tu catálogo digital y, al final, conectar todo con WordPress o con la API de productos y publicar tu sitio en un hosting. Cada lección deja algo hecho: no es solo teoría, es una pieza de tu negocio que queda lista.</p>
+<p>**Pasos del taller, en orden:**</p>
+<p>1. Entiende qué es un sitio web y qué partes tiene (1.2).</p>
+<p>2. Crea tu tienda en línea y regístrate (1.3).</p>
+<p>3. Arma tu catálogo digital con tus productos (1.4).</p>
+<p>4. Si usas WordPress, conecta el plugin RTK Feed (1.5, opcional).</p>
+<p>5. Usa la API de productos para que tu catálogo se actualice solo (1.6).</p>
+<p>6. Crea tu cuenta para tener tu sitio web (1.7).</p>
+<p>7. Genera el catálogo y el archivo para tu hosting y publica (1.8).</p>
+<p>**Ejemplo ficticio:** una taquería quiere dejar de depender solo de sus publicaciones en redes. Su meta en el taller es: tener su sitio web con el menú, su tienda en línea para recibir pedidos y su catálogo digital actualizado. Al final del taller, la taquería tiene su sitio publicado y su catálogo conectado, y cada cambio de producto se refleja en todos lados.</p>
+<p>**Caso de práctica:** escribe en una hoja qué quieres lograr con tu sitio web en una frase: qué vendes, a quién le vendes y qué quieres que haga la persona que entra a tu sitio (pedir, reservar, llamarte). Si no cabe en una frase, todavía no está claro: recórtala hasta que quepa.</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Querer hacerlo todo el primer día.* Evítalo: una lección a la vez, en orden; cada una deja una pieza lista.</p>
+<p>- *Empezar por el diseño antes que por el contenido.* Evítalo: primero decide qué productos y qué información va en el sitio; el diseño viene después.</p>
+<p>- *Mezclar el sitio web con las redes.* Evítalo: el sitio es tu casa propia; las redes son donde invitas a la gente a entrar.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.1 Introducción
-Hablaremos sobre las bases iniciales del taller y como nos ayudara para ir entendiendo de que va el temario."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+Hablaremos sobre las bases iniciales del taller y como nos ayudara para ir entendiendo de que va el temario.
+
+Un sitio web es tu lugar propio en internet: ahí la gente te encuentra, ve lo que ofreces y te contacta sin depender de que una red social le muestre tu publicación. Una tienda en línea es ese mismo lugar, pero con catálogo y forma de pedir: el cliente ve el producto, lo elige y te lo pide. Routicket te apoya en ese camino: es la plataforma donde tu negocio aparece en el directorio, en el mapa y en el catálogo, y desde donde se conectan tus productos con tu sitio.
+
+El taller tiene un orden: primero entender qué es un sitio web y para qué sirve, luego crear tu tienda en línea, después armar tu catálogo digital y, al final, conectar todo con WordPress o con la API de productos y publicar tu sitio en un hosting. Cada lección deja algo hecho: no es solo teoría, es una pieza de tu negocio que queda lista.
+
+**Pasos del taller, en orden:**
+
+1. Entiende qué es un sitio web y qué partes tiene (1.2).
+
+2. Crea tu tienda en línea y regístrate (1.3).
+
+3. Arma tu catálogo digital con tus productos (1.4).
+
+4. Si usas WordPress, conecta el plugin RTK Feed (1.5, opcional).
+
+5. Usa la API de productos para que tu catálogo se actualice solo (1.6).
+
+6. Crea tu cuenta para tener tu sitio web (1.7).
+
+7. Genera el catálogo y el archivo para tu hosting y publica (1.8).
+
+**Ejemplo ficticio:** una taquería quiere dejar de depender solo de sus publicaciones en redes. Su meta en el taller es: tener su sitio web con el menú, su tienda en línea para recibir pedidos y su catálogo digital actualizado. Al final del taller, la taquería tiene su sitio publicado y su catálogo conectado, y cada cambio de producto se refleja en todos lados.
+
+**Caso de práctica:** escribe en una hoja qué quieres lograr con tu sitio web en una frase: qué vendes, a quién le vendes y qué quieres que haga la persona que entra a tu sitio (pedir, reservar, llamarte). Si no cabe en una frase, todavía no está claro: recórtala hasta que quepa.
+
+**Errores comunes y cómo evitarlos:**
+
+- *Querer hacerlo todo el primer día.* Evítalo: una lección a la vez, en orden; cada una deja una pieza lista.
+
+- *Empezar por el diseño antes que por el contenido.* Evítalo: primero decide qué productos y qué información va en el sitio; el diseño viene después.
+
+- *Mezclar el sitio web con las redes.* Evítalo: el sitio es tu casa propia; las redes son donde invitas a la gente a entrar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.1">Marcar como terminada</button>
 </details>
 <details data-leccion="taller-digital-1.2">
-<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> ¿Qué es un sitio web? <span class="pendiente">Pendiente de desarrollar</span></summary>
-<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> ¿Qué es un sitio web?</summary>
+<div class="leccion-texto"><p>Un sitio web es un conjunto de páginas en internet que pertenecen a un negocio o a una persona. Tiene una dirección (su dominio, por ejemplo, tu-negocio.com) y se ve desde cualquier teléfono o computadora. Sus partes básicas son: la página principal (lo primero que se ve), las páginas de productos o servicios, la página de contacto y, si vende, la tienda con su carrito.</p>
+<p>Hay tres cosas que un sitio web necesita para existir: un dominio (la dirección), un hosting (el lugar donde viven los archivos del sitio) y el contenido (textos, fotos y precios). Sin dominio, tu sitio existe pero nadie lo encuentra por su nombre; sin hosting, no hay dónde guardarlo; sin contenido, no hay nada que ver.</p>
+<p>**Pasos para entender tu sitio:**</p>
+<p>1. Anota qué páginas necesita tu negocio: principal, productos, contacto.</p>
+<p>2. Decide qué debe hacer quien entra: pedir, reservar o llamarte.</p>
+<p>3. Junta el contenido: fotos de tus productos, textos cortos y datos de contacto.</p>
+<p>**Ejemplo ficticio:** una tienda de ropa tiene su sitio con cuatro páginas: inicio, catálogo, cómo pedir y contacto. Quien entra ve las prendas, elige una y pide por el canal que la tienda definió. Sin sitio, esa misma tienda solo existe cuando alguien ve su publicación.</p>
+<p>**Caso de práctica:** dibuja en una hoja el mapa de tu sitio: un cuadro por cada página y una flecha de cómo pasa la gente de una a otra. Si una página no tiene flecha de salida, sobra o le falta su botón.</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Poner demasiadas páginas al inicio.* Evítalo: empieza con tres o cuatro; las demás se agregan después.</p>
+<p>- *No decir qué debe hacer el visitante.* Evítalo: cada página necesita una acción clara (pedir, llamar, reservar).</p>
+<p>- *Copiar el contenido de otra página.* Evítalo: tu sitio debe decir lo tuyo, con tus productos y tus datos.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.2 ¿Qué es un sitio web?
-Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+Un sitio web es un conjunto de páginas en internet que pertenecen a un negocio o a una persona. Tiene una dirección (su dominio, por ejemplo, tu-negocio.com) y se ve desde cualquier teléfono o computadora. Sus partes básicas son: la página principal (lo primero que se ve), las páginas de productos o servicios, la página de contacto y, si vende, la tienda con su carrito.
+
+Hay tres cosas que un sitio web necesita para existir: un dominio (la dirección), un hosting (el lugar donde viven los archivos del sitio) y el contenido (textos, fotos y precios). Sin dominio, tu sitio existe pero nadie lo encuentra por su nombre; sin hosting, no hay dónde guardarlo; sin contenido, no hay nada que ver.
+
+**Pasos para entender tu sitio:**
+
+1. Anota qué páginas necesita tu negocio: principal, productos, contacto.
+
+2. Decide qué debe hacer quien entra: pedir, reservar o llamarte.
+
+3. Junta el contenido: fotos de tus productos, textos cortos y datos de contacto.
+
+**Ejemplo ficticio:** una tienda de ropa tiene su sitio con cuatro páginas: inicio, catálogo, cómo pedir y contacto. Quien entra ve las prendas, elige una y pide por el canal que la tienda definió. Sin sitio, esa misma tienda solo existe cuando alguien ve su publicación.
+
+**Caso de práctica:** dibuja en una hoja el mapa de tu sitio: un cuadro por cada página y una flecha de cómo pasa la gente de una a otra. Si una página no tiene flecha de salida, sobra o le falta su botón.
+
+**Errores comunes y cómo evitarlos:**
+
+- *Poner demasiadas páginas al inicio.* Evítalo: empieza con tres o cuatro; las demás se agregan después.
+
+- *No decir qué debe hacer el visitante.* Evítalo: cada página necesita una acción clara (pedir, llamar, reservar).
+
+- *Copiar el contenido de otra página.* Evítalo: tu sitio debe decir lo tuyo, con tus productos y tus datos."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.2">Marcar como terminada</button>
 </details>
 <details data-leccion="taller-digital-1.3">
-<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Registro y cómo crear tu tienda en línea <span class="pendiente">Pendiente de desarrollar</span></summary>
-<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Registro y cómo crear tu tienda en línea</summary>
+<div class="leccion-texto"><p>Crear tu tienda en línea empieza con un registro: una cuenta con tu correo y una contraseña segura. Con esa cuenta entras al panel donde se administra la tienda: ahí se agregan productos, se revisan pedidos y se configuran los datos del negocio. El registro es el primer paso porque sin cuenta no hay tienda que administrar.</p>
+<p>Una tienda en línea necesita, como mínimo: el nombre del negocio, una forma de contacto, los productos con foto, nombre y precio, y la forma en que el cliente pide (por mensaje, por formulario o por pago en línea, según lo que la tienda tenga configurado). Nada se promete que no existe: si la tienda todavía no cobra en línea, no se anuncia un pago en línea.</p>
+<p>**Pasos para crear tu tienda:**</p>
+<p>1. Regístrate con tu correo y una contraseña segura; guárdala en un lugar seguro.</p>
+<p>2. Completa los datos del negocio: nombre, contacto y ciudad.</p>
+<p>3. Agrega tu primer producto con foto, nombre, precio y descripción corta.</p>
+<p>4. Revisa la tienda como si fueras un cliente: ¿se entiende cómo pedir?</p>
+<p>**Ejemplo ficticio:** un negocio de tours genérico se registra, pone su nombre y su contacto, y agrega su primer tour con foto, descripción y duración. Antes de compartir el link, lo revisa desde el teléfono de un amigo: si el amigo entiende cómo pedir el tour, la tienda está lista para compartirse.</p>
+<p>**Caso de práctica:** crea tu cuenta y agrega un solo producto, bien puesto: foto clara, nombre exacto, precio confirmado y descripción de una línea. Ese primer producto es la prueba de que tu tienda funciona.</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Usar una contraseña débil o repetir la de otra cuenta.* Evítalo: contraseña única y guardada en un lugar seguro.</p>
+<p>- *Dejar los datos del negocio incompletos.* Evítalo: sin contacto claro, el cliente no puede pedir.</p>
+<p>- *Subir productos sin foto o sin precio.* Evítalo: un producto sin foto ni precio no se vende; el cliente se va a otro lado.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.3 Registro y cómo crear tu tienda en línea
-Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+Crear tu tienda en línea empieza con un registro: una cuenta con tu correo y una contraseña segura. Con esa cuenta entras al panel donde se administra la tienda: ahí se agregan productos, se revisan pedidos y se configuran los datos del negocio. El registro es el primer paso porque sin cuenta no hay tienda que administrar.
+
+Una tienda en línea necesita, como mínimo: el nombre del negocio, una forma de contacto, los productos con foto, nombre y precio, y la forma en que el cliente pide (por mensaje, por formulario o por pago en línea, según lo que la tienda tenga configurado). Nada se promete que no existe: si la tienda todavía no cobra en línea, no se anuncia un pago en línea.
+
+**Pasos para crear tu tienda:**
+
+1. Regístrate con tu correo y una contraseña segura; guárdala en un lugar seguro.
+
+2. Completa los datos del negocio: nombre, contacto y ciudad.
+
+3. Agrega tu primer producto con foto, nombre, precio y descripción corta.
+
+4. Revisa la tienda como si fueras un cliente: ¿se entiende cómo pedir?
+
+**Ejemplo ficticio:** un negocio de tours genérico se registra, pone su nombre y su contacto, y agrega su primer tour con foto, descripción y duración. Antes de compartir el link, lo revisa desde el teléfono de un amigo: si el amigo entiende cómo pedir el tour, la tienda está lista para compartirse.
+
+**Caso de práctica:** crea tu cuenta y agrega un solo producto, bien puesto: foto clara, nombre exacto, precio confirmado y descripción de una línea. Ese primer producto es la prueba de que tu tienda funciona.
+
+**Errores comunes y cómo evitarlos:**
+
+- *Usar una contraseña débil o repetir la de otra cuenta.* Evítalo: contraseña única y guardada en un lugar seguro.
+
+- *Dejar los datos del negocio incompletos.* Evítalo: sin contacto claro, el cliente no puede pedir.
+
+- *Subir productos sin foto o sin precio.* Evítalo: un producto sin foto ni precio no se vende; el cliente se va a otro lado."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.3">Marcar como terminada</button>
 </details>
 <details data-leccion="taller-digital-1.4">
-<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Crear catálogo digital <span class="pendiente">Pendiente de desarrollar</span></summary>
-<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Crear catálogo digital</summary>
+<div class="leccion-texto"><p>El catálogo digital es la lista ordenada de tus productos en línea: cada producto con su foto, su nombre, su precio y su descripción. Es lo que la gente mira antes de decidir. Un buen catálogo no es una lista larga sin orden: es una lista donde lo más pedido va al frente y cada producto se entiende en segundos.</p>
+<p>Para armarlo necesitas: las fotos de tus productos (claras, con buena luz), los nombres exactos, los precios confirmados y una descripción corta por producto. El precio debe ser el mismo en el catálogo, en la tienda y en tus anuncios: un precio distinto en cada lado confunde al cliente y no compra.</p>
+<p>**Pasos para crear tu catálogo:**</p>
+<p>1. Haz la lista de tus productos y ordénala: lo más pedido primero.</p>
+<p>2. Toma o elige una foto clara por producto.</p>
+<p>3. Escribe nombre, precio confirmado y descripción de una línea por producto.</p>
+<p>4. Publícalo y revísalo desde un teléfono: si un producto no se entiende, se corrige.</p>
+<p>**Ejemplo ficticio:** una taquería arma su catálogo con sus tacos, sus bebidas y sus paquetes. Pone al frente los tacos más pedidos y cada uno lleva foto, nombre y precio. Cuando cambia un precio, lo cambia en el catálogo y en la tienda al mismo tiempo, para que nunca haya dos precios distintos.</p>
+<p>**Caso de práctica:** arma tu catálogo con cinco productos: foto, nombre, precio y una línea de descripción por cada uno. Pídele a alguien que lo lea y te diga qué producto pediría y por qué: si duda, el catálogo necesita más claridad.</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Poner el producto que a ti te gusta al frente, en vez del más pedido.* Evítalo: lo más pedido va al frente; tu gusto no decide, deciden las ventas.</p>
+<p>- *Fotos oscuras o borrosas.* Evítalo: el cliente compra con los ojos; una foto mala esconde un buen producto.</p>
+<p>- *Precios distintos en el catálogo y en la tienda.* Evítalo: un precio, en todos lados, cambiado al mismo tiempo.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.4 Crear catálogo digital
-Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+El catálogo digital es la lista ordenada de tus productos en línea: cada producto con su foto, su nombre, su precio y su descripción. Es lo que la gente mira antes de decidir. Un buen catálogo no es una lista larga sin orden: es una lista donde lo más pedido va al frente y cada producto se entiende en segundos.
+
+Para armarlo necesitas: las fotos de tus productos (claras, con buena luz), los nombres exactos, los precios confirmados y una descripción corta por producto. El precio debe ser el mismo en el catálogo, en la tienda y en tus anuncios: un precio distinto en cada lado confunde al cliente y no compra.
+
+**Pasos para crear tu catálogo:**
+
+1. Haz la lista de tus productos y ordénala: lo más pedido primero.
+
+2. Toma o elige una foto clara por producto.
+
+3. Escribe nombre, precio confirmado y descripción de una línea por producto.
+
+4. Publícalo y revísalo desde un teléfono: si un producto no se entiende, se corrige.
+
+**Ejemplo ficticio:** una taquería arma su catálogo con sus tacos, sus bebidas y sus paquetes. Pone al frente los tacos más pedidos y cada uno lleva foto, nombre y precio. Cuando cambia un precio, lo cambia en el catálogo y en la tienda al mismo tiempo, para que nunca haya dos precios distintos.
+
+**Caso de práctica:** arma tu catálogo con cinco productos: foto, nombre, precio y una línea de descripción por cada uno. Pídele a alguien que lo lea y te diga qué producto pediría y por qué: si duda, el catálogo necesita más claridad.
+
+**Errores comunes y cómo evitarlos:**
+
+- *Poner el producto que a ti te gusta al frente, en vez del más pedido.* Evítalo: lo más pedido va al frente; tu gusto no decide, deciden las ventas.
+
+- *Fotos oscuras o borrosas.* Evítalo: el cliente compra con los ojos; una foto mala esconde un buen producto.
+
+- *Precios distintos en el catálogo y en la tienda.* Evítalo: un precio, en todos lados, cambiado al mismo tiempo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.4">Marcar como terminada</button>
 </details>
 <details data-leccion="taller-digital-1.5">
-<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Conectar con WordPress + instalar plugin RTK Feed (opcional) [solo para WordPress] <span class="pendiente">Pendiente de desarrollar</span></summary>
-<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Conectar con WordPress + instalar plugin RTK Feed (opcional) [solo para WordPress]</summary>
+<div class="leccion-texto"><p>Esta lección es opcional y solo aplica si tu sitio está hecho en WordPress. WordPress es un sistema para crear sitios web sin programar: se instala en tu hosting y se maneja desde su propio panel. El plugin RTK Feed conecta tu sitio de WordPress con Routicket, para que tu catálogo de productos se muestre en tu sitio sin que tengas que copiarlo a mano.</p>
+<p>Un plugin es una pieza que se agrega a WordPress para darle una función nueva. Instalarlo es: buscarlo en el panel de plugins, instalarlo, activarlo y conectarlo con tu cuenta. Si tu sitio no está en WordPress, esta lección no aplica: tu catálogo se conecta por la API (lección 1.6) o se publica como archivo (lección 1.8).</p>
+<p>**Pasos para conectar el plugin:**</p>
+<p>1. Entra al panel de tu WordPress y abre la sección de plugins.</p>
+<p>2. Busca e instala el plugin RTK Feed y actívalo.</p>
+<p>3. Conéctalo con tu cuenta: sigue lo que pide el plugin para vincular tu catálogo.</p>
+<p>4. Revisa tu sitio: tus productos deben aparecer sin que los hayas copiado a mano.</p>
+<p>**Ejemplo ficticio:** una tienda de ropa tiene su sitio en WordPress. Instala el plugin RTK Feed, lo conecta con su cuenta y su catálogo aparece en su sitio. Cuando agrega una prenda nueva en Routicket, aparece también en su sitio, sin copiar nada.</p>
+<p>**Caso de práctica:** si tu sitio es WordPress, instala y activa el plugin y verifica que un producto de prueba aparece en tu sitio. Si tu sitio no es WordPress, escribe en una hoja por qué esta lección no aplica a tu caso y qué camino usarás en su lugar (API o archivo para hosting).</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Instalar el plugin sin activarlo.* Evítalo: instalado no es activo; hay que activarlo para que funcione.</p>
+<p>- *Conectar con la cuenta equivocada.* Evítalo: verifica que la cuenta vinculada es la de tu negocio, no otra.</p>
+<p>- *Creer que el plugin hace el catálogo solo.* Evítalo: el catálogo se arma en Routicket (1.4); el plugin solo lo muestra en tu sitio.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.5 Conectar con WordPress + instalar plugin RTK Feed (opcional) [solo para WordPress]
-Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+Esta lección es opcional y solo aplica si tu sitio está hecho en WordPress. WordPress es un sistema para crear sitios web sin programar: se instala en tu hosting y se maneja desde su propio panel. El plugin RTK Feed conecta tu sitio de WordPress con Routicket, para que tu catálogo de productos se muestre en tu sitio sin que tengas que copiarlo a mano.
+
+Un plugin es una pieza que se agrega a WordPress para darle una función nueva. Instalarlo es: buscarlo en el panel de plugins, instalarlo, activarlo y conectarlo con tu cuenta. Si tu sitio no está en WordPress, esta lección no aplica: tu catálogo se conecta por la API (lección 1.6) o se publica como archivo (lección 1.8).
+
+**Pasos para conectar el plugin:**
+
+1. Entra al panel de tu WordPress y abre la sección de plugins.
+
+2. Busca e instala el plugin RTK Feed y actívalo.
+
+3. Conéctalo con tu cuenta: sigue lo que pide el plugin para vincular tu catálogo.
+
+4. Revisa tu sitio: tus productos deben aparecer sin que los hayas copiado a mano.
+
+**Ejemplo ficticio:** una tienda de ropa tiene su sitio en WordPress. Instala el plugin RTK Feed, lo conecta con su cuenta y su catálogo aparece en su sitio. Cuando agrega una prenda nueva en Routicket, aparece también en su sitio, sin copiar nada.
+
+**Caso de práctica:** si tu sitio es WordPress, instala y activa el plugin y verifica que un producto de prueba aparece en tu sitio. Si tu sitio no es WordPress, escribe en una hoja por qué esta lección no aplica a tu caso y qué camino usarás en su lugar (API o archivo para hosting).
+
+**Errores comunes y cómo evitarlos:**
+
+- *Instalar el plugin sin activarlo.* Evítalo: instalado no es activo; hay que activarlo para que funcione.
+
+- *Conectar con la cuenta equivocada.* Evítalo: verifica que la cuenta vinculada es la de tu negocio, no otra.
+
+- *Creer que el plugin hace el catálogo solo.* Evítalo: el catálogo se arma en Routicket (1.4); el plugin solo lo muestra en tu sitio."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.5">Marcar como terminada</button>
 </details>
 <details data-leccion="taller-digital-1.6">
-<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.6</span> API de productos para catálogo digital <span class="pendiente">Pendiente de desarrollar</span></summary>
-<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.6</span> API de productos para catálogo digital</summary>
+<div class="leccion-texto"><p>Una API es una forma en que dos sistemas se hablan entre sí. La API de productos permite que tu sitio o tu aplicación pida tus productos directamente a Routicket, sin copiarlos a mano: tu catálogo se actualiza solo cada vez que cambias algo. Es el camino para quienes quieren que su sitio muestre siempre el catálogo al día, sin trabajo repetido.</p>
+<p>Para usarla necesitas entender tres ideas: qué datos pide la API (tu lista de productos), qué datos devuelve (nombre, foto, precio y descripción de cada producto) y dónde se muestran esos datos (en tu sitio). No necesitas ser programador experto para entender el concepto, pero sí necesitas a alguien que sepa programar —o aprender lo básico— para conectarla en tu sitio.</p>
+<p>**Pasos para entender la API:**</p>
+<p>1. Define qué productos debe mostrar tu sitio: todos o solo una parte.</p>
+<p>2. Pide la lista de productos a la API y revisa qué datos trae de cada uno.</p>
+<p>3. Muestra esos datos en tu sitio: foto, nombre, precio y descripción.</p>
+<p>4. Prueba el ciclo: cambia un precio en Routicket y verifica que cambia en tu sitio.</p>
+<p>**Ejemplo ficticio:** un negocio de tours genérico tiene su sitio propio. Con la API, su sitio pide la lista de tours y la muestra con horario y duración. Cuando el negocio agrega un tour nuevo, aparece en su sitio sin que nadie lo copie a mano.</p>
+<p>**Caso de práctica:** escribe en una hoja el flujo completo: qué dato cambia en Routicket, qué pide la API y qué cambia en tu sitio. Si un paso no tiene responsable (quién lo hace), el flujo está incompleto.</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Creer que la API publica el sitio por ti.* Evítalo: la API mueve los datos del catálogo; el sitio y el hosting son otra cosa (1.7 y 1.8).</p>
+<p>- *Mostrar datos sin revisar.* Evítalo: si un producto no trae foto o precio, se corrige en el catálogo, no se esconde en el sitio.</p>
+<p>- *No probar el cambio de un precio.* Evítalo: la prueba real es cambiar algo y ver que cambia en el sitio.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.6 API de productos para catálogo digital
-Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+Una API es una forma en que dos sistemas se hablan entre sí. La API de productos permite que tu sitio o tu aplicación pida tus productos directamente a Routicket, sin copiarlos a mano: tu catálogo se actualiza solo cada vez que cambias algo. Es el camino para quienes quieren que su sitio muestre siempre el catálogo al día, sin trabajo repetido.
+
+Para usarla necesitas entender tres ideas: qué datos pide la API (tu lista de productos), qué datos devuelve (nombre, foto, precio y descripción de cada producto) y dónde se muestran esos datos (en tu sitio). No necesitas ser programador experto para entender el concepto, pero sí necesitas a alguien que sepa programar —o aprender lo básico— para conectarla en tu sitio.
+
+**Pasos para entender la API:**
+
+1. Define qué productos debe mostrar tu sitio: todos o solo una parte.
+
+2. Pide la lista de productos a la API y revisa qué datos trae de cada uno.
+
+3. Muestra esos datos en tu sitio: foto, nombre, precio y descripción.
+
+4. Prueba el ciclo: cambia un precio en Routicket y verifica que cambia en tu sitio.
+
+**Ejemplo ficticio:** un negocio de tours genérico tiene su sitio propio. Con la API, su sitio pide la lista de tours y la muestra con horario y duración. Cuando el negocio agrega un tour nuevo, aparece en su sitio sin que nadie lo copie a mano.
+
+**Caso de práctica:** escribe en una hoja el flujo completo: qué dato cambia en Routicket, qué pide la API y qué cambia en tu sitio. Si un paso no tiene responsable (quién lo hace), el flujo está incompleto.
+
+**Errores comunes y cómo evitarlos:**
+
+- *Creer que la API publica el sitio por ti.* Evítalo: la API mueve los datos del catálogo; el sitio y el hosting son otra cosa (1.7 y 1.8).
+
+- *Mostrar datos sin revisar.* Evítalo: si un producto no trae foto o precio, se corrige en el catálogo, no se esconde en el sitio.
+
+- *No probar el cambio de un precio.* Evítalo: la prueba real es cambiar algo y ver que cambia en el sitio."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.6">Marcar como terminada</button>
 </details>
 <details data-leccion="taller-digital-1.7">
-<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.7</span> Crear cuenta para tener tu sitio web <span class="pendiente">Pendiente de desarrollar</span></summary>
-<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.7</span> Crear cuenta para tener tu sitio web</summary>
+<div class="leccion-texto"><p>Tener tu sitio web es distinto a tener tu tienda: la tienda vive en la plataforma, el sitio es tu lugar propio con tu dominio. Para tenerlo necesitas una cuenta en tu hosting y un dominio (la dirección de tu sitio). La cuenta del hosting es donde viven los archivos de tu sitio; el dominio es la dirección que la gente escribe para llegar.</p>
+<p>Elegir un dominio es elegir un nombre fácil de decir, de escribir y de recordar, relacionado con tu negocio. El hosting se elige por lo que necesitas: si tu sitio es sencillo (páginas y catálogo), basta un plan básico; si va a crecer mucho, necesitarás algo mayor después. Empieza con lo que necesitas hoy, no con lo que imaginas para dentro de dos años.</p>
+<p>**Pasos para tener tu sitio web:**</p>
+<p>1. Elige el dominio: corto, claro y relacionado con tu negocio.</p>
+<p>2. Crea tu cuenta en el hosting y registra o conecta tu dominio.</p>
+<p>3. Guarda en un lugar seguro: el acceso al hosting, el dominio y sus fechas de renovación.</p>
+<p>4. Verifica que tu dominio apunta a tu hosting: al escribirlo debe cargar tu sitio.</p>
+<p>**Ejemplo ficticio:** una taquería registra su dominio con el nombre de su negocio y crea su cuenta de hosting. Guarda los accesos en un lugar seguro y anota la fecha de renovación del dominio para que no se le pase y pierda su dirección.</p>
+<p>**Caso de práctica:** escribe tres opciones de dominio para tu negocio y descarta las que sean difíciles de decir por teléfono o de escribir sin errores. Quédate con la más clara y anota qué necesitarías para registrarla.</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Elegir un dominio largo o difícil de escribir.* Evítalo: si no se puede dictar por teléfono sin deletrearlo tres veces, no sirve.</p>
+<p>- *Perder los accesos del hosting o del dominio.* Evítalo: accesos guardados en un solo lugar seguro, con fecha de renovación anotada.</p>
+<p>- *No renovar el dominio a tiempo.* Evítalo: anota la fecha de renovación con un recordatorio antes de que venza.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.7 Crear cuenta para tener tu sitio web
-Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+Tener tu sitio web es distinto a tener tu tienda: la tienda vive en la plataforma, el sitio es tu lugar propio con tu dominio. Para tenerlo necesitas una cuenta en tu hosting y un dominio (la dirección de tu sitio). La cuenta del hosting es donde viven los archivos de tu sitio; el dominio es la dirección que la gente escribe para llegar.
+
+Elegir un dominio es elegir un nombre fácil de decir, de escribir y de recordar, relacionado con tu negocio. El hosting se elige por lo que necesitas: si tu sitio es sencillo (páginas y catálogo), basta un plan básico; si va a crecer mucho, necesitarás algo mayor después. Empieza con lo que necesitas hoy, no con lo que imaginas para dentro de dos años.
+
+**Pasos para tener tu sitio web:**
+
+1. Elige el dominio: corto, claro y relacionado con tu negocio.
+
+2. Crea tu cuenta en el hosting y registra o conecta tu dominio.
+
+3. Guarda en un lugar seguro: el acceso al hosting, el dominio y sus fechas de renovación.
+
+4. Verifica que tu dominio apunta a tu hosting: al escribirlo debe cargar tu sitio.
+
+**Ejemplo ficticio:** una taquería registra su dominio con el nombre de su negocio y crea su cuenta de hosting. Guarda los accesos en un lugar seguro y anota la fecha de renovación del dominio para que no se le pase y pierda su dirección.
+
+**Caso de práctica:** escribe tres opciones de dominio para tu negocio y descarta las que sean difíciles de decir por teléfono o de escribir sin errores. Quédate con la más clara y anota qué necesitarías para registrarla.
+
+**Errores comunes y cómo evitarlos:**
+
+- *Elegir un dominio largo o difícil de escribir.* Evítalo: si no se puede dictar por teléfono sin deletrearlo tres veces, no sirve.
+
+- *Perder los accesos del hosting o del dominio.* Evítalo: accesos guardados en un solo lugar seguro, con fecha de renovación anotada.
+
+- *No renovar el dominio a tiempo.* Evítalo: anota la fecha de renovación con un recordatorio antes de que venza."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.7">Marcar como terminada</button>
 </details>
 <details data-leccion="taller-digital-1.8">
-<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.8</span> Crear catálogo digital y archivo para hosting (sitio web) <span class="pendiente">Pendiente de desarrollar</span></summary>
-<div class="leccion-texto"><p>Esta lección está pendiente de desarrollar: su texto se escribe después, con el trabajo real.</p></div>
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.8</span> Crear catálogo digital y archivo para hosting (sitio web)</summary>
+<div class="leccion-texto"><p>Esta es la lección de cierre del taller: juntar todo y publicarlo. Crear el archivo para hosting es preparar los archivos de tu sitio —con tu catálogo digital incluido— para subirlos a tu cuenta de hosting, donde tu dominio los muestra al mundo. Es el paso que convierte el trabajo de las lecciones anteriores en un sitio real, visible.</p>
+<p>Antes de subir nada, el catálogo debe estar completo y revisado: fotos, nombres, precios confirmados y descripciones. Después se genera el archivo del sitio y se sube al hosting. Y después de subirlo, se verifica desde un teléfono y desde una computadora que todo se ve bien: que el catálogo carga, que los precios son los correctos y que la forma de pedir funciona.</p>
+<p>**Pasos para publicar tu sitio:**</p>
+<p>1. Revisa el catálogo completo: foto, nombre, precio y descripción por producto.</p>
+<p>2. Genera el archivo de tu sitio con el catálogo incluido.</p>
+<p>3. Súbelo a tu hosting, en la carpeta que corresponde a tu dominio.</p>
+<p>4. Verifica en vivo: abre tu dominio en un teléfono y en una computadora, revisa el catálogo y prueba cómo se pide.</p>
+<p>5. Anota qué quedó pendiente: lo que no salió se corrige y se vuelve a subir.</p>
+<p>**Ejemplo ficticio:** una tienda de ropa revisa su catálogo de diez prendas, genera su archivo y lo sube a su hosting. Abre su dominio desde su teléfono: el catálogo carga, los precios son los correctos y el botón de pedir funciona. Su sitio ya está en línea y su tienda también.</p>
+<p>**Caso de práctica:** haz tu lista de verificación de publicación: catálogo completo, archivo generado, subido al hosting, revisado en teléfono y en computadora, forma de pedir probada. Marca cada punto solo cuando lo hayas visto funcionar, no cuando creas que ya está.</p>
+<p>**Errores comunes y cómo evitarlos:**</p>
+<p>- *Subir el archivo sin revisar el catálogo.* Evítalo: lo que subas es lo que la gente ve; revisa antes, no después.</p>
+<p>- *No verificar en un teléfono.* Evítalo: la mayoría entra desde el teléfono; si ahí no se ve bien, el sitio no sirve.</p>
+<p>- *Publicar y no volver a revisar.* Evítalo: después de publicar, abre tu dominio y prueba todo como cliente; lo que no se verifica, no está publicado de verdad.</p></div>
 <button class="btn-copiar" type="button" data-copy-text="1.8 Crear catálogo digital y archivo para hosting (sitio web)
-Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+Esta es la lección de cierre del taller: juntar todo y publicarlo. Crear el archivo para hosting es preparar los archivos de tu sitio —con tu catálogo digital incluido— para subirlos a tu cuenta de hosting, donde tu dominio los muestra al mundo. Es el paso que convierte el trabajo de las lecciones anteriores en un sitio real, visible.
+
+Antes de subir nada, el catálogo debe estar completo y revisado: fotos, nombres, precios confirmados y descripciones. Después se genera el archivo del sitio y se sube al hosting. Y después de subirlo, se verifica desde un teléfono y desde una computadora que todo se ve bien: que el catálogo carga, que los precios son los correctos y que la forma de pedir funciona.
+
+**Pasos para publicar tu sitio:**
+
+1. Revisa el catálogo completo: foto, nombre, precio y descripción por producto.
+
+2. Genera el archivo de tu sitio con el catálogo incluido.
+
+3. Súbelo a tu hosting, en la carpeta que corresponde a tu dominio.
+
+4. Verifica en vivo: abre tu dominio en un teléfono y en una computadora, revisa el catálogo y prueba cómo se pide.
+
+5. Anota qué quedó pendiente: lo que no salió se corrige y se vuelve a subir.
+
+**Ejemplo ficticio:** una tienda de ropa revisa su catálogo de diez prendas, genera su archivo y lo sube a su hosting. Abre su dominio desde su teléfono: el catálogo carga, los precios son los correctos y el botón de pedir funciona. Su sitio ya está en línea y su tienda también.
+
+**Caso de práctica:** haz tu lista de verificación de publicación: catálogo completo, archivo generado, subido al hosting, revisado en teléfono y en computadora, forma de pedir probada. Marca cada punto solo cuando lo hayas visto funcionar, no cuando creas que ya está.
+
+**Errores comunes y cómo evitarlos:**
+
+- *Subir el archivo sin revisar el catálogo.* Evítalo: lo que subas es lo que la gente ve; revisa antes, no después.
+
+- *No verificar en un teléfono.* Evítalo: la mayoría entra desde el teléfono; si ahí no se ve bien, el sitio no sirve.
+
+- *Publicar y no volver a revisar.* Evítalo: después de publicar, abre tu dominio y prueba todo como cliente; lo que no se verifica, no está publicado de verdad."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="taller-digital" data-leccion="taller-digital-1.8">Marcar como terminada</button>
 </details>
 </div>
-<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 4 actividades</p><div id="actividades" data-curso="taller-digital"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿De qué habla la introducción del Taller Digital?", "opciones": ["De las bases iniciales y del temario", "De precios y promociones", "De la historia de internet", "De contabilidad"], "correcta": 0, "explicacion": "La introducción habla de las bases iniciales del taller y de qué va el temario."}, {"id": "a2", "tipo": "vf", "leccion": "1.1", "pregunta": "La introducción del taller te ayuda a entender de qué va el temario.", "correcta": true, "explicacion": "Verdadero: así lo dice la introducción del curso de Routicket."}, {"id": "a3", "tipo": "completar", "leccion": "1.1", "pregunta": "Hablaremos sobre las bases ___ del taller.", "opciones": ["iniciales", "finales", "secretas", "caras"], "correcta": 0, "explicacion": "Las bases iniciales son el punto de partida: qué es un sitio web, tu tienda y tu catálogo."}, {"id": "a4", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Con qué te ayuda el Taller Digital?", "opciones": ["A tener tu sitio web y tu tienda en línea", "A aprender a cocinar", "A manejar un taxi", "A cortar cabello"], "correcta": 0, "explicacion": "El taller te ayuda a tener tus propias cosas: tu sitio web y tu tienda en línea, apoyado con Routicket."}]</script></section>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="taller-digital"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿De qué habla la introducción del Taller Digital?", "opciones": ["De las bases iniciales y del temario", "De precios y promociones", "De la historia de internet", "De contabilidad"], "correcta": 0, "explicacion": "La introducción habla de las bases iniciales del taller y de qué va el temario."}, {"id": "a2", "tipo": "vf", "leccion": "1.1", "pregunta": "La introducción del taller te ayuda a entender de qué va el temario.", "correcta": true, "explicacion": "Verdadero: así lo dice la introducción del curso de Routicket."}, {"id": "a3", "tipo": "completar", "leccion": "1.1", "pregunta": "Hablaremos sobre las bases ___ del taller.", "opciones": ["iniciales", "finales", "secretas", "caras"], "correcta": 0, "explicacion": "Las bases iniciales son el punto de partida: qué es un sitio web, tu tienda y tu catálogo."}, {"id": "a4", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Con qué te ayuda el Taller Digital?", "opciones": ["A tener tu sitio web y tu tienda en línea", "A aprender a cocinar", "A manejar un taxi", "A cortar cabello"], "correcta": 0, "explicacion": "El taller te ayuda a tener tus propias cosas: tu sitio web y tu tienda en línea, apoyado con Routicket."}, {"id": "a5", "tipo": "opcion", "leccion": "1.2", "nivel": "basico", "pregunta": "¿Qué tres cosas necesita un sitio web para existir?", "opciones": ["Solo fotos bonitas", "Solo un nombre en redes", "Dominio, hosting y contenido", "Solo un logo"], "correcta": 2, "explicacion": "Un sitio necesita dominio (la dirección), hosting (dónde viven los archivos) y contenido (textos, fotos y precios)."}, {"id": "a6", "tipo": "completar", "leccion": "1.3", "nivel": "basico", "pregunta": "Crear tu tienda en línea empieza con un ___: una cuenta con tu correo y una contraseña segura.", "opciones": ["anuncio", "video", "logo", "registro"], "correcta": 3, "explicacion": "El registro es el primer paso: sin cuenta no hay tienda que administrar."}, {"id": "a7", "tipo": "vf", "leccion": "1.4", "nivel": "intermedio", "pregunta": "El precio puede ser distinto en el catálogo, en la tienda y en los anuncios: da igual.", "correcta": false, "explicacion": "Falso: el precio debe ser el mismo en todos lados. Un precio distinto en cada lado confunde al cliente y no compra."}, {"id": "a8", "tipo": "ordenar", "leccion": "1.4", "nivel": "intermedio", "pregunta": "Ordena cómo se crea un catálogo digital.", "pasos": ["Haz la lista de productos, lo más pedido primero", "Toma una foto clara por producto", "Escribe nombre, precio confirmado y descripción de una línea", "Publícalo y revísalo desde un teléfono"], "explicacion": "Lista ordenada, foto clara, datos confirmados y revisión desde el teléfono: en ese orden."}, {"id": "a9", "tipo": "relacionar", "leccion": "1.6", "nivel": "intermedio", "pregunta": "Relaciona cada idea de la API de productos con lo que hace.", "pares": [["La API", "Dos sistemas que se hablan entre sí"], ["Pedir productos", "Tu sitio pide la lista de productos a Routicket"], ["Catálogo al día", "Cuando cambias algo, se actualiza solo en tu sitio"]], "explicacion": "La API permite que tu sitio pida tus productos directamente, sin copiarlos a mano: el catálogo se actualiza solo."}, {"id": "a10", "tipo": "opcion", "leccion": "1.7", "nivel": "avanzado", "pregunta": "Eliges un dominio para tu sitio web. ¿Cuál es la mejor opción?", "opciones": ["Uno largo, con números y guiones", "Uno corto, claro y relacionado con tu negocio", "Uno que no tenga nada que ver con lo que vendes", "Uno imposible de escribir sin deletrearlo"], "correcta": 1, "explicacion": "El dominio debe ser fácil de decir, de escribir y de recordar, y relacionado con tu negocio."}, {"id": "a11", "tipo": "completar", "leccion": "1.8", "nivel": "avanzado", "pregunta": "Antes de subir el archivo a tu hosting, el catálogo debe estar completo y ___: fotos, nombres, precios y descripciones.", "opciones": ["olvidado", "revisado", "borrado", "escondido"], "correcta": 1, "explicacion": "Lo que subas es lo que la gente ve: el catálogo se revisa antes de subirlo, no después."}, {"id": "a12", "tipo": "opcion", "leccion": "1.8", "nivel": "reto", "pregunta": "Una tienda de ropa publicó su sitio, pero en el teléfono no se ve bien el catálogo y un precio no coincide con la tienda. ¿Qué se hace primero?", "opciones": ["Se deja así, nadie lo nota", "Se borra el sitio completo", "Se cambia el precio solo en el anuncio", "Se revisa el catálogo, se corrige el precio en todos lados y se vuelve a subir"], "correcta": 3, "explicacion": "Publicar no es el final: se verifica en teléfono y computadora, se corrige el precio en todos lados y se vuelve a subir."}]</script></section>
 <h2>Cierre — Taller Digital</h2>
-<p>La introducción ya está abierta: las bases iniciales del taller y de qué va el temario. Las demás lecciones se van abriendo con el curso.</p>
+<p>El taller ya está completo: las bases iniciales (1.1), qué es un sitio web (1.2), tu tienda en línea (1.3), tu catálogo digital (1.4), la conexión con WordPress (1.5), la API de productos (1.6), tu cuenta y dominio (1.7) y la publicación en tu hosting (1.8). Si hiciste cada lección en orden, ya tienes tu sitio web y tu tienda en línea con tu catálogo publicado.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
 </main>
 <nav class="nav-inferior">
@@ -297,7 +602,7 @@ Pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</bu
   <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
 </nav>
 <footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
-<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 12, "total": 58}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 12, "total": 36}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 12, "total": 31}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 12, "total": 73}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 4, "total": 12}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 4, "total": 16}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 4, "total": 9}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 4, "total": 9}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 6, "total": 16}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 4, "total": 15}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 0, "total": 1}]</script>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}]</script>
 <script src="app.js" defer></script>
 </body>
 </html>

@@ -9,6 +9,16 @@ function mezclar(arr) {
   }
   return a;
 }
+/* Mezcla las opciones de una actividad y marca cuál es la correcta.
+   La correcta cambia de posición en cada carga: no hay patrón fijo
+   (antes casi siempre caía en la primera opción). No modifica el
+   arreglo original. Devuelve [{texto, correcta}]. */
+function ordenOpciones(opciones, correcta) {
+  var idx = mezclar(opciones.map(function (_, i) { return i; }));
+  return idx.map(function (i) {
+    return { texto: opciones[i], correcta: i === correcta };
+  });
+}
 function verificarOrden(sel, correcta) {
   if (!sel || sel.length !== correcta.length) return false;
   for (var i = 0; i < sel.length; i++) { if (sel[i] !== correcta[i]) return false; }
@@ -22,6 +32,7 @@ var PUNTOS_POR_ACTIVIDAD = 10;
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     mezclar: mezclar,
+    ordenOpciones: ordenOpciones,
     verificarOrden: verificarOrden,
     calcularPorcentaje: calcularPorcentaje,
     PUNTOS_POR_ACTIVIDAD: PUNTOS_POR_ACTIVIDAD
@@ -229,24 +240,36 @@ if (typeof document !== "undefined") {
       tipo.appendChild(icono);
       tipo.appendChild(document.createTextNode(" " + (tipoNombres[act.tipo] || act.tipo)));
       card.appendChild(tipo);
+      /* Nivel de la actividad (solo si el dato lo trae): Básico,
+         Intermedio, Avanzado o Reto. Las actividades viejas, sin nivel,
+         no muestran chip. */
+      var nivelNombres = { basico: "Básico", intermedio: "Intermedio", avanzado: "Avanzado", reto: "Reto" };
+      if (act.nivel && nivelNombres[act.nivel]) {
+        var chipNivel = document.createElement("span");
+        chipNivel.className = "nivel nivel-" + act.nivel;
+        chipNivel.textContent = nivelNombres[act.nivel];
+        card.appendChild(chipNivel);
+      }
       var h = document.createElement("h3");
       h.textContent = act.pregunta;
       card.appendChild(h);
       var fb = document.createElement("div");
       fb.className = "feedback";
       if (act.tipo === "opcion" || act.tipo === "vf") {
-        var opciones = act.tipo === "opcion" ? act.opciones : ["Verdadero", "Falso"];
+        var textos = act.tipo === "opcion" ? act.opciones : ["Verdadero", "Falso"];
         var correcta = act.tipo === "opcion" ? act.correcta : (act.correcta ? 0 : 1);
+        /* La correcta se mezcla en cada carga: no siempre es la primera. */
+        var opciones = ordenOpciones(textos, correcta);
         var caja = document.createElement("div");
         caja.className = "opciones";
         var botones = [];
-        opciones.forEach(function (op, idx) {
+        opciones.forEach(function (op) {
           var b = document.createElement("button");
           b.type = "button";
-          b.textContent = op;
+          b.textContent = op.texto;
           b.addEventListener("click", function () {
             if (b.disabled) return;
-            if (idx === correcta) {
+            if (op.correcta) {
               b.classList.add("bien");
               botones.forEach(function (x) { x.disabled = true; });
               var nuevo = completarActividad(act.id, primerIntento[act.id] !== false);
@@ -276,14 +299,16 @@ if (typeof document !== "undefined") {
         var cajaC = document.createElement("div");
         cajaC.className = "opciones";
         var botonesC = [];
-        act.opciones.forEach(function (op, idx) {
+        /* La palabra correcta también se mezcla en cada carga. */
+        var opcionesC = ordenOpciones(act.opciones, act.correcta);
+        opcionesC.forEach(function (op) {
           var b = document.createElement("button");
           b.type = "button";
-          b.textContent = op;
+          b.textContent = op.texto;
           b.addEventListener("click", function () {
             if (b.disabled) return;
-            if (idx === act.correcta) {
-              hueco.textContent = op;
+            if (op.correcta) {
+              hueco.textContent = op.texto;
               b.classList.add("bien");
               botonesC.forEach(function (x) { x.disabled = true; });
               var nuevo = completarActividad(act.id, primerIntento[act.id] !== false);
