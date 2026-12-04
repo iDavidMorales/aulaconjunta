@@ -1,1 +1,12 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"trailingSlash":false}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/oauth/token.php", "destination": "https://routicket.com/oauth/token.php" },
+    { "source": "/oauth/userinfo.php", "destination": "https://routicket.com/oauth/userinfo.php" }
+  ],
+  "crons": [
+    { "path": "/api/aula-conjunta?action=reminders", "schedule": "0 * * * *" }
+  ]
+}

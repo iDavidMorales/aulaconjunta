@@ -44,6 +44,9 @@ if (typeof document !== "undefined") {
   var LS_USUARIO = "ac-usuario";
   var LS_PROGRESO = "ac-progreso";
   var LS_PUNTOS = "ac-puntos";
+  var LS_EXAMS = "ac-exams";
+  var LS_LAST_STEP = "ac-last-step";
+  var LS_PROGRESS_EVENTS = "ac-progreso-eventos";
 
   function leer(clave) {
     try {
@@ -52,47 +55,295 @@ if (typeof document !== "undefined") {
     } catch (e) { return null; }
   }
   function guardar(clave, valor) {
+    if (clave === LS_PROGRESO) {
+      var before = leer(LS_PROGRESO) || {};
+      var events = leer(LS_PROGRESS_EVENTS) || {};
+      var ids = Object.create(null);
+      Object.keys(before).forEach(function (id) { ids[id] = true; });
+      Object.keys(valor || {}).forEach(function (id) { ids[id] = true; });
+      Object.keys(ids).forEach(function (id) {
+        var wasDone = before[id] === true;
+        var isDone = valor && valor[id] === true;
+        if (wasDone !== isDone) {
+          var previousAt = Number(events[id] && events[id].updatedAt) || 0;
+          events[id] = { done: isDone, updatedAt: Math.max(Date.now(), previousAt + 1) };
+        }
+      });
+      try { window.localStorage.setItem(LS_PROGRESS_EVENTS, JSON.stringify(events)); } catch (e) {}
+    }
     try { window.localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) {}
+    if ([LS_PROGRESO, LS_PUNTOS, LS_EXAMS, LS_LAST_STEP, "ac-reminders-enabled"].indexOf(clave) !== -1) queueCloudSync(false);
   }
   function borrar(clave) {
     try { window.localStorage.removeItem(clave); } catch (e) {}
   }
 
-  /* Entrar / Registrarme (solo en este navegador, sin servidor). */
+  /* OAuth PKCE: la sesión del proveedor vive solo en la pestaña actual. */
   var form = document.getElementById("form-usuario");
   var saludo = document.getElementById("saludo-usuario");
   var salir = document.getElementById("boton-salir");
+  var ACCOUNT_KEYS = [LS_PROGRESO, LS_PROGRESS_EVENTS, LS_PUNTOS, LS_EXAMS, LS_LAST_STEP, "ac-reminders-enabled"];
+  function activarCuentaPorCorreo(email) {
+    email = String(email || "").trim().toLowerCase();
+    if (!email) return false;
+    var current = localStorage.getItem("ac-active-email") || "";
+    if (current === email) return false;
+    sessionStorage.removeItem("ac-cloud-refresh");
+    if (current) ACCOUNT_KEYS.forEach(function (key) {
+      var value = localStorage.getItem(key);
+      if (value !== null) localStorage.setItem("ac-user:" + current + ":" + key, value);
+    });
+    if (current) ACCOUNT_KEYS.forEach(function (key) {
+      var saved = localStorage.getItem("ac-user:" + email + ":" + key);
+      if (saved === null) localStorage.removeItem(key); else localStorage.setItem(key, saved);
+    });
+    /* El primer correo inicia la vinculación de los datos legados de este navegador. */
+    localStorage.setItem("ac-active-email", email);
+    return Boolean(current);
+  }
   function pintarUsuario() {
     var u = leer(LS_USUARIO);
     if (!form || !saludo || !salir) return;
-    if (u && u.nombre) {
-      form.hidden = true;
+    form.hidden = true;
+    if (u && u.nombre && u.proveedor === "routicket") {
       saludo.hidden = false;
       salir.hidden = false;
       saludo.textContent = "Hola, " + u.nombre;
     } else {
-      form.hidden = false;
       saludo.hidden = true;
       salir.hidden = true;
     }
   }
-  if (form) {
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var nombre = document.getElementById("campo-nombre").value.trim();
-      var correo = document.getElementById("campo-correo").value.trim();
-      if (!nombre || !correo) return;
-      guardar(LS_USUARIO, { nombre: nombre, correo: correo });
-      pintarUsuario();
-    });
-  }
   if (salir) {
     salir.addEventListener("click", function () {
+      sessionStorage.removeItem("ac-oauth-tokens");
+      sessionStorage.removeItem("ac-cloud-refresh");
+      borrar(LS_USUARIO);
+      pintarUsuario();
+      var link = document.querySelector(".link-routicket");
+      if (link) link.hidden = false;
+    });
+  }
+  pintarUsuario();
+  document.querySelectorAll(".brand").forEach(function (brand) {
+    if (brand.querySelector(".brand-logo")) return;
+    var logo = document.createElement("img");
+    logo.className = "brand-logo";
+    logo.src = "/img/aula-conjunta-brand-mark.png";
+    logo.alt = "";
+    logo.width = 34;
+    logo.height = 34;
+    var oldIcon = brand.querySelector("i");
+    if (oldIcon) oldIcon.replaceWith(logo); else brand.prepend(logo);
+  });
+  var loginLink = document.querySelector(".link-routicket");
+  if (loginLink) loginLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    if (loginLink.getAttribute("aria-busy") === "true") return;
+    loginLink.setAttribute("aria-busy", "true");
+    loginLink.textContent = "Conectando con Routicket…";
+    window.startRouticketLogin().catch(function (error) {
+      loginLink.removeAttribute("aria-busy");
+      loginLink.textContent = "Entrar con Routicket";
+      window.alert(error && error.message ? error.message : "No se pudo iniciar sesión con Routicket.");
+    });
+  });
+
+  function mostrarSesion(user) {
+    if (!user || !user.id) return;
+    var name = user.nombre || user.usuario || user.email || "usuario";
+    var cuentaCambio = activarCuentaPorCorreo(user.email);
+    guardar(LS_USUARIO, { nombre: name, correo: user.email || "", proveedor: "routicket" });
+    pintarUsuario();
+    if (loginLink) loginLink.hidden = true;
+    var cloudStatus = document.getElementById("ac-cloud-status");
+    if (!cloudStatus && document.getElementById("area-usuario")) {
+      cloudStatus = document.createElement("span");
+      cloudStatus.id = "ac-cloud-status";
+      cloudStatus.className = "ac-cloud-status";
+      cloudStatus.setAttribute("role", "status");
+      document.getElementById("area-usuario").appendChild(cloudStatus);
+    }
+    if (cloudStatus) cloudStatus.textContent = "Sincronizando…";
+    if (cuentaCambio) { window.location.reload(); return; }
+    queueCloudSync(true);
+  }
+  var cloudSyncTimer = null;
+  var cloudSyncBusy = false;
+  var cloudSyncAgain = false;
+  function queueCloudSync(immediate) {
+    if (!sessionStorage.getItem("ac-oauth-tokens")) return;
+    if (!immediate) {
+      window.clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = window.setTimeout(function () { queueCloudSync(true); }, 900);
+      return;
+    }
+    if (cloudSyncBusy) { cloudSyncAgain = true; return; }
+    var tokens;
+    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { return; }
+    if (!tokens.access_token) return;
+    cloudSyncBusy = true;
+    var localProgress = leer(LS_PROGRESO) || {};
+    var localProgressEvents = leer(LS_PROGRESS_EVENTS) || {};
+    Object.keys(localProgress).forEach(function (key) {
+      if (localProgress[key] === true && !localProgressEvents[key]) {
+        localProgressEvents[key] = { done: true, updatedAt: 1 };
+      }
+    });
+    try { localStorage.setItem(LS_PROGRESS_EVENTS, JSON.stringify(localProgressEvents)); } catch (_) {}
+    var localPoints = leer(LS_PUNTOS) || {};
+    var localExams = leer(LS_EXAMS) || [];
+    var beforeSnapshot = JSON.stringify({ p: localProgress, pts: localPoints, exams: localExams });
+    var lastStep = leer(LS_LAST_STEP);
+    var courseData = [];
+    try { courseData = JSON.parse((document.getElementById("datos-cursos") || {}).textContent || "[]"); } catch (_) { courseData = []; }
+    var totals = {};
+    courseData.forEach(function (course) { if (course && course.slug) totals[course.slug] = Number(course.total) || 0; });
+    fetch("/api/aula-conjunta?action=sync", {
+      method: "POST", credentials: "same-origin", cache: "no-store",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + tokens.access_token },
+      body: JSON.stringify({
+        progress: localProgress, progressEvents: localProgressEvents, points: localPoints,
+        exams: localExams, lastStep: lastStep,
+        remindersEnabled: localStorage.getItem("ac-reminders-enabled") === "true", totals: totals
+      })
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (response.status === 409 && data.error === "capacity_reached") {
+          throw new Error("Se completaron los 200 lugares de Aula Conjunta Premium.");
+        }
+        if (!response.ok || !data.ok) throw new Error(data.error || "No se pudo sincronizar.");
+        var remote = data.student || {};
+        var mergedPoints = Object.assign({}, remote.points || {});
+        Object.keys(localPoints).forEach(function (key) {
+          mergedPoints[key] = Math.max(Number(mergedPoints[key]) || 0, Number(localPoints[key]) || 0);
+        });
+        var remoteExams = Array.isArray(remote.exams) ? remote.exams : [];
+        var mergedProgress = remote.progress || {};
+        localStorage.setItem(LS_PROGRESO, JSON.stringify(mergedProgress));
+        localStorage.setItem(LS_PROGRESS_EVENTS, JSON.stringify(remote.progressEvents || localProgressEvents));
+        localStorage.setItem(LS_PUNTOS, JSON.stringify(mergedPoints));
+        localStorage.setItem(LS_EXAMS, JSON.stringify(remoteExams));
+        var status = document.getElementById("ac-cloud-status");
+        if (status) status.textContent = "Sincronizado";
+        var snapshot = JSON.stringify({ p: mergedProgress, pts: mergedPoints, exams: remoteExams });
+        sessionStorage.setItem("ac-cloud-snapshot", snapshot);
+        if (beforeSnapshot !== snapshot && sessionStorage.getItem("ac-cloud-refresh") !== "done") {
+          sessionStorage.setItem("ac-cloud-refresh", "done");
+          window.location.reload();
+        }
+      });
+    }).catch(function (error) {
+      var status = document.getElementById("ac-cloud-status");
+      if (status) status.textContent = error.message.indexOf("200 lugares") !== -1 ? error.message : "Sin conexión · avance guardado en este dispositivo";
+    }).finally(function () {
+      cloudSyncBusy = false;
+      if (cloudSyncAgain) { cloudSyncAgain = false; queueCloudSync(true); }
+    });
+  }
+  window.queueAulaCloudSync = queueCloudSync;
+  function pedirUsuario(accessToken) {
+    return fetch("/oauth/userinfo.php", {
+      headers: { Authorization: "Bearer " + accessToken, Accept: "application/json" },
+      cache: "no-store"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || !data.ok) throw new Error("La sesión de Routicket venció.");
+        mostrarSesion(data.user);
+        return data.user;
+      });
+    });
+  }
+
+  function cargarSesion() {
+    var raw = sessionStorage.getItem("ac-oauth-tokens");
+    if (!raw) return;
+    var tokens;
+    try { tokens = JSON.parse(raw); } catch (_) { sessionStorage.removeItem("ac-oauth-tokens"); return; }
+    if (!tokens || !tokens.access_token) return;
+    var renovar = Number(tokens.expires_at) < Date.now() + 30_000;
+    var ready = renovar && tokens.refresh_token
+      ? fetch("/oauth/token.php", {
+        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ grant_type: "refresh_token", client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf", refresh_token: tokens.refresh_token })
+      }).then(function (response) { return response.json(); }).then(function (data) {
+        if (!data.access_token) throw new Error("La sesión de Routicket venció.");
+        tokens = Object.assign({}, tokens, data, { expires_at: Date.now() + Number(data.expires_in || 0) * 1000 });
+        sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(tokens));
+      })
+      : Promise.resolve();
+    ready.then(function () { return pedirUsuario(tokens.access_token); }).catch(function () {
+      sessionStorage.removeItem("ac-oauth-tokens");
+      sessionStorage.removeItem("ac-cloud-refresh");
       borrar(LS_USUARIO);
       pintarUsuario();
     });
   }
-  pintarUsuario();
+  cargarSesion();
+  window.addEventListener("online", function () { queueCloudSync(true); });
+
+  /* El callback se procesa una sola vez y se limpia de la barra de dirección. */
+  var callback = new URLSearchParams(window.location.search);
+  var authCode = callback.get("code");
+  var authError = callback.get("error");
+  if (authCode || authError || callback.has("state")) {
+    var returnedState = callback.get("state");
+    var expectedState = sessionStorage.getItem("ac-oauth-state");
+    var verifier = sessionStorage.getItem("ac-oauth-verifier");
+    var createdAt = Number(sessionStorage.getItem("ac-oauth-created"));
+    sessionStorage.removeItem("ac-oauth-state");
+    sessionStorage.removeItem("ac-oauth-verifier");
+    sessionStorage.removeItem("ac-oauth-created");
+    history.replaceState(null, "", window.location.pathname + window.location.hash);
+    if (authError) {
+      window.alert("Routicket canceló el acceso. Puedes intentarlo de nuevo.");
+    } else if (!authCode || !expectedState || returnedState !== expectedState || !verifier || !createdAt || Date.now() - createdAt > 5 * 60 * 1000) {
+      window.alert("La solicitud de acceso venció o no coincide. Inicia sesión de nuevo.");
+    } else {
+      fetch("/oauth/token.php", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          grant_type: "authorization_code",
+          client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
+          code: authCode,
+          redirect_uri: "https://aulaconjunta.vercel.app/",
+          code_verifier: verifier
+        })
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok || !data.access_token) throw new Error(data.error || "No se pudo completar el acceso.");
+          var tokens = Object.assign({}, data, { expires_at: Date.now() + Number(data.expires_in || 0) * 1000 });
+          sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(tokens));
+          return pedirUsuario(tokens.access_token);
+        });
+      }).catch(function (error) {
+        window.alert(error.message || "No se pudo completar el acceso con Routicket.");
+      });
+    }
+  }
+
+  window.startRouticketLogin = async function () {
+    var bytes = new Uint8Array(64);
+    crypto.getRandomValues(bytes);
+    var verifier = Array.from(bytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
+    var stateBytes = new Uint8Array(32);
+    crypto.getRandomValues(stateBytes);
+    var stateValue = Array.from(stateBytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
+    var digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+    var challenge = btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(digest))))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    sessionStorage.setItem("ac-oauth-verifier", verifier);
+    sessionStorage.setItem("ac-oauth-state", stateValue);
+    sessionStorage.setItem("ac-oauth-created", String(Date.now()));
+    var params = new URLSearchParams({
+      client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
+      redirect_uri: "https://aulaconjunta.vercel.app/",
+      response_type: "code", scope: "profile email",
+      code_challenge: challenge, code_challenge_method: "S256", state: stateValue
+    });
+    window.location.assign("https://routicket.com/oauth/authorize.php?" + params.toString());
+  };
 
   /* Progreso: lecciones + actividades cuentan como pasos. */
   function progreso() { return leer(LS_PROGRESO) || {}; }
@@ -110,6 +361,13 @@ if (typeof document !== "undefined") {
     return n;
   }
   function puntosDe(curso) { return (puntos()[curso] || 0); }
+
+  function setLastStep(course, anchor) {
+    if (!course || !anchor) return;
+    var step = { course: course, anchor: anchor, updatedAt: Date.now() };
+    guardar(LS_LAST_STEP, step);
+    history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(anchor));
+  }
 
   /* Barra del curso + botones "Marcar como terminada". */
   var barra = document.getElementById("progreso-curso");
@@ -130,12 +388,18 @@ if (typeof document !== "undefined") {
     b.classList.toggle("hecha", hecho);
   }
   if (barra) {
+    document.querySelectorAll(".camino details[data-leccion]").forEach(function (detail) {
+      var key = detail.getAttribute("data-leccion");
+      detail.id = "leccion-" + key;
+      detail.addEventListener("toggle", function () { if (detail.open) setLastStep(cursoActual, detail.id); });
+    });
     document.querySelectorAll(".btn-leccion").forEach(function (b) {
       pintarBoton(b);
       b.addEventListener("click", function () {
         var p = progreso();
         var id = b.getAttribute("data-leccion");
         if (p[id]) { delete p[id]; } else { p[id] = true; }
+        setLastStep(cursoActual, "leccion-" + id);
         guardar(LS_PROGRESO, p);
         pintarBoton(b);
         pintarBarraCurso();
@@ -210,14 +474,26 @@ if (typeof document !== "undefined") {
         pts[slugAct] = (pts[slugAct] || 0) + PUNTOS_POR_ACTIVIDAD;
         guardar(LS_PUNTOS, pts);
       }
+      setLastStep(slugAct, "act-" + id);
       if (aciertoPrimerIntento) { racha += 1; } else { racha = 0; }
       pintarPuntos();
       pintarBarraCurso();
       return nuevo;
     }
+    function registrarEvaluacion(id, correcta) {
+      var all = leer(LS_EXAMS) || [];
+      if (!Array.isArray(all)) all = [];
+      var item = all.find(function (entry) { return entry.course === slugAct && entry.activity === id; });
+      if (!item) { item = { course: slugAct, activity: id, attempts: 0, completed: false, firstTry: false }; all.push(item); }
+      item.attempts = Math.min(1000, (Number(item.attempts) || 0) + 1);
+      if (correcta) { item.firstTry = item.attempts === 1; item.completed = true; }
+      item.updatedAt = Date.now();
+      guardar(LS_EXAMS, all.slice(-300));
+    }
     function feedback(card, bien, titulo, explicacion) {
       var f = card.querySelector(".feedback");
       if (!f) return;
+      registrarEvaluacion(card.id.replace(/^act-/, ""), bien);
       f.className = "feedback " + (bien ? "bien" : "mal");
       f.textContent = titulo;
       if (explicacion) {
@@ -442,9 +718,19 @@ if (typeof document !== "undefined") {
       }
       card.appendChild(fb);
       if (progreso()[slugAct + "-act-" + act.id]) card.classList.add("completada");
+      card.addEventListener("focusin", function () { setLastStep(slugAct, card.id); });
+      card.addEventListener("click", function () { setLastStep(slugAct, card.id); }, { once: true });
       return card;
     }
     acts.forEach(function (act) { contAct.appendChild(crearTarjeta(act)); });
+    function openResumeTarget() {
+      var anchor = decodeURIComponent(location.hash.slice(1));
+      if (!anchor) return;
+      var target = document.getElementById(anchor);
+      if (target && target.tagName.toLowerCase() === "details") target.open = true;
+      if (target) window.setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+    }
+    openResumeTarget();
     pintarPuntos();
   }
 

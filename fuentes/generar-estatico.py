@@ -5,13 +5,12 @@ Por qué estático: el repo iDavidMorales/aulaconjunta está vacío y la app
 actual es PHP + MySQL atada al servidor de Routicket (curso/ en rtk-so).
 Vercel no corre PHP de forma oficial. Los 13 cursos de Aula Conjunta, en
 cambio, son contenido fijo: sus .md son la fuente de verdad y este script
-los convierte en HTML sin servidor, sin base de datos y sin login.
+los convierte en HTML sin base de datos ni backend propio; el acceso usa OAuth Routicket.
 
-Capa interactiva (4 dic 2026, sin backend): cada curso lleva barra de
-progreso y botones "Marcar como terminada" por lección, con el avance en
-localStorage; el encabezado permite entrar con nombre y correo (también
-localStorage) y enlaza a "Entrar con Routicket" (el login real queda para
-después); cada página lleva metadata Open Graph + Twitter Card; cada curso
+Capa interactiva: cada curso lleva barra de progreso y botones
+"Marcar como terminada" por lección; app.js es la fuente de la capa OAuth,
+sincronización de avance por correo, evaluaciones y reanudación;
+cada página lleva metadata Open Graph + Twitter Card; cada curso
 lleva su sección "Cuándo te sirve" (versión generalizada, Apéndice A del
 reporte de cursos-generalizados) y hasta 2 fotos de apoyo de Unsplash,
 verificadas con HTTP 200.
@@ -515,7 +514,7 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 """
 
 # JS de la capa interactiva (se escribe como sitio/app.js). Sin dependencias.
-# Guarda en localStorage: "ac-usuario" {nombre, correo}, "ac-progreso"
+# OAuth Routicket autentica el perfil; "ac-progreso" y "ac-puntos" siguen locales.
 # {id-paso: true} (lecciones "slug-1.2" y actividades "slug-act-a1") y
 # "ac-puntos" {slug: puntos}. Sin servidor: todo vive en el navegador.
 APP_JS = """
@@ -578,41 +577,106 @@ if (typeof document !== "undefined") {
     try { window.localStorage.removeItem(clave); } catch (e) {}
   }
 
-  /* Entrar / Registrarme (solo en este navegador, sin servidor). */
+  /* OAuth PKCE: la sesión del proveedor vive solo en la pestaña actual. */
   var form = document.getElementById("form-usuario");
   var saludo = document.getElementById("saludo-usuario");
   var salir = document.getElementById("boton-salir");
   function pintarUsuario() {
     var u = leer(LS_USUARIO);
     if (!form || !saludo || !salir) return;
-    if (u && u.nombre) {
-      form.hidden = true;
+    form.hidden = true;
+    if (u && u.nombre && u.proveedor === "routicket") {
       saludo.hidden = false;
       salir.hidden = false;
       saludo.textContent = "Hola, " + u.nombre;
     } else {
-      form.hidden = false;
       saludo.hidden = true;
       salir.hidden = true;
     }
   }
-  if (form) {
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var nombre = document.getElementById("campo-nombre").value.trim();
-      var correo = document.getElementById("campo-correo").value.trim();
-      if (!nombre || !correo) return;
-      guardar(LS_USUARIO, { nombre: nombre, correo: correo });
-      pintarUsuario();
-    });
-  }
   if (salir) {
     salir.addEventListener("click", function () {
+      sessionStorage.removeItem("ac-oauth-tokens");
       borrar(LS_USUARIO);
       pintarUsuario();
+      var link = document.querySelector(".link-routicket");
+      if (link) link.hidden = false;
     });
   }
   pintarUsuario();
+  var loginLink = document.querySelector(".link-routicket");
+  if (loginLink) loginLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    if (loginLink.getAttribute("aria-busy") === "true") return;
+    loginLink.setAttribute("aria-busy", "true");
+    loginLink.textContent = "Conectando con Routicket…";
+    window.startRouticketLogin().catch(function (error) {
+      loginLink.removeAttribute("aria-busy"); loginLink.textContent = "Entrar con Routicket";
+      window.alert(error && error.message ? error.message : "No se pudo iniciar sesión con Routicket.");
+    });
+  });
+  function mostrarSesion(user) {
+    if (!user || !user.id) return;
+    var name = user.nombre || user.usuario || user.email || "usuario";
+    guardar(LS_USUARIO, { nombre: name, correo: user.email || "", proveedor: "routicket" });
+    pintarUsuario(); if (loginLink) loginLink.hidden = true;
+  }
+  function pedirUsuario(accessToken) {
+    return fetch("/oauth/userinfo.php", { headers: { Authorization: "Bearer " + accessToken, Accept: "application/json" }, cache: "no-store" })
+      .then(function (response) { return response.json().then(function (data) {
+        if (!response.ok || !data.ok) throw new Error("La sesión de Routicket venció.");
+        mostrarSesion(data.user); return data.user;
+      }); });
+  }
+  function cargarSesion() {
+    var raw = sessionStorage.getItem("ac-oauth-tokens"); if (!raw) return;
+    var tokens; try { tokens = JSON.parse(raw); } catch (_) { sessionStorage.removeItem("ac-oauth-tokens"); return; }
+    if (!tokens || !tokens.access_token) return;
+    var ready = Number(tokens.expires_at) < Date.now() + 30000 && tokens.refresh_token
+      ? fetch("/oauth/token.php", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ grant_type: "refresh_token", client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf", refresh_token: tokens.refresh_token }) })
+        .then(function (response) { return response.json(); }).then(function (data) {
+          if (!data.access_token) throw new Error("La sesión de Routicket venció.");
+          tokens = Object.assign({}, tokens, data, { expires_at: Date.now() + Number(data.expires_in || 0) * 1000 });
+          sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(tokens));
+        }) : Promise.resolve();
+    ready.then(function () { return pedirUsuario(tokens.access_token); }).catch(function () {
+      sessionStorage.removeItem("ac-oauth-tokens"); borrar(LS_USUARIO); pintarUsuario();
+    });
+  }
+  cargarSesion();
+  var callback = new URLSearchParams(window.location.search);
+  var authCode = callback.get("code"), authError = callback.get("error");
+  if (authCode || authError || callback.has("state")) {
+    var returnedState = callback.get("state"), expectedState = sessionStorage.getItem("ac-oauth-state");
+    var verifier = sessionStorage.getItem("ac-oauth-verifier"), createdAt = Number(sessionStorage.getItem("ac-oauth-created"));
+    sessionStorage.removeItem("ac-oauth-state"); sessionStorage.removeItem("ac-oauth-verifier"); sessionStorage.removeItem("ac-oauth-created");
+    history.replaceState(null, "", window.location.pathname + window.location.hash);
+    if (authError) window.alert("Routicket canceló el acceso. Puedes intentarlo de nuevo.");
+    else if (!authCode || !expectedState || returnedState !== expectedState || !verifier || !createdAt || Date.now() - createdAt > 300000)
+      window.alert("La solicitud de acceso venció o no coincide. Inicia sesión de nuevo.");
+    else fetch("/oauth/token.php", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ grant_type: "authorization_code", client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf", code: authCode,
+        redirect_uri: "https://aulaconjunta.vercel.app/", code_verifier: verifier })
+    }).then(function (response) { return response.json().then(function (data) {
+      if (!response.ok || !data.access_token) throw new Error(data.error || "No se pudo completar el acceso.");
+      var tokens = Object.assign({}, data, { expires_at: Date.now() + Number(data.expires_in || 0) * 1000 });
+      sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(tokens)); return pedirUsuario(tokens.access_token);
+    }); }).catch(function (error) { window.alert(error.message || "No se pudo completar el acceso con Routicket."); });
+  }
+  window.startRouticketLogin = async function () {
+    var bytes = new Uint8Array(64); crypto.getRandomValues(bytes);
+    var verifier = Array.from(bytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
+    var stateBytes = new Uint8Array(32); crypto.getRandomValues(stateBytes);
+    var stateValue = Array.from(stateBytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
+    var digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+    var challenge = btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(digest)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    sessionStorage.setItem("ac-oauth-verifier", verifier); sessionStorage.setItem("ac-oauth-state", stateValue);
+    sessionStorage.setItem("ac-oauth-created", String(Date.now()));
+    var params = new URLSearchParams({ client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf", redirect_uri: "https://aulaconjunta.vercel.app/",
+      response_type: "code", scope: "profile email", code_challenge: challenge, code_challenge_method: "S256", state: stateValue });
+    window.location.assign("https://routicket.com/oauth/authorize.php?" + params.toString());
+  };
 
   /* Progreso: lecciones + actividades cuentan como pasos. */
   function progreso() { return leer(LS_PROGRESO) || {}; }
@@ -1182,14 +1246,14 @@ def page(title, body, description="", image_abs="", url_abs="",
 <header class="app-topbar">
   <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
   <div class="area-usuario" id="area-usuario">
-    <form id="form-usuario">
+    <form id="form-usuario" hidden>
       <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
       <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
       <button type="submit">Entrar / Registrarme</button>
     </form>
     <span id="saludo-usuario" hidden></span>
     <button id="boton-salir" type="button" hidden>Salir</button>
-    <a class="link-routicket" href="https://routicket.com">Entrar con Routicket</a>
+    <a class="link-routicket" href="https://routicket.com/oauth/authorize.php">Entrar con Routicket</a>
   </div>
 </header>
 <aside class="sidebar">
@@ -1200,7 +1264,6 @@ def page(title, body, description="", image_abs="", url_abs="",
     {subcursos}
     <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
     <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
-    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
   </nav>
   <div class="progreso-general" id="progreso-general">
     <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
@@ -1464,7 +1527,12 @@ def main():
         render_progreso(datos_cursos, cursos_nav))
     open(os.path.join(OUT_DIR, "estudio.html"), "w", encoding="utf-8").write(
         render_estudio(datos_cursos, cursos_nav))
-    open(os.path.join(OUT_DIR, "app.js"), "w", encoding="utf-8").write(APP_JS)
+    # Usa la capa interactiva canónica del proyecto, para que regenerar cursos
+    # no reemplace OAuth PKCE ni la sincronización actual por la versión antigua.
+    canonical_app = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "app.js"))
+    with open(canonical_app, encoding="utf-8") as app_file:
+        current_app_js = app_file.read()
+    open(os.path.join(OUT_DIR, "app.js"), "w", encoding="utf-8").write(current_app_js)
     total_vid = sum(len(v) for v in VIDEOS.values())
     print(f"OK: {len(cursos)} cursos, {total_mod} módulos, {total_les} lecciones "
           f"({total_pend} pendientes), {total_act} actividades, {total_vid} videos -> {OUT_DIR}")

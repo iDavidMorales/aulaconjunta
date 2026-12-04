@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel · Aula Conjunta</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+  <header class="panel-header">
+    <a class="panel-brand" href="/"><img class="brand-mark-image" src="/img/aula-conjunta-brand-mark.png" alt=""><span>Aula Conjunta<small>Panel Premium</small></span></a>
+    <button id="panel-logout" class="icon-button" type="button" aria-label="Cerrar sesión" title="Cerrar sesión" hidden><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+  </header>
+  <main class="panel-main">
+    <section id="panel-login" class="login-card">
+      <div class="login-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="eyebrow">ACCESO ADMINISTRATIVO</p>
+      <h1>Panel de alumnos</h1>
+      <p>Ingresa la contraseña para consultar registros, progreso y evaluaciones.</p>
+      <form id="panel-login-form">
+        <label for="panel-password">Contraseña</label>
+        <div class="password-field"><input id="panel-password" type="password" autocomplete="current-password" required><button type="button" id="password-toggle" aria-label="Mostrar contraseña"><i class="fa-solid fa-eye"></i></button></div>
+        <button class="primary-button" type="submit"><i class="fa-solid fa-right-to-bracket"></i><span>Entrar</span></button>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+    <section id="panel-dashboard" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow">AULA CONJUNTA · PREMIUM</p><h1>Alumnos y actividad</h1><p>Perfil, avance, evaluaciones y continuidad.</p></div><span class="plan-badge"><i class="fa-solid fa-crown"></i> $250 MXN / mes</span></div>
+      <div class="metrics-grid">
+        <article class="metric-card"><span class="metric-icon"><i class="fa-solid fa-users"></i></span><strong id="student-count">—</strong><span>Alumnos registrados</span></article>
+        <article class="metric-card"><span class="metric-icon"><i class="fa-solid fa-door-open"></i></span><strong id="available-count">—</strong><span>Lugares disponibles · límite 200</span></article>
+        <article class="metric-card"><span class="metric-icon"><i class="fa-solid fa-list-check"></i></span><strong id="evaluation-count">—</strong><span>Actividades evaluables completadas</span></article>
+      </div>
+      <section class="panel-card report-card"><div><span class="section-icon"><i class="fa-solid fa-envelope"></i></span><div><h2>Reporte por correo</h2><p>Envía un resumen de alumnos y avance.</p></div></div><form id="report-form"><label class="sr-only" for="report-email">Correo destinatario</label><input id="report-email" type="email" placeholder="Correo destinatario" required><button class="secondary-button" type="submit" aria-label="Enviar reporte" title="Enviar reporte"><i class="fa-solid fa-paper-plane"></i><span>Enviar</span></button></form></section>
+      <section class="panel-card student-card"><div class="student-heading"><div><p class="eyebrow">REGISTRO</p><h2>Alumnos</h2></div><label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="student-search" type="search" placeholder="Buscar alumno"></label></div><div id="student-list" class="student-list"><p class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Cargando registros…</p></div></section>
+      <p id="panel-status" class="panel-status" role="status" aria-live="polite"></p>
+      <p class="privacy-note"><i class="fa-solid fa-shield-halved"></i> El panel está protegido. Los datos se almacenan en un JSON privado de Vercel Blob.</p>
+    </section>
+  </main>
+  <script src="/panel.js" defer></script>
+</body>
+</html>
