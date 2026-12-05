@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 const SITE_ORIGIN = "https://aulaconjunta.vercel.app";
 const REMINDER_AFTER_MS = 24 * 60 * 60 * 1000;
@@ -61,17 +61,48 @@ async function githubRequest(path, options = {}) {
   return payload;
 }
 
-async function readGithubJson(path) {
+async function readGithubText(path) {
   const file = await githubRequest(path);
   if (!file) return null;
   if (file.encoding !== "base64" || typeof file.content !== "string") throw Object.assign(new Error("github_data_file_unavailable"), { status: 503 });
-  return { data: JSON.parse(Buffer.from(file.content.replace(/\n/g, ""), "base64").toString("utf8")), sha: file.sha };
+  return { text: Buffer.from(file.content.replace(/\n/g, ""), "base64").toString("utf8"), sha: file.sha };
+}
+
+async function readGithubJson(path) {
+  const result = await readGithubText(path);
+  return result ? { data: JSON.parse(result.text), sha: result.sha } : null;
+}
+
+function dataEncryptionKey() {
+  const key = Buffer.from(requireEnv("GITHUB_DATA_ENCRYPTION_KEY"), "base64");
+  if (key.length !== 32) throw Object.assign(new Error("invalid_data_encryption_key"), { status: 503 });
+  return key;
+}
+
+function encryptStore(data) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", dataEncryptionKey(), iv);
+  const encrypted = Buffer.concat([cipher.update(JSON.stringify(data), "utf8"), cipher.final()]);
+  return ["ACG1", iv.toString("base64"), cipher.getAuthTag().toString("base64"), encrypted.toString("base64")].join(".");
+}
+
+function decryptStore(value) {
+  if (!value.startsWith("ACG1.")) return JSON.parse(value);
+  const [, iv, tag, encrypted] = value.split(".");
+  if (!iv || !tag || !encrypted) throw Object.assign(new Error("invalid_encrypted_student_store"), { status: 503 });
+  try {
+    const decipher = createDecipheriv("aes-256-gcm", dataEncryptionKey(), Buffer.from(iv, "base64"));
+    decipher.setAuthTag(Buffer.from(tag, "base64"));
+    return JSON.parse(Buffer.concat([decipher.update(Buffer.from(encrypted, "base64")), decipher.final()]).toString("utf8"));
+  } catch (_) {
+    throw Object.assign(new Error("student_store_decryption_failed"), { status: 503 });
+  }
 }
 
 async function readStore() {
-  const result = await readGithubJson(DATA_PATH);
+  const result = await readGithubText(DATA_PATH);
   if (!result) return { data: newStore(), sha: null };
-  const data = result.data;
+  const data = decryptStore(result.text);
   if (!data || data.schemaVersion !== 1 || !data.students || !data.chat) throw Object.assign(new Error("Invalid private student JSON store"), { status: 503 });
   return { data, sha: result.sha };
 }
@@ -81,7 +112,7 @@ async function updateStore(mutator) {
     const current = await readStore();
     const next = await mutator(structuredClone(current.data));
     const config = githubConfig();
-    const content = Buffer.from(JSON.stringify(next, null, 2), "utf8").toString("base64");
+    const content = Buffer.from(encryptStore(next), "utf8").toString("base64");
     try {
       await githubRequest(DATA_PATH, { method: "PUT", body: {
         message: "Aula Conjunta: actualizar datos privados", content, branch: config.branch,
