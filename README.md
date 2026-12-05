@@ -16,7 +16,7 @@ Campus de cursos y aprendizaje. El inicio de sesión usa OAuth 2.0 con PKCE de R
 
 ## Configuración requerida en Vercel
 
-1. Conecta una tienda de Vercel Blob **privada** al proyecto. La API guarda allí el JSON con escrituras condicionales para reducir conflictos de sincronización.
+1. Configura `GITHUB_DATA_TOKEN` (token fine-grained con Contents read/write limitado a `aulaconjunta-data`), `GITHUB_DATA_REPO=iDavidMorales/aulaconjunta-data` y `GITHUB_DATA_BRANCH=main`. El token se utiliza solo en el servidor. Las escrituras usan SHA para detectar conflictos.
 2. Configura estas variables de entorno en Production (y Preview si corresponde):
    - `AULACONJUNTA_PANEL_PASSWORD`: contraseña administrativa fuerte.
    - `AULACONJUNTA_PANEL_SESSION_SECRET`: secreto aleatorio largo para firmar la sesión del panel.
@@ -25,7 +25,7 @@ Campus de cursos y aprendizaje. El inicio de sesión usa OAuth 2.0 con PKCE de R
    - `AULACONJUNTA_FROM_EMAIL`: remitente validado en Resend.
 3. Despliega para habilitar `/api/aula-conjunta` y el Cron diario definido en `vercel.json`.
 
-El backend requiere una función de Vercel para proteger el Blob, verificar sesiones Routicket y enviar correos. Es una sola función de API; los archivos estáticos siguen sirviéndose directamente.
+El backend usa una función de Vercel para acceder al repositorio privado de GitHub, verificar sesiones Routicket y enviar correos. Los datos se escriben en el repositorio privado; nunca deben copiarse al repositorio público. La API puede responder temporalmente con 503 si GitHub limita solicitudes o el token carece de permisos.
 
 ## Desarrollo local
 
