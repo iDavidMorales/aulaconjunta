@@ -501,7 +501,9 @@
   function courseLink(course, label) {
     if (!course) return '<p>Aún no hay un curso registrado. Explora el catálogo y elige por dónde empezar.</p>';
     var p = progressFor(course);
-    return '<div class="ac-course-resume"><div><strong>' + escapeHtml(course.titulo) + '</strong><p>' + p.done + " de " + p.total + " pasos · " + p.percent + '%</p><div class="ac-meter"><span style="width:' + p.percent + '%"></span></div></div><a class="ac-btn-primary" href="' + escapeHtml(course.slug) + '.html">' + escapeHtml(label || "Continuar estudiando") + '</a></div>';
+    var lastStep = readJson("ac-last-step", null);
+    var target = lastStep && lastStep.course === course.slug ? course.slug + ".html#" + encodeURIComponent(lastStep.anchor) : course.slug + ".html";
+    return '<div class="ac-course-resume"><div><strong>' + escapeHtml(course.titulo) + '</strong><p>' + p.done + " de " + p.total + " pasos · " + p.percent + '%</p><div class="ac-meter"><span style="width:' + p.percent + '%"></span></div></div><a class="ac-btn-primary" href="' + escapeHtml(target) + '"><i class="fa-solid fa-play"></i> ' + escapeHtml(label || "Continuar estudiando") + '</a></div>';
   }
   function renderDashboard() {
     var root = document.getElementById("campus-dashboard");
@@ -518,7 +520,7 @@
     var profile = readJson("ac-usuario", null);
     var greeting = profile && profile.nombre ? "Hola, " + escapeHtml(profile.nombre) : "Tu espacio de estudio";
     root.innerHTML =
-      '<section class="ac-welcome"><div><p class="ac-eyebrow">CAMPUS ROUTICKET</p><h2>' + greeting + '</h2><p>Organiza tus clases, retoma tu aprendizaje y convierte cada sesión en un avance.</p><span class="ac-local-note"><i class="fa-solid fa-lock"></i> Datos guardados solo en este navegador</span></div><div class="ac-welcome-actions"><a class="ac-btn-primary" href="index.html#catalogo">Explorar cursos</a><a class="ac-btn-secondary" href="progreso.html">Ver progreso</a></div></section>' +
+      '<section class="ac-welcome"><div><p class="ac-eyebrow">CAMPUS ROUTICKET</p><h2>' + greeting + '</h2><p>Organiza tus clases, retoma tu aprendizaje y convierte cada sesión en un avance.</p><span class="ac-local-note"><i class="fa-solid fa-cloud-arrow-up"></i> El progreso se sincroniza con tu correo Routicket.</span></div><div class="ac-welcome-actions"><a class="ac-btn-primary" href="index.html#catalogo"><i class="fa-solid fa-compass"></i> Explorar cursos</a><a class="ac-btn-secondary" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Ver progreso</a><a class="ac-btn-secondary" href="comunidad.html"><i class="fa-solid fa-comments"></i> Chat por categoría</a></div></section>' +
       '<section class="ac-stats"><article><span class="ac-stat-icon"><i class="fa-solid fa-chart-line"></i></span><strong>' + overall.percent + '%</strong><small>Avance global</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-clock"></i></span><strong id="ac-campus-weekly-time">' + formatMinutes(mins) + '</strong><small>Estudio activo (7 días)</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-fire"></i></span><strong>' + getStreak() + '</strong><small>Días de racha</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-star"></i></span><strong>' + totalPoints() + '</strong><small>Puntos obtenidos</small></article></section>' +
       '<section class="ac-campus-grid">' +
         '<article class="ac-panel ac-panel-wide"><div class="ac-panel-heading"><div><p class="ac-eyebrow">SIGUE DONDE TE QUEDASTE</p><h3>Continuar estudiando</h3></div><a href="progreso.html">Mi progreso</a></div>' + courseLink(recent, "Reanudar curso") + '</article>' +
@@ -528,7 +530,7 @@
         '<article class="ac-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">LISTA PERSONAL</p><h3>Cursos guardados</h3></div><span class="ac-count">' + state.favorites.length + '</span></div>' + renderFavorites() + '</article>' +
         '<article class="ac-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">RECONOCIMIENTOS</p><h3>Logros de aprendizaje</h3></div><i class="fa-solid fa-medal"></i></div><div class="ac-achievements">' + achievements.map(function (a) { return '<div class="ac-achievement ' + (a.earned ? "earned" : "locked") + '"><i class="fa-solid ' + a.icon + '"></i><span><strong>' + a.title + '</strong><small>' + a.description + '</small></span></div>'; }).join("") + '</div></article>' +
         '<article class="ac-panel ac-panel-wide" id="temporizador"><div class="ac-panel-heading"><div><p class="ac-eyebrow">SESIÓN DE ESTUDIO</p><h3>Temporizador de concentración</h3></div><i class="fa-solid fa-hourglass-half"></i></div><div class="ac-timer"><strong id="ac-timer-display">25:00</strong><span id="ac-timer-label">Bloque de estudio</span><div class="ac-timer-actions"><button class="ac-btn-primary" type="button" id="ac-timer-start">Iniciar</button><button class="ac-btn-secondary" type="button" id="ac-timer-pause" disabled>Pausar</button><button class="ac-btn-secondary" type="button" id="ac-timer-reset">Reiniciar</button></div><div class="ac-timer-modes"><button type="button" data-timer="25" class="active">25 min</button><button type="button" data-timer="50">50 min</button><button type="button" data-timer="5">Descanso 5 min</button></div></div></article>' +
-        '<article class="ac-panel" id="cuaderno"><div class="ac-panel-heading"><div><p class="ac-eyebrow">ORGANIZACIÓN</p><h3>Preferencias</h3></div><i class="fa-solid fa-sliders"></i></div><div class="ac-settings"><label for="ac-theme-select">Apariencia</label><select id="ac-theme-select"><option value="light">Clara</option><option value="dark">Oscura</option></select><label for="ac-font-select">Tamaño de texto</label><select id="ac-font-select"><option value="90">Pequeño</option><option value="100">Normal</option><option value="110">Grande</option><option value="120">Muy grande</option></select><button type="button" id="ac-focus-toggle" class="ac-btn-secondary">Activar modo concentración</button></div></article>' +
+        '<article class="ac-panel" id="cuaderno"><div class="ac-panel-heading"><div><p class="ac-eyebrow">ORGANIZACIÓN</p><h3>Preferencias</h3></div><i class="fa-solid fa-sliders"></i></div><div class="ac-settings"><label for="ac-theme-select">Apariencia</label><select id="ac-theme-select"><option value="light">Clara</option><option value="dark">Oscura</option></select><label for="ac-font-select">Tamaño de texto</label><select id="ac-font-select"><option value="90">Pequeño</option><option value="100">Normal</option><option value="110">Grande</option><option value="120">Muy grande</option></select><label class="ac-reminder-setting"><input type="checkbox" id="ac-reminder-toggle"><span><strong>Recordatorio por correo</strong><small>Un aviso si pasan 24 horas sin continuar.</small></span><i class="fa-solid fa-bell"></i></label><button type="button" id="ac-focus-toggle" class="ac-btn-secondary"><i class="fa-solid fa-eye-slash"></i> Activar concentración</button></div></article>' +
         '<article class="ac-panel" id="ac-backup"><div class="ac-panel-heading"><div><p class="ac-eyebrow">PORTABILIDAD</p><h3>Respaldo de estudio</h3></div><i class="fa-solid fa-cloud-arrow-down"></i></div><p>Exporta o recupera tu perfil local, tus notas, tareas, favoritos y métricas de este navegador.</p><div class="ac-backup-actions"><button class="ac-btn-primary" type="button" id="ac-export">Descargar respaldo</button><label class="ac-btn-secondary" for="ac-import-file">Importar respaldo</label><input id="ac-import-file" type="file" accept="application/json,.json" hidden></div><p class="ac-small-print">El archivo de respaldo contiene información de estudio personal. Guárdalo en un lugar privado.</p></article>' +
       '</section>';
     bindDashboard();
@@ -578,6 +580,15 @@
     var fontSelect = document.getElementById("ac-font-select");
     if (themeSelect) { themeSelect.value = state.theme; themeSelect.addEventListener("change", function () { state.theme = themeSelect.value; persist(); applyPreferences(); }); }
     if (fontSelect) { fontSelect.value = String(state.fontScale); fontSelect.addEventListener("change", function () { state.fontScale = Number(fontSelect.value); persist(); applyPreferences(); }); }
+    var reminder = document.getElementById("ac-reminder-toggle");
+    if (reminder) {
+      reminder.checked = localStorage.getItem("ac-reminders-enabled") === "true";
+      reminder.addEventListener("change", function () {
+        localStorage.setItem("ac-reminders-enabled", reminder.checked ? "true" : "false");
+        if (window.queueAulaCloudSync) window.queueAulaCloudSync(true);
+        showToast(reminder.checked ? "Recordatorio por correo activado." : "Recordatorio por correo desactivado.");
+      });
+    }
     var focus = document.getElementById("ac-focus-toggle");
     if (focus) focus.addEventListener("click", toggleFocusMode);
     var exp = document.getElementById("ac-export");
@@ -730,13 +741,43 @@
   }
   injectStatus();
 
+  /* Oculta el header al bajar y lo recupera al subir. */
+  var appHeader = document.querySelector(".app-topbar");
+  if (appHeader) {
+    var headerScrollY = window.scrollY || 0;
+    var headerTicking = false;
+    window.addEventListener("scroll", function () {
+      if (headerTicking) return;
+      headerTicking = true;
+      window.requestAnimationFrame(function () {
+        var currentY = window.scrollY || 0;
+        var delta = currentY - headerScrollY;
+        if (currentY < 72 || delta < -5) appHeader.classList.remove("ac-header-hidden");
+        else if (delta > 7 && currentY > 110 && !appHeader.contains(document.activeElement)) appHeader.classList.add("ac-header-hidden");
+        headerScrollY = currentY;
+        headerTicking = false;
+      });
+    }, { passive: true });
+  }
+
   /* El catálogo lleva a la experiencia de campus antes que a una ficha aislada. */
   if (document.getElementById("campus-dashboard")) renderDashboard();
   enhanceProgressPage();
   if (document.getElementById("catalogo")) {
     var homeHero = document.querySelector("main .hero");
     var homeIntro = homeHero && homeHero.querySelector("p:not(.ac-eyebrow)");
-    if (homeIntro) homeIntro.textContent = "Explora, estudia y organiza tu aprendizaje. Tu avance se guarda en este navegador; exporta un respaldo para cambiar de dispositivo.";
+    if (homeIntro) homeIntro.textContent = "Aprende a tu ritmo, retoma cada curso donde lo dejaste y conserva tu avance asociado a tu correo Routicket.";
+    if (homeHero && !document.getElementById("ac-capacity-banner")) {
+      var capacity = document.createElement("aside");
+      capacity.id = "ac-capacity-banner";
+      capacity.className = "ac-capacity-banner";
+      capacity.innerHTML = '<span class="ac-capacity-icon"><i class="fa-solid fa-users"></i></span><span><strong id="ac-capacity-text">Cupo limitado a 200 alumnos</strong><small>Aula Conjunta Premium · $250 MXN al mes</small></span><a href="#catalogo" aria-label="Explorar cursos" title="Explorar cursos"><i class="fa-solid fa-arrow-right"></i></a>';
+      homeHero.appendChild(capacity);
+      fetch("/api/aula-conjunta?action=capacity", { cache: "no-store" }).then(function (response) { return response.ok ? response.json() : null; }).then(function (data) {
+        var text = document.getElementById("ac-capacity-text");
+        if (text && data && data.ok) text.textContent = data.available > 0 ? "Quedan " + data.available + " lugares de 200" : "Cupo completo · lista de espera próximamente";
+      }).catch(function () {});
+    }
     var summary = document.createElement("div");
     summary.className = "ac-home-summary card";
     var progress = allProgress();
@@ -747,8 +788,12 @@
   }
 
   /* Mejoras semánticas de la interfaz existente. */
-  var loginButton = document.querySelector("#form-usuario button[type=submit]");
-  if (loginButton) loginButton.textContent = "Guardar perfil local";
+  var localLoginForm = document.querySelector("#form-usuario");
+  if (localLoginForm) localLoginForm.hidden = true;
+  var routicketNavLink = Array.from(document.querySelectorAll(".sidebar nav a")).find(function (link) {
+    return link.getAttribute("href") === "https://routicket.com";
+  });
+  if (routicketNavLink) routicketNavLink.remove();
   var footer = document.querySelector("footer");
   if (footer) footer.textContent = "Aula Conjunta · Routicket — El avance de esta versión se guarda en este navegador. Exporta un respaldo para cambiar de dispositivo.";
   if (topbar && !topbar.querySelector(".ac-install-button")) {
