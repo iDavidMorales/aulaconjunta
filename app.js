@@ -145,17 +145,32 @@ if (typeof document !== "undefined") {
     if (oldIcon) oldIcon.replaceWith(logo); else brand.prepend(logo);
   });
   var loginLink = document.querySelector(".link-routicket");
-  if (loginLink) loginLink.addEventListener("click", function (event) {
-    event.preventDefault();
-    if (loginLink.getAttribute("aria-busy") === "true") return;
+  if (loginLink) loginLink.addEventListener("click", function () {
     loginLink.setAttribute("aria-busy", "true");
     loginLink.textContent = "Conectando con Routicket…";
-    window.startRouticketLogin().catch(function (error) {
-      loginLink.removeAttribute("aria-busy");
-      loginLink.textContent = "Entrar con Routicket";
-      window.alert(error && error.message ? error.message : "No se pudo iniciar sesión con Routicket.");
-    });
   });
+
+  window.startRouticketLogin = async function () {
+    var bytes = new Uint8Array(64);
+    crypto.getRandomValues(bytes);
+    var verifier = Array.from(bytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
+    var stateBytes = new Uint8Array(32);
+    crypto.getRandomValues(stateBytes);
+    var stateValue = Array.from(stateBytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
+    var digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+    var challenge = btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(digest))))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    sessionStorage.setItem("ac-oauth-verifier", verifier);
+    sessionStorage.setItem("ac-oauth-state", stateValue);
+    sessionStorage.setItem("ac-oauth-created", String(Date.now()));
+    var params = new URLSearchParams({
+      client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
+      redirect_uri: "https://aulaconjunta.vercel.app/",
+      response_type: "code", scope: "profile email wallet",
+      code_challenge: challenge, code_challenge_method: "S256", state: stateValue
+    });
+    window.location.assign("https://routicket.com/oauth/authorize.php?" + params.toString());
+  };
 
   function mostrarSesion(user) {
     if (!user || !user.id) return;
@@ -417,28 +432,6 @@ if (typeof document !== "undefined") {
       });
     }
   }
-
-  window.startRouticketLogin = async function () {
-    var bytes = new Uint8Array(64);
-    crypto.getRandomValues(bytes);
-    var verifier = Array.from(bytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
-    var stateBytes = new Uint8Array(32);
-    crypto.getRandomValues(stateBytes);
-    var stateValue = Array.from(stateBytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
-    var digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
-    var challenge = btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(digest))))
-      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    sessionStorage.setItem("ac-oauth-verifier", verifier);
-    sessionStorage.setItem("ac-oauth-state", stateValue);
-    sessionStorage.setItem("ac-oauth-created", String(Date.now()));
-    var params = new URLSearchParams({
-      client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
-      redirect_uri: "https://aulaconjunta.vercel.app/",
-      response_type: "code", scope: "profile email wallet",
-      code_challenge: challenge, code_challenge_method: "S256", state: stateValue
-    });
-    window.location.assign("https://routicket.com/oauth/authorize.php?" + params.toString());
-  };
 
   /* Progreso: lecciones + actividades cuentan como pasos. */
   function progreso() { return leer(LS_PROGRESO) || {}; }
