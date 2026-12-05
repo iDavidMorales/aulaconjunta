@@ -1,74 +1,117 @@
 (function () {
   "use strict";
-  var categories = [
-    { key: "aprende-con-ia", title: "Aprende con IA", icon: "fa-robot" },
-    { key: "para-empezar", title: "Para empezar", icon: "fa-flag" },
-    { key: "marketing-y-ventas", title: "Marketing y ventas", icon: "fa-bullhorn" },
-    { key: "contenido-y-video", title: "Contenido y video", icon: "fa-video" },
-    { key: "negocios-y-dinero", title: "Negocios y dinero", icon: "fa-wallet" },
-    { key: "musica", title: "Música", icon: "fa-music" },
-    { key: "programacion-e-integraciones", title: "Programación e integraciones", icon: "fa-code" },
-    { key: "oficios-y-libros", title: "Oficios y libros", icon: "fa-scissors" }
-  ];
-  var token = "";
-  var active = categories[0];
-  var form = document.getElementById("chat-form");
-  var messages = document.getElementById("chat-messages");
-  var loginNeeded = document.getElementById("chat-login-needed");
-  var timer = null;
-  function getToken() {
-    try { token = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}").access_token || ""; } catch (_) { token = ""; }
-    return token;
-  }
+  var courses = [
+    ["muse-de-0-a-100", "Tu asistente de IA de 0 a 100"], ["marketing-redes-sociales", "Marketing en redes sociales"],
+    ["campanas-publicitarias", "Campañas publicitarias"], ["videos-y-reels", "Videos y Reels"],
+    ["el-viaje-crear-una-serie", "Crear una serie"], ["el-viaje-caso-real", "El Viaje: caso de estudio"],
+    ["dropshipping-desde-cero", "Dropshipping desde cero"], ["automatizacion-con-muse", "Automatización con Muse"],
+    ["musica-urbana-tu-campana", "Música urbana"], ["ventas-whatsapp-marketplace", "Ventas por WhatsApp"],
+    ["boletin-y-noticias-diarias", "Boletín y noticias"], ["routicket-para-negocios", "Negocios locales con Routicket"],
+    ["de-cero-a-vender", "De cero a vender"], ["ingles-desde-cero", "Inglés desde cero"],
+    ["tarjetas-credito-debito", "Tarjetas de crédito y débito"], ["integraciones-mercado-pago-libre", "Mercado Pago y Mercado Libre"],
+    ["integraciones-redes-plataformas", "Redes y plataformas"], ["taller-digital", "Taller Digital"],
+    ["punto-de-venta", "Punto de Venta"], ["libros-kindle", "Libros y Kindle"], ["ia-creativa", "IA Creativa"],
+    ["curso-de-routicket", "Curso de Routicket"], ["redes-sociales-2-0", "Redes Sociales 2.0"],
+    ["ableton-desde-cero", "Ableton desde cero"], ["produccion-fl-studio", "Producción con FL Studio"],
+    ["corte-de-cabello", "Corte de cabello"]
+  ].map(function (item) { return { key: "course:" + item[0], title: item[1] }; });
+  var rooms = [{ key: "global", title: "Comunidad general" }].concat(courses);
+  var active = rooms[0], client = null, channel = null, proActive = false, seen = Object.create(null), pendingLive = [], loadingHistory = false;
+  var root = document.getElementById("chat-categories"), messages = document.getElementById("chat-messages");
+  var form = document.getElementById("chat-form"), subtitle = document.getElementById("chat-category-subtitle");
+  var title = document.getElementById("chat-category-title"), login = document.getElementById("chat-login-needed");
+  var token = function () { try { return JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}").access_token || ""; } catch (_) { return ""; } };
   function esc(value) { return String(value || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function showCategory(category) {
-    active = category;
-    document.querySelectorAll(".chat-category").forEach(function (button) { button.classList.toggle("active", button.dataset.category === category.key); });
-    document.getElementById("chat-category-title").textContent = category.title;
-    document.getElementById("chat-category-icon").innerHTML = '<i class="fa-solid ' + category.icon + '"></i>';
-    refresh();
+  function request(action, options) {
+    options = options || {};
+    return fetch("/api/aula-conjunta?action=" + action + (options.query ? "&" + new URLSearchParams(options.query) : ""), {
+      method: options.method || "GET", cache: "no-store",
+      headers: Object.assign({ Authorization: "Bearer " + token(), Accept: "application/json" }, options.body ? { "Content-Type": "application/json" } : {}),
+      body: options.body ? JSON.stringify(options.body) : undefined
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || "No se pudo conectar al chat."); return d; }); });
   }
-  function refresh() {
-    if (!getToken()) { loginNeeded.hidden = false; form.hidden = true; messages.hidden = true; return; }
-    loginNeeded.hidden = true; form.hidden = false; messages.hidden = false;
-    fetch("/api/aula-conjunta?action=chat&category=" + encodeURIComponent(active.key), { headers: { Authorization: "Bearer " + token }, cache: "no-store" })
-      .then(function (response) { return response.json().then(function (data) { if (!response.ok) throw new Error(data.error || "No se pudo cargar el chat."); return data; }); })
-      .then(function (data) {
-        var list = data.messages || [];
-        if (!list.length) { messages.innerHTML = '<p class="chat-empty">Sé la primera persona en compartir una idea en esta categoría.</p>'; return; }
-        messages.innerHTML = list.map(function (item) {
-          var when = new Date(item.createdAt).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
-          var avatar = item.photo ? '<img class="chat-avatar" src="' + esc(item.photo) + '" alt="" loading="lazy">' : '<span class="chat-avatar">' + esc((item.name || "A").slice(0, 1).toUpperCase()) + '</span>';
-          return '<article class="chat-message"><span>' + avatar + '</span><div class="chat-bubble"><header><strong>' + esc(item.name || "Alumno") + '</strong><time>' + esc(when) + '</time></header><p>' + esc(item.text) + '</p></div></article>';
-        }).join("");
-        messages.scrollTop = messages.scrollHeight;
-      }).catch(function (error) { messages.innerHTML = '<p class="chat-empty">' + esc(error.message) + '</p>'; });
+  function drawMessage(item) {
+    var id = String(item.id || "");
+    if (!item.text || (id && seen[id])) return;
+    if (id) seen[id] = true;
+    var time = new Date(item.createdAt || Date.now()).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+    var node = document.createElement("article");
+    node.className = "chat-message";
+    node.innerHTML = '<span><span class="chat-avatar">' + esc((item.name || "A").slice(0, 1).toUpperCase()) + '</span></span><div class="chat-bubble"><header><strong>' + esc(item.name || "Alumno") + '</strong><time>' + esc(time) + '</time></header><p>' + esc(item.text) + '</p></div>';
+    messages.appendChild(node); messages.scrollTop = messages.scrollHeight;
   }
-  var categoryRoot = document.getElementById("chat-categories");
-  categoryRoot.innerHTML = categories.map(function (category) {
-    return '<button class="chat-category" type="button" data-category="' + category.key + '"><i class="fa-solid ' + category.icon + '"></i><span>' + esc(category.title) + '</span></button>';
-  }).join("");
-  categoryRoot.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-category]");
-    if (button) showCategory(categories.find(function (category) { return category.key === button.dataset.category; }));
+  function loadHistory() {
+    return request("chat-history", { query: { room: active.key } }).then(function (data) {
+      messages.innerHTML = ""; seen = Object.create(null);
+      (data.messages || []).forEach(drawMessage);
+      if (!messages.children.length) messages.innerHTML = '<p class="chat-empty">Sé la primera persona en iniciar la conversación.</p>';
+    });
+  }
+  function closeRoom() {
+    if (channel) { try { channel.presence.leave(); channel.detach(); } catch (_) {} }
+    if (client) { try { client.close(); } catch (_) {} }
+    client = null; channel = null;
+  }
+  function openRoom(room) {
+    active = room;
+    document.querySelectorAll(".chat-category").forEach(function (button) { button.classList.toggle("active", button.dataset.room === room.key); });
+    var courseSelect = document.getElementById("chat-course-select");
+    if (courseSelect && room.key.indexOf("course:") === 0) courseSelect.value = room.key.slice(7);
+    title.textContent = room.title;
+    messages.innerHTML = '<p class="chat-empty">Conectando…</p>';
+    if (!token()) { login.hidden = false; form.hidden = true; return; }
+    if (room.key !== "global" && !proActive) {
+      messages.innerHTML = '<p class="chat-empty">Esta sala requiere una suscripción Routicket Pro vigente.</p>';
+      form.hidden = true; subtitle.textContent = "Los cursos y sus salas se habilitan con Routicket Pro."; return;
+    }
+    login.hidden = true; form.hidden = false; closeRoom();
+    if (!window.Ably || !window.Ably.Realtime) {
+      messages.innerHTML = '<p class="chat-empty">Ably todavía no está disponible. Revisa la configuración del servicio.</p>'; return;
+    }
+    client = new window.Ably.Realtime({ authCallback: function (_, callback) {
+      request("chat-auth", { query: { room: room.key } }).then(function (data) { callback(null, data.tokenDetails); }).catch(function (error) { callback(error, null); });
+    }});
+    var channelName = room.key === "global" ? "aula-conjunta-chat-global" : "aula-conjunta-chat-course-" + room.key.slice(7);
+    channel = client.channels.get(channelName);
+    pendingLive = []; loadingHistory = true;
+    channel.subscribe("chat-message", function (message) {
+      if (loadingHistory) pendingLive.push(message.data || {}); else drawMessage(message.data || {});
+    });
+    channel.presence.subscribe(function () {
+      channel.presence.get().then(function (online) {
+        subtitle.textContent = "En tiempo real · " + new Set(online.map(function (member) { return member.clientId; })).size + " en línea";
+      }).catch(function () { subtitle.textContent = "Chat en tiempo real"; });
+    });
+    channel.presence.enter().catch(function () {});
+    loadHistory().then(function () { loadingHistory = false; pendingLive.forEach(drawMessage); pendingLive = []; }).catch(function (error) {
+      loadingHistory = false; messages.innerHTML = '<p class="chat-empty">' + esc(error.message) + '</p>'; pendingLive.forEach(drawMessage); pendingLive = [];
+    });
+  }
+  root.innerHTML = '<button class="chat-category active" type="button" data-room="global"><i class="fa-solid fa-users"></i><span>General</span></button><label class="chat-course-select"><i class="fa-solid fa-book-open" aria-hidden="true"></i><select id="chat-course-select" aria-label="Chat de un curso"><option value="">Chat por curso</option>' + courses.map(function (course) {
+    return '<option value="' + esc(course.key.slice(7)) + '">' + esc(course.title) + '</option>';
+  }).join("") + '</select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label>';
+  root.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-room]");
+    if (button) { document.getElementById("chat-course-select").value = ""; openRoom(rooms[0]); }
   });
-  document.getElementById("chat-refresh").addEventListener("click", refresh);
+  document.getElementById("chat-course-select").addEventListener("change", function (event) {
+    var room = rooms.find(function (item) { return item.key === "course:" + event.target.value; });
+    if (room) openRoom(room);
+  });
+  request("pro-status").then(function (data) { proActive = data.active === true; }).catch(function () { proActive = false; }).finally(function () {
+    document.getElementById("chat-course-select").disabled = !proActive;
+    openRoom(active);
+  });
+  document.getElementById("chat-refresh").addEventListener("click", function () { loadHistory().catch(function () {}); });
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    var input = document.getElementById("chat-text");
-    var text = input.value.trim();
-    if (!text || !getToken()) return;
-    var send = form.querySelector("button[type=submit]");
-    send.disabled = true;
-    fetch("/api/aula-conjunta?action=chat", {
-      method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-      body: JSON.stringify({ category: active.key, text: text })
-    }).then(function (response) { return response.json().then(function (data) { if (!response.ok) throw new Error(data.error || "No se pudo enviar el mensaje."); return data; }); })
-      .then(function () { input.value = ""; refresh(); })
-      .catch(function (error) { document.getElementById("chat-category-subtitle").textContent = error.message; })
-      .finally(function () { send.disabled = false; });
+    var input = document.getElementById("chat-text"), text = input.value.trim();
+    if (!text) return;
+    var button = form.querySelector("button[type=submit]"); button.disabled = true;
+    request("chat-publish", { method: "POST", body: { room: active.key, text: text } })
+      .then(function () { input.value = ""; })
+      .catch(function (error) { subtitle.textContent = error.message; })
+      .finally(function () { button.disabled = false; });
   });
-  showCategory(active);
-  timer = window.setInterval(refresh, 12000);
-  window.addEventListener("storage", function (event) { if (event.key === "ac-oauth-tokens") refresh(); });
+  window.addEventListener("beforeunload", closeRoom);
 })();

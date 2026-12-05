@@ -1,11 +1,18 @@
-import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 const SITE_ORIGIN = "https://aulaconjunta.vercel.app";
 const REMINDER_AFTER_MS = 24 * 60 * 60 * 1000;
-const CATEGORY_KEYS = new Set([
-  "aprende-con-ia", "para-empezar", "marketing-y-ventas", "contenido-y-video",
-  "negocios-y-dinero", "musica", "programacion-e-integraciones", "oficios-y-libros"
+const COURSE_KEYS = new Set([
+  "muse-de-0-a-100", "marketing-redes-sociales", "campanas-publicitarias", "videos-y-reels",
+  "el-viaje-crear-una-serie", "el-viaje-caso-real", "dropshipping-desde-cero", "automatizacion-con-muse",
+  "musica-urbana-tu-campana", "ventas-whatsapp-marketplace", "boletin-y-noticias-diarias", "routicket-para-negocios",
+  "de-cero-a-vender", "ingles-desde-cero", "tarjetas-credito-debito", "integraciones-mercado-pago-libre",
+  "integraciones-redes-plataformas", "taller-digital", "punto-de-venta", "libros-kindle", "ia-creativa",
+  "curso-de-routicket", "redes-sociales-2-0", "ableton-desde-cero", "produccion-fl-studio", "corte-de-cabello"
 ]);
+const chatSendTimes = new Map();
+const chatAccessCache = new Map();
+const proStatusCache = new Map();
 
 const json = (res, status, value) => {
   res.statusCode = status;
@@ -145,7 +152,7 @@ function bearer(req) {
   return match ? match[1].trim() : "";
 }
 
-async function routicketProfile(accessToken) {
+async function routicketProfile(accessToken, requiredScopes = []) {
   if (!accessToken || accessToken.length > 2048) throw Object.assign(new Error("not_authenticated"), { status: 401 });
   const response = await fetch("https://routicket.com/oauth/userinfo.php", {
     headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" }, cache: "no-store"
@@ -154,14 +161,72 @@ async function routicketProfile(accessToken) {
   if (!response.ok || !result.ok || !result.user) throw Object.assign(new Error("oauth_session_expired"), { status: 401 });
   const email = normalizeEmail(result.user.email);
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw Object.assign(new Error("email_scope_required"), { status: 403 });
-  if (!result.user.scopes?.includes("profile") || !result.user.scopes?.includes("email")) {
+  const scopes = Array.isArray(result.user.scopes) ? result.user.scopes : String(result.user.scopes || "").split(/[\s,]+/);
+  if (!scopes.includes("profile") || !scopes.includes("email")) {
     throw Object.assign(new Error("profile_email_scopes_required"), { status: 403 });
+  }
+  if (requiredScopes.some(scope => !scopes.includes(scope))) {
+    throw Object.assign(new Error("wallet_scope_required"), { status: 403 });
   }
   return {
     email,
     name: String(result.user.nombre || result.user.usuario || "Alumno").slice(0, 120),
-    photo: String(result.user.foto || "").slice(0, 1000)
+    photo: String(result.user.foto || "").slice(0, 1000),
+    userId: Number(result.user.id) || 0,
+    rawEmail: String(result.user.email || "").trim(),
+    rawName: String(result.user.nombre || "").trim()
   };
+}
+
+async function routicketProStatus(profile) {
+  const cached = proStatusCache.get(profile.email);
+  if (cached && cached.until > Date.now()) return cached.value;
+  if (!profile.userId || !profile.rawEmail || !profile.rawName) throw Object.assign(new Error("pro_status_unavailable"), { status: 503 });
+  const legacyToken = createHash("sha256").update(`${profile.userId}|${profile.rawEmail}|${profile.rawName}`).digest("hex");
+  const response = await fetch("https://routicket.com/plugins/pwapp/rtk-app/api/pro-subscription.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ action: "status", user_id: profile.userId, token: legacyToken }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.ok || data.available === false) throw Object.assign(new Error("pro_status_unavailable"), { status: 503 });
+  const value = {
+    active: data.active === true,
+    expiresAt: Number(data.expires) > 0 ? Number(data.expires) * 1000 : null,
+    plan: data.plan && typeof data.plan === "object" ? {
+      key: String(data.plan.key || "").slice(0, 50),
+      label: String(data.plan.label || "Routicket Pro").slice(0, 80)
+    } : null
+  };
+  proStatusCache.set(profile.email, { value, until: Date.now() + 2 * 60 * 1000 });
+  if (proStatusCache.size > 2000) {
+    for (const [email, entry] of proStatusCache) if (entry.until <= Date.now()) proStatusCache.delete(email);
+  }
+  return value;
+}
+
+async function walletSummary(req, res) {
+  const accessToken = bearer(req);
+  await routicketProfile(accessToken, ["wallet"]);
+  const response = await fetch("https://routicket.com/plugins/bank2/api/wallet_me.php", {
+    method: "GET",
+    headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.ok) {
+    const status = response.status === 401 ? 401 : response.status === 403 ? 403 : 503;
+    return json(res, status, { ok: false, error: status === 503 ? "wallet_unavailable" : "wallet_access_denied" });
+  }
+  return json(res, 200, {
+    ok: true,
+    currency: String(data.currency || "MXN").slice(0, 3),
+    balance: Number(data.balance) || 0,
+    readOnly: true
+  });
 }
 
 function mergeTrueMaps(oldMap, newMap, maxKeys = 5000) {
@@ -361,34 +426,106 @@ async function publicCapacity(res) {
   return json(res, 200, { ok: true, capacity: capacity, registered, available: Math.max(0, capacity - registered), plan: "Premium", price: 250, currency: "MXN" });
 }
 
-async function saveChat(req, res) {
-  assertSameOrigin(req);
-  const profile = await routicketProfile(bearer(req));
-  const category = String(req.body?.category || "");
-  const text = String(req.body?.text || "").trim().slice(0, 1000);
-  if (!CATEGORY_KEYS.has(category) || !text) return json(res, 400, { ok: false, error: "invalid_message" });
-  let saved;
-  await updateStore(store => {
-    const student = store.students[profile.email];
-    if (!student) throw Object.assign(new Error("student_not_registered"), { status: 403 });
-    const messages = (store.chat[category] || []).filter(item => Date.now() - item.createdAt < 30 * 86400000);
-    const recent = messages.find(item => item.email === profile.email && Date.now() - item.createdAt < 3000);
-    if (recent) throw Object.assign(new Error("rate_limited"), { status: 429 });
-    saved = { id: randomBytes(12).toString("hex"), email: profile.email, name: profile.name, photo: profile.photo, text, createdAt: Date.now() };
-    store.chat[category] = [...messages, saved].slice(-1000);
-    return store;
-  });
-  return json(res, 200, { ok: true, message: { ...saved, email: undefined } });
+function parseChatRoom(value) {
+  const room = String(value || "");
+  if (room === "global") return { key: "global", channel: "aula-conjunta-chat-global", course: null };
+  const match = /^course:([a-z0-9-]{2,100})$/.exec(room);
+  if (!match || !COURSE_KEYS.has(match[1])) throw Object.assign(new Error("invalid_chat_room"), { status: 400 });
+  return { key: room, channel: `aula-conjunta-chat-course-${match[1]}`, course: match[1] };
 }
 
-async function readChat(req, res) {
-  const profile = await routicketProfile(bearer(req));
-  const category = String(req.query?.category || "");
-  if (!CATEGORY_KEYS.has(category)) return json(res, 400, { ok: false, error: "invalid_category" });
-  const { data } = await readStore();
-  if (!data.students[profile.email]) return json(res, 403, { ok: false, error: "student_not_registered" });
-  const messages = (data.chat[category] || []).slice(-100).map(({ email, ...item }) => item);
+async function authorizedChatRoom(accessToken, roomValue) {
+  const room = parseChatRoom(roomValue);
+  const profile = await routicketProfile(accessToken);
+  let access = chatAccessCache.get(profile.email);
+  if (!access || access.until <= Date.now()) {
+    const { data } = await readStore();
+    access = { registered: Boolean(data.students[profile.email]), until: Date.now() + 60 * 1000 };
+    chatAccessCache.set(profile.email, access);
+  }
+  if (!access.registered) throw Object.assign(new Error("student_not_registered"), { status: 403 });
+  if (room.course) {
+    const pro = await routicketProStatus(profile);
+    if (!pro.active) throw Object.assign(new Error("routicket_pro_required"), { status: 403 });
+  }
+  return { profile, room };
+}
+
+function ablyBasicAuth() {
+  const key = requireEnv("ABLY_API_KEY");
+  if (!key.includes(":")) throw Object.assign(new Error("ably_configuration_invalid"), { status: 503 });
+  return `Basic ${Buffer.from(key).toString("base64")}`;
+}
+
+async function ablyRequest(path, options = {}) {
+  const response = await fetch(`https://rest.ably.io${path}`, {
+    method: options.method || "GET",
+    headers: {
+      Authorization: ablyBasicAuth(), Accept: "application/json",
+      ...(options.body ? { "Content-Type": "application/json" } : {})
+    },
+    ...(options.body ? { body: JSON.stringify(options.body) } : {}),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error("ably_unavailable"), { status: 503 });
+  return data;
+}
+
+function chatClientId(profile) {
+  return `ac_${createHmac("sha256", dataEncryptionKey()).update(profile.email).digest("base64url").slice(0, 32)}`;
+}
+
+async function chatAuth(req, res) {
+  const { profile, room } = await authorizedChatRoom(bearer(req), req.query?.room);
+  const key = requireEnv("ABLY_API_KEY");
+  const keyName = key.split(":", 1)[0];
+  const capability = JSON.stringify({ [room.channel]: ["message-subscribe", "presence", "presence-subscribe"] });
+  const tokenDetails = await ablyRequest(`/keys/${encodeURIComponent(keyName)}/requestToken`, {
+    method: "POST",
+    body: {
+      keyName, clientId: chatClientId(profile), capability, ttl: 60 * 60 * 1000,
+      timestamp: Date.now(), nonce: randomBytes(18).toString("hex")
+    }
+  });
+  return json(res, 200, { ok: true, channel: room.channel, tokenDetails });
+}
+
+async function chatHistory(req, res) {
+  const { room } = await authorizedChatRoom(bearer(req), req.query?.room);
+  const data = await ablyRequest(`/channels/${encodeURIComponent(room.channel)}/messages?limit=100&direction=backwards`);
+  const messages = (Array.isArray(data) ? data : []).map(item => ({
+    id: String(item.id || `${item.timestamp || 0}-${item.clientId || ""}`),
+    name: String(item.data?.name || "Alumno").slice(0, 120),
+    text: String(item.data?.text || "").slice(0, 1000),
+    createdAt: Number(item.data?.createdAt || item.timestamp) || Date.now()
+  })).filter(item => item.text).reverse();
   return json(res, 200, { ok: true, messages });
+}
+
+async function chatPublish(req, res) {
+  assertSameOrigin(req);
+  const { profile, room } = await authorizedChatRoom(bearer(req), req.body?.room);
+  const text = String(req.body?.text || "").trim();
+  if (!text || text.length > 1000) return json(res, 400, { ok: false, error: "invalid_message" });
+  const now = Date.now();
+  const last = chatSendTimes.get(profile.email) || 0;
+  if (now - last < 1500) return json(res, 429, { ok: false, error: "rate_limited" });
+  chatSendTimes.set(profile.email, now);
+  if (chatSendTimes.size > 5000) {
+    for (const [email, sentAt] of chatSendTimes) if (now - sentAt > 60_000) chatSendTimes.delete(email);
+  }
+  const id = randomBytes(16).toString("hex");
+  const clientId = chatClientId(profile);
+  await ablyRequest(`/channels/${encodeURIComponent(room.channel)}/messages`, {
+    method: "POST",
+    body: {
+      id, name: "chat-message", clientId,
+      data: { id, clientId, name: profile.name, text, createdAt: now }
+    }
+  });
+  return json(res, 201, { ok: true, id });
 }
 
 async function emailReport(req, res) {
@@ -469,6 +606,14 @@ export default async function handler(req, res) {
       return json(res, 200, { ok: true, provider: "github-private-repository", registered: Object.keys(data.students).length, capacity });
     }
     if (req.method === "GET" && action === "capacity") return await publicCapacity(res);
+    if (req.method === "GET" && action === "wallet") return await walletSummary(req, res);
+    if (req.method === "GET" && action === "pro-status") {
+      const profile = await routicketProfile(bearer(req));
+      return json(res, 200, { ok: true, provider: "routicket-pro", ...(await routicketProStatus(profile)) });
+    }
+    if (req.method === "GET" && action === "chat-auth") return await chatAuth(req, res);
+    if (req.method === "GET" && action === "chat-history") return await chatHistory(req, res);
+    if (req.method === "POST" && action === "chat-publish") return await chatPublish(req, res);
     if (req.method === "POST" && action === "sync") return await studentSync(req, res);
     if (req.method === "POST" && action === "admin-login") return await adminLogin(req, res);
     if (req.method === "POST" && action === "admin-logout") {
@@ -479,8 +624,6 @@ export default async function handler(req, res) {
     if (req.method === "GET" && action === "admin-students") return await adminStudents(req, res);
     if (req.method === "POST" && action === "admin-report") return await emailReport(req, res);
     if (req.method === "GET" && action === "reminders") return await sendReminders(req, res);
-    if (req.method === "POST" && action === "chat") return await saveChat(req, res);
-    if (req.method === "GET" && action === "chat") return await readChat(req, res);
     return json(res, 404, { ok: false, error: "not_found" });
   } catch (error) {
     return json(res, Number(error.status) || 500, { ok: false, error: Number(error.status) ? error.message : "server_error" });

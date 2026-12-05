@@ -118,6 +118,10 @@ if (typeof document !== "undefined") {
     salir.addEventListener("click", function () {
       sessionStorage.removeItem("ac-oauth-tokens");
       sessionStorage.removeItem("ac-cloud-refresh");
+      var walletChip = document.getElementById("ac-wallet-chip");
+      var proChip = document.getElementById("ac-pro-chip");
+      if (walletChip) walletChip.remove();
+      if (proChip) proChip.remove();
       borrar(LS_USUARIO);
       pintarUsuario();
       var link = document.querySelector(".link-routicket");
@@ -155,6 +159,8 @@ if (typeof document !== "undefined") {
     var cuentaCambio = activarCuentaPorCorreo(user.email);
     guardar(LS_USUARIO, { nombre: name, correo: user.email || "", proveedor: "routicket" });
     pintarUsuario();
+    cargarWalletRouticket();
+    cargarProRouticket();
     if (loginLink) loginLink.hidden = true;
     var cloudStatus = document.getElementById("ac-cloud-status");
     if (!cloudStatus && document.getElementById("area-usuario")) {
@@ -167,6 +173,86 @@ if (typeof document !== "undefined") {
     if (cloudStatus) cloudStatus.textContent = "Sincronizando…";
     if (cuentaCambio) { window.location.reload(); return; }
     queueCloudSync(true);
+  }
+  function cargarWalletRouticket() {
+    var area = document.getElementById("area-usuario");
+    if (!area) return;
+    var chip = document.getElementById("ac-wallet-chip");
+    if (!chip) {
+      chip = document.createElement("button");
+      chip.id = "ac-wallet-chip";
+      chip.className = "ac-wallet-chip";
+      chip.type = "button";
+      chip.setAttribute("aria-live", "polite");
+      chip.addEventListener("click", function () {
+        if (chip.dataset.needsScope === "true") window.startRouticketLogin().catch(function () {
+          window.alert("No se pudo actualizar el permiso de Wallet. Inténtalo otra vez.");
+        });
+        else window.location.assign("https://routicket.com/plugins/bank2/user/fondos.php");
+      });
+      area.appendChild(chip);
+    }
+    chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · consultando</span>';
+    chip.dataset.needsScope = "false";
+    var tokens;
+    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
+    if (!tokens.access_token) return;
+    fetch("/api/aula-conjunta?action=wallet", {
+      headers: { Authorization: "Bearer " + tokens.access_token, Accept: "application/json" }, cache: "no-store"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (response.status === 403 && data.error === "wallet_scope_required") {
+          chip.dataset.needsScope = "true";
+          chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Autorizar Wallet</span>';
+          return;
+        }
+        if (!response.ok || !data.ok) throw new Error("wallet_unavailable");
+        var balance = new Intl.NumberFormat("es-MX", { style: "currency", currency: data.currency || "MXN" }).format(data.balance);
+        chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>' + balance + '</span>';
+        chip.setAttribute("aria-label", "Saldo de Routicket: " + balance + ". Solo lectura.");
+        chip.title = "Saldo Routicket · solo lectura";
+      });
+    }).catch(function () {
+      chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet Routicket</span>';
+      chip.title = "No se pudo consultar el saldo. Intenta de nuevo más tarde.";
+    });
+  }
+  function cargarProRouticket() {
+    var area = document.getElementById("area-usuario");
+    if (!area) return;
+    var chip = document.getElementById("ac-pro-chip");
+    if (!chip) {
+      chip = document.createElement("button");
+      chip.id = "ac-pro-chip";
+      chip.className = "ac-pro-chip";
+      chip.type = "button";
+      chip.setAttribute("aria-live", "polite");
+      chip.addEventListener("click", function () { window.location.assign("https://routicket.com/pro"); });
+      area.appendChild(chip);
+    }
+    chip.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Routicket Pro · verificando</span>';
+    var tokens;
+    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
+    if (!tokens.access_token) return;
+    fetch("/api/aula-conjunta?action=pro-status", {
+      headers: { Authorization: "Bearer " + tokens.access_token, Accept: "application/json" }, cache: "no-store"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || !data.ok) throw new Error("pro_status_unavailable");
+        if (data.active) {
+          chip.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Routicket Pro activo</span>';
+          chip.setAttribute("aria-label", "Suscripción Routicket Pro activa");
+          chip.title = data.expiresAt ? "Vigente hasta " + new Date(data.expiresAt).toLocaleDateString("es-MX") : "Suscripción Routicket Pro activa";
+        } else {
+          chip.innerHTML = '<i class="fa-regular fa-star" aria-hidden="true"></i><span>Activar Routicket Pro</span>';
+          chip.setAttribute("aria-label", "Ver planes Routicket Pro");
+          chip.title = "Una suscripción Routicket Pro vigente habilita los cursos y sus salas.";
+        }
+      });
+    }).catch(function () {
+      chip.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Pro · estado no disponible</span>';
+      chip.title = "No se pudo verificar la suscripción con Routicket.";
+    });
   }
   var cloudSyncTimer = null;
   var cloudSyncBusy = false;
@@ -339,7 +425,7 @@ if (typeof document !== "undefined") {
     var params = new URLSearchParams({
       client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
       redirect_uri: "https://aulaconjunta.vercel.app/",
-      response_type: "code", scope: "profile email",
+      response_type: "code", scope: "profile email wallet",
       code_challenge: challenge, code_challenge_method: "S256", state: stateValue
     });
     window.location.assign("https://routicket.com/oauth/authorize.php?" + params.toString());
