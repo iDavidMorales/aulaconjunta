@@ -4,6 +4,7 @@
   "use strict";
   if (window.__AC_CAMPUS_LOADED__) return;
   window.__AC_CAMPUS_LOADED__ = true;
+  try {
   var head = document.head || document.getElementsByTagName("head")[0];
   if (head && !document.querySelector('link[data-ac-campus-styles]')) {
     var styleLink = document.createElement("link");
@@ -69,6 +70,10 @@
   if (!Array.isArray(state.notes)) state.notes = [];
   if (!Array.isArray(state.studyDays)) state.studyDays = [];
   if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
+  if (!state.studySecondsByDay || typeof state.studySecondsByDay !== "object" || Array.isArray(state.studySecondsByDay)) state.studySecondsByDay = {};
+  if (!state.studySecondsByCourse || typeof state.studySecondsByCourse !== "object" || Array.isArray(state.studySecondsByCourse)) state.studySecondsByCourse = {};
+  state.tasks = state.tasks.filter(function (item) { return item && typeof item === "object"; });
+  state.notes = state.notes.filter(function (item) { return item && typeof item === "object"; });
   function persist() { saveJson(KEY, state); }
   function localDay(date) {
     var d = date || new Date();
@@ -812,5 +817,16 @@
       installPrompt.prompt();
       installPrompt.userChoice.finally(function () { installPrompt = null; installButton.hidden = true; });
     });
+   }
+
+  } catch (error) {
+    console.error("[Aula Conjunta] No se pudo iniciar el espacio de estudio:", error);
+    var dashboard = document.getElementById("campus-dashboard");
+    if (dashboard) {
+      dashboard.innerHTML = '<section class="ac-panel ac-campus-error" role="alert"><h2>No pudimos cargar tu espacio de estudio</h2><p>Tus avances guardados no se han eliminado. Intenta volver a cargar el panel.</p><button type="button" class="ac-btn-primary" id="ac-campus-retry">Reintentar</button></section>';
+      var retry = document.getElementById("ac-campus-retry");
+      if (retry) retry.addEventListener("click", function () { window.location.reload(); });
+    }
+    window.__AC_CAMPUS_LOADED__ = false;
   }
 })();
