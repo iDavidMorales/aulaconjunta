@@ -103,16 +103,18 @@ if (typeof document !== "undefined") {
   }
   function pintarUsuario() {
     var u = leer(LS_USUARIO);
-    if (!form || !saludo || !salir) return;
-    form.hidden = true;
-    if (u && u.nombre && u.proveedor === "routicket") {
-      saludo.hidden = false;
-      salir.hidden = false;
-      saludo.textContent = "Hola, " + u.nombre;
-    } else {
-      saludo.hidden = true;
-      salir.hidden = true;
+    var autenticado = Boolean(u && u.nombre && u.proveedor === "routicket");
+    var link = document.querySelector(".link-routicket");
+    if (link) {
+      link.hidden = autenticado;
+      link.removeAttribute("aria-busy");
     }
+    if (form) form.hidden = true;
+    if (saludo) {
+      saludo.hidden = !autenticado;
+      if (autenticado) saludo.textContent = "Hola, " + u.nombre;
+    }
+    if (salir) salir.hidden = !autenticado;
   }
   if (salir) {
     salir.addEventListener("click", function () {
@@ -161,7 +163,7 @@ if (typeof document !== "undefined") {
     pintarUsuario();
     cargarWalletRouticket();
     cargarProRouticket();
-    if (loginLink) loginLink.hidden = true;
+    if (loginLink) { loginLink.hidden = true; loginLink.removeAttribute("aria-busy"); }
     var cloudStatus = document.getElementById("ac-cloud-status");
     if (!cloudStatus && document.getElementById("area-usuario")) {
       cloudStatus = document.createElement("span");
@@ -347,6 +349,11 @@ if (typeof document !== "undefined") {
     var tokens;
     try { tokens = JSON.parse(raw); } catch (_) { sessionStorage.removeItem("ac-oauth-tokens"); return; }
     if (!tokens || !tokens.access_token) return;
+    var pendingLoginLink = document.querySelector(".link-routicket");
+    if (pendingLoginLink) {
+      pendingLoginLink.hidden = true;
+      pendingLoginLink.setAttribute("aria-busy", "true");
+    }
     var renovar = Number(tokens.expires_at) < Date.now() + 30_000;
     var ready = renovar && tokens.refresh_token
       ? fetch("/oauth/token.php", {
