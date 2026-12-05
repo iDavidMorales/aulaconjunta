@@ -185,6 +185,80 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 .camino details:hover summary .nodo{transform:scale(1.08)}
 .tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
 .tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
 </style>
 </head>
 <body>
@@ -206,7 +280,7 @@ main .hero,main .card{animation:fadeUp .4s ease both}
   <nav>
     <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
     <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
-    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat abierta"><button class="cat-btn" type="button" aria-expanded="true"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos"><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub activo" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat abierta"><button class="cat-btn" type="button" aria-expanded="true"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos"><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub activo" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
     <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
     <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
     <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
@@ -221,7 +295,7 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 <p><a href="index.html">&larr; Aula Conjunta</a></p>
 <div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Cómo poner tu Punto de Venta</h1><p>En este curso aprenderás cómo usar el sistema punto de venta y cómo dar de alta tus productos.</p></div>
 <img class="hero-img" src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cómo poner tu Punto de Venta" loading="lazy">
-<p class="chips"><span>1 módulos</span><span>12 lecciones</span><span>12 actividades</span><span>Precio por confirmar</span></p>
+<p class="chips"><span>1 módulos</span><span>12 lecciones</span><span>12 actividades</span><span>Gratis</span></p>
 <div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/punto-de-venta"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=C%C3%B3mo+poner+tu+Punto+de+Venta+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fpunto-de-venta" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fpunto-de-venta" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fpunto-de-venta&text=C%C3%B3mo+poner+tu+Punto+de+Venta+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
 <div class="progreso" id="progreso-curso" data-curso="punto-de-venta" data-total="24"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 24 pasos terminados (0%) · 0 puntos</p></div>
 <div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si usas o vas a usar el sistema punto de venta: conocer el programa, dar de alta productos, ver precios, reportes y pedidos.</p></div>
@@ -235,7 +309,7 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 <div class="camino">
 <details data-leccion="punto-de-venta-1.1">
 <summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Conociendo el sistema</summary>
-<div class="leccion-texto"><p>Aqui hablare de como empezar a usar el programa y la estructura basica.</p>
+<div class="leccion-texto"><p>Aquí hablaré de cómo empezar a usar el programa y su estructura básica.</p>
 <p>El sistema punto de venta es el programa donde se cobra: ahí se registra cada venta, se dan de alta los productos, se ven los precios y se sacan los reportes. Es el centro de la caja: todo lo que se vende pasa por él, y todo lo que se consulta sobre ventas sale de él.</p>
 <p>Su estructura básica tiene cuatro partes: el catálogo de productos (lo que vendes, con su precio), la pantalla de venta (donde se cobra al cliente), el historial (lo que ya se vendió) y los reportes (el resumen de las ventas). Antes de vender, hay que conocer estas cuatro partes: si no sabes dónde está cada cosa, cada venta se vuelve lenta y con errores.</p>
 <p>**Pasos para conocer el sistema:**</p>
@@ -248,9 +322,9 @@ main .hero,main .card{animation:fadeUp .4s ease both}
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Empezar a vender sin conocer el menú.* Evítalo: recorre el sistema primero; una venta con el cliente enfrente no es momento de aprender dónde está cada botón.</p>
 <p>- *No hacer una venta de prueba.* Evítalo: la prueba es gratis y te enseña el camino completo sin riesgo.</p>
-<p>- *Confundir el historial con el reporte.* Evítalo: el historial es la lista de ventas una por una; el reporte es el resumen. Son dos cosas distintas.</p></div>
+<p>- *Confundir el historial con el reporte.* Evítalo: el historial es la lista de ventas una por una; el reporte es el resumen. Son dos cosas distintas.</p><div class="ejercicio"><strong>Ejercicio:</strong> Entra al sistema y recorre las cuatro partes (catálogo, pantalla de venta, historial y reportes) anotando dónde está cada una y para qué sirve (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.1 Conociendo el sistema
-Aqui hablare de como empezar a usar el programa y la estructura basica.
+Aquí hablaré de cómo empezar a usar el programa y su estructura básica.
 
 El sistema punto de venta es el programa donde se cobra: ahí se registra cada venta, se dan de alta los productos, se ven los precios y se sacan los reportes. Es el centro de la caja: todo lo que se vende pasa por él, y todo lo que se consulta sobre ventas sale de él.
 
@@ -276,7 +350,8 @@ Su estructura básica tiene cuatro partes: el catálogo de productos (lo que ven
 
 - *No hacer una venta de prueba.* Evítalo: la prueba es gratis y te enseña el camino completo sin riesgo.
 
-- *Confundir el historial con el reporte.* Evítalo: el historial es la lista de ventas una por una; el reporte es el resumen. Son dos cosas distintas."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *Confundir el historial con el reporte.* Evítalo: el historial es la lista de ventas una por una; el reporte es el resumen. Son dos cosas distintas.
+Ejercicio: Entra al sistema y recorre las cuatro partes (catálogo, pantalla de venta, historial y reportes) anotando dónde está cada una y para qué sirve (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.1">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.2">
@@ -293,7 +368,7 @@ Su estructura básica tiene cuatro partes: el catálogo de productos (lo que ven
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Dar de alta el mismo producto dos veces con nombres distintos.* Evítalo: busca antes de agregar; un producto duplicado divide tus ventas en dos y tus reportes mienten.</p>
 <p>- *Decir el precio de memoria en vez de verificarlo.* Evítalo: el sistema manda; si el precio cambió y no lo verificaste, cobraste mal.</p>
-<p>- *Dejar el precio en blanco o en cero.* Evítalo: un producto sin precio no se puede cobrar bien; se corrige antes de vender, no durante la venta.</p></div>
+<p>- *Dejar el precio en blanco o en cero.* Evítalo: un producto sin precio no se puede cobrar bien; se corrige antes de vender, no durante la venta.</p><div class="ejercicio"><strong>Ejercicio:</strong> Da de alta un producto ficticio con nombre, precio y código, y verifícalo dos veces: buscándolo por nombre y buscándolo por código (5 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.2 Cómo dar de alta un producto o verificar un precio
 Dar de alta un producto es registrarlo en el sistema para poder venderlo: con su nombre, su precio y, si aplica, su código. Un producto que no está dado de alta no se puede cobrar en la pantalla de venta: el sistema no lo encuentra. Verificar un precio es lo contrario: buscar un producto que ya existe para confirmar cuánto cuesta, antes de cobrarlo.
 
@@ -319,7 +394,8 @@ Cada producto necesita: un nombre claro (el que usa el negocio, no un código in
 
 - *Decir el precio de memoria en vez de verificarlo.* Evítalo: el sistema manda; si el precio cambió y no lo verificaste, cobraste mal.
 
-- *Dejar el precio en blanco o en cero.* Evítalo: un producto sin precio no se puede cobrar bien; se corrige antes de vender, no durante la venta."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *Dejar el precio en blanco o en cero.* Evítalo: un producto sin precio no se puede cobrar bien; se corrige antes de vender, no durante la venta.
+Ejercicio: Da de alta un producto ficticio con nombre, precio y código, y verifícalo dos veces: buscándolo por nombre y buscándolo por código (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.2">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.3">
@@ -336,7 +412,7 @@ Cada producto necesita: un nombre claro (el que usa el negocio, no un código in
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Descargar el reporte sin revisar el periodo.* Evítalo: un reporte del mes pasado no te dice cómo va hoy; verifica el periodo antes de descargar.</p>
 <p>- *Guardar el archivo sin nombre ni fecha.* Evítalo: un archivo que se llama &quot;reporte&quot; sin más se pierde entre los demás; ponle fecha.</p>
-<p>- *No revisar el reporte nunca.* Evítalo: el reporte que nadie lee no sirve; revísalo al menos una vez por semana.</p></div>
+<p>- *No revisar el reporte nunca.* Evítalo: el reporte que nadie lee no sirve; revísalo al menos una vez por semana.</p><div class="ejercicio"><strong>Ejercicio:</strong> Saca el reporte del día, descárgalo y anota: total vendido, número de ventas y producto más vendido (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.3 Cómo tener un reporte de ventas y descargar los archivos
 Un reporte de ventas es el resumen de lo que vendiste en un periodo: cuánto vendiste, qué productos se vendieron y cuántas ventas hubo. Es la herramienta para saber cómo va el negocio sin contar venta por venta. Descargar los archivos del reporte es guardar ese resumen en tu computadora, para revisarlo después o compartirlo.
 
@@ -362,7 +438,8 @@ Para sacar un reporte necesitas elegir el periodo (hoy, esta semana, este mes) y
 
 - *Guardar el archivo sin nombre ni fecha.* Evítalo: un archivo que se llama &quot;reporte&quot; sin más se pierde entre los demás; ponle fecha.
 
-- *No revisar el reporte nunca.* Evítalo: el reporte que nadie lee no sirve; revísalo al menos una vez por semana."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *No revisar el reporte nunca.* Evítalo: el reporte que nadie lee no sirve; revísalo al menos una vez por semana.
+Ejercicio: Saca el reporte del día, descárgalo y anota: total vendido, número de ventas y producto más vendido (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.3">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.4">
@@ -379,7 +456,7 @@ Para sacar un reporte necesitas elegir el periodo (hoy, esta semana, este mes) y
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Registrar el pedido sin el nombre del cliente.* Evítalo: un pedido sin nombre es un pedido de nadie; cuando llega el cliente, no sabes cuál es el suyo.</p>
 <p>- *No anotar el anticipo.* Evítalo: si no anotas lo que ya pagó, le cobras de más o de menos.</p>
-<p>- *Dejar pedidos abiertos para siempre.* Evítalo: un pedido entregado se cierra; los pedidos abiertos viejos ensucian la lista y confunden.</p></div>
+<p>- *Dejar pedidos abiertos para siempre.* Evítalo: un pedido entregado se cierra; los pedidos abiertos viejos ensucian la lista y confunden.</p><div class="ejercicio"><strong>Ejercicio:</strong> Registra un pedido ficticio completo (cliente, dos productos, fecha de entrega y un anticipo) y anota cuánto falta por cobrar (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.4 Cómo dar de alta los pedidos y cómo empezar a utilizarlos
 Un pedido es una venta que no se cobra al momento: el cliente pide, el negocio lo registra y lo entrega o lo cobra después. Dar de alta un pedido es registrarlo en el sistema con el cliente, los productos y la fecha de entrega o de cobro. Usar los pedidos es consultarlos, actualizarlos cuando se entregan y cerrarlos cuando se cobran.
 
@@ -405,7 +482,8 @@ Un pedido necesita: quién lo pidió (nombre del cliente), qué pidió (producto
 
 - *No anotar el anticipo.* Evítalo: si no anotas lo que ya pagó, le cobras de más o de menos.
 
-- *Dejar pedidos abiertos para siempre.* Evítalo: un pedido entregado se cierra; los pedidos abiertos viejos ensucian la lista y confunden."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *Dejar pedidos abiertos para siempre.* Evítalo: un pedido entregado se cierra; los pedidos abiertos viejos ensucian la lista y confunden.
+Ejercicio: Registra un pedido ficticio completo (cliente, dos productos, fecha de entrega y un anticipo) y anota cuánto falta por cobrar (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.4">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.5">
@@ -422,7 +500,7 @@ Un pedido necesita: quién lo pidió (nombre del cliente), qué pidió (producto
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Querer aprender todos los atajos el primer día.* Evítalo: cinco primero, los demás después; aprender veinte a la vez es no aprender ninguno.</p>
 <p>- *Usar un atajo con el cliente sin haberlo practicado.* Evítalo: un atajo mal usado borra una venta o cobra mal; se practica primero sin cliente.</p>
-<p>- *No tener la lista a la vista.* Evítalo: la lista junto a la caja es tu apoyo hasta que los atajos salen solos.</p></div>
+<p>- *No tener la lista a la vista.* Evítalo: la lista junto a la caja es tu apoyo hasta que los atajos salen solos.</p><div class="ejercicio"><strong>Ejercicio:</strong> Elige los cinco atajos que más usarías y practícalos con diez ventas de prueba; anota cuánto tardas en la primera y cuánto en la décima (15 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.5 Cómo usar los atajos del teclado
 Los atajos del teclado son combinaciones de teclas que hacen rápido lo que con el mouse toma varios clics: buscar un producto, agregar a la venta, cobrar, abrir el historial. Aprenderlos es lo que separa una caja lenta de una caja rápida: con el cliente enfrente, cada segundo cuenta.
 
@@ -448,7 +526,8 @@ No hay que aprenderlos todos el primer día: se aprenden los cinco que más se u
 
 - *Usar un atajo con el cliente sin haberlo practicado.* Evítalo: un atajo mal usado borra una venta o cobra mal; se practica primero sin cliente.
 
-- *No tener la lista a la vista.* Evítalo: la lista junto a la caja es tu apoyo hasta que los atajos salen solos."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *No tener la lista a la vista.* Evítalo: la lista junto a la caja es tu apoyo hasta que los atajos salen solos.
+Ejercicio: Elige los cinco atajos que más usarías y practícalos con diez ventas de prueba; anota cuánto tardas en la primera y cuánto en la décima (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.5">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.6">
@@ -465,7 +544,7 @@ No hay que aprenderlos todos el primer día: se aprenden los cinco que más se u
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Confundir el historial con el reporte.* Evítalo: el historial es venta por venta; el reporte es el resumen. Si buscas el total del día, ve al reporte; si buscas una venta, ve al historial.</p>
 <p>- *No revisar el historial nunca.* Evítalo: un error de cobro solo se nota si alguien lo busca; revísalo al final del día.</p>
-<p>- *Buscar sin filtro y perderse en la lista.* Evítalo: busca por fecha o por producto; leer toda la lista desde arriba es perder el tiempo.</p></div>
+<p>- *Buscar sin filtro y perderse en la lista.* Evítalo: busca por fecha o por producto; leer toda la lista desde arriba es perder el tiempo.</p><div class="ejercicio"><strong>Ejercicio:</strong> Abre el historial de hoy y elige tres ventas al azar: anota total, número de productos y forma de cobro de cada una (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.6 Cómo entender el historial de ventas
 El historial de ventas es la lista de todas las ventas, una por una, en orden de fecha y hora. Cada entrada dice qué se vendió, a cuánto, cómo se cobró y cuándo. Entenderlo es saber leer esa lista: encontrar una venta, verificarla y detectar si algo no cuadra.
 
@@ -491,7 +570,8 @@ El historial se usa para tres cosas: verificar una venta (¿se cobró bien?), bu
 
 - *No revisar el historial nunca.* Evítalo: un error de cobro solo se nota si alguien lo busca; revísalo al final del día.
 
-- *Buscar sin filtro y perderse en la lista.* Evítalo: busca por fecha o por producto; leer toda la lista desde arriba es perder el tiempo."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *Buscar sin filtro y perderse en la lista.* Evítalo: busca por fecha o por producto; leer toda la lista desde arriba es perder el tiempo.
+Ejercicio: Abre el historial de hoy y elige tres ventas al azar: anota total, número de productos y forma de cobro de cada una (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.6">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.7">
@@ -508,7 +588,7 @@ El historial se usa para tres cosas: verificar una venta (¿se cobró bien?), bu
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Borrar un producto en vez de desactivarlo.* Evítalo: al borrarlo, el historial pierde ese producto; desactívalo y queda guardado.</p>
 <p>- *Tener el mismo producto dos veces con nombres parecidos.* Evítalo: busca antes de agregar y une los duplicados en uno solo.</p>
-<p>- *Dejar precios viejos por meses.* Evítalo: cada cambio de precio se hace en el sistema el mismo día que se decide, no &quot;luego&quot;.</p></div>
+<p>- *Dejar precios viejos por meses.* Evítalo: cada cambio de precio se hace en el sistema el mismo día que se decide, no &quot;luego&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> Compara tu lista real de productos con el catálogo del sistema y anota qué falta, qué sobra y qué tiene el precio mal (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.7 Gestión de productos
 Gestionar productos es mantener el catálogo ordenado y al día: agregar los nuevos, corregir los que cambiaron, desactivar los que ya no se venden y evitar duplicados. Un catálogo sin gestión crece desordenado: productos repetidos, precios viejos y cosas que ya no existen.
 
@@ -534,7 +614,8 @@ La gestión se hace con una rutina: cada semana se revisa qué productos nuevos 
 
 - *Tener el mismo producto dos veces con nombres parecidos.* Evítalo: busca antes de agregar y une los duplicados en uno solo.
 
-- *Dejar precios viejos por meses.* Evítalo: cada cambio de precio se hace en el sistema el mismo día que se decide, no &quot;luego&quot;."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *Dejar precios viejos por meses.* Evítalo: cada cambio de precio se hace en el sistema el mismo día que se decide, no &quot;luego&quot;.
+Ejercicio: Compara tu lista real de productos con el catálogo del sistema y anota qué falta, qué sobra y qué tiene el precio mal (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.7">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.8">
@@ -551,7 +632,7 @@ La gestión se hace con una rutina: cada semana se revisa qué productos nuevos 
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Dar de alta el producto por pieza cuando es por peso.* Evítalo: el precio por kilo es el dato clave; si lo das de alta por pieza, todos los cobros salen mal.</p>
 <p>- *Anotar el peso de memoria.* Evítalo: el peso se lee de la báscula en el momento, no se estima.</p>
-<p>- *No verificar el total antes de cobrar.* Evítalo: un peso mal anotado se nota en el total; si no lo revisas, cobras mal.</p></div>
+<p>- *No verificar el total antes de cobrar.* Evítalo: un peso mal anotado se nota en el total; si no lo revisas, cobras mal.</p><div class="ejercicio"><strong>Ejercicio:</strong> Registra un producto por peso ficticio con su precio por kilo y haz tres ventas de prueba con pesos distintos, anotando el total de cada una (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.8 Productos por peso
 Algunos productos no se venden por pieza, se venden por peso: lo que el cliente pide se pesa y el precio depende de cuántos kilos o gramos lleva. El sistema debe saber el precio por kilo y calcular el total según el peso real: no se cobra por pieza, se cobra por lo que marca la báscula.
 
@@ -577,7 +658,8 @@ Para vender por peso necesitas: el producto dado de alta con su precio por kilo,
 
 - *Anotar el peso de memoria.* Evítalo: el peso se lee de la báscula en el momento, no se estima.
 
-- *No verificar el total antes de cobrar.* Evítalo: un peso mal anotado se nota en el total; si no lo revisas, cobras mal."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *No verificar el total antes de cobrar.* Evítalo: un peso mal anotado se nota en el total; si no lo revisas, cobras mal.
+Ejercicio: Registra un producto por peso ficticio con su precio por kilo y haz tres ventas de prueba con pesos distintos, anotando el total de cada una (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.8">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.9">
@@ -594,7 +676,7 @@ Para vender por peso necesitas: el producto dado de alta con su precio por kilo,
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Decidir por gusto y no por números.* Evítalo: lo que a ti te gusta no siempre es lo que se vende; el reporte manda.</p>
 <p>- *Mirar solo el total y no por producto.* Evítalo: el total esconde que un producto vende todo y otros no venden nada.</p>
-<p>- *Analizar una vez y no volver.* Evítalo: el análisis se repite cada semana; lo que funcionó el mes pasado puede no funcionar hoy.</p></div>
+<p>- *Analizar una vez y no volver.* Evítalo: el análisis se repite cada semana; lo que funcionó el mes pasado puede no funcionar hoy.</p><div class="ejercicio"><strong>Ejercicio:</strong> Con los reportes de la última semana, responde las cuatro preguntas: lo más vendido, los días fuertes, lo que casi no se vende y qué cambió respecto a la semana anterior (15 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.9 Análisis de venta
 Analizar las ventas es mirar los números para decidir qué hacer: qué productos se venden más, en qué días se vende más, qué se vende poco y qué conviene empujar. No es solo ver el total: es comparar, buscar patrones y convertirlos en decisiones.
 
@@ -620,7 +702,8 @@ Un análisis básico responde cuatro preguntas: ¿qué es lo más vendido?, ¿qu
 
 - *Mirar solo el total y no por producto.* Evítalo: el total esconde que un producto vende todo y otros no venden nada.
 
-- *Analizar una vez y no volver.* Evítalo: el análisis se repite cada semana; lo que funcionó el mes pasado puede no funcionar hoy."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *Analizar una vez y no volver.* Evítalo: el análisis se repite cada semana; lo que funcionó el mes pasado puede no funcionar hoy.
+Ejercicio: Con los reportes de la última semana, responde las cuatro preguntas: lo más vendido, los días fuertes, lo que casi no se vende y qué cambió respecto a la semana anterior (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.9">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.10">
@@ -637,7 +720,7 @@ Un análisis básico responde cuatro preguntas: ¿qué es lo más vendido?, ¿qu
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Subir la hoja completa sin probar con pocos productos.* Evítalo: un error en la hoja se multiplica por cien; prueba con cinco primero.</p>
 <p>- *Columnas con nombres distintos a los que pide el sistema.* Evítalo: usa la plantilla exacta; una columna mal llamada hace que los datos caigan donde no deben.</p>
-<p>- *No verificar después de subir.* Evítalo: cuenta los productos antes y después; si el número no cuadra, algo falló.</p></div>
+<p>- *No verificar después de subir.* Evítalo: cuenta los productos antes y después; si el número no cuadra, algo falló.</p><div class="ejercicio"><strong>Ejercicio:</strong> Arma una hoja ficticia con diez productos (nombre, precio y código) y revísala como si fueras a subirla: duplicados, precios en blanco y nombres confusos (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.10 Cargar y actualizar productos con Excel
 Cuando el catálogo es grande, dar de alta producto por producto es muy lento. Excel permite cargar y actualizar muchos productos a la vez: se prepara una hoja con todos los productos (nombre, precio, código) y se sube al sistema, que los da de alta o actualiza los que ya existen.
 
@@ -663,7 +746,8 @@ La hoja debe tener las columnas exactas que pide el sistema y los datos limpios:
 
 - *Columnas con nombres distintos a los que pide el sistema.* Evítalo: usa la plantilla exacta; una columna mal llamada hace que los datos caigan donde no deben.
 
-- *No verificar después de subir.* Evítalo: cuenta los productos antes y después; si el número no cuadra, algo falló."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *No verificar después de subir.* Evítalo: cuenta los productos antes y después; si el número no cuadra, algo falló.
+Ejercicio: Arma una hoja ficticia con diez productos (nombre, precio y código) y revísala como si fueras a subirla: duplicados, precios en blanco y nombres confusos (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.10">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.11">
@@ -680,7 +764,7 @@ La hoja debe tener las columnas exactas que pide el sistema y los datos limpios:
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *No registrar los gastos pequeños.* Evítalo: los gastos pequeños suman; un gasto sin registrar es dinero que desaparece sin explicación.</p>
 <p>- *Mezclar gastos del negocio con gastos personales.* Evítalo: cada cosa en su lista; si se mezclan, nunca sabes si el negocio gana o pierde.</p>
-<p>- *Registrar los gastos al final del mes, de memoria.* Evítalo: lo que no se anota en el momento se olvida o se inventa; se registra el mismo día.</p></div>
+<p>- *Registrar los gastos al final del mes, de memoria.* Evítalo: lo que no se anota en el momento se olvida o se inventa; se registra el mismo día.</p><div class="ejercicio"><strong>Ejercicio:</strong> Registra los gastos ficticios de una semana (cinco gastos con fecha, concepto y monto), clasifícalos y compáralos con unas ventas ficticias: ¿quedó algo? (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.11 Control de gastos
 Vender mucho no es lo mismo que ganar mucho: si los gastos se comen las ventas, el negocio no gana. El control de gastos es registrar lo que se gasta (renta, mercancía, luz, sueldos, lo que sea) y compararlo con lo que se vende, para saber si el negocio realmente deja dinero.
 
@@ -706,7 +790,8 @@ Cada gasto se registra con fecha, concepto y monto. Al final del mes se suman to
 
 - *Mezclar gastos del negocio con gastos personales.* Evítalo: cada cosa en su lista; si se mezclan, nunca sabes si el negocio gana o pierde.
 
-- *Registrar los gastos al final del mes, de memoria.* Evítalo: lo que no se anota en el momento se olvida o se inventa; se registra el mismo día."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *Registrar los gastos al final del mes, de memoria.* Evítalo: lo que no se anota en el momento se olvida o se inventa; se registra el mismo día.
+Ejercicio: Registra los gastos ficticios de una semana (cinco gastos con fecha, concepto y monto), clasifícalos y compáralos con unas ventas ficticias: ¿quedó algo? (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.11">Marcar como terminada</button>
 </details>
 <details data-leccion="punto-de-venta-1.12">
@@ -723,7 +808,7 @@ Cada gasto se registra con fecha, concepto y monto. Al final del mes se suman to
 <p>**Errores comunes y cómo evitarlos:**</p>
 <p>- *Usar un tipo de cambio de memoria o de hace días.* Evítalo: el tipo de cambio cambia; se anota el del día, al abrir la caja.</p>
 <p>- *Mezclar monedas en un solo total sin convertir.* Evítalo: pesos y dólares no se suman directos; se convierten primero.</p>
-<p>- *No registrar en qué moneda se cobró.* Evítalo: una venta sin moneda no se puede revisar; si después no cuadra la caja, no sabes por qué.</p></div>
+<p>- *No registrar en qué moneda se cobró.* Evítalo: una venta sin moneda no se puede revisar; si después no cuadra la caja, no sabes por qué.</p><div class="ejercicio"><strong>Ejercicio:</strong> Haz tres ventas ficticias (dos en pesos y una en dólares) con un tipo de cambio que definas, registra cada una en su moneda y calcula el total del día en pesos (10 minutos).</div></div>
 <button class="btn-copiar" type="button" data-copy-text="1.12 Gestión de moneda
 Si tu negocio cobra en más de una moneda (por ejemplo, pesos y dólares), necesitas gestionar la moneda: saber en qué moneda se cobra cada venta, a qué tipo de cambio y cómo se registra. Cobrar en otra moneda sin control es perder dinero sin darte cuenta: un tipo de cambio mal aplicado es un cobro mal hecho.
 
@@ -749,11 +834,12 @@ La gestión de moneda necesita: definir qué monedas aceptas, el tipo de cambio 
 
 - *Mezclar monedas en un solo total sin convertir.* Evítalo: pesos y dólares no se suman directos; se convierten primero.
 
-- *No registrar en qué moneda se cobró.* Evítalo: una venta sin moneda no se puede revisar; si después no cuadra la caja, no sabes por qué."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+- *No registrar en qué moneda se cobró.* Evítalo: una venta sin moneda no se puede revisar; si después no cuadra la caja, no sabes por qué.
+Ejercicio: Haz tres ventas ficticias (dos en pesos y una en dólares) con un tipo de cambio que definas, registra cada una en su moneda y calcula el total del día en pesos (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
 <button class="btn-leccion" type="button" data-curso="punto-de-venta" data-leccion="punto-de-venta-1.12">Marcar como terminada</button>
 </details>
 </div>
-<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="punto-de-venta"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿De qué habla la primera lección del Punto de Venta?", "opciones": ["De cómo empezar a usar el programa y su estructura básica", "De cómo vender por internet", "De contabilidad avanzada", "De cómo contratar empleados"], "correcta": 0, "explicacion": "La primera lección es 'Conociendo el sistema': cómo empezar a usar el programa y su estructura básica."}, {"id": "a2", "tipo": "vf", "leccion": "1.1", "pregunta": "La primera lección explica la estructura básica del programa de punto de venta.", "correcta": true, "explicacion": "Verdadero: eso es lo que trae la lección abierta del curso de Routicket."}, {"id": "a3", "tipo": "completar", "leccion": "1.1", "pregunta": "Aqui hablare de como empezar a usar el programa y la ___ basica.", "opciones": ["estructura", "factura", "contraseña", "tarjeta"], "correcta": 0, "explicacion": "La estructura básica es lo primero: antes de dar de alta productos, hay que conocer el programa."}, {"id": "a4", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Para qué sirve el sistema punto de venta?", "opciones": ["Para dar de alta productos y vender", "Para hacer videos", "Para cortar cabello", "Para publicar en redes"], "correcta": 0, "explicacion": "El curso enseña a usar el sistema punto de venta y a dar de alta tus productos."}, {"id": "a5", "tipo": "opcion", "leccion": "1.2", "nivel": "basico", "pregunta": "Vas a dar de alta un producto nuevo. ¿Qué dato NO puede faltar?", "opciones": ["Su color favorito", "Su nombre claro y su precio confirmado", "El nombre de tu proveedor favorito", "La fecha de tu cumpleaños"], "correcta": 1, "explicacion": "Cada producto necesita un nombre claro y un precio confirmado: sin precio no se puede cobrar bien."}, {"id": "a6", "tipo": "completar", "leccion": "1.3", "nivel": "basico", "pregunta": "Un reporte de ventas es el ___ de lo que vendiste en un periodo: cuánto vendiste y qué productos se vendieron.", "opciones": ["olvido", "resumen", "secreto", "borrador"], "correcta": 1, "explicacion": "El reporte es el resumen de las ventas de un periodo; el historial es la lista venta por venta."}, {"id": "a7", "tipo": "vf", "leccion": "1.4", "nivel": "intermedio", "pregunta": "Un pedido sin nombre de cliente está completo: el cliente sabrá cuál es el suyo.", "correcta": false, "explicacion": "Falso: un pedido sin nombre es un pedido de nadie. Necesita cliente, productos, fecha de entrega y cuánto falta por cobrar."}, {"id": "a8", "tipo": "ordenar", "leccion": "1.7", "nivel": "intermedio", "pregunta": "Ordena la rutina semanal de gestión de productos.", "pasos": ["Compara tu lista real con el catálogo del sistema", "Agrega los productos nuevos que falten", "Corrige los precios que cambiaron, en todos lados", "Desactiva los que ya no vendes y revisa duplicados"], "explicacion": "Comparar, agregar, corregir y desactivar: así el catálogo siempre dice lo que realmente vendes."}, {"id": "a9", "tipo": "relacionar", "leccion": "1.9", "nivel": "intermedio", "pregunta": "Relaciona cada pregunta del análisis de venta con lo que responde.", "pares": [["¿Qué es lo más vendido?", "Qué productos se venden más"], ["¿Qué días se vende más?", "Los días fuertes y los flojos"], ["¿Qué cambió respecto a la semana pasada?", "Qué subió, qué bajó y qué se mantuvo"]], "explicacion": "Analizar es responder cuatro preguntas: lo más vendido, los días, lo que no se vende y qué cambió respecto a la semana pasada."}, {"id": "a10", "tipo": "opcion", "leccion": "1.10", "nivel": "avanzado", "pregunta": "Tienes cien productos nuevos para cargar con Excel. ¿Qué haces primero?", "opciones": ["Subir la hoja completa sin revisar", "Escribir los cien productos a mano en el sistema", "Probar con una copia pequeña de cinco productos y verificar que quedaron bien", "Subir la hoja sin las columnas que pide el sistema"], "correcta": 2, "explicacion": "Un error en la hoja se multiplica por cien: se prueba con cinco productos primero y luego se sube la completa."}, {"id": "a11", "tipo": "vf", "leccion": "1.12", "nivel": "avanzado", "pregunta": "Al cerrar el día, las ventas en otra moneda se convierten con el tipo de cambio de ese día, no con el de la semana pasada.", "correcta": true, "explicacion": "Verdadero: el tipo de cambio cambia; se anota el del día, al abrir la caja, y con ese se convierte al cerrar."}, {"id": "a12", "tipo": "opcion", "leccion": "1.11", "nivel": "reto", "pregunta": "Una taquería vende mucho, pero al final del mes casi no le queda nada. Revisa sus gastos y ve que no registra los gastos pequeños y mezcla gastos del negocio con personales. ¿Qué debe hacer?", "opciones": ["Vender más y seguir sin registrar nada", "Registrar cada gasto en el momento, separar negocio y personal, y comparar gastos con ventas", "Dejar de vender los productos que más se venden", "Borrar todos los registros y empezar de cero"], "correcta": 1, "explicacion": "Vender mucho no es ganar mucho: cada gasto se registra en el momento, separado de lo personal, y se compara con las ventas del mes."}]</script></section>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p>¿Prefieres una pregunta por pantalla? Haz el curso en modo examen o practica sin presión: avanzas por niveles, de Básico a Reto, y al final ves tu puntaje.</p><p><a class="btn" href="punto-de-venta-examen.html"><i class="fa-solid fa-clipboard-check"></i> Modo examen</a> <a class="btn-ghost" href="punto-de-venta-examen.html?modo=practica"><i class="fa-solid fa-rotate"></i> Modo práctica</a></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="punto-de-venta"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿De qué habla la primera lección del Punto de Venta?", "opciones": ["De cómo empezar a usar el programa y su estructura básica", "De cómo vender por internet", "De contabilidad avanzada", "De cómo contratar empleados"], "correcta": 0, "explicacion": "La primera lección es 'Conociendo el sistema': cómo empezar a usar el programa y su estructura básica."}, {"id": "a2", "tipo": "vf", "leccion": "1.1", "pregunta": "La primera lección explica la estructura básica del programa de punto de venta.", "correcta": true, "explicacion": "Verdadero: eso es lo que trae la lección abierta del curso de Routicket."}, {"id": "a3", "tipo": "completar", "leccion": "1.1", "pregunta": "Aqui hablare de como empezar a usar el programa y la ___ basica.", "opciones": ["estructura", "factura", "contraseña", "tarjeta"], "correcta": 0, "explicacion": "La estructura básica es lo primero: antes de dar de alta productos, hay que conocer el programa."}, {"id": "a4", "tipo": "opcion", "leccion": "1.1", "pregunta": "¿Para qué sirve el sistema punto de venta?", "opciones": ["Para dar de alta productos y vender", "Para hacer videos", "Para cortar cabello", "Para publicar en redes"], "correcta": 0, "explicacion": "El curso enseña a usar el sistema punto de venta y a dar de alta tus productos."}, {"id": "a5", "tipo": "opcion", "leccion": "1.2", "nivel": "basico", "pregunta": "Vas a dar de alta un producto nuevo. ¿Qué dato NO puede faltar?", "opciones": ["Su color favorito", "Su nombre claro y su precio confirmado", "El nombre de tu proveedor favorito", "La fecha de tu cumpleaños"], "correcta": 1, "explicacion": "Cada producto necesita un nombre claro y un precio confirmado: sin precio no se puede cobrar bien."}, {"id": "a6", "tipo": "completar", "leccion": "1.3", "nivel": "basico", "pregunta": "Un reporte de ventas es el ___ de lo que vendiste en un periodo: cuánto vendiste y qué productos se vendieron.", "opciones": ["olvido", "resumen", "secreto", "borrador"], "correcta": 1, "explicacion": "El reporte es el resumen de las ventas de un periodo; el historial es la lista venta por venta."}, {"id": "a7", "tipo": "vf", "leccion": "1.4", "nivel": "intermedio", "pregunta": "Un pedido sin nombre de cliente está completo: el cliente sabrá cuál es el suyo.", "correcta": false, "explicacion": "Falso: un pedido sin nombre es un pedido de nadie. Necesita cliente, productos, fecha de entrega y cuánto falta por cobrar."}, {"id": "a8", "tipo": "ordenar", "leccion": "1.7", "nivel": "intermedio", "pregunta": "Ordena la rutina semanal de gestión de productos.", "pasos": ["Compara tu lista real con el catálogo del sistema", "Agrega los productos nuevos que falten", "Corrige los precios que cambiaron, en todos lados", "Desactiva los que ya no vendes y revisa duplicados"], "explicacion": "Comparar, agregar, corregir y desactivar: así el catálogo siempre dice lo que realmente vendes."}, {"id": "a9", "tipo": "relacionar", "leccion": "1.9", "nivel": "intermedio", "pregunta": "Relaciona cada pregunta del análisis de venta con lo que responde.", "pares": [["¿Qué es lo más vendido?", "Qué productos se venden más"], ["¿Qué días se vende más?", "Los días fuertes y los flojos"], ["¿Qué cambió respecto a la semana pasada?", "Qué subió, qué bajó y qué se mantuvo"]], "explicacion": "Analizar es responder cuatro preguntas: lo más vendido, los días, lo que no se vende y qué cambió respecto a la semana pasada."}, {"id": "a10", "tipo": "opcion", "leccion": "1.10", "nivel": "avanzado", "pregunta": "Tienes cien productos nuevos para cargar con Excel. ¿Qué haces primero?", "opciones": ["Subir la hoja completa sin revisar", "Escribir los cien productos a mano en el sistema", "Probar con una copia pequeña de cinco productos y verificar que quedaron bien", "Subir la hoja sin las columnas que pide el sistema"], "correcta": 2, "explicacion": "Un error en la hoja se multiplica por cien: se prueba con cinco productos primero y luego se sube la completa."}, {"id": "a11", "tipo": "vf", "leccion": "1.12", "nivel": "avanzado", "pregunta": "Al cerrar el día, las ventas en otra moneda se convierten con el tipo de cambio de ese día, no con el de la semana pasada.", "correcta": true, "explicacion": "Verdadero: el tipo de cambio cambia; se anota el del día, al abrir la caja, y con ese se convierte al cerrar."}, {"id": "a12", "tipo": "opcion", "leccion": "1.11", "nivel": "reto", "pregunta": "Una taquería vende mucho, pero al final del mes casi no le queda nada. Revisa sus gastos y ve que no registra los gastos pequeños y mezcla gastos del negocio con personales. ¿Qué debe hacer?", "opciones": ["Vender más y seguir sin registrar nada", "Registrar cada gasto en el momento, separar negocio y personal, y comparar gastos con ventas", "Dejar de vender los productos que más se venden", "Borrar todos los registros y empezar de cero"], "correcta": 1, "explicacion": "Vender mucho no es ganar mucho: cada gasto se registra en el momento, separado de lo personal, y se compara con las ventas del mes."}]</script></section>
 <h2>Cierre — Punto de Venta</h2>
 <p>El curso ya está completo: conocer el sistema (1.1), dar de alta productos y verificar precios (1.2), reportes de ventas (1.3), pedidos (1.4), atajos del teclado (1.5), historial (1.6), gestión de productos (1.7), productos por peso (1.8), análisis de venta (1.9), carga con Excel (1.10), control de gastos (1.11) y gestión de moneda (1.12). Si seguiste las lecciones en orden, ya usas el sistema de punto de venta de principio a fin: vender, revisar, analizar y controlar.</p>
 <p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
@@ -765,7 +851,8 @@ La gestión de moneda necesita: definir qué monedas aceptas, el tipo de cambio 
   <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
 </nav>
 <footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
-<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}]</script>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
 <script src="app.js" defer></script>
+
 </body>
 </html>

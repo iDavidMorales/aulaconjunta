@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins de WordPress | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Plugins de WordPress | Aula Conjunta | Routicket">
+<meta property="og:description" content="Qué son los plugins, cómo buscarlos e instalarlos, cuáles son los esenciales y cómo actualizarlos y quitarlos sin romper tu web.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/plugins-wordpress">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plugins de WordPress | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Qué son los plugins, cómo buscarlos e instalarlos, cuáles son los esenciales y cómo actualizarlos y quitarlos sin romper tu web.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="Plugins de WordPress">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Plugins de WordPress</h1><p>Qué son los plugins, cómo buscarlos e instalarlos, cuáles son los esenciales y cómo actualizarlos y quitarlos sin romper tu web.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Plugins de WordPress" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>0 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/plugins-wordpress"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Plugins+de+WordPress+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fplugins-wordpress" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fplugins-wordpress" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fplugins-wordpress&text=Plugins+de+WordPress+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="plugins-wordpress" data-total="20"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 20 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si ya tienes WordPress y quieres añadirle funciones sin programar: buscar, instalar, actualizar y cuidar tus plugins.</p></div>
+<div class="card"><h2>Para quién</h2><p>personas que ya tienen WordPress instalado y quieren añadirle funciones —formularios, seguridad, copias de seguridad, mejoras de buscadores— sin programar.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema desarrollado, un ejemplo ficticio, un ejercicio corto y, donde encaje, los errores comunes. Haz los ejercicios en una instalación de práctica, y haz una copia de seguridad antes de tocar nada en una web real.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena. En este curso los plugins se nombran por su función (seguridad, formularios, SEO, copias), no por marcas concretas: la función es lo que tienes que aprender a elegir.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Qué es un plugin</h2>
+<p><strong>Objetivo:</strong> entender qué es un plugin, qué hace y qué no hace, y por qué WordPress funciona con tan pocos elementos de base y tantas piezas añadidas.</p>
+<div class="camino">
+<details data-leccion="plugins-wordpress-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es un plugin</summary>
+<div class="leccion-texto"><p>Un plugin es una pieza de programa que se añade a WordPress para darle una función que no trae de fábrica. El núcleo de WordPress está hecho para ser ligero y general: sabe gestionar páginas, entradas, usuarios y medios. Todo lo demás —un formulario de contacto, una tienda, una copia de seguridad automática, un mapa— lo añades con plugins. Piensa en WordPress como una casa con lo básico y en los plugins como los muebles y los aparatos: cada uno añade una función concreta, y los eliges según lo que necesites.</p>
+<p>Ejemplo: la Panadería La Espiga tiene WordPress instalado, pero no tiene formulario de contacto. Instala un plugin de formularios y ya tiene un &quot;Escríbenos&quot; en su página de contacto, sin escribir código.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tres funciones que tu web de práctica no tiene todavía y que te gustaría añadir (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es un plugin
+Un plugin es una pieza de programa que se añade a WordPress para darle una función que no trae de fábrica. El núcleo de WordPress está hecho para ser ligero y general: sabe gestionar páginas, entradas, usuarios y medios. Todo lo demás —un formulario de contacto, una tienda, una copia de seguridad automática, un mapa— lo añades con plugins. Piensa en WordPress como una casa con lo básico y en los plugins como los muebles y los aparatos: cada uno añade una función concreta, y los eliges según lo que necesites.
+
+Ejemplo: la Panadería La Espiga tiene WordPress instalado, pero no tiene formulario de contacto. Instala un plugin de formularios y ya tiene un &quot;Escríbenos&quot; en su página de contacto, sin escribir código.
+Ejercicio: escribe tres funciones que tu web de práctica no tiene todavía y que te gustaría añadir (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Para qué sirve un plugin</summary>
+<div class="leccion-texto"><p>**Errores comunes:** instalar plugins sin saber qué función cubren; instalar un plugin para algo que tu tema ya hace; confundir un plugin con un tema y esperar que cambie el diseño.</p><div class="ejercicio"><strong>Ejercicio:</strong> para cada función de tu lista anterior, escribe en una frase qué haría por tu visitante (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Para qué sirve un plugin
+**Errores comunes:** instalar plugins sin saber qué función cubren; instalar un plugin para algo que tu tema ya hace; confundir un plugin con un tema y esperar que cambie el diseño.
+Ejercicio: para cada función de tu lista anterior, escribe en una frase qué haría por tu visitante (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Plugins, temas y widgets: no mezclarlos</summary>
+<div class="leccion-texto"><p>Ya viste en el curso anterior que el tema es cómo se ve tu web y el contenido es lo que dice. El plugin es lo que hace. Un widget es un bloque pequeño que pones en una zona de tu web —como una barra lateral— y que muchas veces lo pone un plugin o el tema. La regla para no liarte: si cambia el aspecto, es el tema; si cambia lo que puedes hacer, es el plugin; si es un bloquecito que se coloca en un hueco, es un widget. Cuando algo no funciona, saber cuál de los tres es te dice dónde mirar.</p>
+<p>Ejemplo: el Taller de bicicletas Rueda Libre instala un plugin de formularios, y el formulario aparece como un bloque en su página de contacto. El plugin es la función; el bloque es cómo la pones en la página.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe un ejemplo tuyo de tema, uno de plugin y uno de contenido, con tus palabras (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Plugins, temas y widgets: no mezclarlos
+Ya viste en el curso anterior que el tema es cómo se ve tu web y el contenido es lo que dice. El plugin es lo que hace. Un widget es un bloque pequeño que pones en una zona de tu web —como una barra lateral— y que muchas veces lo pone un plugin o el tema. La regla para no liarte: si cambia el aspecto, es el tema; si cambia lo que puedes hacer, es el plugin; si es un bloquecito que se coloca en un hueco, es un widget. Cuando algo no funciona, saber cuál de los tres es te dice dónde mirar.
+
+Ejemplo: el Taller de bicicletas Rueda Libre instala un plugin de formularios, y el formulario aparece como un bloque en su página de contacto. El plugin es la función; el bloque es cómo la pones en la página.
+Ejercicio: escribe un ejemplo tuyo de tema, uno de plugin y uno de contenido, con tus palabras (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Cuántos plugins son demasiados</summary>
+<div class="leccion-texto"><p>No hay un número mágico, pero hay una regla de sentido común: cada plugin es código que se ejecuta en tu web, así que cuantos más tengas, más cosas pueden fallar y más lenta puede ir. Una web pequeña y bien hecha suele necesitar pocos: los esenciales de este curso y uno o dos más para su función principal. Si tienes veinte plugins y no sabes qué hace la mitad, tienes un problema de orden, no de cantidad. Mejor pocos y conocidos que muchos y olvidados.</p>
+<p>Ejemplo: el Café El Mirador tiene seis plugins y sabe qué hace cada uno: seguridad, copias, formularios, SEO, caché y su plugin de reservas. Cuando algo falla, sabe por dónde mirar. Su vecina tiene veintitrés y no sabe ni la mitad.</p><div class="ejercicio"><strong>Ejercicio:</strong> cuenta los plugins de tu web de práctica y escribe qué hace cada uno en una línea (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Cuántos plugins son demasiados
+No hay un número mágico, pero hay una regla de sentido común: cada plugin es código que se ejecuta en tu web, así que cuantos más tengas, más cosas pueden fallar y más lenta puede ir. Una web pequeña y bien hecha suele necesitar pocos: los esenciales de este curso y uno o dos más para su función principal. Si tienes veinte plugins y no sabes qué hace la mitad, tienes un problema de orden, no de cantidad. Mejor pocos y conocidos que muchos y olvidados.
+
+Ejemplo: el Café El Mirador tiene seis plugins y sabe qué hace cada uno: seguridad, copias, formularios, SEO, caché y su plugin de reservas. Cuando algo falla, sabe por dónde mirar. Su vecina tiene veintitrés y no sabe ni la mitad.
+Ejercicio: cuenta los plugins de tu web de práctica y escribe qué hace cada uno en una línea (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Dónde se consiguen los plugins</summary>
+<div class="leccion-texto"><p>**Errores comunes:** descargar plugins de sitios no oficiales; instalar un plugin sin mirar cuándo se actualizó por última vez; fiarse solo del número de instalaciones sin mirar las valoraciones recientes.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre el repositorio desde tu panel y busca un plugin de formularios sin instalarlo todavía: anota sus valoraciones y su última actualización (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Dónde se consiguen los plugins
+**Errores comunes:** descargar plugins de sitios no oficiales; instalar un plugin sin mirar cuándo se actualizó por última vez; fiarse solo del número de instalaciones sin mirar las valoraciones recientes.
+Ejercicio: abre el repositorio desde tu panel y busca un plugin de formularios sin instalarlo todavía: anota sus valoraciones y su última actualización (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — Buscar e instalar un plugin</h2>
+<p><strong>Objetivo:</strong> buscar un plugin en el repositorio, valorar si es el adecuado, instalarlo y activarlo, y saber instalar también uno que llega como archivo.</p>
+<div class="camino">
+<details data-leccion="plugins-wordpress-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Cómo buscar un plugin</summary>
+<div class="leccion-texto"><p>Buscar es escribir en el buscador de Plugins y luego Añadir nuevo el nombre o la función que buscas, y leer los resultados con criterio. No instales el primero que salga: mira sus valoraciones, cuántas instalaciones tiene, cuándo se actualizó por última vez y si es compatible con tu versión de WordPress. Un plugin con buenas valoraciones recientes y actualizado hace poco es una buena señal; uno sin actualizar desde hace años es una señal de alarma, aunque tenga muchas instalaciones históricas.</p>
+<p>Ejemplo: la Panadería La Espiga busca un plugin de copias de seguridad y encuentra tres. Elige el que se actualizó hace un mes y tiene valoraciones recientes, no el que tiene más instalaciones pero lleva dos años sin actualizarse.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca un plugin de copias de seguridad y anota los datos de los tres primeros resultados (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Cómo buscar un plugin
+Buscar es escribir en el buscador de Plugins y luego Añadir nuevo el nombre o la función que buscas, y leer los resultados con criterio. No instales el primero que salga: mira sus valoraciones, cuántas instalaciones tiene, cuándo se actualizó por última vez y si es compatible con tu versión de WordPress. Un plugin con buenas valoraciones recientes y actualizado hace poco es una buena señal; uno sin actualizar desde hace años es una señal de alarma, aunque tenga muchas instalaciones históricas.
+
+Ejemplo: la Panadería La Espiga busca un plugin de copias de seguridad y encuentra tres. Elige el que se actualizó hace un mes y tiene valoraciones recientes, no el que tiene más instalaciones pero lleva dos años sin actualizarse.
+Ejercicio: busca un plugin de copias de seguridad y anota los datos de los tres primeros resultados (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Instalar desde el buscador y activar</summary>
+<div class="leccion-texto"><p>**Errores comunes:** instalar y no activar, y creer que ya funciona; activar y no configurar nada, y que el plugin no haga lo que esperabas; instalar dos plugins que hacen lo mismo y que se estorben entre sí.</p><div class="ejercicio"><strong>Ejercicio:</strong> instala y activa un plugin de formularios en tu web de práctica, y crea un formulario con tres campos (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/iCSK7ZLEx80" title="Plugins: cómo instalarlos | Curso de WordPress · Parte 8 — Bytechip" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Plugins: cómo instalarlos | Curso de WordPress · Parte 8 — Bytechip</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Instalar desde el buscador y activar
+**Errores comunes:** instalar y no activar, y creer que ya funciona; activar y no configurar nada, y que el plugin no haga lo que esperabas; instalar dos plugins que hacen lo mismo y que se estorben entre sí.
+Ejercicio: instala y activa un plugin de formularios en tu web de práctica, y crea un formulario con tres campos (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Instalar un plugin que llega como archivo</summary>
+<div class="leccion-texto"><p>Un plugin de pago o de un sitio externo llega como un archivo comprimido. Para instalarlo, vas a Plugins y luego Añadir nuevo, pulsas el botón de subir plugin, eliges el archivo desde tu computadora y lo instalas, y después lo activas como cualquier otro. Guarda siempre el archivo original y la clave de licencia si la tiene: si cambias de hosting o reinstalas, los vas a necesitar. Y recuerda: solo sube archivos de fuentes en las que confíes.</p>
+<p>Ejemplo: el Taller de bicicletas Rueda Libre compra un plugin de reservas en la web de su autor, descarga el archivo, lo sube desde su panel y lo activa. Guarda el archivo y su licencia en su carpeta del proyecto.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en tu cuaderno los pasos para subir un plugin como archivo, sin instalar ninguno de pago (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Instalar un plugin que llega como archivo
+Un plugin de pago o de un sitio externo llega como un archivo comprimido. Para instalarlo, vas a Plugins y luego Añadir nuevo, pulsas el botón de subir plugin, eliges el archivo desde tu computadora y lo instalas, y después lo activas como cualquier otro. Guarda siempre el archivo original y la clave de licencia si la tiene: si cambias de hosting o reinstalas, los vas a necesitar. Y recuerda: solo sube archivos de fuentes en las que confíes.
+
+Ejemplo: el Taller de bicicletas Rueda Libre compra un plugin de reservas en la web de su autor, descarga el archivo, lo sube desde su panel y lo activa. Guarda el archivo y su licencia en su carpeta del proyecto.
+Ejercicio: escribe en tu cuaderno los pasos para subir un plugin como archivo, sin instalar ninguno de pago (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Configurar un plugin sin romper nada</summary>
+<div class="leccion-texto"><p>Cada plugin trae sus ajustes, y la regla para configurarlos es: cambia una cosa, guarda y comprueba. Si cambias cinco cosas a la vez y algo deja de funcionar, no sabrás cuál fue. Empieza por los ajustes que el propio plugin marca como básicos, deja los avanzados como están hasta que los necesites y anota qué cambiaste y cuándo. Si un plugin te pide datos que no entiendes, busca su documentación antes de inventar un valor.</p>
+<p>Ejemplo: el Café El Mirador configura su plugin de SEO poniendo el título y la descripción de su web, y deja los ajustes avanzados como vienen. Su web ya tiene lo básico, sin haber tocado nada que no entiende.</p><div class="ejercicio"><strong>Ejercicio:</strong> configura tu plugin de formularios con un mensaje de confirmación para el visitante y pruébalo enviándote un mensaje a ti mismo (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Configurar un plugin sin romper nada
+Cada plugin trae sus ajustes, y la regla para configurarlos es: cambia una cosa, guarda y comprueba. Si cambias cinco cosas a la vez y algo deja de funcionar, no sabrás cuál fue. Empieza por los ajustes que el propio plugin marca como básicos, deja los avanzados como están hasta que los necesites y anota qué cambiaste y cuándo. Si un plugin te pide datos que no entiendes, busca su documentación antes de inventar un valor.
+
+Ejemplo: el Café El Mirador configura su plugin de SEO poniendo el título y la descripción de su web, y deja los ajustes avanzados como vienen. Su web ya tiene lo básico, sin haber tocado nada que no entiende.
+Ejercicio: configura tu plugin de formularios con un mensaje de confirmación para el visitante y pruébalo enviándote un mensaje a ti mismo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Comprobar que el plugin hace lo que debe</summary>
+<div class="leccion-texto"><p>Después de instalar y configurar, comprueba el resultado como un visitante: abre tu web, usa la función nueva y mira si hace lo que esperabas. Si es un formulario, envía un mensaje de prueba. Si es una copia de seguridad, mira que la copia exista. Si es de SEO, mira que el título de tu página cambie. Un plugin instalado y sin comprobar es un plugin del que no sabes si funciona.</p>
+<p>Ejemplo: la Tienda de artesanías Manos de Barro instala su plugin de copias, hace su primera copia manual y comprueba que aparece en la lista de copias con la fecha de hoy. Ahora sabe que funciona.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una prueba de visitante con tu plugin instalado: úsalo y anota si hizo lo que esperabas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Comprobar que el plugin hace lo que debe
+Después de instalar y configurar, comprueba el resultado como un visitante: abre tu web, usa la función nueva y mira si hace lo que esperabas. Si es un formulario, envía un mensaje de prueba. Si es una copia de seguridad, mira que la copia exista. Si es de SEO, mira que el título de tu página cambie. Un plugin instalado y sin comprobar es un plugin del que no sabes si funciona.
+
+Ejemplo: la Tienda de artesanías Manos de Barro instala su plugin de copias, hace su primera copia manual y comprueba que aparece en la lista de copias con la fecha de hoy. Ahora sabe que funciona.
+Ejercicio: haz una prueba de visitante con tu plugin instalado: úsalo y anota si hizo lo que esperabas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Los plugins esenciales</h2>
+<p><strong>Objetivo:</strong> conocer las cuatro familias de plugins que casi toda web necesita —seguridad, formularios, SEO y copias— y saber qué pedirle a cada una sin instalar de más.</p>
+<div class="camino">
+<details data-leccion="plugins-wordpress-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Seguridad: que tu web no sea la puerta abierta</summary>
+<div class="leccion-texto"><p>Un plugin de seguridad revisa tu web por ti: detecta archivos raros, intentos de entrada, usuarios sospechosos y configuraciones flojas, y te avisa. No hace magia ni sustituye una contraseña segura, pero es el vigilante que mira mientras tú no miras. Instala uno, haz su revisión inicial y atiende lo que te diga: un aviso de seguridad ignorado es peor que no tener el aviso.</p>
+<p>**Video recomendado:** &quot;Plugin de seguridad para WordPress gratis: 8 preguntas sobre sus 8 herramientas&quot; (YouTube, ID NyMRsUockSM — https://www.youtube.com/watch?v=NyMRsUockSM), canal Seguridad en mi PC, duración no visible en la página consultada. El video explica qué revisa un plugin de seguridad gratuito —anuncios intrusivos, código malicioso, integridad, configuración, usuarios, archivos expuestos y cabeceras—, por qué no toca ningún archivo del sitio, cómo instalarlo paso a paso y qué hacer con lo que encuentre. Míralo en esta lección para ver una revisión de seguridad real.</p>
+<p>Ejemplo: la Panadería La Espiga instala su plugin de seguridad, hace su primera revisión y descubre un usuario antiguo que ya no usa. Lo borra. Su web queda más limpia con un solo aviso atendido.</p><div class="ejercicio"><strong>Ejercicio:</strong> instala un plugin de seguridad en tu web de práctica, haz su revisión y anota los avisos que te dé (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/NyMRsUockSM" title="Plugin de seguridad para WordPress gratis: 8 preguntas sobre sus 8 herramientas — Ciberseguridad y libros variados" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Plugin de seguridad para WordPress gratis: 8 preguntas sobre sus 8 herramientas — Ciberseguridad y libros variados</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Seguridad: que tu web no sea la puerta abierta
+Un plugin de seguridad revisa tu web por ti: detecta archivos raros, intentos de entrada, usuarios sospechosos y configuraciones flojas, y te avisa. No hace magia ni sustituye una contraseña segura, pero es el vigilante que mira mientras tú no miras. Instala uno, haz su revisión inicial y atiende lo que te diga: un aviso de seguridad ignorado es peor que no tener el aviso.
+
+**Video recomendado:** &quot;Plugin de seguridad para WordPress gratis: 8 preguntas sobre sus 8 herramientas&quot; (YouTube, ID NyMRsUockSM — https://www.youtube.com/watch?v=NyMRsUockSM), canal Seguridad en mi PC, duración no visible en la página consultada. El video explica qué revisa un plugin de seguridad gratuito —anuncios intrusivos, código malicioso, integridad, configuración, usuarios, archivos expuestos y cabeceras—, por qué no toca ningún archivo del sitio, cómo instalarlo paso a paso y qué hacer con lo que encuentre. Míralo en esta lección para ver una revisión de seguridad real.
+
+Ejemplo: la Panadería La Espiga instala su plugin de seguridad, hace su primera revisión y descubre un usuario antiguo que ya no usa. Lo borra. Su web queda más limpia con un solo aviso atendido.
+Ejercicio: instala un plugin de seguridad en tu web de práctica, haz su revisión y anota los avisos que te dé (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Formularios: que te puedan escribir</summary>
+<div class="leccion-texto"><p>**Errores comunes:** formularios con diez campos que nadie termina; no probar el formulario y descubrir meses después que no llegaban los mensajes; pedir datos personales que no necesitas.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea un formulario de contacto con tres campos y un mensaje de confirmación (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Formularios: que te puedan escribir
+**Errores comunes:** formularios con diez campos que nadie termina; no probar el formulario y descubrir meses después que no llegaban los mensajes; pedir datos personales que no necesitas.
+Ejercicio: crea un formulario de contacto con tres campos y un mensaje de confirmación (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> SEO: que te encuentren</summary>
+<div class="leccion-texto"><p>Un plugin de SEO te ayuda a que tu web aparezca bien en los buscadores: te deja poner el título y la descripción que se ven en los resultados, te avisa si una página no tiene título o lo tiene repetido, y te ayuda a ordenar tu contenido. No te pone primero en Google por arte de magia: lo que hace es que tu web esté en condiciones de que la encuentren, y el resto lo hace tu contenido. Empieza por ponerle título y descripción a tus páginas principales y a tus entradas.</p>
+<p>Ejemplo: el Café El Mirador pone en su página de inicio un título con su nombre y su ciudad, y una descripción de una frase. Ahora, cuando alguien la busca, el resultado se entiende.</p><div class="ejercicio"><strong>Ejercicio:</strong> ponle título y descripción a tus tres páginas principales con tu plugin de SEO (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 SEO: que te encuentren
+Un plugin de SEO te ayuda a que tu web aparezca bien en los buscadores: te deja poner el título y la descripción que se ven en los resultados, te avisa si una página no tiene título o lo tiene repetido, y te ayuda a ordenar tu contenido. No te pone primero en Google por arte de magia: lo que hace es que tu web esté en condiciones de que la encuentren, y el resto lo hace tu contenido. Empieza por ponerle título y descripción a tus páginas principales y a tus entradas.
+
+Ejemplo: el Café El Mirador pone en su página de inicio un título con su nombre y su ciudad, y una descripción de una frase. Ahora, cuando alguien la busca, el resultado se entiende.
+Ejercicio: ponle título y descripción a tus tres páginas principales con tu plugin de SEO (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Copias de seguridad: el plugin que te salva</summary>
+<div class="leccion-texto"><p>**Errores comunes:** no tener copias y descubrirlo cuando ya es tarde; tener copias pero no saber restaurarlas; guardar la única copia en el mismo hosting que se puede romper.</p><div class="ejercicio"><strong>Ejercicio:</strong> configura las copias automáticas en tu web de práctica y haz una copia manual ahora mismo (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Copias de seguridad: el plugin que te salva
+**Errores comunes:** no tener copias y descubrirlo cuando ya es tarde; tener copias pero no saber restaurarlas; guardar la única copia en el mismo hosting que se puede romper.
+Ejercicio: configura las copias automáticas en tu web de práctica y haz una copia manual ahora mismo (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Qué más puede necesitar tu web</summary>
+<div class="leccion-texto"><p>Además de los cuatro esenciales, hay familias habituales según tu proyecto: un plugin de caché para que tu web cargue más rápido, uno de tienda si vas a vender, uno de reservas si tomas citas, uno de redes sociales para compartir. La regla sigue siendo la misma: una función, un plugin, y solo si lo necesitas. Si tu web no vende todavía, no instales la tienda &quot;por si acaso&quot;: instálala cuando vayas a vender.</p>
+<p>Ejemplo: la Tienda de artesanías Manos de Barro no instala su plugin de tienda hasta que tiene sus productos, sus fotos y sus condiciones de entrega listos. Antes, su web es informativa con los cuatro esenciales.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe qué plugin añadirías a tu web de práctica en los próximos tres meses y cuál no, y por qué (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Qué más puede necesitar tu web
+Además de los cuatro esenciales, hay familias habituales según tu proyecto: un plugin de caché para que tu web cargue más rápido, uno de tienda si vas a vender, uno de reservas si tomas citas, uno de redes sociales para compartir. La regla sigue siendo la misma: una función, un plugin, y solo si lo necesitas. Si tu web no vende todavía, no instales la tienda &quot;por si acaso&quot;: instálala cuando vayas a vender.
+
+Ejemplo: la Tienda de artesanías Manos de Barro no instala su plugin de tienda hasta que tiene sus productos, sus fotos y sus condiciones de entrega listos. Antes, su web es informativa con los cuatro esenciales.
+Ejercicio: escribe qué plugin añadirías a tu web de práctica en los próximos tres meses y cuál no, y por qué (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Actualizar y quitar con cuidado</h2>
+<p><strong>Objetivo:</strong> mantener tus plugins actualizados sin sustos, desactivar y borrar los que sobran, y resolver los problemas más comunes sin entrar en pánico.</p>
+<div class="camino">
+<details data-leccion="plugins-wordpress-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Actualizar: por qué y cuándo</summary>
+<div class="leccion-texto"><p>Actualizar un plugin es instalar su versión nueva, que trae correcciones de seguridad y mejoras. Los plugins desactualizados son una de las puertas de entrada más comunes a una web hackeada, así que actualizar no es opcional: es mantenimiento. La costumbre sana es revisar las actualizaciones una vez a la semana y actualizar en un rato tranquilo, nunca antes de una venta importante o de una publicación. Y antes de actualizar, haz una copia de seguridad: es tu red.</p>
+<p>Ejemplo: la Panadería La Espiga revisa sus actualizaciones cada lunes por la mañana, hace su copia y actualiza. Tarda diez minutos y su web sigue funcionando.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa las actualizaciones pendientes de tu web de práctica y anota cuántas hay (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Actualizar: por qué y cuándo
+Actualizar un plugin es instalar su versión nueva, que trae correcciones de seguridad y mejoras. Los plugins desactualizados son una de las puertas de entrada más comunes a una web hackeada, así que actualizar no es opcional: es mantenimiento. La costumbre sana es revisar las actualizaciones una vez a la semana y actualizar en un rato tranquilo, nunca antes de una venta importante o de una publicación. Y antes de actualizar, haz una copia de seguridad: es tu red.
+
+Ejemplo: la Panadería La Espiga revisa sus actualizaciones cada lunes por la mañana, hace su copia y actualiza. Tarda diez minutos y su web sigue funcionando.
+Ejercicio: revisa las actualizaciones pendientes de tu web de práctica y anota cuántas hay (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Actualizar sin romper nada</summary>
+<div class="leccion-texto"><p>**Errores comunes:** actualizar todo a la vez sin copia; actualizar en viernes por la noche sin nadie que lo revise; no comprobar la web después de actualizar.</p><div class="ejercicio"><strong>Ejercicio:</strong> actualiza un plugin de tu web de práctica siguiendo el orden —copia, actualizar, comprobar— y anota el resultado (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Actualizar sin romper nada
+**Errores comunes:** actualizar todo a la vez sin copia; actualizar en viernes por la noche sin nadie que lo revise; no comprobar la web después de actualizar.
+Ejercicio: actualiza un plugin de tu web de práctica siguiendo el orden —copia, actualizar, comprobar— y anota el resultado (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Desactivar y borrar un plugin</summary>
+<div class="leccion-texto"><p>Un plugin que ya no usas se desactiva primero y se borra después. Desactivar lo apaga sin borrar sus ajustes, por si quieres volver; borrar lo quita del todo. No dejes plugins desactivados acumulándose: si no lo usas, bórralo, porque un plugin desactivado y desactualizado sigue siendo código en tu servidor. Antes de borrar, comprueba que nada de tu web depende de él: si tu formulario era de ese plugin, primero crea el nuevo y luego borra el viejo.</p>
+<p>Ejemplo: la Florería Jazmín deja de usar un plugin de galería porque su tema ya trae una. Lo desactiva, comprueba que sus fotos siguen viéndose, y a la semana lo borra. Su web queda con un plugin menos.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca un plugin de tu web de práctica que no uses, desactívalo y comprueba que nada se rompió (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Desactivar y borrar un plugin
+Un plugin que ya no usas se desactiva primero y se borra después. Desactivar lo apaga sin borrar sus ajustes, por si quieres volver; borrar lo quita del todo. No dejes plugins desactivados acumulándose: si no lo usas, bórralo, porque un plugin desactivado y desactualizado sigue siendo código en tu servidor. Antes de borrar, comprueba que nada de tu web depende de él: si tu formulario era de ese plugin, primero crea el nuevo y luego borra el viejo.
+
+Ejemplo: la Florería Jazmín deja de usar un plugin de galería porque su tema ya trae una. Lo desactiva, comprueba que sus fotos siguen viéndose, y a la semana lo borra. Su web queda con un plugin menos.
+Ejercicio: busca un plugin de tu web de práctica que no uses, desactívalo y comprueba que nada se rompió (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Cuando un plugin rompe tu web</summary>
+<div class="leccion-texto"><p>**Errores comunes:** tocar archivos sin saber qué hacen; reinstalar WordPress entero por un solo plugin; no anotar qué plugin fue y repetir el error.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en tu cuaderno los pasos que seguirías si tu web se pusiera en blanco tras actualizar un plugin (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Cuando un plugin rompe tu web
+**Errores comunes:** tocar archivos sin saber qué hacen; reinstalar WordPress entero por un solo plugin; no anotar qué plugin fue y repetir el error.
+Ejercicio: escribe en tu cuaderno los pasos que seguirías si tu web se pusiera en blanco tras actualizar un plugin (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugins-wordpress-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Tu rutina de mantenimiento</summary>
+<div class="leccion-texto"><p>| Lección | Video | ID | Canal | Duración aprox. |</p>
+<p>|---|---|---|---|---|</p>
+<p>| 2.2 | Plugins: cómo instalarlos \| Curso de WordPress · Parte 8 | iCSK7ZLEx80 | Bytechip | No visible en la página consultada |</p>
+<p>| 3.1 | Plugin de seguridad para WordPress gratis: 8 preguntas sobre sus 8 herramientas | NyMRsUockSM | Seguridad en mi PC | No visible en la página consultada |</p>
+<p>Videos verificados el 5 dic 2026 abriendo su página en YouTube (título y descripción confirmados; la verificación por oEmbed no se pudo completar porque el sistema bloqueó cambiar la URL plantilla del oEmbed). Los IDs y títulos son los que devolvió YouTube; no se inventó ninguno.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu rutina de mantenimiento en tres líneas —qué haces cada semana, cada mes y cada tres meses— y ponle fecha a la primera (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Tu rutina de mantenimiento
+| Lección | Video | ID | Canal | Duración aprox. |
+
+|---|---|---|---|---|
+
+| 2.2 | Plugins: cómo instalarlos \| Curso de WordPress · Parte 8 | iCSK7ZLEx80 | Bytechip | No visible en la página consultada |
+
+| 3.1 | Plugin de seguridad para WordPress gratis: 8 preguntas sobre sus 8 herramientas | NyMRsUockSM | Seguridad en mi PC | No visible en la página consultada |
+
+Videos verificados el 5 dic 2026 abriendo su página en YouTube (título y descripción confirmados; la verificación por oEmbed no se pudo completar porque el sistema bloqueó cambiar la URL plantilla del oEmbed). Los IDs y títulos son los que devolvió YouTube; no se inventó ninguno.
+Ejercicio: escribe tu rutina de mantenimiento en tres líneas —qué haces cada semana, cada mes y cada tres meses— y ponle fecha a la primera (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugins-wordpress" data-leccion="plugins-wordpress-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Las actividades de este curso se preparan.</p></section>
+<h2>Cierre — Pocos plugins, conocidos y al día</h2>
+<p>Ya sabes qué es un plugin, cómo buscarlo e instalarlo, cuáles son los esenciales —seguridad, formularios, SEO y copias— y cómo actualizarlos y quitarlos sin romper tu web.</p>
+<p>La regla para llevarte es corta: una función, un plugin; pocos y conocidos; actualizados y con copia antes de tocar nada. Una web con cuatro plugins que conoces y mantienes vale más que una con veinte que no sabes ni qué hacen.</p>
+<p>El siguiente paso es el curso del plugin de Routicket: ahí verás un plugin concreto, hecho para traer los productos de tu sitio WordPress, con lo que está verificado y lo que todavía falta por confirmar.</p>
+<p>Las lecciones de este curso se van completando con ejemplos que se puedan probar. Cuando una lección tenga su texto, deja de estar pendiente.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>

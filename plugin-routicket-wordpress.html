@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El plugin de Routicket para WordPress | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="El plugin de Routicket para WordPress | Aula Conjunta | Routicket">
+<meta property="og:description" content="Trae los productos de tu sitio WordPress a Routicket: qué hace el plugin, dónde se descarga, el video de Kali y qué falta todavía por confirmar.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/plugin-routicket-wordpress">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El plugin de Routicket para WordPress | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Trae los productos de tu sitio WordPress a Routicket: qué hace el plugin, dónde se descarga, el video de Kali y qué falta todavía por confirmar.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="El plugin de Routicket para WordPress">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>El plugin de Routicket para WordPress</h1><p>Trae los productos de tu sitio WordPress a Routicket: qué hace el plugin, dónde se descarga, el video de Kali y qué falta todavía por confirmar.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="El plugin de Routicket para WordPress" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>0 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/plugin-routicket-wordpress"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=El+plugin+de+Routicket+para+WordPress+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fplugin-routicket-wordpress" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fplugin-routicket-wordpress" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fplugin-routicket-wordpress&text=El+plugin+de+Routicket+para+WordPress+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="plugin-routicket-wordpress" data-total="20"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 20 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si tienes una tienda en WordPress y quieres llevar tus productos a Routicket con el plugin propio: qué hace y qué falta por confirmar.</p></div>
+<div class="card"><h2>Para quién</h2><p>personas con un sitio en WordPress que quieren entender qué es el plugin de Routicket, de dónde se descarga y qué pueden hacer mientras se confirman sus pasos exactos.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema desarrollado, un ejemplo ficticio, un ejercicio corto y, donde encaje, los errores comunes. Las lecciones marcadas como pendientes no se completan inventando: se completan cuando Kali confirme los pasos.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo lo verificado, nada inventado. La lección que aún no tiene texto verificado se marca pendiente, no se rellena.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Qué es el plugin de Routicket</h2>
+<p><strong>Objetivo:</strong> entender qué es este plugin, qué hace con tus productos y qué no es, antes de descargarlo o de intentar instalar nada.</p>
+<div class="camino">
+<details data-leccion="plugin-routicket-wordpress-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es el plugin de Routicket</summary>
+<div class="leccion-texto"><p>Kali hizo un plugin de WordPress para obtener los productos directamente de un sitio web con WordPress. Esa es la idea en una frase: tu sitio WordPress tiene tus productos, y el plugin es la pieza que los trae a Routicket. Es un plugin de WordPress, hecho para WordPress, y su tema es ese: los productos de tu sitio.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna, ficticia, tiene su catálogo en su sitio de WordPress. Con el plugin de Routicket, sus productos llegan a Routicket desde ese sitio, en vez de tener que cargarlos de nuevo en otro lugar.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una frase qué productos tiene tu sitio de WordPress —o tu sitio ficticio de práctica— y que te gustaría que llegaran a Routicket (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es el plugin de Routicket
+Kali hizo un plugin de WordPress para obtener los productos directamente de un sitio web con WordPress. Esa es la idea en una frase: tu sitio WordPress tiene tus productos, y el plugin es la pieza que los trae a Routicket. Es un plugin de WordPress, hecho para WordPress, y su tema es ese: los productos de tu sitio.
+
+Ejemplo: la Tienda de velas Luz de Luna, ficticia, tiene su catálogo en su sitio de WordPress. Con el plugin de Routicket, sus productos llegan a Routicket desde ese sitio, en vez de tener que cargarlos de nuevo en otro lugar.
+Ejercicio: escribe en una frase qué productos tiene tu sitio de WordPress —o tu sitio ficticio de práctica— y que te gustaría que llegaran a Routicket (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Qué hace: trae tus productos a Routicket</summary>
+<div class="leccion-texto"><p>**Errores comunes:** dar por hecho cómo se comporta el plugin con tus productos sin haberlo visto confirmado; suponer que trae unas cosas y no otras; explicar a otros un comportamiento que todavía no está verificado.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tres preguntas concretas sobre qué debería hacer el plugin con tus productos cuando cambias algo en tu sitio (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Qué hace: trae tus productos a Routicket
+**Errores comunes:** dar por hecho cómo se comporta el plugin con tus productos sin haberlo visto confirmado; suponer que trae unas cosas y no otras; explicar a otros un comportamiento que todavía no está verificado.
+Ejercicio: escribe tres preguntas concretas sobre qué debería hacer el plugin con tus productos cuando cambias algo en tu sitio (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Qué no es: no es un plugin de restaurantes</summary>
+<div class="leccion-texto"><p>Este plugin no tiene nada que ver con los plugins de restaurantes Eleventa y Soft Restaurant. Esos son puentes para sistemas de punto de venta que corren en Windows y no son plugins de WordPress: sirven para conectar un restaurante con su sistema de ventas. El plugin de Routicket es otra cosa: es un plugin de WordPress para traer productos de un sitio WordPress a Routicket. No los confundas: si alguien te habla de un puente para punto de venta, no está hablando de este plugin.</p>
+<p>Ejemplo: un restaurante ficticio usa Eleventa en su computadora para cobrar en su local. Eso es un sistema de punto de venta, no el plugin de este curso. La Tienda de velas Luz de Luna, en cambio, tiene su catálogo en WordPress, y ahí sí encaja el plugin de Routicket.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea la diferencia entre el plugin de Routicket y un puente para punto de venta, con tus palabras (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Qué no es: no es un plugin de restaurantes
+Este plugin no tiene nada que ver con los plugins de restaurantes Eleventa y Soft Restaurant. Esos son puentes para sistemas de punto de venta que corren en Windows y no son plugins de WordPress: sirven para conectar un restaurante con su sistema de ventas. El plugin de Routicket es otra cosa: es un plugin de WordPress para traer productos de un sitio WordPress a Routicket. No los confundas: si alguien te habla de un puente para punto de venta, no está hablando de este plugin.
+
+Ejemplo: un restaurante ficticio usa Eleventa en su computadora para cobrar en su local. Eso es un sistema de punto de venta, no el plugin de este curso. La Tienda de velas Luz de Luna, en cambio, tiene su catálogo en WordPress, y ahí sí encaja el plugin de Routicket.
+Ejercicio: escribe en una línea la diferencia entre el plugin de Routicket y un puente para punto de venta, con tus palabras (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Para quién es este plugin</summary>
+<div class="leccion-texto"><p>Este plugin es para quien ya tiene un sitio en WordPress con productos y quiere que esos productos lleguen a Routicket. Si no tienes un sitio en WordPress, o tu sitio no tiene productos, este plugin no es tu primer paso: primero necesitas la web, con su WordPress instalado y sus productos cargados, como enseñan los cursos de WordPress de Aula Conjunta. El plugin no crea tu tienda ni crea tus productos: los trae desde donde ya están.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna ya tiene su WordPress con sus velas publicadas. Para ella, el plugin es el siguiente paso. Si su vecina todavía no tiene web, su primer paso es el curso de WordPress desde cero, no este plugin.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota si tu sitio ya cumple el requisito —WordPress con productos— o qué te falta para cumplirlo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Para quién es este plugin
+Este plugin es para quien ya tiene un sitio en WordPress con productos y quiere que esos productos lleguen a Routicket. Si no tienes un sitio en WordPress, o tu sitio no tiene productos, este plugin no es tu primer paso: primero necesitas la web, con su WordPress instalado y sus productos cargados, como enseñan los cursos de WordPress de Aula Conjunta. El plugin no crea tu tienda ni crea tus productos: los trae desde donde ya están.
+
+Ejemplo: la Tienda de velas Luz de Luna ya tiene su WordPress con sus velas publicadas. Para ella, el plugin es el siguiente paso. Si su vecina todavía no tiene web, su primer paso es el curso de WordPress desde cero, no este plugin.
+Ejercicio: anota si tu sitio ya cumple el requisito —WordPress con productos— o qué te falta para cumplirlo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Qué vas a aprender en este curso</summary>
+<div class="leccion-texto"><p>En este curso vas a aprender lo verificado: qué es el plugin, dónde se descarga, qué muestra el video de Kali y qué falta por confirmar. No vas a salir de aquí con los pasos de instalación, porque esos pasos no están verificados todavía. Saldrás con el enlace, el video, la idea clara de qué hace el plugin y una lista de preguntas listas para cuando Kali confirme los pasos exactos. Eso es mejor que salir con unos pasos inventados que luego no funcionan.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna termina el curso con el plugin descargado, el video visto y su lista de preguntas preparada. Cuando lleguen los pasos confirmados, podrá instalarlo sin dudas.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu lista de preguntas para Kali: qué necesitas saber del plugin antes de instalarlo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Qué vas a aprender en este curso
+En este curso vas a aprender lo verificado: qué es el plugin, dónde se descarga, qué muestra el video de Kali y qué falta por confirmar. No vas a salir de aquí con los pasos de instalación, porque esos pasos no están verificados todavía. Saldrás con el enlace, el video, la idea clara de qué hace el plugin y una lista de preguntas listas para cuando Kali confirme los pasos exactos. Eso es mejor que salir con unos pasos inventados que luego no funcionan.
+
+Ejemplo: la Tienda de velas Luz de Luna termina el curso con el plugin descargado, el video visto y su lista de preguntas preparada. Cuando lleguen los pasos confirmados, podrá instalarlo sin dudas.
+Ejercicio: escribe tu lista de preguntas para Kali: qué necesitas saber del plugin antes de instalarlo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — La descarga y el video</h2>
+<p><strong>Objetivo:</strong> saber exactamente dónde se descarga el plugin y qué muestra el video propio de Kali, que es el complemento de este curso.</p>
+<div class="camino">
+<details data-leccion="plugin-routicket-wordpress-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Dónde se descarga</summary>
+<div class="leccion-texto"><p>**Errores comunes:** descargar el plugin desde otro enlace que parece el mismo; copiar el enlace a medias y que no funcione; fiarse de un archivo que llega por mensaje sin comprobar de dónde viene.</p><div class="ejercicio"><strong>Ejercicio:</strong> guarda el enlace de descarga en tu cuaderno del curso y comprueba que lo copiaste completo, con su acción y su número (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Dónde se descarga
+**Errores comunes:** descargar el plugin desde otro enlace que parece el mismo; copiar el enlace a medias y que no funcione; fiarse de un archivo que llega por mensaje sin comprobar de dónde viene.
+Ejercicio: guarda el enlace de descarga en tu cuaderno del curso y comprueba que lo copiaste completo, con su acción y su número (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> El video de Kali</summary>
+<div class="leccion-texto"><p>El video propio que presenta el plugin es &quot;Obten los productos de Wordpress con este plugin&quot;, del canal Routicket (YouTube, ID ExIj4QukVwQ — https://www.youtube.com/watch?v=ExIj4QukVwQ), publicado el 10 de mayo de 2026, con una duración aproximada de 10 minutos. En el video, Kali cuenta que hizo un plugin para obtener los productos directamente de un sitio web con WordPress y señala el enlace de descarga. Es el complemento de este curso: míralo para escuchar la presentación de quien hizo el plugin, con sus propias palabras.</p>
+<p>**Video recomendado:** &quot;Obten los productos de Wordpress con este plugin&quot; (YouTube, ID ExIj4QukVwQ), canal Routicket, 10 may 2026, ~10 min. Verificado abriendo su página en YouTube el 5 dic 2026: el título y la descripción coinciden con lo que se indica en este curso, y la descripción del video enlaza con la descarga en routicket.com/ads/link.php. (La verificación por oEmbed no se pudo completar porque el sistema bloqueó cambiar la URL plantilla del oEmbed.)</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna ve el video entero antes de descargar nada, y anota qué dice Kali del plugin con sus palabras, no con las de este curso.</p><div class="ejercicio"><strong>Ejercicio:</strong> mira el video completo y anota en dos líneas qué dice Kali que hace el plugin (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/ExIj4QukVwQ" title="Obten los productos de Wordpress con este plugin — Routicket" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Obten los productos de Wordpress con este plugin — Routicket</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="2.2 El video de Kali
+El video propio que presenta el plugin es &quot;Obten los productos de Wordpress con este plugin&quot;, del canal Routicket (YouTube, ID ExIj4QukVwQ — https://www.youtube.com/watch?v=ExIj4QukVwQ), publicado el 10 de mayo de 2026, con una duración aproximada de 10 minutos. En el video, Kali cuenta que hizo un plugin para obtener los productos directamente de un sitio web con WordPress y señala el enlace de descarga. Es el complemento de este curso: míralo para escuchar la presentación de quien hizo el plugin, con sus propias palabras.
+
+**Video recomendado:** &quot;Obten los productos de Wordpress con este plugin&quot; (YouTube, ID ExIj4QukVwQ), canal Routicket, 10 may 2026, ~10 min. Verificado abriendo su página en YouTube el 5 dic 2026: el título y la descripción coinciden con lo que se indica en este curso, y la descripción del video enlaza con la descarga en routicket.com/ads/link.php. (La verificación por oEmbed no se pudo completar porque el sistema bloqueó cambiar la URL plantilla del oEmbed.)
+
+Ejemplo: la Tienda de velas Luz de Luna ve el video entero antes de descargar nada, y anota qué dice Kali del plugin con sus palabras, no con las de este curso.
+Ejercicio: mira el video completo y anota en dos líneas qué dice Kali que hace el plugin (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Qué muestra el video y qué no muestra</summary>
+<div class="leccion-texto"><p>El video presenta el plugin y su descarga: qué hizo Kali y dónde conseguirlo. Lo que el video no hace, según lo verificado, es dar por sentado los pasos exactos de instalación ni los ajustes del plugin: este curso no afirma que el video contenga un manual paso a paso, porque eso no está verificado. Míralo como lo que es: la presentación del plugin por su autor y la puerta a la descarga, no un manual de instalación.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna ve el video, descarga el plugin y se da cuenta de que todavía le faltan los pasos dentro de WordPress. En vez de inventarlos, los anota como pendientes, como indica el módulo 4.</p><div class="ejercicio"><strong>Ejercicio:</strong> después de ver el video, anota una cosa que el video te dejó clara y una cosa que te quedó sin responder (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Qué muestra el video y qué no muestra
+El video presenta el plugin y su descarga: qué hizo Kali y dónde conseguirlo. Lo que el video no hace, según lo verificado, es dar por sentado los pasos exactos de instalación ni los ajustes del plugin: este curso no afirma que el video contenga un manual paso a paso, porque eso no está verificado. Míralo como lo que es: la presentación del plugin por su autor y la puerta a la descarga, no un manual de instalación.
+
+Ejemplo: la Tienda de velas Luz de Luna ve el video, descarga el plugin y se da cuenta de que todavía le faltan los pasos dentro de WordPress. En vez de inventarlos, los anota como pendientes, como indica el módulo 4.
+Ejercicio: después de ver el video, anota una cosa que el video te dejó clara y una cosa que te quedó sin responder (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Descargar el plugin con cuidado</summary>
+<div class="leccion-texto"><p>**Errores comunes:** descargar el plugin de un enlace no verificado; tener dos archivos parecidos y no saber cuál instalar; abrir el archivo y tocar su contenido sin saber para qué.</p><div class="ejercicio"><strong>Ejercicio:</strong> descarga el archivo desde el enlace verificado y guárdalo en tu carpeta del proyecto con su nombre original (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Descargar el plugin con cuidado
+**Errores comunes:** descargar el plugin de un enlace no verificado; tener dos archivos parecidos y no saber cuál instalar; abrir el archivo y tocar su contenido sin saber para qué.
+Ejercicio: descarga el archivo desde el enlace verificado y guárdalo en tu carpeta del proyecto con su nombre original (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Antes de instalar: ten tu sitio listo</summary>
+<div class="leccion-texto"><p>Antes de instalar cualquier plugin, tu sitio tiene que estar listo: WordPress instalado, con tus productos cargados y con una copia de seguridad hecha. Eso es lo que enseñan los cursos de WordPress y de plugins de Aula Conjunta, y vale igual para este plugin. No instales nada en una web sin copia, y no instales este plugin en tu web real hasta que sus pasos estén confirmados: practica primero en una instalación de prueba si puedes.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna hace su copia de seguridad, comprueba que sus productos están en su sitio y deja el archivo descargado listo, esperando los pasos confirmados. Su web sigue funcionando mientras tanto.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz tu copia de seguridad y comprueba que tus productos están publicados en tu sitio (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Antes de instalar: ten tu sitio listo
+Antes de instalar cualquier plugin, tu sitio tiene que estar listo: WordPress instalado, con tus productos cargados y con una copia de seguridad hecha. Eso es lo que enseñan los cursos de WordPress y de plugins de Aula Conjunta, y vale igual para este plugin. No instales nada en una web sin copia, y no instales este plugin en tu web real hasta que sus pasos estén confirmados: practica primero en una instalación de prueba si puedes.
+
+Ejemplo: la Tienda de velas Luz de Luna hace su copia de seguridad, comprueba que sus productos están en su sitio y deja el archivo descargado listo, esperando los pasos confirmados. Su web sigue funcionando mientras tanto.
+Ejercicio: haz tu copia de seguridad y comprueba que tus productos están publicados en tu sitio (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Cómo se instala un plugin en general</h2>
+<p><strong>Objetivo:</strong> repasar cómo se instala cualquier plugin en WordPress —el conocimiento general del curso de plugins— y entender por qué eso no sustituye a los pasos propios de este plugin, que siguen pendientes.</p>
+<div class="camino">
+<details data-leccion="plugin-routicket-wordpress-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Lo que ya sabes del curso de plugins</summary>
+<div class="leccion-texto"><p>En el curso de plugins aprendiste lo general: un plugin se busca en el repositorio desde Plugins y luego Añadir nuevo, se instala, se activa y se configura desde su propio menú o desde Ajustes; y un plugin que llega como archivo se sube desde el mismo sitio con el botón de subir plugin. Ese conocimiento general es tu base para este plugin también, pero ojo: que sepas instalar un plugin en general no significa que sepas instalar este en particular. Cada plugin trae sus propios ajustes, y los de este no están verificados.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna ya instaló un plugin de formularios en su web de práctica siguiendo el curso de plugins. Sabe el camino general. Lo que no sabe todavía es qué ajustes le va a pedir este plugin en concreto.</p><div class="ejercicio"><strong>Ejercicio:</strong> repasa en tu cuaderno los pasos generales para instalar un plugin desde el buscador y para subir uno como archivo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Lo que ya sabes del curso de plugins
+En el curso de plugins aprendiste lo general: un plugin se busca en el repositorio desde Plugins y luego Añadir nuevo, se instala, se activa y se configura desde su propio menú o desde Ajustes; y un plugin que llega como archivo se sube desde el mismo sitio con el botón de subir plugin. Ese conocimiento general es tu base para este plugin también, pero ojo: que sepas instalar un plugin en general no significa que sepas instalar este en particular. Cada plugin trae sus propios ajustes, y los de este no están verificados.
+
+Ejemplo: la Tienda de velas Luz de Luna ya instaló un plugin de formularios en su web de práctica siguiendo el curso de plugins. Sabe el camino general. Lo que no sabe todavía es qué ajustes le va a pedir este plugin en concreto.
+Ejercicio: repasa en tu cuaderno los pasos generales para instalar un plugin desde el buscador y para subir uno como archivo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> El video general de instalación de plugins</summary>
+<div class="leccion-texto"><p>Como contexto general —no como manual de este plugin— puedes ver el video &quot;Plugins: cómo instalarlos | Curso de WordPress · Parte 8&quot; (YouTube, ID iCSK7ZLEx80 — https://www.youtube.com/watch?v=iCSK7ZLEx80), canal Bytechip, duración no visible en la página consultada. El video explica qué son los plugins y cómo buscarlos, instalarlos y activarlos en WordPress en general. Úsalo para repasar el mecanismo general, y recuerda: lo que muestra es el mecanismo de WordPress, no los pasos del plugin de Routicket.</p>
+<p>**Video recomendado (contexto general):** &quot;Plugins: cómo instalarlos | Curso de WordPress · Parte 8&quot;, Bytechip, ID iCSK7ZLEx80. Verificado el 5 dic 2026 abriendo su página en YouTube. Este video también se usa en el curso de plugins de WordPress; aquí se reutiliza solo como repaso del mecanismo general.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna ve el video de Bytechip y repasa dónde está el botón de subir plugin. Sabe dónde se sube un archivo, pero sigue esperando los pasos propios del plugin de Routicket.</p><div class="ejercicio"><strong>Ejercicio:</strong> mira el video y anota en qué se diferencia instalar desde el buscador de subir un archivo (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/iCSK7ZLEx80" title="Plugins: cómo instalarlos | Curso de WordPress · Parte 8 — Bytechip" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Plugins: cómo instalarlos | Curso de WordPress · Parte 8 — Bytechip</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.2 El video general de instalación de plugins
+Como contexto general —no como manual de este plugin— puedes ver el video &quot;Plugins: cómo instalarlos | Curso de WordPress · Parte 8&quot; (YouTube, ID iCSK7ZLEx80 — https://www.youtube.com/watch?v=iCSK7ZLEx80), canal Bytechip, duración no visible en la página consultada. El video explica qué son los plugins y cómo buscarlos, instalarlos y activarlos en WordPress en general. Úsalo para repasar el mecanismo general, y recuerda: lo que muestra es el mecanismo de WordPress, no los pasos del plugin de Routicket.
+
+**Video recomendado (contexto general):** &quot;Plugins: cómo instalarlos | Curso de WordPress · Parte 8&quot;, Bytechip, ID iCSK7ZLEx80. Verificado el 5 dic 2026 abriendo su página en YouTube. Este video también se usa en el curso de plugins de WordPress; aquí se reutiliza solo como repaso del mecanismo general.
+
+Ejemplo: la Tienda de velas Luz de Luna ve el video de Bytechip y repasa dónde está el botón de subir plugin. Sabe dónde se sube un archivo, pero sigue esperando los pasos propios del plugin de Routicket.
+Ejercicio: mira el video y anota en qué se diferencia instalar desde el buscador de subir un archivo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Por qué los pasos de este plugin están pendientes</summary>
+<div class="leccion-texto"><p>**Errores comunes:** seguir pasos de otro plugin pensando que sirven para este; activar el plugin sin saber qué ajustes trae; inventar los pasos y luego no saber qué salió mal.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea por qué es mejor un paso pendiente que un paso inventado (2 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Por qué los pasos de este plugin están pendientes
+**Errores comunes:** seguir pasos de otro plugin pensando que sirven para este; activar el plugin sin saber qué ajustes trae; inventar los pasos y luego no saber qué salió mal.
+Ejercicio: escribe en una línea por qué es mejor un paso pendiente que un paso inventado (2 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Qué NO hacer mientras esperas los pasos</summary>
+<div class="leccion-texto"><p>Mientras los pasos están pendientes, no hagas esto: no subas el archivo a tu web real a ciegas, no actives el plugin sin saber qué ajustes trae, no toques su contenido ni cambies sus archivos, y no expliques a otros cómo se instala. Lo que sí puedes hacer: tener el archivo descargado, tener tu sitio listo y con copia, ver el video de Kali y preparar tus preguntas. Esperar con el trabajo hecho es mejor que instalar con dudas.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna tiene todo listo y no toca nada más. Su web sigue vendiendo mientras espera, y cuando lleguen los pasos, instalará en diez minutos lo que hoy le llevaría una tarde de dudas.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz tu lista de &quot;no hacer&quot; para este plugin y pégala junto a tu archivo descargado (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Qué NO hacer mientras esperas los pasos
+Mientras los pasos están pendientes, no hagas esto: no subas el archivo a tu web real a ciegas, no actives el plugin sin saber qué ajustes trae, no toques su contenido ni cambies sus archivos, y no expliques a otros cómo se instala. Lo que sí puedes hacer: tener el archivo descargado, tener tu sitio listo y con copia, ver el video de Kali y preparar tus preguntas. Esperar con el trabajo hecho es mejor que instalar con dudas.
+
+Ejemplo: la Tienda de velas Luz de Luna tiene todo listo y no toca nada más. Su web sigue vendiendo mientras espera, y cuando lleguen los pasos, instalará en diez minutos lo que hoy le llevaría una tarde de dudas.
+Ejercicio: haz tu lista de &quot;no hacer&quot; para este plugin y pégala junto a tu archivo descargado (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Cómo sabrás que los pasos ya están confirmados</summary>
+<div class="leccion-texto"><p>Sabrás que los pasos están confirmados cuando este curso se actualice con ellos, con la fecha de la confirmación y con los pasos exactos que dio Kali. Hasta entonces, cualquier paso que veas fuera de este curso sobre este plugin no es un paso confirmado por Aula Conjunta. Si alguien te pasa unos pasos, pregúntale de dónde salieron y compáralos con este curso: si no coinciden, no los sigas.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna revisa este curso cada vez que alguien le dice que ya hay pasos nuevos. Si el curso sigue marcándolos como pendientes, ella sigue esperando.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota dónde vas a mirar para saber si los pasos ya están confirmados (2 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Cómo sabrás que los pasos ya están confirmados
+Sabrás que los pasos están confirmados cuando este curso se actualice con ellos, con la fecha de la confirmación y con los pasos exactos que dio Kali. Hasta entonces, cualquier paso que veas fuera de este curso sobre este plugin no es un paso confirmado por Aula Conjunta. Si alguien te pasa unos pasos, pregúntale de dónde salieron y compáralos con este curso: si no coinciden, no los sigas.
+
+Ejemplo: la Tienda de velas Luz de Luna revisa este curso cada vez que alguien le dice que ya hay pasos nuevos. Si el curso sigue marcándolos como pendientes, ella sigue esperando.
+Ejercicio: anota dónde vas a mirar para saber si los pasos ya están confirmados (2 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Qué falta por confirmar y cómo prepararte</h2>
+<p><strong>Objetivo:</strong> dejar por escrito todo lo que falta por confirmar, preparar tu sitio para cuando llegue y saber exactamente qué preguntarle a Kali.</p>
+<div class="camino">
+<details data-leccion="plugin-routicket-wordpress-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> La lista de pendientes</summary>
+<div class="leccion-texto"><p>Esto es lo que falta por confirmar sobre el plugin de Routicket, en una sola lista: primero, los pasos exactos de instalación dentro de WordPress; segundo, qué ajustes trae el plugin y qué significa cada uno; tercero, qué hace exactamente con los productos una vez instalado —qué datos trae, cómo los ordena y qué pasa si cambias un producto en tu sitio—. Nada de esto está verificado hoy. Cuando Kali lo confirme, cada punto se completa y se marca con su fecha.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna tiene la lista pegada en su cuaderno: instalación, ajustes y comportamiento con los productos. Tres puntos, nada más, y todos pendientes.</p><div class="ejercicio"><strong>Ejercicio:</strong> copia la lista de pendientes en tu cuaderno y añade tu propia pregunta si tienes una (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 La lista de pendientes
+Esto es lo que falta por confirmar sobre el plugin de Routicket, en una sola lista: primero, los pasos exactos de instalación dentro de WordPress; segundo, qué ajustes trae el plugin y qué significa cada uno; tercero, qué hace exactamente con los productos una vez instalado —qué datos trae, cómo los ordena y qué pasa si cambias un producto en tu sitio—. Nada de esto está verificado hoy. Cuando Kali lo confirme, cada punto se completa y se marca con su fecha.
+
+Ejemplo: la Tienda de velas Luz de Luna tiene la lista pegada en su cuaderno: instalación, ajustes y comportamiento con los productos. Tres puntos, nada más, y todos pendientes.
+Ejercicio: copia la lista de pendientes en tu cuaderno y añade tu propia pregunta si tienes una (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Qué preguntarle a Kali</summary>
+<div class="leccion-texto"><p>**Errores comunes:** preguntar de forma general y recibir una respuesta general; suponer la respuesta antes de preguntar; no anotar la respuesta y tener que volver a preguntar.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tus tres preguntas para Kali en una nota, con tus palabras (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Qué preguntarle a Kali
+**Errores comunes:** preguntar de forma general y recibir una respuesta general; suponer la respuesta antes de preguntar; no anotar la respuesta y tener que volver a preguntar.
+Ejercicio: escribe tus tres preguntas para Kali en una nota, con tus palabras (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Prepara tu sitio mientras esperas</summary>
+<div class="leccion-texto"><p>Mientras esperas, deja tu sitio listo para el día de la instalación: WordPress actualizado, tus productos publicados con sus fotos y sus descripciones, tu copia de seguridad al día y tu acceso al panel a mano. Si tus productos están desordenados en tu sitio, el plugin los traerá desordenados: el orden se hace en tu sitio, no en el plugin. Un sitio listo hace que la instalación, cuando llegue, sea rápida.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna revisa sus velas una por una, les pone foto y descripción, y hace su copia. El día que instale el plugin, sus productos ya estarán en orden.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tus productos en tu sitio y anota cuáles les faltan foto o descripción (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Prepara tu sitio mientras esperas
+Mientras esperas, deja tu sitio listo para el día de la instalación: WordPress actualizado, tus productos publicados con sus fotos y sus descripciones, tu copia de seguridad al día y tu acceso al panel a mano. Si tus productos están desordenados en tu sitio, el plugin los traerá desordenados: el orden se hace en tu sitio, no en el plugin. Un sitio listo hace que la instalación, cuando llegue, sea rápida.
+
+Ejemplo: la Tienda de velas Luz de Luna revisa sus velas una por una, les pone foto y descripción, y hace su copia. El día que instale el plugin, sus productos ya estarán en orden.
+Ejercicio: revisa tus productos en tu sitio y anota cuáles les faltan foto o descripción (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Practica en una instalación de prueba</summary>
+<div class="leccion-texto"><p>Si puedes, practica en una instalación de WordPress de prueba, no en tu web real: ahí puedes instalar, activar y equivocarte sin que tus visitantes lo vean. Cuando lleguen los pasos confirmados, los pruebas primero ahí, compruebas qué pasa con tus productos de prueba y solo entonces los repites en tu web real. Practicar en la web real es como ensayar delante del público.</p>
+<p>Ejemplo: la Tienda de velas Luz de Luna tiene su web de práctica con tres velas ficticias. Cuando lleguen los pasos, los probará ahí primero, con productos que no importan si salen mal.</p><div class="ejercicio"><strong>Ejercicio:</strong> prepara tu instalación de prueba con tres productos ficticios (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Practica en una instalación de prueba
+Si puedes, practica en una instalación de WordPress de prueba, no en tu web real: ahí puedes instalar, activar y equivocarte sin que tus visitantes lo vean. Cuando lleguen los pasos confirmados, los pruebas primero ahí, compruebas qué pasa con tus productos de prueba y solo entonces los repites en tu web real. Practicar en la web real es como ensayar delante del público.
+
+Ejemplo: la Tienda de velas Luz de Luna tiene su web de práctica con tres velas ficticias. Cuando lleguen los pasos, los probará ahí primero, con productos que no importan si salen mal.
+Ejercicio: prepara tu instalación de prueba con tres productos ficticios (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="plugin-routicket-wordpress-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Cuando se confirme: qué harás primero</summary>
+<div class="leccion-texto"><p>| Lección | Video | ID | Canal | Duración aprox. |</p>
+<p>|---|---|---|---|---|</p>
+<p>| 2.2 | Obten los productos de Wordpress con este plugin | ExIj4QukVwQ | Routicket | ~10 min (10 may 2026) |</p>
+<p>| 3.2 | Plugins: cómo instalarlos \| Curso de WordPress · Parte 8 (contexto general, no manual de este plugin) | iCSK7ZLEx80 | Bytechip | No visible en la página consultada |</p>
+<p>Videos verificados el 5 dic 2026 abriendo su página en YouTube (título y descripción confirmados; la verificación por oEmbed no se pudo completar porque el sistema bloqueó cambiar la URL plantilla del oEmbed). La fecha y la duración del video de Routicket son los datos verificados que trae este encargo (10 may 2026, ~10 min). Los IDs y títulos son los que devolvió YouTube; no se inventó ninguno. El video de Bytechip se reutiliza del curso de plugins como contexto general.</p>
+<p>**Enlace de descarga verificado:** https://routicket.com/ads/link.php?action=track_link&amp;cid=36</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu plan de instalación para el día de la confirmación, en cinco pasos (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Cuando se confirme: qué harás primero
+| Lección | Video | ID | Canal | Duración aprox. |
+
+|---|---|---|---|---|
+
+| 2.2 | Obten los productos de Wordpress con este plugin | ExIj4QukVwQ | Routicket | ~10 min (10 may 2026) |
+
+| 3.2 | Plugins: cómo instalarlos \| Curso de WordPress · Parte 8 (contexto general, no manual de este plugin) | iCSK7ZLEx80 | Bytechip | No visible en la página consultada |
+
+Videos verificados el 5 dic 2026 abriendo su página en YouTube (título y descripción confirmados; la verificación por oEmbed no se pudo completar porque el sistema bloqueó cambiar la URL plantilla del oEmbed). La fecha y la duración del video de Routicket son los datos verificados que trae este encargo (10 may 2026, ~10 min). Los IDs y títulos son los que devolvió YouTube; no se inventó ninguno. El video de Bytechip se reutiliza del curso de plugins como contexto general.
+
+**Enlace de descarga verificado:** https://routicket.com/ads/link.php?action=track_link&amp;cid=36
+Ejercicio: escribe tu plan de instalación para el día de la confirmación, en cinco pasos (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="plugin-routicket-wordpress" data-leccion="plugin-routicket-wordpress-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Las actividades de este curso se preparan.</p></section>
+<h2>Cierre — Lo verificado, y lo pendiente</h2>
+<p>Ya sabes qué es el plugin de Routicket: un plugin de WordPress, hecho por Kali, para obtener los productos directamente de un sitio web con WordPress y traerlos a Routicket. Sabes dónde se descarga, qué muestra el video de Kali y cómo se instala un plugin en general.</p>
+<p>Y sabes también qué falta: los pasos exactos de instalación dentro de WordPress, los ajustes que trae y qué hace exactamente con los productos una vez instalado. Eso sigue pendiente de que Kali confirme los pasos exactos, y este curso se completará cuando lo haga. No instales a ciegas: descarga, mira el video, prepara tu sitio y tus preguntas, y espera los pasos confirmados.</p>
+<p>Las lecciones de este curso se van completando con ejemplos que se puedan probar. Cuando una lección tenga su texto verificado, deja de estar pendiente.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
