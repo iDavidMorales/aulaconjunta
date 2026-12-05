@@ -3,10 +3,48 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/oauth/token.php", "destination": "https://routicket.com/oauth/token.php" },
-    { "source": "/oauth/userinfo.php", "destination": "https://routicket.com/oauth/userinfo.php" }
+    {
+      "source": "/oauth/token.php",
+      "destination": "https://routicket.com/oauth/token.php"
+    },
+    {
+      "source": "/oauth/userinfo.php",
+      "destination": "https://routicket.com/oauth/userinfo.php"
+    }
   ],
   "crons": [
-    { "path": "/api/aula-conjunta?action=reminders", "schedule": "0 9 * * *" }
+    {
+      "path": "/api/aula-conjunta?action=reminders",
+      "schedule": "0 9 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/app.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/campus.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/campus.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }
