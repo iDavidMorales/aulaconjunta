@@ -103,7 +103,9 @@ if (typeof document !== "undefined") {
   }
   function pintarUsuario() {
     var u = leer(LS_USUARIO);
-    var autenticado = Boolean(u && u.nombre && u.proveedor === "routicket");
+    var tokens = null;
+    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) {}
+    var autenticado = Boolean(tokens && tokens.access_token && u && u.nombre && u.proveedor === "routicket");
     var link = document.querySelector(".link-routicket");
     if (link) {
       link.hidden = autenticado;
