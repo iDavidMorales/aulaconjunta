@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; display: flex; justify-content: center; padding: 30px 10px; margin: 0; }
+  .calc { background: #fff; border: 1px solid #ccc; border-radius: 10px; padding: 15px; width: 300px; max-width: 100%; }
+  #pantalla { width: 100%; box-sizing: border-box; font-size: 1.8em; text-align: right; padding: 10px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 12px; }
+  .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  button { font-size: 1.3em; padding: 14px 0; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+  button:hover { background: #eee; }
+  button.op { background: #dbeafe; }
+  button.igual { background: #1a3a5c; color: #fff; }
+  button.limpiar { background: #fee2e2; }
+  .nota { font-size: 0.85em; color: #777; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="calc">
+  <h2 style="margin-top:0">Calculadora</h2>
+  <input id="pantalla" type="text" readonly value="">
+  <div class="botones">
+    <button onclick="agregar('7')">7</button>
+    <button onclick="agregar('8')">8</button>
+    <button onclick="agregar('9')">9</button>
+    <button class="op" onclick="agregar('/')">÷</button>
+    <button onclick="agregar('4')">4</button>
+    <button onclick="agregar('5')">5</button>
+    <button onclick="agregar('6')">6</button>
+    <button class="op" onclick="agregar('*')">×</button>
+    <button onclick="agregar('1')">1</button>
+    <button onclick="agregar('2')">2</button>
+    <button onclick="agregar('3')">3</button>
+    <button class="op" onclick="agregar('-')">−</button>
+    <button onclick="agregar('0')">0</button>
+    <button onclick="agregar('.')">.</button>
+    <button class="limpiar" onclick="limpiar()">C</button>
+    <button class="op" onclick="agregar('+')">+</button>
+    <button class="igual" style="grid-column: span 4" onclick="calcular()">=</button>
+  </div>
+  <p class="nota">Calculadora de ejemplo del curso de JavaScript de Aula Conjunta. Funciona sin instalar nada: ábrela en tu navegador y pulsa los botones. Los decimales se escriben con punto (2.5, no 2,5).</p>
+</div>
+<script>
+  // Guarda lo que se va pulsando, como en la lección 4.1 del curso.
+  let operacion = "";
+  const pantalla = document.getElementById("pantalla");
+
+  function agregar(valor) {
+    operacion = operacion + valor;
+    pantalla.value = operacion;
+  }
+
+  function limpiar() {
+    operacion = "";
+    pantalla.value = "";
+  }
+
+  // Calcula sin eval(): lee números y signos y respeta que × y ÷ van antes que + y −.
+  function calcular() {
+    if (!operacion) return;
+    try {
+      const partes = operacion.match(/(\d+\.?\d*|[+\-*/])/g);
+      if (!partes) throw new Error("vacía");
+      let nums = [];
+      let ops = [];
+      for (const p of partes) {
+        if (p === "+" || p === "-" || p === "*" || p === "/") ops.push(p);
+        else nums.push(parseFloat(p));
+      }
+      // Primero × y ÷, de izquierda a derecha.
+      for (let i = 0; i < ops.length; i++) {
+        if (ops[i] === "*" || ops[i] === "/") {
+          const r = ops[i] === "*" ? nums[i] * nums[i + 1] : nums[i] / nums[i + 1];
+          nums.splice(i, 2, r);
+          ops.splice(i, 1);
+          i--;
+        }
+      }
+      // Luego + y −.
+      let resultado = nums[0];
+      for (let i = 0; i < ops.length; i++) {
+        resultado = ops[i] === "+" ? resultado + nums[i + 1] : resultado - nums[i + 1];
+      }
+      if (!isFinite(resultado)) throw new Error("no válido");
+      pantalla.value = resultado;
+      operacion = String(resultado);
+    } catch (e) {
+      pantalla.value = "Error";
+      operacion = "";
+    }
+  }
+</script>
+</body>
+</html>

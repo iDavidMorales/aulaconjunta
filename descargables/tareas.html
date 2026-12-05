@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis tareas</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; padding: 30px 15px; }
+  main { max-width: 500px; margin: 0 auto; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; }
+  h1 { margin-top: 0; color: #1a3a5c; }
+  .fila { display: flex; gap: 8px; }
+  #nueva { flex: 1; padding: 10px; font-size: 1em; border: 1px solid #ccc; border-radius: 6px; }
+  #agregar { padding: 10px 18px; font-size: 1em; background: #1a3a5c; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  ul { list-style: none; padding: 0; margin: 20px 0 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 5px; border-bottom: 1px solid #eee; cursor: pointer; }
+  li.hecha span { text-decoration: line-through; color: #999; }
+  li button { background: none; border: none; color: #c00; font-size: 1.1em; cursor: pointer; }
+  .nota { font-size: 0.85em; color: #777; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mis tareas</h1>
+  <div class="fila">
+    <input id="nueva" type="text" placeholder="Escribe una tarea">
+    <button id="agregar">Añadir</button>
+  </div>
+  <ul id="lista"></ul>
+  <p class="nota">Lista de tareas de ejemplo del curso de JavaScript de Aula Conjunta. Pulsa una tarea para marcarla como hecha y la × para borrarla. Tus tareas se guardan en tu propio navegador: al cerrar y volver a abrir, siguen ahí.</p>
+</main>
+<script>
+  // Las tareas viven en localStorage, como en la lección 4.2 del curso.
+  let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+  const lista = document.getElementById("lista");
+  const campo = document.getElementById("nueva");
+
+  function guardar() {
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+  }
+
+  function mostrar() {
+    lista.innerHTML = "";
+    tareas.forEach((t, i) => {
+      const li = document.createElement("li");
+      if (t.hecha) li.className = "hecha";
+      const span = document.createElement("span");
+      span.textContent = t.texto;
+      span.onclick = () => { tareas[i].hecha = !tareas[i].hecha; guardar(); mostrar(); };
+      const btn = document.createElement("button");
+      btn.textContent = "×";
+      btn.title = "Borrar";
+      btn.onclick = (e) => { e.stopPropagation(); tareas.splice(i, 1); guardar(); mostrar(); };
+      li.appendChild(span);
+      li.appendChild(btn);
+      lista.appendChild(li);
+    });
+  }
+
+  function agregar() {
+    const texto = campo.value.trim();
+    if (!texto) return;
+    tareas.push({ texto: texto, hecha: false });
+    campo.value = "";
+    guardar();
+    mostrar();
+    campo.focus();
+  }
+
+  document.getElementById("agregar").onclick = agregar;
+  campo.addEventListener("keydown", (e) => { if (e.key === "Enter") agregar(); });
+  mostrar();
+</script>
+</body>
+</html>

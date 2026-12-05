@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo vivir de internet | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Cómo vivir de internet | Aula Conjunta | Routicket">
+<meta property="og:description" content="El libro de David Morales, &quot;Cómo vivir de internet — La guía del hacker, Vol. 1&quot;, convertido en curso: qué es vivir de internet, cómo se empieza y qué se necesita.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/como-vivir-de-internet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo vivir de internet | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="El libro de David Morales, &quot;Cómo vivir de internet — La guía del hacker, Vol. 1&quot;, convertido en curso: qué es vivir de internet, cómo se empieza y qué se necesita.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="Cómo vivir de internet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat abierta"><button class="cat-btn" type="button" aria-expanded="true"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos"><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub activo" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Cómo vivir de internet</h1><p>El libro de David Morales, &quot;Cómo vivir de internet — La guía del hacker, Vol. 1&quot;, convertido en curso: qué es vivir de internet, cómo se empieza y qué se necesita.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cómo vivir de internet" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/como-vivir-de-internet"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=C%C3%B3mo+vivir+de+internet+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fcomo-vivir-de-internet" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fcomo-vivir-de-internet" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fcomo-vivir-de-internet&text=C%C3%B3mo+vivir+de+internet+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="como-vivir-de-internet" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres empezar a generar ingresos con tu propio contenido en internet: qué es vivir de internet, cómo se empieza y qué se necesita, con el libro de David Morales como guía.</p></div>
+<div class="card"><h2>Para quién</h2><p>personas que quieren empezar a generar ingresos con su propio contenido en internet y no saben por dónde empezar, con lo que ya hacen y les apasiona.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema según el libro, un ejemplo del libro y un ejercicio para practicar.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo lo que dice el libro. Nada inventado, ningún dato, cifra ni plataforma añadida. Lo que el libro no dice, no va.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Empezar: qué es vivir de internet</h2>
+<p><strong>Objetivo:</strong> entender qué es el contenido digital, encontrar tu tema y presentarte con una marca coherente.</p>
+<div class="camino">
+<details data-leccion="como-vivir-de-internet-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es el contenido digital (Capítulo 1)</summary>
+<div class="leccion-texto"><p>Vivir de internet es generar ingresos con tu propio contenido digital: cualquier información digitalizada que publicas, como una foto, un video, un texto o una canción. La idea del libro es convertir lo que te apasiona, tu hobby o tu actividad favorita, en un modelo de negocio, con un flujo de ingresos que puedas sostener. No hay una estructura única para todos: cada emprendimiento es diferente, así que el libro no es un instructivo rígido, sino una guía complementaria.</p>
+<p>**Ejemplo del libro:** el autor explica que las redes sociales empezaron a pagar a quienes tenían mayor alcance e interacción, porque los propios usuarios generaban el contenido que mantenía a la gente en la plataforma.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una lista 3 cosas que ya haces cada día (cocinar, pasear a tu mascota, arreglar cosas) y anota al lado qué contenido podría salir de cada una (5 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/WBd3T5wa_Pk" title="¿DE QUÉ VIVO para viajar por el mundo? Te cuento TODO — Andrea" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>¿DE QUÉ VIVO para viajar por el mundo? Te cuento TODO — Andrea</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es el contenido digital (Capítulo 1)
+Vivir de internet es generar ingresos con tu propio contenido digital: cualquier información digitalizada que publicas, como una foto, un video, un texto o una canción. La idea del libro es convertir lo que te apasiona, tu hobby o tu actividad favorita, en un modelo de negocio, con un flujo de ingresos que puedas sostener. No hay una estructura única para todos: cada emprendimiento es diferente, así que el libro no es un instructivo rígido, sino una guía complementaria.
+
+**Ejemplo del libro:** el autor explica que las redes sociales empezaron a pagar a quienes tenían mayor alcance e interacción, porque los propios usuarios generaban el contenido que mantenía a la gente en la plataforma.
+Ejercicio: escribe en una lista 3 cosas que ya haces cada día (cocinar, pasear a tu mascota, arreglar cosas) y anota al lado qué contenido podría salir de cada una (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Descubrir tu pasión (Capítulo 2)</summary>
+<div class="leccion-texto"><p>Antes de publicar nada, encuentra qué te apasiona. No tienes que tenerlo claro para toda la vida: empieza con lo que ya haces. Si pasas mucho tiempo en casa, en la oficina o frente a la computadora, ahí mismo hay material: tu día a día, lo que te hace gracia, lo que sabes hacer. Si todavía no encuentras tu pasión, aprende las herramientas (fotos, video, textos) para estar listo cuando aparezca la chispa.</p>
+<p>**Ejemplo del libro:** si te interesan las plantas, piensa en diez plantas que te gustaría promover y crea videos, agrega música relacionada o comparte información sobre ellas; si te apasiona la moda, los videojuegos o la tecnología, el enfoque es el mismo.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 10 temas que te gusten, aunque parezcan pequeños, y subraya los 3 que podrías explicar a otra persona sin preparar nada (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Descubrir tu pasión (Capítulo 2)
+Antes de publicar nada, encuentra qué te apasiona. No tienes que tenerlo claro para toda la vida: empieza con lo que ya haces. Si pasas mucho tiempo en casa, en la oficina o frente a la computadora, ahí mismo hay material: tu día a día, lo que te hace gracia, lo que sabes hacer. Si todavía no encuentras tu pasión, aprende las herramientas (fotos, video, textos) para estar listo cuando aparezca la chispa.
+
+**Ejemplo del libro:** si te interesan las plantas, piensa en diez plantas que te gustaría promover y crea videos, agrega música relacionada o comparte información sobre ellas; si te apasiona la moda, los videojuegos o la tecnología, el enfoque es el mismo.
+Ejercicio: anota 10 temas que te gusten, aunque parezcan pequeños, y subraya los 3 que podrías explicar a otra persona sin preparar nada (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Construir tu marca personal (Capítulo 3)</summary>
+<div class="leccion-texto"><p>Tu marca personal es cómo te presentas y cómo te percibe la gente, y tiene que estar alineada con lo que ofreces. Tu apariencia, tu forma de hablar y tu contexto son tu primera impresión: si lo que vendes y dónde estás no cuadran, el esfuerzo para vender se multiplica. Si no tienes empresa ni local, tu marca personal es todavía más importante, porque tú eres la presentación.</p>
+<p>**Ejemplo del libro:** si te dedicas a la nutrición, refleja ese enfoque en tu vida diaria, como ir al gimnasio o llevar una dieta saludable; si trabajas en una estética y vendes productos de belleza, tu entorno y tu producto están en sintonía y te ven como experto.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una frase qué haces y para quién, y revísala: ¿tu foto de perfil, tu forma de hablar y lo que publicas cuadran con esa frase? Anota lo que no cuadra (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Construir tu marca personal (Capítulo 3)
+Tu marca personal es cómo te presentas y cómo te percibe la gente, y tiene que estar alineada con lo que ofreces. Tu apariencia, tu forma de hablar y tu contexto son tu primera impresión: si lo que vendes y dónde estás no cuadran, el esfuerzo para vender se multiplica. Si no tienes empresa ni local, tu marca personal es todavía más importante, porque tú eres la presentación.
+
+**Ejemplo del libro:** si te dedicas a la nutrición, refleja ese enfoque en tu vida diaria, como ir al gimnasio o llevar una dieta saludable; si trabajas en una estética y vendes productos de belleza, tu entorno y tu producto están en sintonía y te ven como experto.
+Ejercicio: escribe en una frase qué haces y para quién, y revísala: ¿tu foto de perfil, tu forma de hablar y lo que publicas cuadran con esa frase? Anota lo que no cuadra (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Dónde distribuir tu contenido (Capítulo 4)</summary>
+<div class="leccion-texto"><p>No publiques en todas partes: elige la plataforma según tu contenido y tu público. Instagram, Facebook, X y YouTube sirven para contenido visual; los blogs y Wattpad, para texto. Para vender, tienes que estar en el contexto adecuado: el mismo contenido rinde distinto según dónde lo pongas. Empieza con un blog o perfil con suficientes publicaciones (el libro sugiere entre 20 y 30 entradas como base) y al principio ofrece contenido gratis o a bajo costo para construir reputación.</p>
+<p>**Ejemplo del libro:** si vendes bates de béisbol, te conviene posicionar tu contenido donde están los aficionados al béisbol, no en eventos de fútbol americano; y si quieres vender productos, TikTok sirve para darlos a conocer por su capacidad de viralizar, usando palabras clave y hashtags.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige UNA plataforma para tu tema de la lección 1.2 y escribe por qué esa y no otra (público, formato, lo que ya usas) (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Dónde distribuir tu contenido (Capítulo 4)
+No publiques en todas partes: elige la plataforma según tu contenido y tu público. Instagram, Facebook, X y YouTube sirven para contenido visual; los blogs y Wattpad, para texto. Para vender, tienes que estar en el contexto adecuado: el mismo contenido rinde distinto según dónde lo pongas. Empieza con un blog o perfil con suficientes publicaciones (el libro sugiere entre 20 y 30 entradas como base) y al principio ofrece contenido gratis o a bajo costo para construir reputación.
+
+**Ejemplo del libro:** si vendes bates de béisbol, te conviene posicionar tu contenido donde están los aficionados al béisbol, no en eventos de fútbol americano; y si quieres vender productos, TikTok sirve para darlos a conocer por su capacidad de viralizar, usando palabras clave y hashtags.
+Ejercicio: elige UNA plataforma para tu tema de la lección 1.2 y escribe por qué esa y no otra (público, formato, lo que ya usas) (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> La misión del creador de contenido (sección &quot;La misión del creador de contenido&quot;)</summary>
+<div class="leccion-texto"><p>La misión del creador tiene dos objetivos: facilitar la información y generar contenido coherente y entretenido. Facilitar es desglosar temas complejos en fragmentos manejables, sin abrumar. Coherente y entretenido es que cada parte conecte con la siguiente y que aprender sea agradable. Así, el usuario entiende rápido un tema extenso y se queda.</p>
+<p>**Ejemplo del libro:** un creador que resume un tema largo en un video corto y claro cumple la misión: el público aprende en minutos lo que le tomaría horas leer, y vuelve por más.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma un tema que sepas explicar y escríbelo en 5 líneas claras, como si se lo explicaras a alguien que no sabe nada del tema (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 La misión del creador de contenido (sección &quot;La misión del creador de contenido&quot;)
+La misión del creador tiene dos objetivos: facilitar la información y generar contenido coherente y entretenido. Facilitar es desglosar temas complejos en fragmentos manejables, sin abrumar. Coherente y entretenido es que cada parte conecte con la siguiente y que aprender sea agradable. Así, el usuario entiende rápido un tema extenso y se queda.
+
+**Ejemplo del libro:** un creador que resume un tema largo en un video corto y claro cumple la misión: el público aprende en minutos lo que le tomaría horas leer, y vuelve por más.
+Ejercicio: toma un tema que sepas explicar y escríbelo en 5 líneas claras, como si se lo explicaras a alguien que no sabe nada del tema (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — Crear contenido que la gente quiera ver</h2>
+<p><strong>Objetivo:</strong> crear con las herramientas que tienes, con valor desde los primeros segundos, y crecer con tu audiencia y con otros creadores.</p>
+<div class="camino">
+<details data-leccion="como-vivir-de-internet-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Herramientas y recursos para crear (Capítulo 5)</summary>
+<div class="leccion-texto"><p>No necesitas el equipo más caro para empezar: el libro recomienda herramientas conocidas y accesibles. Para video, CapCut (plantillas, pantalla verde, texto, subtítulos) y, si tu equipo lo aguanta, After Effects o Filmora; para imágenes, Canva, con su versión gratuita; para audio, Audacity (básico y estable) o Adobe Audition (con prueba). Lo importante es la toma: iluminación, enfoque, encuadre y colores antes de grabar, para no depender de arreglos después.</p>
+<p>**Ejemplo del libro:** para conectar un micrófono en Adobe Audition vas a Archivo, luego Hardware de audio y eliges tu interfaz o micrófono USB; el procedimiento es parecido en casi todos los programas de audio.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre CapCut o Canva, las versiones gratuitas, y crea una pieza de prueba con tu tema: un video corto o una imagen con texto (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Herramientas y recursos para crear (Capítulo 5)
+No necesitas el equipo más caro para empezar: el libro recomienda herramientas conocidas y accesibles. Para video, CapCut (plantillas, pantalla verde, texto, subtítulos) y, si tu equipo lo aguanta, After Effects o Filmora; para imágenes, Canva, con su versión gratuita; para audio, Audacity (básico y estable) o Adobe Audition (con prueba). Lo importante es la toma: iluminación, enfoque, encuadre y colores antes de grabar, para no depender de arreglos después.
+
+**Ejemplo del libro:** para conectar un micrófono en Adobe Audition vas a Archivo, luego Hardware de audio y eliges tu interfaz o micrófono USB; el procedimiento es parecido en casi todos los programas de audio.
+Ejercicio: abre CapCut o Canva, las versiones gratuitas, y crea una pieza de prueba con tu tema: un video corto o una imagen con texto (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Contenido de valor (Capítulo 6)</summary>
+<div class="leccion-texto"><p>Tienes pocos segundos para captar la atención: unos 30 segundos en una historia de WhatsApp, entre 15 segundos y 3 minutos en un Reel de Instagram (desde enero de 2025 los Reels pueden durar hasta 3 minutos, pero los más cortos, de menos de 90 segundos, siguen siendo los que mejor funcionan para llegar a gente nueva), 20 a 30 segundos en Facebook, y en YouTube el anuncio se puede saltar a los 5 segundos. El contenido de valor es claro y útil desde el inicio: muestra cómo se usa lo que ofreces, para que se entienda rápido.</p>
+<p>**Ejemplo del libro:** si eres chef, puedes vender recetas escritas, videos detallados o una suscripción con recetas nuevas cada semana; en belleza, mezclas de tintes con sus técnicas, o talleres de corte en vivo que solo se viven en tiempo real.</p><div class="ejercicio"><strong>Ejercicio:</strong> graba o escribe una pieza de 30 segundos sobre tu tema que enseñe UNA cosa útil, y revísala: ¿se entiende el valor antes de que termine? (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Contenido de valor (Capítulo 6)
+Tienes pocos segundos para captar la atención: unos 30 segundos en una historia de WhatsApp, entre 15 segundos y 3 minutos en un Reel de Instagram (desde enero de 2025 los Reels pueden durar hasta 3 minutos, pero los más cortos, de menos de 90 segundos, siguen siendo los que mejor funcionan para llegar a gente nueva), 20 a 30 segundos en Facebook, y en YouTube el anuncio se puede saltar a los 5 segundos. El contenido de valor es claro y útil desde el inicio: muestra cómo se usa lo que ofreces, para que se entienda rápido.
+
+**Ejemplo del libro:** si eres chef, puedes vender recetas escritas, videos detallados o una suscripción con recetas nuevas cada semana; en belleza, mezclas de tintes con sus técnicas, o talleres de corte en vivo que solo se viven en tiempo real.
+Ejercicio: graba o escribe una pieza de 30 segundos sobre tu tema que enseñe UNA cosa útil, y revísala: ¿se entiende el valor antes de que termine? (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Crecer en redes sociales (Capítulo 7)</summary>
+<div class="leccion-texto"><p>El crecimiento orgánico viene de ofrecer algo único que la audiencia necesita y que todavía no está muy explorado. Sigue tu pasión, pero verifica que sea viable como ingreso. Usa el modelo freemium: una parte gratis que engancha y una parte premium por la que se paga, como hace Spotify. Investiga las tendencias que vienen, prepara tu contenido antes y prográmalo para que se publique solo.</p>
+<p>**Ejemplo del libro:** si tienes un curso de cómo crear un sitio web, sube un video del último módulo como anzuelo para que la gente quiera el curso completo; y si se estrena una película de Spider-Man, publica contenido relacionado durante una o dos semanas para aprovechar el interés.</p><div class="ejercicio"><strong>Ejercicio:</strong> busca qué tendencia viene este mes en tu tema y anota 3 piezas de contenido que podrías publicar sobre ella, con fecha (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Crecer en redes sociales (Capítulo 7)
+El crecimiento orgánico viene de ofrecer algo único que la audiencia necesita y que todavía no está muy explorado. Sigue tu pasión, pero verifica que sea viable como ingreso. Usa el modelo freemium: una parte gratis que engancha y una parte premium por la que se paga, como hace Spotify. Investiga las tendencias que vienen, prepara tu contenido antes y prográmalo para que se publique solo.
+
+**Ejemplo del libro:** si tienes un curso de cómo crear un sitio web, sube un video del último módulo como anzuelo para que la gente quiera el curso completo; y si se estrena una película de Spider-Man, publica contenido relacionado durante una o dos semanas para aprovechar el interés.
+Ejercicio: busca qué tendencia viene este mes en tu tema y anota 3 piezas de contenido que podrías publicar sobre ella, con fecha (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Interacción con tu audiencia (Capítulo 8)</summary>
+<div class="leccion-texto"><p>Las plataformas valoran las reacciones, el tiempo de visualización y lo rápido que interactúa la gente: eso decide cuánto se distribuye tu contenido. Pide la acción en voz alta (&quot;dale Like y comparte&quot;): mencionarla hace que el cerebro la procese y el usuario actúe. Responde comentarios, aunque sea con un Like: eso también mejora tu visibilidad. Y mantén tu nicho: una audiencia enfocada compra más que una audiencia general enorme.</p>
+<p>**Ejemplo del libro:** si construyes un negocio de donas, céntrate en contenido de elaboración de donas: la audiencia será más pequeña que la de una página general, pero su intención de compra será más alta porque está directamente relacionada con tu producto.</p><div class="ejercicio"><strong>Ejercicio:</strong> responde hoy 5 comentarios o mensajes de tu comunidad (o de una comunidad de tu tema) con una respuesta útil, no solo un emoji (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Interacción con tu audiencia (Capítulo 8)
+Las plataformas valoran las reacciones, el tiempo de visualización y lo rápido que interactúa la gente: eso decide cuánto se distribuye tu contenido. Pide la acción en voz alta (&quot;dale Like y comparte&quot;): mencionarla hace que el cerebro la procese y el usuario actúe. Responde comentarios, aunque sea con un Like: eso también mejora tu visibilidad. Y mantén tu nicho: una audiencia enfocada compra más que una audiencia general enorme.
+
+**Ejemplo del libro:** si construyes un negocio de donas, céntrate en contenido de elaboración de donas: la audiencia será más pequeña que la de una página general, pero su intención de compra será más alta porque está directamente relacionada con tu producto.
+Ejercicio: responde hoy 5 comentarios o mensajes de tu comunidad (o de una comunidad de tu tema) con una respuesta útil, no solo un emoji (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Colaboraciones y networking (Capítulo 9)</summary>
+<div class="leccion-texto"><p>Colaborar con otros creadores multiplica tu alcance: compartes audiencias y el contenido sale mejor. Busca colaboraciones donde ambas partes ganen (win-win) y el contenido sea coherente para las dos audiencias. En las plataformas se hace con etiquetas y menciones (@), que además comparten las estadísticas y, a veces, los ingresos.</p>
+<p>**Ejemplo del libro:** para una cápsula de maquillaje, junta a una persona de cabello, otra de uñas y otra de pestañas y creen un taller completo; y si eres músico, colabora con quien toque guitarra o piano para crear una canción entre todos.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 creadores de tu tema con los que podrías colaborar y qué pieza harían juntos, qué aporta cada uno (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Colaboraciones y networking (Capítulo 9)
+Colaborar con otros creadores multiplica tu alcance: compartes audiencias y el contenido sale mejor. Busca colaboraciones donde ambas partes ganen (win-win) y el contenido sea coherente para las dos audiencias. En las plataformas se hace con etiquetas y menciones (@), que además comparten las estadísticas y, a veces, los ingresos.
+
+**Ejemplo del libro:** para una cápsula de maquillaje, junta a una persona de cabello, otra de uñas y otra de pestañas y creen un taller completo; y si eres músico, colabora con quien toque guitarra o piano para crear una canción entre todos.
+Ejercicio: anota 3 creadores de tu tema con los que podrías colaborar y qué pieza harían juntos, qué aporta cada uno (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Ganar dinero con tu contenido</h2>
+<p><strong>Objetivo:</strong> conocer las formas de monetizar que explica el libro y elegir por cuál empezar.</p>
+<div class="camino">
+<details data-leccion="como-vivir-de-internet-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Monetización: anuncios, donaciones y Facebook (Capítulo 10)</summary>
+<div class="leccion-texto"><p>Las formas básicas de monetizar son: Google AdSense (anuncios en tu web o videos, ganas por clics o impresiones, cumpliendo los requisitos de Google), donaciones y Patreon (tu audiencia te apoya con suscripciones mensuales a cambio de contenido exclusivo o acceso anticipado), los pagos de Facebook (desde el 31 de agosto de 2025, Meta unificó sus programas en uno solo, el programa de Monetización de Contenido de Facebook, al que se entra por invitación; revisa tu elegibilidad en el Panel profesional de Meta) y la publicidad in-stream o pausas publicitarias (anuncios insertados durante el video).</p>
+<p>**Ejemplo del libro:** un gamer que empieza a monetizar su canal de Twitch puede combinar AdSense en sus videos, donaciones en vivo y pausas publicitarias durante sus sesiones de juego.</p><div class="ejercicio"><strong>Ejercicio:</strong> de las 4 formas de esta lección, elige una y escribe qué tendrías que cumplir para activarla (requisitos, cuenta, contenido) (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/BKUwYC4EkD8" title="Cómo monetizar tu contenido sin hacerte viral — isaacontent" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cómo monetizar tu contenido sin hacerte viral — isaacontent</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Monetización: anuncios, donaciones y Facebook (Capítulo 10)
+Las formas básicas de monetizar son: Google AdSense (anuncios en tu web o videos, ganas por clics o impresiones, cumpliendo los requisitos de Google), donaciones y Patreon (tu audiencia te apoya con suscripciones mensuales a cambio de contenido exclusivo o acceso anticipado), los pagos de Facebook (desde el 31 de agosto de 2025, Meta unificó sus programas en uno solo, el programa de Monetización de Contenido de Facebook, al que se entra por invitación; revisa tu elegibilidad en el Panel profesional de Meta) y la publicidad in-stream o pausas publicitarias (anuncios insertados durante el video).
+
+**Ejemplo del libro:** un gamer que empieza a monetizar su canal de Twitch puede combinar AdSense en sus videos, donaciones en vivo y pausas publicitarias durante sus sesiones de juego.
+Ejercicio: de las 4 formas de esta lección, elige una y escribe qué tendrías que cumplir para activarla (requisitos, cuenta, contenido) (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Patrocinios (Capítulo 11)</summary>
+<div class="leccion-texto"><p>Un patrocinio es que una empresa se asocie contigo porque tu contenido le sirve para vender. Casi siempre eres tú quien da el primer paso: busca empresas cuyo producto encaje con lo tuyo, prepara una propuesta corta (una hoja con qué haces, qué ganas tú y, sobre todo, qué gana la empresa) y preséntala con seguridad. Lleva material de apoyo, como tarjetas o una hoja resumen.</p>
+<p>**Ejemplo del libro:** si vendes llantas, una empresa de reparación de coches puede ser un buen socio; si vendes refrigeradores, una heladería puede necesitar tu soporte técnico: la clave es encontrar el punto donde lo que tú ofreces cubre lo que ellos necesitan.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe una propuesta de patrocinio de una página para una empresa ficticia de tu tema: qué haces, qué le ofreces y qué gana ella (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Patrocinios (Capítulo 11)
+Un patrocinio es que una empresa se asocie contigo porque tu contenido le sirve para vender. Casi siempre eres tú quien da el primer paso: busca empresas cuyo producto encaje con lo tuyo, prepara una propuesta corta (una hoja con qué haces, qué ganas tú y, sobre todo, qué gana la empresa) y preséntala con seguridad. Lleva material de apoyo, como tarjetas o una hoja resumen.
+
+**Ejemplo del libro:** si vendes llantas, una empresa de reparación de coches puede ser un buen socio; si vendes refrigeradores, una heladería puede necesitar tu soporte técnico: la clave es encontrar el punto donde lo que tú ofreces cubre lo que ellos necesitan.
+Ejercicio: escribe una propuesta de patrocinio de una página para una empresa ficticia de tu tema: qué haces, qué le ofreces y qué gana ella (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Marketing de afiliados (Capítulo 12)</summary>
+<div class="leccion-texto"><p>El marketing de afiliados es recomendar productos o servicios de otros y ganar una comisión por cada venta que generes. No lo confundas con las membresías propias: en la afiliación te pagan por recomendar; en una suscripción propia te pagan por lo que tú ofreces. Ambas generan ingresos recurrentes. Para empezar, haz una lista de clientes potenciales (seguidores, contactos de correo), preséntales la propuesta y escucha su retroalimentación para ajustar la oferta.</p>
+<p>**Ejemplo del libro:** si eres artista, puedes formar un grupo exclusivo donde compartas tus creaciones y tu proceso por una pequeña suscripción mensual, creando una comunidad que te apoya y te genera ingresos recurrentes.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 productos o servicios de otros que tú ya recomiendas a tus conocidos, y escribe cómo los recomendarías por escrito sin que suene a venta (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Marketing de afiliados (Capítulo 12)
+El marketing de afiliados es recomendar productos o servicios de otros y ganar una comisión por cada venta que generes. No lo confundas con las membresías propias: en la afiliación te pagan por recomendar; en una suscripción propia te pagan por lo que tú ofreces. Ambas generan ingresos recurrentes. Para empezar, haz una lista de clientes potenciales (seguidores, contactos de correo), preséntales la propuesta y escucha su retroalimentación para ajustar la oferta.
+
+**Ejemplo del libro:** si eres artista, puedes formar un grupo exclusivo donde compartas tus creaciones y tu proceso por una pequeña suscripción mensual, creando una comunidad que te apoya y te genera ingresos recurrentes.
+Ejercicio: anota 3 productos o servicios de otros que tú ya recomiendas a tus conocidos, y escribe cómo los recomendarías por escrito sin que suene a venta (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Productos digitales: InfoProductos (Capítulo 13)</summary>
+<div class="leccion-texto"><p>Un InfoProducto es contenido digital que resuelve un problema o enseña una habilidad: cursos, talleres, ebooks, videos o plantillas. Para que funcione tiene que cumplir lo que promete, tener contenido estructurado paso a paso, material de apoyo (PDF, plantillas, videos) y un canal de contacto (enlace, código QR o WhatsApp) para resolver dudas. Se entrega por plataformas de cursos (Udemy, Teachable), redes y canales privados (Telegram, WhatsApp) o enlaces de descarga (Google Drive, Dropbox): lo que tenga menos barreras para tu cliente.</p>
+<p>**Ejemplo del libro:** si vendes entre 50 y 100 pasteles al mes y quieres dejar de depender de tu tiempo, convierte tu conocimiento en talleres en línea de pasteles personalizados, recetas premium en PDF y videos paso a paso: el curso se vende una y otra vez sin que estés presente.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige algo que sabes hacer y escribe el índice de un InfoProducto pequeño: 5 apartados, en orden, con lo que aprendería quien lo compre (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/LV_h0T05IFQ" title="😁 INFOPRODUCTOS para principiantes 🤯 Ingresos Pasivos (Productos de Información)👈 — Crear Activos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>😁 INFOPRODUCTOS para principiantes 🤯 Ingresos Pasivos (Productos de Información)👈 — Crear Activos</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Productos digitales: InfoProductos (Capítulo 13)
+Un InfoProducto es contenido digital que resuelve un problema o enseña una habilidad: cursos, talleres, ebooks, videos o plantillas. Para que funcione tiene que cumplir lo que promete, tener contenido estructurado paso a paso, material de apoyo (PDF, plantillas, videos) y un canal de contacto (enlace, código QR o WhatsApp) para resolver dudas. Se entrega por plataformas de cursos (Udemy, Teachable), redes y canales privados (Telegram, WhatsApp) o enlaces de descarga (Google Drive, Dropbox): lo que tenga menos barreras para tu cliente.
+
+**Ejemplo del libro:** si vendes entre 50 y 100 pasteles al mes y quieres dejar de depender de tu tiempo, convierte tu conocimiento en talleres en línea de pasteles personalizados, recetas premium en PDF y videos paso a paso: el curso se vende una y otra vez sin que estés presente.
+Ejercicio: elige algo que sabes hacer y escribe el índice de un InfoProducto pequeño: 5 apartados, en orden, con lo que aprendería quien lo compre (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Ingresos pasivos (Capítulo 14)</summary>
+<div class="leccion-texto"><p>Un ingreso pasivo es el que sigue generando dinero sin tu atención constante, porque viene de algo que ya creaste: una canción, un curso, un video. Cada pieza nueva se suma a las anteriores y los ingresos se acumulan. En música, las plataformas de streaming pagan por reproducciones y se acumulan con el tiempo; en InfoProductos, tú pones el precio y usas marketing para que las suscripciones sigan creciendo.</p>
+<p>**Ejemplo del libro:** un curso en línea de 10 módulos, cada módulo un InfoProducto en sí mismo, con suscripción mensual: si cada suscripción cuesta 200 pesos al mes, con 5 alumnos ganas 1,000 pesos mensuales, y si tu audiencia crece, tus ingresos también.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de 3 cosas que ya creaste (videos, textos, canciones, recetas) y anota cómo podría cada una generar ingresos sin que estés presente (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Ingresos pasivos (Capítulo 14)
+Un ingreso pasivo es el que sigue generando dinero sin tu atención constante, porque viene de algo que ya creaste: una canción, un curso, un video. Cada pieza nueva se suma a las anteriores y los ingresos se acumulan. En música, las plataformas de streaming pagan por reproducciones y se acumulan con el tiempo; en InfoProductos, tú pones el precio y usas marketing para que las suscripciones sigan creciendo.
+
+**Ejemplo del libro:** un curso en línea de 10 módulos, cada módulo un InfoProducto en sí mismo, con suscripción mensual: si cada suscripción cuesta 200 pesos al mes, con 5 alumnos ganas 1,000 pesos mensuales, y si tu audiencia crece, tus ingresos también.
+Ejercicio: haz una lista de 3 cosas que ya creaste (videos, textos, canciones, recetas) y anota cómo podría cada una generar ingresos sin que estés presente (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Crecer, ordenar y sostenerlo</h2>
+<p><strong>Objetivo:</strong> monetizar en cada plataforma, diversificar tus fuentes de ingreso y llevar tus finanzas con orden.</p>
+<div class="camino">
+<details data-leccion="como-vivir-de-internet-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Monetizar en YouTube, en un blog y en redes (Capítulos 15, 16 y 17)</summary>
+<div class="leccion-texto"><p>Cada plataforma tiene sus requisitos y cambian: revísalos en la propia plataforma antes de tomarlos como definitivos. En YouTube, el nivel completo del Programa de Socios pide 1,000 suscriptores y, a elegir, 4,000 horas de reproducción en 12 meses o 10 millones de reproducciones válidas de Shorts en 90 días; hay un nivel inicial (500 suscriptores, 3 videos públicos en 90 días y 3,000 horas o 3 millones de vistas de Shorts) que solo abre funciones de apoyo de los fans, como membresías y Super Chat. En un blog, lo que funciona es horario regular, calendario editorial, contenido de calidad, SEO, interacción, promoción, actualizar lo viejo, lista de correo y diversificar ingresos (afiliación, patrocinios, infoproductos). En redes, lo que manda es la interacción: reacciones, comentarios, compartidos y tiempo de retención.</p>
+<p>**Ejemplo del libro:** un video con 2 millones de reproducciones, 30,000 reacciones y 3,000 comentarios tiene mucho más impacto que una publicación con pocas vistas; pero también se puede empezar con 2,000 vistas, 100 reacciones y 30 comentarios, y crecer desde ahí.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa en YouTube Studio (o en el Panel profesional de Meta) qué requisito de monetización te falta y anótalo como tu próximo objetivo concreto (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Monetizar en YouTube, en un blog y en redes (Capítulos 15, 16 y 17)
+Cada plataforma tiene sus requisitos y cambian: revísalos en la propia plataforma antes de tomarlos como definitivos. En YouTube, el nivel completo del Programa de Socios pide 1,000 suscriptores y, a elegir, 4,000 horas de reproducción en 12 meses o 10 millones de reproducciones válidas de Shorts en 90 días; hay un nivel inicial (500 suscriptores, 3 videos públicos en 90 días y 3,000 horas o 3 millones de vistas de Shorts) que solo abre funciones de apoyo de los fans, como membresías y Super Chat. En un blog, lo que funciona es horario regular, calendario editorial, contenido de calidad, SEO, interacción, promoción, actualizar lo viejo, lista de correo y diversificar ingresos (afiliación, patrocinios, infoproductos). En redes, lo que manda es la interacción: reacciones, comentarios, compartidos y tiempo de retención.
+
+**Ejemplo del libro:** un video con 2 millones de reproducciones, 30,000 reacciones y 3,000 comentarios tiene mucho más impacto que una publicación con pocas vistas; pero también se puede empezar con 2,000 vistas, 100 reacciones y 30 comentarios, y crecer desde ahí.
+Ejercicio: revisa en YouTube Studio (o en el Panel profesional de Meta) qué requisito de monetización te falta y anótalo como tu próximo objetivo concreto (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Cursos en línea y audio (Capítulos 18 y 19)</summary>
+<div class="leccion-texto"><p>Si tienes un curso, ten varios: con 5 a 10 cursos de temas distintos es más probable que cada persona encuentre el suyo que con uno solo. Cada curso puede tener 6 a 10 horas de contenido en módulos claros. Cualquier oficio sirve: un zapatero puede enseñar a reparar calzado, un chef sus técnicas, un mecánico lo suyo. No temas compartir lo que sabes: enseñar no te hace menos necesario, te posiciona como referente, y muchos prefieren pagarte para que lo hagas tú. Con el audio pasa igual: podcasts, cursos, canciones y talleres se distribuyen en Spotify, YouTube y YouTube Music, y con DistroKid, CD Baby o OneRPM llegas a todas las plataformas a la vez. La calidad del audio es clave: voz clara, sin ruido, y tono acorde al tema.</p>
+<p>**Ejemplo del libro:** un curso de creación de marca personal en redes sociales y otro para grabar videos eficaces son dos productos distintos para dos necesidades distintas, del mismo creador.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe los títulos de 3 cursos o audios que podrías crear con lo que ya sabes, y para quién sería cada uno (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Cursos en línea y audio (Capítulos 18 y 19)
+Si tienes un curso, ten varios: con 5 a 10 cursos de temas distintos es más probable que cada persona encuentre el suyo que con uno solo. Cada curso puede tener 6 a 10 horas de contenido en módulos claros. Cualquier oficio sirve: un zapatero puede enseñar a reparar calzado, un chef sus técnicas, un mecánico lo suyo. No temas compartir lo que sabes: enseñar no te hace menos necesario, te posiciona como referente, y muchos prefieren pagarte para que lo hagas tú. Con el audio pasa igual: podcasts, cursos, canciones y talleres se distribuyen en Spotify, YouTube y YouTube Music, y con DistroKid, CD Baby o OneRPM llegas a todas las plataformas a la vez. La calidad del audio es clave: voz clara, sin ruido, y tono acorde al tema.
+
+**Ejemplo del libro:** un curso de creación de marca personal en redes sociales y otro para grabar videos eficaces son dos productos distintos para dos necesidades distintas, del mismo creador.
+Ejercicio: escribe los títulos de 3 cursos o audios que podrías crear con lo que ya sabes, y para quién sería cada uno (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Diversificar tus ingresos (Capítulo 20)</summary>
+<div class="leccion-texto"><p>Diversificar es dos cosas: tener varias fuentes de ingreso distintas, y sacarle varias fuentes a una sola pieza de contenido. Un mismo podcast en video puede dar audio en Spotify, video en YouTube o Facebook, contenido premium en Patreon o en un canal privado de WhatsApp, y clips en redes para atraer más audiencia. Con el alcance también puedes vender servicios (diseño web, marketing) o productos propios (ropa, merchandising) y abrir canales exclusivos (WhatsApp, Discord) con promociones y contenido premium.</p>
+<p>**Ejemplo del libro:** publicas un podcast en video y lo conviertes en audio para Spotify, video para YouTube, acceso exclusivo para tus suscriptores y clips cortos para redes: una pieza, cuatro fuentes de ingreso.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma una pieza de contenido que ya tengas (o imagina una) y anota 3 formas distintas de sacarle ingresos, sin crear nada nuevo (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Diversificar tus ingresos (Capítulo 20)
+Diversificar es dos cosas: tener varias fuentes de ingreso distintas, y sacarle varias fuentes a una sola pieza de contenido. Un mismo podcast en video puede dar audio en Spotify, video en YouTube o Facebook, contenido premium en Patreon o en un canal privado de WhatsApp, y clips en redes para atraer más audiencia. Con el alcance también puedes vender servicios (diseño web, marketing) o productos propios (ropa, merchandising) y abrir canales exclusivos (WhatsApp, Discord) con promociones y contenido premium.
+
+**Ejemplo del libro:** publicas un podcast en video y lo conviertes en audio para Spotify, video para YouTube, acceso exclusivo para tus suscriptores y clips cortos para redes: una pieza, cuatro fuentes de ingreso.
+Ejercicio: toma una pieza de contenido que ya tengas (o imagina una) y anota 3 formas distintas de sacarle ingresos, sin crear nada nuevo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Gestión financiera (Capítulo 21)</summary>
+<div class="leccion-texto"><p>Cuando empiecen a entrar ingresos, divídelos con orden: una parte para tus necesidades básicas (renta, alimentación, servicios, imprevistos), otra para reinvertir en tu negocio (equipo, herramientas, formación) y otra para un fondo de emergencia y ahorros a largo plazo. No reinviertas todo en equipo si no tienes cubierto lo básico. Lleva registro de cada ingreso y cada gasto (una hoja de cálculo basta), ponte metas a corto, mediano y largo plazo, e infórmate de tus obligaciones fiscales: a medida que ganes más, tendrás que cumplirlas.</p>
+<p>**Ejemplo del libro:** si empiezas ganando entre 7,000 y 10,000 pesos mensuales, divide ese dinero en categorías: lo básico para vivir, lo del negocio y un fondo para imprevistos, en vez de gastarlo todo o reinvertirlo todo en equipo.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz tu primera división en una hoja: anota tus ingresos del mes y repártelos en 3 columnas (vivir, negocio, ahorro) con los montos que te cuadren (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Gestión financiera (Capítulo 21)
+Cuando empiecen a entrar ingresos, divídelos con orden: una parte para tus necesidades básicas (renta, alimentación, servicios, imprevistos), otra para reinvertir en tu negocio (equipo, herramientas, formación) y otra para un fondo de emergencia y ahorros a largo plazo. No reinviertas todo en equipo si no tienes cubierto lo básico. Lleva registro de cada ingreso y cada gasto (una hoja de cálculo basta), ponte metas a corto, mediano y largo plazo, e infórmate de tus obligaciones fiscales: a medida que ganes más, tendrás que cumplirlas.
+
+**Ejemplo del libro:** si empiezas ganando entre 7,000 y 10,000 pesos mensuales, divide ese dinero en categorías: lo básico para vivir, lo del negocio y un fondo para imprevistos, en vez de gastarlo todo o reinvertirlo todo en equipo.
+Ejercicio: haz tu primera división en una hoja: anota tus ingresos del mes y repártelos en 3 columnas (vivir, negocio, ahorro) con los montos que te cuadren (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="como-vivir-de-internet-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> SEO y mejora continua (Capítulos 22 y 23)</summary>
+<div class="leccion-texto"><p>| Lección | Video (ID) | Título exacto | Canal | Duración aprox. | Por qué complementa la lección |</p>
+<p>|---|---|---|---|---|---|</p>
+<p>| 1.1 | WBd3T5wa_Pk | ¿DE QUÉ VIVO para viajar por el mundo? Te cuento TODO | Andrea | No confirmada en la revisión | Una creadora que vive de internet cuenta de qué vive y cómo lo hace, justo lo que plantea la lección 1.1. |</p>
+<p>| 3.1 | BKUwYC4EkD8 | Cómo monetizar tu contenido sin hacerte viral | isaacontent | ≈17 min (por los capítulos visibles) | Explica 6 formas de ganar dinero creando contenido (marcas, UGC, afiliados, plataformas, productos digitales, gestión de redes), las mismas vías del módulo 3. |</p>
+<p>| 3.4 | LV_h0T05IFQ | 😁 INFOPRODUCTOS para principiantes 🤯 Ingresos Pasivos (Productos de Información)👈 | Crear Activos | No confirmada en la revisión | Qué son los infoproductos, qué conocimientos se pueden empaquetar y dónde venderlos, el tema de la lección 3.4. |</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tus últimas 10 publicaciones (o las de un creador de tu tema) y anota cuáles 3 rindieron mejor y qué tienen en común (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 SEO y mejora continua (Capítulos 22 y 23)
+| Lección | Video (ID) | Título exacto | Canal | Duración aprox. | Por qué complementa la lección |
+
+|---|---|---|---|---|---|
+
+| 1.1 | WBd3T5wa_Pk | ¿DE QUÉ VIVO para viajar por el mundo? Te cuento TODO | Andrea | No confirmada en la revisión | Una creadora que vive de internet cuenta de qué vive y cómo lo hace, justo lo que plantea la lección 1.1. |
+
+| 3.1 | BKUwYC4EkD8 | Cómo monetizar tu contenido sin hacerte viral | isaacontent | ≈17 min (por los capítulos visibles) | Explica 6 formas de ganar dinero creando contenido (marcas, UGC, afiliados, plataformas, productos digitales, gestión de redes), las mismas vías del módulo 3. |
+
+| 3.4 | LV_h0T05IFQ | 😁 INFOPRODUCTOS para principiantes 🤯 Ingresos Pasivos (Productos de Información)👈 | Crear Activos | No confirmada en la revisión | Qué son los infoproductos, qué conocimientos se pueden empaquetar y dónde venderlos, el tema de la lección 3.4. |
+Ejercicio: revisa tus últimas 10 publicaciones (o las de un creador de tu tema) y anota cuáles 3 rindieron mejor y qué tienen en común (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="como-vivir-de-internet" data-leccion="como-vivir-de-internet-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p>¿Prefieres una pregunta por pantalla? Haz el curso en modo examen o practica sin presión: avanzas por niveles, de Básico a Reto, y al final ves tu puntaje.</p><p><a class="btn" href="como-vivir-de-internet-examen.html"><i class="fa-solid fa-clipboard-check"></i> Modo examen</a> <a class="btn-ghost" href="como-vivir-de-internet-examen.html?modo=practica"><i class="fa-solid fa-rotate"></i> Modo práctica</a></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="como-vivir-de-internet"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "nivel": "basico", "leccion": "1.1", "pregunta": "¿Qué es el contenido digital, según la lección 1.1?", "opciones": ["Solo los videos de YouTube", "Cualquier información digitalizada que publicas: una foto, un video, un texto o una canción", "Solo lo que se vende por internet", "Un programa de edición"], "correcta": 1, "explicacion": "El contenido digital es cualquier información digitalizada que publicas: una foto, un video, un texto o una canción. Vivir de internet es generar ingresos con ese contenido propio."}, {"id": "a2", "tipo": "vf", "nivel": "basico", "leccion": "1.2", "pregunta": "Para descubrir tu pasión tienes que tenerlo claro para toda la vida antes de empezar a publicar.", "correcta": false, "explicacion": "Falso: no tienes que tenerlo claro para toda la vida. Empieza con lo que ya haces cada día, y si aún no encuentras tu pasión, aprende las herramientas para estar listo cuando aparezca."}, {"id": "a3", "tipo": "completar", "nivel": "basico", "leccion": "1.3", "pregunta": "Tu marca personal tiene que estar alineada con ___.", "opciones": ["lo que ofreces", "lo que vende tu vecino", "las tendencias del mes", "tu horario de sueño"], "correcta": 0, "explicacion": "Tu marca personal tiene que estar alineada con lo que ofreces: tu apariencia, tu forma de hablar y tu contexto son tu primera impresión."}, {"id": "a4", "tipo": "opcion", "nivel": "intermedio", "leccion": "2.2", "pregunta": "Según la lección 2.2, ¿cuánto tiempo tienes para captar la atención en un Reel de Instagram?", "opciones": ["10 minutos como mínimo", "Solo los primeros 2 segundos", "Entre 15 segundos y 3 minutos, y los más cortos, de menos de 90 segundos, son los que mejor funcionan para llegar a gente nueva", "No hay límite, la gente ve todo el video"], "correcta": 2, "explicacion": "En un Reel tienes entre 15 segundos y 3 minutos; los más cortos, de menos de 90 segundos, siguen siendo los que mejor funcionan para llegar a gente nueva."}, {"id": "a5", "tipo": "relacionar", "nivel": "intermedio", "leccion": "2.1", "pregunta": "Relaciona cada herramienta con lo que se usa para crear, según el libro.", "pares": [["CapCut", "Editar video: plantillas, pantalla verde, texto y subtítulos"], ["Canva", "Editar imágenes con plantillas, con versión gratuita"], ["Audacity", "Editar audio: básico y estable"]], "explicacion": "CapCut es para video, Canva para imágenes y Audacity para audio. El libro recomienda empezar con estas herramientas accesibles."}, {"id": "a6", "tipo": "vf", "nivel": "intermedio", "leccion": "3.1", "pregunta": "Google AdSense te paga por los anuncios que se muestran en tu web o tus videos, por clics o por impresiones.", "correcta": true, "explicacion": "Verdadero: con AdSense ganas dinero cada vez que un usuario hace clic en un anuncio o, en algunos casos, por la impresión de los anuncios."}, {"id": "a7", "tipo": "opcion", "nivel": "avanzado", "leccion": "3.3", "pregunta": "¿Cuál es la diferencia entre el marketing de afiliados y una membresía propia, según el libro?", "opciones": ["No hay ninguna diferencia", "En la afiliación recomiendas y ganas comisión; en la membresía te pagan por lo que tú mismo ofreces", "La afiliación solo funciona con música", "La membresía no genera ingresos recurrentes"], "correcta": 1, "explicacion": "En el marketing de afiliados te pagan por recomendar productos de otros (comisión por venta); en una suscripción o membresía propia te pagan por lo que tú ofreces. Ambas generan ingresos recurrentes."}, {"id": "a8", "tipo": "ordenar", "nivel": "avanzado", "leccion": "3.5", "pregunta": "Ordena cómo se construye un ingreso pasivo, según la lección 3.5.", "pasos": ["Crea algo una vez: un curso, una canción o un video", "Publícalo en su plataforma para que empiece a generar", "Cada pieza nueva se suma a las anteriores y los ingresos se acumulan"], "explicacion": "Un ingreso pasivo viene de algo que ya creaste y sigue generando sin tu atención constante; cada pieza nueva se suma a las anteriores."}, {"id": "a9", "tipo": "completar", "nivel": "avanzado", "leccion": "4.1", "pregunta": "El nivel completo del Programa de Socios de YouTube pide 1,000 suscriptores y, a elegir, ___ horas de reproducción en 12 meses o 10 millones de vistas de Shorts en 90 días.", "opciones": ["4,000", "400", "40,000", "40"], "correcta": 0, "explicacion": "El nivel completo pide 1,000 suscriptores y 4,000 horas de reproducción en 12 meses, o 10 millones de reproducciones válidas de Shorts en 90 días. Los requisitos cambian: revísalos en YouTube Studio."}, {"id": "a10", "tipo": "opcion", "nivel": "reto", "leccion": "4.4", "pregunta": "Según la gestión financiera del libro, ¿qué se hace primero con los ingresos que empiezan a entrar?", "opciones": ["Reinvertir todo en equipo nuevo", "Cubrir las necesidades básicas para vivir, y luego reinvertir y ahorrar", "Guardarlo todo sin tocarlo", "Gastarlo en publicidad"], "correcta": 1, "explicacion": "Primero cubre tus necesidades básicas (renta, alimentación, servicios, imprevistos); luego reinvierte en tu negocio y ahorra. Reinvertirlo todo sin tener lo básico cubierto pone en riesgo tu estabilidad."}, {"id": "a11", "tipo": "relacionar", "nivel": "reto", "leccion": "4.5", "pregunta": "Relaciona cada parte del SEO con lo que hace.", "pares": [["Título claro", "Dice de qué trata la página en pocas palabras"], ["Descripción", "Resume en una o dos líneas qué encontrará quien entre"], ["Etiquetas OG", "Controlan la tarjeta que se ve al compartir el enlace"]], "explicacion": "El SEO es cómo presentas tu trabajo para que los buscadores lo entiendan: título claro, descripción precisa y etiquetas OG para la vista previa al compartir."}, {"id": "a12", "tipo": "ordenar", "nivel": "reto", "leccion": "4.3", "pregunta": "Ordena cómo sacarle varias fuentes de ingreso a una sola pieza de contenido, según la lección 4.3.", "pasos": ["Graba el podcast en video", "Extrae el audio y súbelo a Spotify", "Corta clips y publícalos en redes para atraer más audiencia"], "explicacion": "Una sola pieza puede dar audio en Spotify, video en YouTube o Facebook, contenido premium y clips en redes: una pieza, varias fuentes de ingreso."}]</script></section>
+<h2>Cierre — Cómo vivir de internet</h2>
+<p>Ya sabes qué es vivir de internet según el libro: encontrar tu pasión, construir tu marca, elegir dónde publicar, crear contenido de valor, crecer con tu audiencia y con otros creadores, y monetizar por varias vías (anuncios, donaciones, patrocinios, afiliados, productos digitales e ingresos pasivos), con tus finanzas en orden y revisando qué funciona.</p>
+<p>El libro sigue con más material (el síndrome del impostor, el equilibrio, el estrés, casos de éxito, la ética del contenido y la planificación), que queda como ampliación de este curso cuando el autor lo decida. Lo que sigue ahora es empezar: una pieza de contenido, en una plataforma, con tu tema.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>

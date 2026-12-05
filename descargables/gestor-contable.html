@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestor contable — ingresos y gastos</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; padding: 20px 15px; }
+  main { max-width: 600px; margin: 0 auto; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; }
+  h1 { margin-top: 0; color: #1a3a5c; font-size: 1.5em; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  form label { font-size: 0.9em; color: #555; display: block; margin-bottom: 3px; }
+  form input, form select { width: 100%; box-sizing: border-box; padding: 9px; font-size: 1em; border: 1px solid #ccc; border-radius: 6px; }
+  form .ancho { grid-column: span 2; }
+  form button { grid-column: span 2; padding: 11px; font-size: 1em; background: #1a3a5c; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  .resumen { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 20px 0; text-align: center; }
+  .resumen div { background: #f7f7f7; border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 5px; }
+  .resumen .num { font-size: 1.3em; font-weight: bold; }
+  .ingreso { color: #15803d; }
+  .gasto { color: #b91c1c; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 4px; border-bottom: 1px solid #eee; text-align: left; font-size: 0.95em; }
+  td.num { text-align: right; }
+  td button { background: none; border: none; color: #c00; font-size: 1.1em; cursor: pointer; }
+  .acciones { text-align: right; margin-top: 15px; }
+  .acciones button { background: none; border: 1px solid #ccc; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+  .nota { font-size: 0.85em; color: #777; margin-top: 20px; }
+  @media (max-width: 500px) { form { grid-template-columns: 1fr; } form .ancho, form button { grid-column: span 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gestor contable</h1>
+  <p>Anota tus ingresos y gastos. Todo se guarda en tu propio navegador: nadie más lo ve y no se sube a ningún servidor.</p>
+
+  <form id="form">
+    <div><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+    <div><label for="tipo">Tipo</label>
+      <select id="tipo"><option value="Ingreso">Ingreso</option><option value="Gasto">Gasto</option></select>
+    </div>
+    <div class="ancho"><label for="concepto">Concepto</label><input id="concepto" type="text" placeholder="Ej.: Venta de café" required></div>
+    <div class="ancho"><label for="monto">Monto</label><input id="monto" type="number" min="0" step="0.01" placeholder="0.00" required></div>
+    <button type="submit">Añadir movimiento</button>
+  </form>
+
+  <div class="resumen">
+    <div><div>Ingresos</div><div class="num ingreso" id="tot-ingresos">$0.00</div></div>
+    <div><div>Gastos</div><div class="num gasto" id="tot-gastos">$0.00</div></div>
+    <div><div>Balance</div><div class="num" id="tot-balance">$0.00</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th style="text-align:right">Monto</th><th></th></tr></thead>
+    <tbody id="lista"></tbody>
+  </table>
+  <div class="acciones"><button id="borrar-todo" type="button">Borrar todo</button></div>
+
+  <p class="nota">Herramienta del curso de contabilidad básica de Aula Conjunta. Funciona sin instalar nada y sin internet: haz doble clic en el archivo y se abre en tu navegador. Si cambias de computadora o de navegador, tus datos no viajan contigo: cada navegador guarda lo suyo. Para llevar lo mismo en Excel, usa la plantilla control-ingresos-gastos.xlsx del mismo curso.</p>
+</main>
+<script>
+  // Los movimientos viven en localStorage de TU navegador, con la clave "gestor-contable".
+  let movs = JSON.parse(localStorage.getItem("gestor-contable")) || [];
+  const lista = document.getElementById("lista");
+
+  function dinero(n) {
+    return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function guardar() {
+    localStorage.setItem("gestor-contable", JSON.stringify(movs));
+  }
+
+  function mostrar() {
+    lista.innerHTML = "";
+    let ing = 0, gas = 0;
+    movs.forEach((m, i) => {
+      if (m.tipo === "Ingreso") ing += m.monto; else gas += m.monto;
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + m.fecha + "</td><td>" + m.concepto.replace(/</g, "&lt;") + "</td><td>" + m.tipo + "</td><td class='num'>" + dinero(m.monto) + "</td>";
+      const td = document.createElement("td");
+      const btn = document.createElement("button");
+      btn.textContent = "×";
+      btn.title = "Borrar";
+      btn.onclick = () => { movs.splice(i, 1); guardar(); mostrar(); };
+      td.appendChild(btn);
+      tr.appendChild(td);
+      lista.appendChild(tr);
+    });
+    document.getElementById("tot-ingresos").textContent = dinero(ing);
+    document.getElementById("tot-gastos").textContent = dinero(gas);
+    document.getElementById("tot-balance").textContent = dinero(ing - gas);
+  }
+
+  document.getElementById("fecha").valueAsDate = new Date();
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const monto = parseFloat(document.getElementById("monto").value);
+    if (!monto || monto <= 0) return;
+    movs.unshift({
+      fecha: document.getElementById("fecha").value,
+      concepto: document.getElementById("concepto").value.trim(),
+      tipo: document.getElementById("tipo").value,
+      monto: monto
+    });
+    document.getElementById("concepto").value = "";
+    document.getElementById("monto").value = "";
+    guardar();
+    mostrar();
+  });
+  document.getElementById("borrar-todo").onclick = () => {
+    if (confirm("¿Borrar todos los movimientos?")) { movs = []; guardar(); mostrar(); }
+  };
+  mostrar();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café El Mirador — Menú digital</title>
+<style>
+  body { background: #faf7f2; color: #333; font-family: Georgia, serif; margin: 0; padding: 20px; }
+  main { max-width: 700px; margin: 0 auto; }
+  h1 { text-align: center; color: #5b3a1e; font-size: 2.2em; margin-bottom: 0; }
+  .sub { text-align: center; color: #888; margin-top: 5px; }
+  h2 { color: #5b3a1e; border-bottom: 2px solid #d9c7a7; padding-bottom: 5px; margin-top: 35px; }
+  .plato { display: flex; justify-content: space-between; gap: 15px; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .plato .nombre { font-weight: bold; }
+  .plato .desc { color: #666; font-size: 0.9em; }
+  .plato .precio { white-space: nowrap; font-weight: bold; color: #5b3a1e; }
+  .nota { font-size: 0.85em; color: #777; margin-top: 30px; text-align: center; }
+  @media (max-width: 600px) {
+    main { padding: 0 5px; }
+    h1 { font-size: 1.6em; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Café El Mirador</h1>
+  <p class="sub">Café, desayunos y postres — menú del día</p>
+
+  <h2>Bebidas</h2>
+  <div class="plato"><div><div class="nombre">Café de olla</div><div class="desc">Café tradicional con canela y piloncillo.</div></div><div class="precio">$35</div></div>
+  <div class="plato"><div><div class="nombre">Café con leche</div><div class="desc">Espresso suave con leche caliente.</div></div><div class="precio">$40</div></div>
+  <div class="plato"><div><div class="nombre">Chocolate caliente</div><div class="desc">Chocolate espeso, con un toque de vainilla.</div></div><div class="precio">$45</div></div>
+
+  <h2>Desayunos</h2>
+  <div class="plato"><div><div class="nombre">Huevos al gusto</div><div class="desc">Con frijoles, pan y café incluido.</div></div><div class="precio">$85</div></div>
+  <div class="plato"><div><div class="nombre">Chilaquiles verdes</div><div class="desc">Con pollo, crema y queso.</div></div><div class="precio">$90</div></div>
+  <div class="plato"><div><div class="nombre">Fruta con yogurt</div><div class="desc">Fruta de temporada, yogurt y miel.</div></div><div class="precio">$70</div></div>
+
+  <h2>Postres</h2>
+  <div class="plato"><div><div class="nombre">Pan dulce del día</div><div class="desc">Recién horneado, cambia cada mañana.</div></div><div class="precio">$25</div></div>
+  <div class="plato"><div><div class="nombre">Flan de la casa</div><div class="desc">Flan cremoso con caramelo.</div></div><div class="precio">$40</div></div>
+  <div class="plato"><div><div class="nombre">Pastel de chocolate</div><div class="desc">Rebanada generosa, para compartir o no.</div></div><div class="precio">$55</div></div>
+
+  <p class="nota">Menú de ejemplo del curso de HTML de Aula Conjunta. Café El Mirador es un café inventado y todos los precios son inventados, solo para practicar. No los uses como precios reales.</p>
+</main>
+</body>
+</html>

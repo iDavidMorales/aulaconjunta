@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS desde cero | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="CSS desde cero | Aula Conjunta | Routicket">
+<meta property="og:description" content="Dale color, forma y estilo a tu página web, aunque nunca hayas programado.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/css-desde-cero">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSS desde cero | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Dale color, forma y estilo a tu página web, aunque nunca hayas programado.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="CSS desde cero">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>CSS desde cero</h1><p>Dale color, forma y estilo a tu página web, aunque nunca hayas programado.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="CSS desde cero" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>0 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/css-desde-cero"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=CSS+desde+cero+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fcss-desde-cero" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fcss-desde-cero" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fcss-desde-cero&text=CSS+desde+cero+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="css-desde-cero" data-total="20"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 20 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si ya tienes una página y quieres que se vea bien: colores, texto, cajas y diseño para celular y computadora.</p></div>
+<div class="card"><h2>Para quién</h2><p>para gente que no programa y ya tiene (o puede copiar) una página en HTML y quiere que se vea bien: colores, letras bonitas, espacios ordenados y un diseño que funcione en el celular y en la computadora.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae explicación, un ejemplo ficticio, un ejercicio corto y, donde encaje, los errores más comunes. Necesitas tu página `index.html` del curso de HTML (o el modelo de la lección 3.4 de ese curso) y un archivo nuevo, `estilos.css`.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>todo el código es corto, correcto y se puede copiar y pegar. Si algo no sale, la lección 4.3 explica cómo pedirle a una IA que lo arregle.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Qué es CSS y cómo se conecta con tu página</h2>
+<p><strong>Objetivo:</strong> entender qué es CSS, conectarlo con tu HTML y cambiar tu primer color.</p>
+<div class="camino">
+<details data-leccion="css-desde-cero-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es CSS y para qué sirve</summary>
+<div class="leccion-texto"><p>**Errores comunes:** pensar que CSS cambia el contenido (no: solo cambia cómo se ve); intentar poner estilos con etiquetas HTML viejas como `&lt;font&gt;` (eso ya no se usa).</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu página `index.html` y anota 3 cosas que te gustaría que se vieran distinto (color, tamaño, espacios) (5 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/wZniZEbPAzk" title="Aprende CSS ahora! curso completo GRATIS desde cero — HolaMundo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Aprende CSS ahora! curso completo GRATIS desde cero — HolaMundo</figcaption></figure>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/XqFR2lqBYPs" title="Aprende HTML y CSS - Curso Desde Cero — freeCodeCamp Español" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Aprende HTML y CSS - Curso Desde Cero — freeCodeCamp Español</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es CSS y para qué sirve
+**Errores comunes:** pensar que CSS cambia el contenido (no: solo cambia cómo se ve); intentar poner estilos con etiquetas HTML viejas como `&lt;font&gt;` (eso ya no se usa).
+Ejercicio: abre tu página `index.html` y anota 3 cosas que te gustaría que se vieran distinto (color, tamaño, espacios) (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Las tres formas de poner CSS (y cuál usar)</summary>
+<div class="leccion-texto"><p>**Errores comunes:** escribir mal el nombre del archivo en el `href` (`estilo.css` en vez de `estilos.css`); poner el `&lt;link&gt;` dentro del `&lt;body&gt;`.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea `estilos.css` vacío y conéctalo a tu `index.html` con la línea `&lt;link&gt;` (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Las tres formas de poner CSS (y cuál usar)
+**Errores comunes:** escribir mal el nombre del archivo en el `href` (`estilo.css` en vez de `estilos.css`); poner el `&lt;link&gt;` dentro del `&lt;body&gt;`.
+Ejercicio: crea `estilos.css` vacío y conéctalo a tu `index.html` con la línea `&lt;link&gt;` (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Selectores: decirle a CSS a qué elemento hablas</summary>
+<div class="leccion-texto"><p>**Errores comunes:** olvidar las llaves `{ }` o el punto y coma `;` al final de cada propiedad (sin él, la siguiente propiedad no se aplica).</p><div class="ejercicio"><strong>Ejercicio:</strong> en tu `estilos.css`, pon tus `h1` en un color y tus párrafos en otro (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Selectores: decirle a CSS a qué elemento hablas
+**Errores comunes:** olvidar las llaves `{ }` o el punto y coma `;` al final de cada propiedad (sin él, la siguiente propiedad no se aplica).
+Ejercicio: en tu `estilos.css`, pon tus `h1` en un color y tus párrafos en otro (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Tu primer estilo completo</summary>
+<div class="leccion-texto"><p>**Errores comunes:** guardar el CSS pero no recargar la página; editar el archivo equivocado (el HTML en vez del CSS).</p><div class="ejercicio"><strong>Ejercicio:</strong> copia estas reglas en tu `estilos.css`, cambia los colores por los tuyos y recarga (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Tu primer estilo completo
+**Errores comunes:** guardar el CSS pero no recargar la página; editar el archivo equivocado (el HTML en vez del CSS).
+Ejercicio: copia estas reglas en tu `estilos.css`, cambia los colores por los tuyos y recarga (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Colores y fondos</summary>
+<div class="leccion-texto"><p>**Errores comunes:** texto claro sobre fondo claro (no se lee); usar demasiados colores distintos a la vez (con 3 basta para empezar).</p><div class="ejercicio"><strong>Ejercicio:</strong> elige 3 colores (uno para títulos, uno para fondo y uno para texto) y aplícalos a tu página (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Colores y fondos
+**Errores comunes:** texto claro sobre fondo claro (no se lee); usar demasiados colores distintos a la vez (con 3 basta para empezar).
+Ejercicio: elige 3 colores (uno para títulos, uno para fondo y uno para texto) y aplícalos a tu página (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — Texto, tipografía y cajas</h2>
+<p><strong>Objetivo:</strong> controlar letras y tamaños, y entender las cajas: márgenes, bordes y relleno.</p>
+<div class="camino">
+<details data-leccion="css-desde-cero-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Texto y tipografía</summary>
+<div class="leccion-texto"><p>**Errores comunes:** letra demasiado pequeña (menos de 16 px cuesta leerla); mezclar 4 o 5 tipos de letra en la misma página.</p><div class="ejercicio"><strong>Ejercicio:</strong> cambia la letra y el tamaño de tus párrafos y de tus títulos (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Texto y tipografía
+**Errores comunes:** letra demasiado pequeña (menos de 16 px cuesta leerla); mezclar 4 o 5 tipos de letra en la misma página.
+Ejercicio: cambia la letra y el tamaño de tus párrafos y de tus títulos (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Tamaños: px, % y em</summary>
+<div class="leccion-texto"><p>**Errores comunes:** poner anchos fijos enormes en `px` (en el celular se salen de la pantalla); olvidar `max-width` y que la imagen ocupe toda la pantalla.</p><div class="ejercicio"><strong>Ejercicio:</strong> pon a tus imágenes `width: 100%` y `max-width: 600px` y comprueba cómo se ven (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Tamaños: px, % y em
+**Errores comunes:** poner anchos fijos enormes en `px` (en el celular se salen de la pantalla); olvidar `max-width` y que la imagen ocupe toda la pantalla.
+Ejercicio: pon a tus imágenes `width: 100%` y `max-width: 600px` y comprueba cómo se ven (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Márgenes, bordes y relleno: el modelo de caja</summary>
+<div class="leccion-texto"><p>**Errores comunes:** confundir `padding` con `margin` (si el fondo de color crece, era `padding`); poner márgenes enormes que dejan la página vacía.</p><div class="ejercicio"><strong>Ejercicio:</strong> dale a tus secciones `padding`, `margin` y un borde fino, y recarga para ver el cambio (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/4vaK4MVryEs" title="Curso Básico de CSS3 | Diseño Web desde Cero ( 40 MIN ) — Cesar Colina" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Curso Básico de CSS3 | Diseño Web desde Cero ( 40 MIN ) — Cesar Colina</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Márgenes, bordes y relleno: el modelo de caja
+**Errores comunes:** confundir `padding` con `margin` (si el fondo de color crece, era `padding`); poner márgenes enormes que dejan la página vacía.
+Ejercicio: dale a tus secciones `padding`, `margin` y un borde fino, y recarga para ver el cambio (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> El modelo de caja, en la práctica</summary>
+<div class="leccion-texto"><p>**Errores comunes:** no ponerla y que las cajas se salgan del ancho previsto al sumarles relleno y bordes.</p><div class="ejercicio"><strong>Ejercicio:</strong> añade la regla a tu `estilos.css` y comprueba que nada se rompe (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 El modelo de caja, en la práctica
+**Errores comunes:** no ponerla y que las cajas se salgan del ancho previsto al sumarles relleno y bordes.
+Ejercicio: añade la regla a tu `estilos.css` y comprueba que nada se rompe (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Centrar cosas (sin pelearte)</summary>
+<div class="leccion-texto"><p>**Errores comunes:** intentar centrar con muchos `&lt;br&gt;` o espacios (no funciona); poner `text-align: center` a todo y que nada se pueda leer cómodo.</p><div class="ejercicio"><strong>Ejercicio:</strong> aplica este `main` centrado a tu página (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Centrar cosas (sin pelearte)
+**Errores comunes:** intentar centrar con muchos `&lt;br&gt;` o espacios (no funciona); poner `text-align: center` a todo y que nada se pueda leer cómodo.
+Ejercicio: aplica este `main` centrado a tu página (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Diseño para celular y computadora</h2>
+<p><strong>Objetivo:</strong> que tu página se vea bien en pantallas grandes y chicas, y dejar tu página personal con estilo terminado.</p>
+<div class="camino">
+<details data-leccion="css-desde-cero-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Unidades relativas: que todo se adapte</summary>
+<div class="leccion-texto"><p>Para que una página se adapte, evita anchos fijos en `px` para las cajas grandes. Usa `%` y `max-width`: la caja crece hasta un límite y luego se queda quieta. Las letras pueden quedarse en `px` al principio.</p>
+<p>```css</p>
+<p>img, video {</p>
+<p>max-width: 100%;</p>
+<p>}</p>
+<p>```</p>
+<p>Con esta regla, ninguna imagen ni video se sale de su caja, por grande que sea el archivo.</p>
+<p>Ejemplo: Lucía pone `max-width: 100%` y sus fotos dejan de salirse en el celular.</p><div class="ejercicio"><strong>Ejercicio:</strong> añade la regla a tu CSS y abre tu página en una ventana estrecha del navegador para comprobarlo (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Unidades relativas: que todo se adapte
+Para que una página se adapte, evita anchos fijos en `px` para las cajas grandes. Usa `%` y `max-width`: la caja crece hasta un límite y luego se queda quieta. Las letras pueden quedarse en `px` al principio.
+
+```css
+
+img, video {
+
+max-width: 100%;
+
+}
+
+```
+
+Con esta regla, ninguna imagen ni video se sale de su caja, por grande que sea el archivo.
+
+Ejemplo: Lucía pone `max-width: 100%` y sus fotos dejan de salirse en el celular.
+Ejercicio: añade la regla a tu CSS y abre tu página en una ventana estrecha del navegador para comprobarlo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Flexbox básico: poner cosas en fila</summary>
+<div class="leccion-texto"><p>**Errores comunes:** olvidar `flex-wrap: wrap` y que los elementos se aplasten en pantallas chicas; usar flexbox para todo, incluso para centrar una sola línea de texto.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea una fila con tu foto y tu presentación usando `display: flex` y `gap` (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Flexbox básico: poner cosas en fila
+**Errores comunes:** olvidar `flex-wrap: wrap` y que los elementos se aplasten en pantallas chicas; usar flexbox para todo, incluso para centrar una sola línea de texto.
+Ejercicio: crea una fila con tu foto y tu presentación usando `display: flex` y `gap` (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Media queries: reglas que solo valen en pantallas chicas</summary>
+<div class="leccion-texto"><p>**Errores comunes:** escribir la media query antes que las reglas generales (las generales la tapan; va al final del archivo); usar muchos tamaños distintos en vez de uno o dos.</p><div class="ejercicio"><strong>Ejercicio:</strong> añade una media query a tu CSS que achique tu `h1` y pase tus filas a columna en pantallas chicas (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Media queries: reglas que solo valen en pantallas chicas
+**Errores comunes:** escribir la media query antes que las reglas generales (las generales la tapan; va al final del archivo); usar muchos tamaños distintos en vez de uno o dos.
+Ejercicio: añade una media query a tu CSS que achique tu `h1` y pase tus filas a columna en pantallas chicas (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Un menú sencillo que se adapta</summary>
+<div class="leccion-texto"><p>**Errores comunes:** dejar las viñetas del menú (se ve como lista, no como menú); enlaces sin separación que se tocan entre sí.</p><div class="ejercicio"><strong>Ejercicio:</strong> añade este menú a tu página (HTML + CSS) y comprueba cómo se ve en ventana ancha y estrecha (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Un menú sencillo que se adapta
+**Errores comunes:** dejar las viñetas del menú (se ve como lista, no como menú); enlaces sin separación que se tocan entre sí.
+Ejercicio: añade este menú a tu página (HTML + CSS) y comprueba cómo se ve en ventana ancha y estrecha (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Darle estilo a tu página personal (proyecto final del módulo)</summary>
+<div class="leccion-texto"><p>**Errores comunes:** cambiar los colores y no guardar el CSS antes de recargar; copiar el CSS sin copiar también el `&lt;link&gt;` del HTML.</p><div class="ejercicio"><strong>Ejercicio:</strong> copia este CSS, conéctalo a tu página y cambia los colores por los tuyos. Abre tu página en la computadora y en el celular (o en una ventana estrecha) y anota qué ajustarías (20 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Darle estilo a tu página personal (proyecto final del módulo)
+**Errores comunes:** cambiar los colores y no guardar el CSS antes de recargar; copiar el CSS sin copiar también el `&lt;link&gt;` del HTML.
+Ejercicio: copia este CSS, conéctalo a tu página y cambia los colores por los tuyos. Abre tu página en la computadora y en el celular (o en una ventana estrecha) y anota qué ajustarías (20 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — CSS con ayuda de una inteligencia artificial</h2>
+<p><strong>Objetivo:</strong> pedirle a una IA que te genere estilos CSS, copiarlos, probarlos y pedirle que los arregle cuando algo no salga.</p>
+<div class="camino">
+<details data-leccion="css-desde-cero-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Qué pedirle exactamente a una IA</summary>
+<div class="leccion-texto"><p>**Errores comunes:** pedir &quot;ponla bonita&quot; sin decir colores ni medidas (sale lo que la IA quiera); pedirle a la IA que cambie el HTML cuando solo quieres cambiar el estilo.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu propio mensaje para pedir el CSS de tu página, con tus colores y tu ancho (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Qué pedirle exactamente a una IA
+**Errores comunes:** pedir &quot;ponla bonita&quot; sin decir colores ni medidas (sale lo que la IA quiera); pedirle a la IA que cambie el HTML cuando solo quieres cambiar el estilo.
+Ejercicio: escribe tu propio mensaje para pedir el CSS de tu página, con tus colores y tu ancho (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Cómo copiar el resultado y probarlo en el navegador</summary>
+<div class="leccion-texto"><p>**Errores comunes:** pegar el CSS encima de tu archivo bueno sin copia de seguridad; probar solo en pantalla grande y no en ventana estrecha.</p><div class="ejercicio"><strong>Ejercicio:</strong> pide a una IA una versión nueva de tu CSS, guárdala aparte y compara las dos en el navegador (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Cómo copiar el resultado y probarlo en el navegador
+**Errores comunes:** pegar el CSS encima de tu archivo bueno sin copia de seguridad; probar solo en pantalla grande y no en ventana estrecha.
+Ejercicio: pide a una IA una versión nueva de tu CSS, guárdala aparte y compara las dos en el navegador (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Cómo pedirle que lo arregle cuando algo no sale</summary>
+<div class="leccion-texto"><p>**Errores comunes:** decir solo &quot;no se ve bien&quot; sin decir qué se ve ni pegar el código; copiar la corrección sin leer qué cambió.</p><div class="ejercicio"><strong>Ejercicio:</strong> rompe a propósito un estilo (por ejemplo, quita un `;` o una llave) y pídele a la IA que encuentre el error (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Cómo pedirle que lo arregle cuando algo no sale
+**Errores comunes:** decir solo &quot;no se ve bien&quot; sin decir qué se ve ni pegar el código; copiar la corrección sin leer qué cambió.
+Ejercicio: rompe a propósito un estilo (por ejemplo, quita un `;` o una llave) y pídele a la IA que encuentre el error (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Proyectos guiados con IA (1): página personal con estilo y menú digital</summary>
+<div class="leccion-texto"><p>**Errores comunes:** pedirle el menú con 20 estilos distintos a la vez (mejor pocos y claros); olvidar la regla para celular.</p><div class="ejercicio"><strong>Ejercicio:</strong> termina los dos proyectos y guarda las versiones finales (30 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Proyectos guiados con IA (1): página personal con estilo y menú digital
+**Errores comunes:** pedirle el menú con 20 estilos distintos a la vez (mejor pocos y claros); olvidar la regla para celular.
+Ejercicio: termina los dos proyectos y guarda las versiones finales (30 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="css-desde-cero-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Proyectos guiados con IA (2): calculadora y lista de tareas con estilo</summary>
+<div class="leccion-texto"><p>**Errores comunes:** pedirle el estilo de la calculadora sin haber hecho su HTML (primero la estructura, luego el estilo); mezclar el CSS de los 4 proyectos en un solo archivo sin orden.</p>
+<p>Videos en español para principiantes, verificados por oEmbed el 5 dic 2026. Cada uno se liga a una lección concreta del curso.</p>
+<p>- **Lección 1.1 — Qué es CSS y para qué sirve:** &quot;Aprende CSS ahora! curso completo GRATIS desde cero&quot; — canal: HolaMundo — ID: `wZniZEbPAzk` — https://www.youtube.com/watch?v=wZniZEbPAzk — duración aproximada: curso completo (la duración exacta no se ve en oEmbed; ver el principio para la introducción a CSS).</p>
+<p>- **Lección 1.1 y Módulo 1 — Qué es CSS (también cubre HTML):** &quot;Aprende HTML y CSS - Curso Desde Cero&quot; — canal: freeCodeCamp Español — ID: `XqFR2lqBYPs` — https://www.youtube.com/watch?v=XqFR2lqBYPs — duración aproximada: más de 5 horas (curso completo; la parte de CSS empieza después de la de HTML).</p>
+<p>- **Lección 2.3 — Márgenes, bordes y relleno:** &quot;Curso Básico de CSS3 | Diseño Web desde Cero ( 40 MIN )&quot; — canal: Cesar Colina (AcademiaWeb) — ID: `4vaK4MVryEs` — https://www.youtube.com/watch?v=4vaK4MVryEs — duración aproximada: 40 minutos.</p><div class="ejercicio"><strong>Ejercicio:</strong> genera los dos estilos con la IA y guárdalos (20 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Proyectos guiados con IA (2): calculadora y lista de tareas con estilo
+**Errores comunes:** pedirle el estilo de la calculadora sin haber hecho su HTML (primero la estructura, luego el estilo); mezclar el CSS de los 4 proyectos en un solo archivo sin orden.
+
+Videos en español para principiantes, verificados por oEmbed el 5 dic 2026. Cada uno se liga a una lección concreta del curso.
+
+- **Lección 1.1 — Qué es CSS y para qué sirve:** &quot;Aprende CSS ahora! curso completo GRATIS desde cero&quot; — canal: HolaMundo — ID: `wZniZEbPAzk` — https://www.youtube.com/watch?v=wZniZEbPAzk — duración aproximada: curso completo (la duración exacta no se ve en oEmbed; ver el principio para la introducción a CSS).
+
+- **Lección 1.1 y Módulo 1 — Qué es CSS (también cubre HTML):** &quot;Aprende HTML y CSS - Curso Desde Cero&quot; — canal: freeCodeCamp Español — ID: `XqFR2lqBYPs` — https://www.youtube.com/watch?v=XqFR2lqBYPs — duración aproximada: más de 5 horas (curso completo; la parte de CSS empieza después de la de HTML).
+
+- **Lección 2.3 — Márgenes, bordes y relleno:** &quot;Curso Básico de CSS3 | Diseño Web desde Cero ( 40 MIN )&quot; — canal: Cesar Colina (AcademiaWeb) — ID: `4vaK4MVryEs` — https://www.youtube.com/watch?v=4vaK4MVryEs — duración aproximada: 40 minutos.
+Ejercicio: genera los dos estilos con la IA y guárdalos (20 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="css-desde-cero" data-leccion="css-desde-cero-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Las actividades de este curso se preparan.</p></section>
+<h2>Cierre — Tu página ya se ve como tú quieres</h2>
+<p>CSS es el estilo: colores, letras, espacios y adaptación a cada pantalla. Ya sabes conectar una hoja de estilos, elegir colores y tipografía, ordenar las cajas con márgenes, bordes y relleno, centrar el contenido y hacer que tu página se vea bien en el celular y en la computadora. Y sabes pedirle a una IA que te genere el estilo y que te ayude a arreglarlo. En el siguiente curso, JavaScript, tu página dejará de ser solo bonita: los botones empezarán a hacer cosas.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
