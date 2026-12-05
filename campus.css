@@ -146,3 +146,13 @@ body.ac-focus-mode .ac-course-tools{position:fixed;right:12px;top:12px;z-index:7
 .ac-reduced-motion *, .ac-reduced-motion *::before,.ac-reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 @media(max-width:760px){.ac-campus-top-link span{display:none}.ac-campus-top-link{padding:9px 11px}.ac-course-tools{width:100%;margin:0}.ac-course-tools button{flex:1}.ac-home-summary,.ac-welcome{align-items:stretch;flex-direction:column}.ac-home-summary>div:last-child,.ac-welcome-actions{flex-direction:row;flex-wrap:wrap}.ac-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-campus-grid{grid-template-columns:1fr}.ac-catalog-selects{grid-template-columns:1fr}.ac-course-resume{align-items:flex-start;flex-direction:column}.ac-task-form{grid-template-columns:1fr}.ac-task-form input:first-child,.ac-task-form select,.ac-task-form button{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Contraste del aviso de cupo: legible en tema claro y oscuro. */
+.ac-capacity-banner{background:#f2f7e6;color:#17243e;border-color:#cfe3a8}
+.ac-capacity-banner strong{color:#17243e}
+.ac-capacity-banner small{color:#42516a}
+.ac-capacity-banner>a{background:#e3efce;color:#17243e}
+html[data-ac-theme="dark"] .ac-capacity-banner{background:#1f2937;color:#f3f4f6;border-color:#52633d}
+html[data-ac-theme="dark"] .ac-capacity-banner strong{color:#f3f4f6}
+html[data-ac-theme="dark"] .ac-capacity-banner small{color:#c4cede}
+html[data-ac-theme="dark"] .ac-capacity-banner>a{background:#374151;color:#f3f4f6}

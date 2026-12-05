@@ -8,7 +8,7 @@
   if (head && !document.querySelector('link[data-ac-campus-styles]')) {
     var styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
-    styleLink.href = "/campus.css";
+    styleLink.href = "/campus.css?v=20261204-2";
     styleLink.setAttribute("data-ac-campus-styles", "true");
     head.appendChild(styleLink);
   }
