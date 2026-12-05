@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word y Office | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Word y Office | Aula Conjunta | Routicket">
+<meta property="og:description" content="Word, PowerPoint, Excel básico y Outlook/Teams: las herramientas de oficina para escribir documentos, presentar ideas, llevar cuentas simples y organizar tu trabajo.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/word-y-office">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word y Office | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Word, PowerPoint, Excel básico y Outlook/Teams: las herramientas de oficina para escribir documentos, presentar ideas, llevar cuentas simples y organizar tu trabajo.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="Word y Office">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Word y Office</h1><p>Word, PowerPoint, Excel básico y Outlook/Teams: las herramientas de oficina para escribir documentos, presentar ideas, llevar cuentas simples y organizar tu trabajo.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Word y Office" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/word-y-office"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Word+y+Office+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fword-y-office" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fword-y-office" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fword-y-office&text=Word+y+Office+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="word-y-office" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si usas la computadora para el trabajo o la escuela y quieres dominar Word, PowerPoint y el correo: documentos, presentaciones y reuniones.</p></div>
+<div class="card"><h2>Para quién</h2><p>personas que usan la computadora en el trabajo o en sus estudios y quieren dominar lo esencial de Office sin perderse en funciones que nunca van a usar.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema desarrollado, un ejemplo ficticio, un ejercicio y, donde encaje, los errores comunes.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. No hay precios ni datos reales de negocios. El curso profundo de Excel es otro curso: aquí solo va lo esencial para la oficina.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Word: documentos</h2>
+<p><strong>Objetivo:</strong> crear documentos ordenados y presentables: cartas, informes y trabajos con buena forma.</p>
+<div class="camino">
+<details data-leccion="word-y-office-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Word desde cero: crear, guardar y abrir</summary>
+<div class="leccion-texto"><p>Word es el programa para escribir documentos. Al abrirlo eliges un documento en blanco, escribes, y lo guardas con un nombre que te diga qué es (no &quot;Documento1&quot;). Guardar pronto y seguido es la regla número uno: si se va la luz o se cierra el programa, lo guardado se queda. Word también guarda copias automáticas, pero no hay que confiarse: el guardado manual manda.</p>
+<p>**Ejemplo ficticio:** una persona escribe una carta para la tienda de ropa en línea, no la guarda, y se le apaga la computadora: pierde todo. Desde ese día guarda con Ctrl + S cada pocos minutos y pone nombres claros a sus archivos.</p>
+<p>📺 **Video recomendado:** &quot;CURSO DE WORD BASICO. TUTORIAL COMPLETO 2023. Empieza desde cero Termina en un nivel Avanzado | YSA&quot; — Yo soy autodidacta — https://www.youtube.com/watch?v=T1kcjZKC784 (50:55). Complementa esta lección porque recorre Word desde cero en español: crear, guardar, editar texto y dar formato.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre Word, crea un documento en blanco, escribe 3 líneas y guárdalo con un nombre claro en una carpeta que encuentres después (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/T1kcjZKC784" title="CURSO DE WORD BASICO. TUTORIAL COMPLETO 2023. Empieza desde cero — Yo soy autodidacta" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>CURSO DE WORD BASICO. TUTORIAL COMPLETO 2023. Empieza desde cero — Yo soy autodidacta</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Word desde cero: crear, guardar y abrir
+Word es el programa para escribir documentos. Al abrirlo eliges un documento en blanco, escribes, y lo guardas con un nombre que te diga qué es (no &quot;Documento1&quot;). Guardar pronto y seguido es la regla número uno: si se va la luz o se cierra el programa, lo guardado se queda. Word también guarda copias automáticas, pero no hay que confiarse: el guardado manual manda.
+
+**Ejemplo ficticio:** una persona escribe una carta para la tienda de ropa en línea, no la guarda, y se le apaga la computadora: pierde todo. Desde ese día guarda con Ctrl + S cada pocos minutos y pone nombres claros a sus archivos.
+
+📺 **Video recomendado:** &quot;CURSO DE WORD BASICO. TUTORIAL COMPLETO 2023. Empieza desde cero Termina en un nivel Avanzado | YSA&quot; — Yo soy autodidacta — https://www.youtube.com/watch?v=T1kcjZKC784 (50:55). Complementa esta lección porque recorre Word desde cero en español: crear, guardar, editar texto y dar formato.
+Ejercicio: abre Word, crea un documento en blanco, escribe 3 líneas y guárdalo con un nombre claro en una carpeta que encuentres después (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Dar formato al texto: fuente, tamaño, negrita</summary>
+<div class="leccion-texto"><p>El formato es cómo se ve el texto: la fuente (el tipo de letra), el tamaño, la negrita, la cursiva y el color. La regla es usarlo con medida: un documento con 5 fuentes y 4 colores se ve desordenado; con una fuente, dos tamaños y negrita para lo importante, se ve profesional. La negrita es para destacar, no para escribir todo en negrita: si todo destaca, nada destaca.</p>
+<p>**Ejemplo ficticio:** la Taquería El Faro escribe su menú en Word con 4 fuentes distintas y todo en negrita; nadie distingue los platos de los precios. Al usar una sola fuente, negrita solo en los nombres de los platos, el menú se lee de un vistazo.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe un texto corto y dale formato: título en grande, subtítulos en negrita y cuerpo normal, con una sola fuente (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Dar formato al texto: fuente, tamaño, negrita
+El formato es cómo se ve el texto: la fuente (el tipo de letra), el tamaño, la negrita, la cursiva y el color. La regla es usarlo con medida: un documento con 5 fuentes y 4 colores se ve desordenado; con una fuente, dos tamaños y negrita para lo importante, se ve profesional. La negrita es para destacar, no para escribir todo en negrita: si todo destaca, nada destaca.
+
+**Ejemplo ficticio:** la Taquería El Faro escribe su menú en Word con 4 fuentes distintas y todo en negrita; nadie distingue los platos de los precios. Al usar una sola fuente, negrita solo en los nombres de los platos, el menú se lee de un vistazo.
+Ejercicio: escribe un texto corto y dale formato: título en grande, subtítulos en negrita y cuerpo normal, con una sola fuente (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Estilos: títulos y jerarquía del documento</summary>
+<div class="leccion-texto"><p>Los estilos son formatos guardados: Título 1, Título 2 y Normal. Si usas estilos en vez de agrandar el texto a mano, el documento queda ordenado y Word puede hacer cosas solo: una tabla de contenido automática, por ejemplo. Cambiar un estilo cambia todos los títulos a la vez: eso ahorra mucho tiempo en documentos largos.</p>
+<p>**Ejemplo ficticio:** una oficina ficticia escribe un informe de 20 páginas agrandando cada título a mano; cuando hay que cambiar el tamaño, tiene que tocar 20 títulos uno por uno. Con estilos, cambia el Título 1 una vez y los 20 se actualizan solos.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe un documento de 3 secciones usando los estilos Título 1 y Título 2, y luego cambia el color del Título 1 para ver cómo se actualizan todos (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Estilos: títulos y jerarquía del documento
+Los estilos son formatos guardados: Título 1, Título 2 y Normal. Si usas estilos en vez de agrandar el texto a mano, el documento queda ordenado y Word puede hacer cosas solo: una tabla de contenido automática, por ejemplo. Cambiar un estilo cambia todos los títulos a la vez: eso ahorra mucho tiempo en documentos largos.
+
+**Ejemplo ficticio:** una oficina ficticia escribe un informe de 20 páginas agrandando cada título a mano; cuando hay que cambiar el tamaño, tiene que tocar 20 títulos uno por uno. Con estilos, cambia el Título 1 una vez y los 20 se actualizan solos.
+Ejercicio: escribe un documento de 3 secciones usando los estilos Título 1 y Título 2, y luego cambia el color del Título 1 para ver cómo se actualizan todos (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Tablas: organizar información en filas y columnas</summary>
+<div class="leccion-texto"><p>Las tablas ordenan información en filas y columnas: una lista de precios, un horario, un inventario. Se insertan desde el menú Insertar, se elige cuántas filas y columnas, y se rellenan. Una tabla con un estilo sencillo (encabezado oscuro, filas alternadas) se lee mucho mejor que una tabla sin formato. Y una tabla no es una hoja de cálculo: sirve para mostrar datos, no para calcularlos.</p>
+<p>**Ejemplo ficticio:** la Pastelería Dulce Hogar lleva su lista de pasteles y precios en párrafos sueltos; al pasarla a una tabla con columnas de pastel, tamaño y precio, los clientes encuentran lo que buscan en segundos.</p>
+<p>📺 **Video recomendado:** &quot;Curso Word - Capitulo 5, Tablas y Sus Estilos&quot; — Dostin Hurtado — https://www.youtube.com/watch?v=Qngv4AOAjS0 (11:31). Complementa esta lección porque enseña a insertar tablas, ajustar columnas y aplicar estilos y bordes paso a paso.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea una tabla ficticia de 4 filas y 3 columnas (por ejemplo, producto, tamaño y precio) y aplícale un estilo de tabla (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/Qngv4AOAjS0" title="Curso Word - Capitulo 5, Tablas y Sus Estilos — Dostin Hurtado" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Curso Word - Capitulo 5, Tablas y Sus Estilos — Dostin Hurtado</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Tablas: organizar información en filas y columnas
+Las tablas ordenan información en filas y columnas: una lista de precios, un horario, un inventario. Se insertan desde el menú Insertar, se elige cuántas filas y columnas, y se rellenan. Una tabla con un estilo sencillo (encabezado oscuro, filas alternadas) se lee mucho mejor que una tabla sin formato. Y una tabla no es una hoja de cálculo: sirve para mostrar datos, no para calcularlos.
+
+**Ejemplo ficticio:** la Pastelería Dulce Hogar lleva su lista de pasteles y precios en párrafos sueltos; al pasarla a una tabla con columnas de pastel, tamaño y precio, los clientes encuentran lo que buscan en segundos.
+
+📺 **Video recomendado:** &quot;Curso Word - Capitulo 5, Tablas y Sus Estilos&quot; — Dostin Hurtado — https://www.youtube.com/watch?v=Qngv4AOAjS0 (11:31). Complementa esta lección porque enseña a insertar tablas, ajustar columnas y aplicar estilos y bordes paso a paso.
+Ejercicio: crea una tabla ficticia de 4 filas y 3 columnas (por ejemplo, producto, tamaño y precio) y aplícale un estilo de tabla (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Portadas, encabezados y pies de página</summary>
+<div class="leccion-texto"><p>La portada es la primera página del documento: título, subtítulo y poco más. El encabezado es lo que se repite arriba de cada página (el nombre del documento o de la empresa) y el pie es lo que va abajo (el número de página, la fecha). Con portada, encabezado y numeración, un documento se ve terminado aunque el contenido sea sencillo.</p>
+<p>**Ejemplo ficticio:** la oficina ficticia entrega un informe sin portada ni números de página; cuando las hojas se desordenan, nadie sabe en qué orden van. Con portada y numeración, el informe se arma solo.</p>
+<p>**Caso de práctica:** toma un documento tuyo y añádele portada, encabezado con el título y pie con el número de página. **Errores comunes:** escribir la portada como una página normal y que se mueva todo al editar; numerar a mano en vez de usar la numeración automática; poner demasiada información en el encabezado.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea un documento de 3 páginas con portada, encabezado y pie con numeración automática (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Portadas, encabezados y pies de página
+La portada es la primera página del documento: título, subtítulo y poco más. El encabezado es lo que se repite arriba de cada página (el nombre del documento o de la empresa) y el pie es lo que va abajo (el número de página, la fecha). Con portada, encabezado y numeración, un documento se ve terminado aunque el contenido sea sencillo.
+
+**Ejemplo ficticio:** la oficina ficticia entrega un informe sin portada ni números de página; cuando las hojas se desordenan, nadie sabe en qué orden van. Con portada y numeración, el informe se arma solo.
+
+**Caso de práctica:** toma un documento tuyo y añádele portada, encabezado con el título y pie con el número de página. **Errores comunes:** escribir la portada como una página normal y que se mueva todo al editar; numerar a mano en vez de usar la numeración automática; poner demasiada información en el encabezado.
+Ejercicio: crea un documento de 3 páginas con portada, encabezado y pie con numeración automática (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — PowerPoint: presentaciones</h2>
+<p><strong>Objetivo:</strong> armar presentaciones claras que ayuden a quien expone, sin leer las diapositivas.</p>
+<div class="camino">
+<details data-leccion="word-y-office-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> PowerPoint desde cero: tu primera presentación</summary>
+<div class="leccion-texto"><p>PowerPoint sirve para hacer presentaciones: una serie de diapositivas que acompañan lo que dices. Cada diapositiva es una idea; si una diapositiva tiene 3 ideas, hay que dividirla en 3. Para empezar: presentación en blanco, primera diapositiva con el título, y luego una diapositiva por idea. Guardar el archivo es igual que en Word: pronto y seguido.</p>
+<p>**Ejemplo ficticio:** una persona de la oficina ficticia prepara su primera presentación: 10 diapositivas para contar un proyecto. La primera es el título, y cada una de las demás es un punto del proyecto.</p>
+<p>📺 **Video recomendado:** &quot;POWERPOINT Curso COMPLETO Paso a Paso. Aprende desde cero. HAZ LAS MEJORES DIAPOSITIVAS.&quot; — Informática en la Web — https://www.youtube.com/watch?v=vZTPOsVzGWs (1:34:22). Complementa esta lección porque enseña PowerPoint desde cero en español: interfaz, diapositivas, texto, imágenes y temas.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea una presentación de 4 diapositivas sobre un tema ficticio: título, 2 ideas y cierre (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/vZTPOsVzGWs" title="POWERPOINT Curso COMPLETO Paso a Paso. Aprende desde cero. Haz presentaciones impactantes. — Informática en la Web" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>POWERPOINT Curso COMPLETO Paso a Paso. Aprende desde cero. Haz presentaciones impactantes. — Informática en la Web</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="2.1 PowerPoint desde cero: tu primera presentación
+PowerPoint sirve para hacer presentaciones: una serie de diapositivas que acompañan lo que dices. Cada diapositiva es una idea; si una diapositiva tiene 3 ideas, hay que dividirla en 3. Para empezar: presentación en blanco, primera diapositiva con el título, y luego una diapositiva por idea. Guardar el archivo es igual que en Word: pronto y seguido.
+
+**Ejemplo ficticio:** una persona de la oficina ficticia prepara su primera presentación: 10 diapositivas para contar un proyecto. La primera es el título, y cada una de las demás es un punto del proyecto.
+
+📺 **Video recomendado:** &quot;POWERPOINT Curso COMPLETO Paso a Paso. Aprende desde cero. HAZ LAS MEJORES DIAPOSITIVAS.&quot; — Informática en la Web — https://www.youtube.com/watch?v=vZTPOsVzGWs (1:34:22). Complementa esta lección porque enseña PowerPoint desde cero en español: interfaz, diapositivas, texto, imágenes y temas.
+Ejercicio: crea una presentación de 4 diapositivas sobre un tema ficticio: título, 2 ideas y cierre (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Diapositivas: título, texto e imagen</summary>
+<div class="leccion-texto"><p>Una buena diapositiva tiene tres cosas: un título que diga la idea, poco texto y, si se puede, una imagen que la apoye. El título no dice &quot;Introducción&quot;: dice la idea (&quot;Las ventas subieron en junio&quot;). El texto son frases cortas, no párrafos: los párrafos se leen en el documento, no en la pantalla. La imagen no decora: explica.</p>
+<p>**Ejemplo ficticio:** el negocio de tours hace una presentación con diapositivas llenas de párrafos; el público lee la pantalla en vez de escuchar. Al quedarse con un título por diapositiva y 3 frases cortas, la gente vuelve a mirar a quien expone.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma una diapositiva con mucho texto y redúcela a un título que diga la idea y 3 frases cortas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Diapositivas: título, texto e imagen
+Una buena diapositiva tiene tres cosas: un título que diga la idea, poco texto y, si se puede, una imagen que la apoye. El título no dice &quot;Introducción&quot;: dice la idea (&quot;Las ventas subieron en junio&quot;). El texto son frases cortas, no párrafos: los párrafos se leen en el documento, no en la pantalla. La imagen no decora: explica.
+
+**Ejemplo ficticio:** el negocio de tours hace una presentación con diapositivas llenas de párrafos; el público lee la pantalla en vez de escuchar. Al quedarse con un título por diapositiva y 3 frases cortas, la gente vuelve a mirar a quien expone.
+Ejercicio: toma una diapositiva con mucho texto y redúcela a un título que diga la idea y 3 frases cortas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Diseño de diapositivas: menos texto, más imagen</summary>
+<div class="leccion-texto"><p>El diseño de una presentación es sencillo si se respetan tres reglas: un solo tema visual para todas las diapositivas (mismos colores y mismas letras), mucho espacio en blanco, y más imagen que texto. La gente recuerda las imágenes, no los párrafos. Empezar de una presentación en blanco y diseñar desde cero da más control que pelearse con una plantilla que no te gusta.</p>
+<p>**Ejemplo ficticio:** la tienda de ropa en línea presenta su catálogo nuevo con diapositivas que son casi solo fotos de las prendas y una frase cada una; la presentación se siente como un desfile, no como un informe.</p>
+<p>📺 **Video recomendado:** &quot;👨🏻‍💻 ✅ Aprende a crear PRESENTACIONES POWERPOINT profesionales y creativas&quot; — Nacho Tellez — https://www.youtube.com/watch?v=oaveOoBwV4Q (35:18). Complementa esta lección porque enseña a diseñar diapositivas desde una presentación en blanco: guías, regla de los tercios, espacio negativo e imágenes.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma tu presentación de 4 diapositivas y dale un solo tema visual: mismos colores, misma fuente y una imagen por diapositiva (20 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/oaveOoBwV4Q" title="👨🏻‍💻 ✅ Aprende a crear PRESENTACIONES POWERPOINT profesionales y creativas — Nacho Tellez" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>👨🏻‍💻 ✅ Aprende a crear PRESENTACIONES POWERPOINT profesionales y creativas — Nacho Tellez</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Diseño de diapositivas: menos texto, más imagen
+El diseño de una presentación es sencillo si se respetan tres reglas: un solo tema visual para todas las diapositivas (mismos colores y mismas letras), mucho espacio en blanco, y más imagen que texto. La gente recuerda las imágenes, no los párrafos. Empezar de una presentación en blanco y diseñar desde cero da más control que pelearse con una plantilla que no te gusta.
+
+**Ejemplo ficticio:** la tienda de ropa en línea presenta su catálogo nuevo con diapositivas que son casi solo fotos de las prendas y una frase cada una; la presentación se siente como un desfile, no como un informe.
+
+📺 **Video recomendado:** &quot;👨🏻‍💻 ✅ Aprende a crear PRESENTACIONES POWERPOINT profesionales y creativas&quot; — Nacho Tellez — https://www.youtube.com/watch?v=oaveOoBwV4Q (35:18). Complementa esta lección porque enseña a diseñar diapositivas desde una presentación en blanco: guías, regla de los tercios, espacio negativo e imágenes.
+Ejercicio: toma tu presentación de 4 diapositivas y dale un solo tema visual: mismos colores, misma fuente y una imagen por diapositiva (20 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Transiciones y animaciones con moderación</summary>
+<div class="leccion-texto"><p>Las transiciones son cómo pasa de una diapositiva a otra y las animaciones son cómo entra cada elemento. Un poco está bien; mucho distrae. La regla es: una transición sencilla para toda la presentación y animaciones solo donde ayudan a entender (por ejemplo, que aparezca un dato después de decirlo). Si el público se fija en los efectos en vez de en el mensaje, hay demasiados.</p>
+<p>**Ejemplo ficticio:** una presentación de la oficina ficticia tiene cada diapositiva con una transición distinta y el texto entrando por todos lados; el público se ríe de los efectos y no recuerda el contenido. Con una sola transición sencilla, la presentación se ve seria.</p><div class="ejercicio"><strong>Ejercicio:</strong> aplica una sola transición a toda tu presentación y una animación sencilla a una sola diapositiva; quita todo lo demás (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Transiciones y animaciones con moderación
+Las transiciones son cómo pasa de una diapositiva a otra y las animaciones son cómo entra cada elemento. Un poco está bien; mucho distrae. La regla es: una transición sencilla para toda la presentación y animaciones solo donde ayudan a entender (por ejemplo, que aparezca un dato después de decirlo). Si el público se fija en los efectos en vez de en el mensaje, hay demasiados.
+
+**Ejemplo ficticio:** una presentación de la oficina ficticia tiene cada diapositiva con una transición distinta y el texto entrando por todos lados; el público se ríe de los efectos y no recuerda el contenido. Con una sola transición sencilla, la presentación se ve seria.
+Ejercicio: aplica una sola transición a toda tu presentación y una animación sencilla a una sola diapositiva; quita todo lo demás (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Presentar: ensayar, tiempos y qué hacer si algo falla</summary>
+<div class="leccion-texto"><p>Presentar es hablar, no leer la pantalla: tú cuentas, la diapositiva acompaña. Ensayar en voz alta al menos una vez cambia todo: sabes cuánto duras y dónde te trabas. Si algo falla (no hay proyector, no abre el archivo), sigue hablando: la presentación es un apoyo, no el mensaje. Y si te quedas en blanco, mira tu diapositiva: el título te recuerda la idea.</p>
+<p>**Ejemplo ficticio:** una persona ensaya su presentación de la tienda de ropa en voz alta y descubre que dura 20 minutos en vez de 10; recorta 3 diapositivas y llega a tiempo.</p>
+<p>**Caso de práctica:** ensaya tu presentación de 4 diapositivas en voz alta, mide el tiempo y anota dónde te trabas. **Errores comunes:** leer las diapositivas en vez de hablar; no ensayar nunca; poner en la diapositiva lo mismo que vas a decir palabra por palabra.</p><div class="ejercicio"><strong>Ejercicio:</strong> presenta tus 4 diapositivas en voz alta a alguien (o grábate) y anota cuánto duraste y qué mejorarías (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Presentar: ensayar, tiempos y qué hacer si algo falla
+Presentar es hablar, no leer la pantalla: tú cuentas, la diapositiva acompaña. Ensayar en voz alta al menos una vez cambia todo: sabes cuánto duras y dónde te trabas. Si algo falla (no hay proyector, no abre el archivo), sigue hablando: la presentación es un apoyo, no el mensaje. Y si te quedas en blanco, mira tu diapositiva: el título te recuerda la idea.
+
+**Ejemplo ficticio:** una persona ensaya su presentación de la tienda de ropa en voz alta y descubre que dura 20 minutos en vez de 10; recorta 3 diapositivas y llega a tiempo.
+
+**Caso de práctica:** ensaya tu presentación de 4 diapositivas en voz alta, mide el tiempo y anota dónde te trabas. **Errores comunes:** leer las diapositivas en vez de hablar; no ensayar nunca; poner en la diapositiva lo mismo que vas a decir palabra por palabra.
+Ejercicio: presenta tus 4 diapositivas en voz alta a alguien (o grábate) y anota cuánto duraste y qué mejorarías (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Excel básico para la oficina</h2>
+<p><strong>Objetivo:</strong> usar Excel para lo esencial: tablas ordenadas y fórmulas simples que calculen por ti.</p>
+<div class="camino">
+<details data-leccion="word-y-office-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Excel desde cero: celdas, filas y columnas</summary>
+<div class="leccion-texto"><p>Excel es una cuadrícula de celdas organizadas en filas (números) y columnas (letras). Cada celda tiene una dirección: A1 es la columna A, fila 1. En las celdas se escribe texto, números o fechas. La primera fila suele ser el encabezado: qué hay en cada columna. Si la hoja no tiene encabezados, nadie sabe qué son los números.</p>
+<p>**Ejemplo ficticio:** la Taquería El Faro lleva sus ventas del día en una hoja: columna A la fecha, columna B el producto, columna C la cantidad, columna D el total. Con encabezados claros, cualquier persona entiende la hoja.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea una hoja ficticia con 5 filas de datos y encabezados claros en la primera fila (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Excel desde cero: celdas, filas y columnas
+Excel es una cuadrícula de celdas organizadas en filas (números) y columnas (letras). Cada celda tiene una dirección: A1 es la columna A, fila 1. En las celdas se escribe texto, números o fechas. La primera fila suele ser el encabezado: qué hay en cada columna. Si la hoja no tiene encabezados, nadie sabe qué son los números.
+
+**Ejemplo ficticio:** la Taquería El Faro lleva sus ventas del día en una hoja: columna A la fecha, columna B el producto, columna C la cantidad, columna D el total. Con encabezados claros, cualquier persona entiende la hoja.
+Ejercicio: crea una hoja ficticia con 5 filas de datos y encabezados claros en la primera fila (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Fórmulas simples: SUMA, PROMEDIO, MAX y MIN</summary>
+<div class="leccion-texto"><p>Toda fórmula en Excel empieza con el signo igual (=). Las cinco funciones que cubren casi todo el trabajo de oficina son: SUMA (suma un rango), PROMEDIO (el promedio), MAX (el valor más alto), MIN (el valor más bajo) y CONTAR (cuántas celdas tienen números). Se escriben así: =SUMA(B2:B10) suma de la celda B2 a la B10. El botón Autosuma (Σ) escribe la fórmula por ti.</p>
+<p>**Ejemplo ficticio:** la Pastelería Dulce Hogar suma a mano sus ventas de la semana en una calculadora; con =SUMA en la última fila, el total se calcula solo y si cambia un número, el total cambia solo.</p>
+<p>📺 **Video recomendado:** &quot;Fórmulas y Funciones Básicas en Excel: SUMA, PROMEDIO, MAX y MIN | Curso Excel Básico #03&quot; — Maria Helena Acosta / FP&amp;A — https://www.youtube.com/watch?v=3212rrkPmgk (11:16). Complementa esta lección porque enseña las cinco funciones básicas con ejemplos y el botón Autosuma.</p><div class="ejercicio"><strong>Ejercicio:</strong> en tu hoja ficticia, añade al final una fila con =SUMA, =PROMEDIO, =MAX y =MIN de una columna de números (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/3212rrkPmgk" title="Fórmulas y Funciones Básicas en Excel: SUMA, PROMEDIO, MAX y MIN | Curso Excel Básico #03 — Maria Helena Acosta / FP&amp;A" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Fórmulas y Funciones Básicas en Excel: SUMA, PROMEDIO, MAX y MIN | Curso Excel Básico #03 — Maria Helena Acosta / FP&amp;A</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Fórmulas simples: SUMA, PROMEDIO, MAX y MIN
+Toda fórmula en Excel empieza con el signo igual (=). Las cinco funciones que cubren casi todo el trabajo de oficina son: SUMA (suma un rango), PROMEDIO (el promedio), MAX (el valor más alto), MIN (el valor más bajo) y CONTAR (cuántas celdas tienen números). Se escriben así: =SUMA(B2:B10) suma de la celda B2 a la B10. El botón Autosuma (Σ) escribe la fórmula por ti.
+
+**Ejemplo ficticio:** la Pastelería Dulce Hogar suma a mano sus ventas de la semana en una calculadora; con =SUMA en la última fila, el total se calcula solo y si cambia un número, el total cambia solo.
+
+📺 **Video recomendado:** &quot;Fórmulas y Funciones Básicas en Excel: SUMA, PROMEDIO, MAX y MIN | Curso Excel Básico #03&quot; — Maria Helena Acosta / FP&amp;A — https://www.youtube.com/watch?v=3212rrkPmgk (11:16). Complementa esta lección porque enseña las cinco funciones básicas con ejemplos y el botón Autosuma.
+Ejercicio: en tu hoja ficticia, añade al final una fila con =SUMA, =PROMEDIO, =MAX y =MIN de una columna de números (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Tablas ordenadas: una lista de gastos o inventario</summary>
+<div class="leccion-texto"><p>Una tabla ordenada tiene una sola cosa por celda, encabezados en la primera fila y nada de celdas combinadas en medio de los datos. Así se puede ordenar y filtrar: ver solo los gastos de un mes, o los productos con menos existencias. El formato de tabla (con encabezado de color y filas alternadas) no es decoración: ayuda a no perderse entre filas.</p>
+<p>**Ejemplo ficticio:** la tienda de ropa en línea lleva su inventario en una hoja desordenada, con varios datos en la misma celda; al separarlos en columnas (producto, talla, color, existencias), puede filtrar qué tallas se acabaron.</p>
+<p>**Caso de práctica:** toma una lista desordenada y pásala a tabla: un dato por celda, encabezados claros y formato de tabla aplicado. **Errores comunes:** meter dos datos en una celda; dejar filas vacías en medio de la tabla; no poner encabezados y no saber qué es cada columna.</p><div class="ejercicio"><strong>Ejercicio:</strong> arma una tabla ficticia de gastos del mes con 8 filas: fecha, concepto, categoría y monto; aplícale formato de tabla (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Tablas ordenadas: una lista de gastos o inventario
+Una tabla ordenada tiene una sola cosa por celda, encabezados en la primera fila y nada de celdas combinadas en medio de los datos. Así se puede ordenar y filtrar: ver solo los gastos de un mes, o los productos con menos existencias. El formato de tabla (con encabezado de color y filas alternadas) no es decoración: ayuda a no perderse entre filas.
+
+**Ejemplo ficticio:** la tienda de ropa en línea lleva su inventario en una hoja desordenada, con varios datos en la misma celda; al separarlos en columnas (producto, talla, color, existencias), puede filtrar qué tallas se acabaron.
+
+**Caso de práctica:** toma una lista desordenada y pásala a tabla: un dato por celda, encabezados claros y formato de tabla aplicado. **Errores comunes:** meter dos datos en una celda; dejar filas vacías en medio de la tabla; no poner encabezados y no saber qué es cada columna.
+Ejercicio: arma una tabla ficticia de gastos del mes con 8 filas: fecha, concepto, categoría y monto; aplícale formato de tabla (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Dar formato: números, moneda y fechas</summary>
+<div class="leccion-texto"><p>El formato cambia cómo se ve un número sin cambiar su valor: 1500 se puede ver como $1,500.00 o como 1,500, y sigue siendo 1500 para los cálculos. Las fechas también tienen formato: 05/12/2026 se puede ver como 5 dic 2026. Dar formato de moneda a los montos y de fecha a las fechas evita confusiones: un 12/05 puede ser 12 de mayo o 5 de diciembre según el formato.</p>
+<p>**Ejemplo ficticio:** la oficina ficticia tiene una hoja donde los montos se ven como números sueltos; al aplicar formato de moneda, cualquiera ve de inmediato que son pesos y no unidades.</p><div class="ejercicio"><strong>Ejercicio:</strong> en tu tabla de gastos, aplica formato de moneda a la columna de montos y formato de fecha corta a la columna de fechas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Dar formato: números, moneda y fechas
+El formato cambia cómo se ve un número sin cambiar su valor: 1500 se puede ver como $1,500.00 o como 1,500, y sigue siendo 1500 para los cálculos. Las fechas también tienen formato: 05/12/2026 se puede ver como 5 dic 2026. Dar formato de moneda a los montos y de fecha a las fechas evita confusiones: un 12/05 puede ser 12 de mayo o 5 de diciembre según el formato.
+
+**Ejemplo ficticio:** la oficina ficticia tiene una hoja donde los montos se ven como números sueltos; al aplicar formato de moneda, cualquiera ve de inmediato que son pesos y no unidades.
+Ejercicio: en tu tabla de gastos, aplica formato de moneda a la columna de montos y formato de fecha corta a la columna de fechas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Gráficos simples: ver los números de un vistazo</summary>
+<div class="leccion-texto"><p>Un gráfico convierte una tabla en una imagen: una columna por mes, una línea que sube o baja. Para empezar basta con dos tipos: columnas (para comparar cantidades) y líneas (para ver una tendencia en el tiempo). El gráfico se hace seleccionando los datos y eligiendo el tipo; el título del gráfico dice qué muestra, no &quot;Gráfico 1&quot;.</p>
+<p>**Ejemplo ficticio:** el negocio de tours tiene una tabla con los tours vendidos cada mes; con un gráfico de columnas ve en un segundo que diciembre es el mes fuerte y febrero el flojo, algo que en la tabla no se notaba.</p><div class="ejercicio"><strong>Ejercicio:</strong> selecciona tu tabla de gastos y crea un gráfico de columnas por categoría; ponle un título que diga qué muestra (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Gráficos simples: ver los números de un vistazo
+Un gráfico convierte una tabla en una imagen: una columna por mes, una línea que sube o baja. Para empezar basta con dos tipos: columnas (para comparar cantidades) y líneas (para ver una tendencia en el tiempo). El gráfico se hace seleccionando los datos y eligiendo el tipo; el título del gráfico dice qué muestra, no &quot;Gráfico 1&quot;.
+
+**Ejemplo ficticio:** el negocio de tours tiene una tabla con los tours vendidos cada mes; con un gráfico de columnas ve en un segundo que diciembre es el mes fuerte y febrero el flojo, algo que en la tabla no se notaba.
+Ejercicio: selecciona tu tabla de gastos y crea un gráfico de columnas por categoría; ponle un título que diga qué muestra (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Outlook y Teams: correo y reuniones</h2>
+<p><strong>Objetivo:</strong> manejar el correo y el calendario sin que la bandeja de entrada te maneje a ti.</p>
+<div class="camino">
+<details data-leccion="word-y-office-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Outlook: correo, bandeja de entrada y carpetas</summary>
+<div class="leccion-texto"><p>Outlook es el correo de Office: bandeja de entrada, enviados, borradores y carpetas. La bandeja de entrada no es un archivo: es una entrada por la que pasan los mensajes. La regla es procesarla, no acumularla: leer, decidir (responder, archivar o borrar) y seguir. Las carpetas sirven para guardar lo que hay que conservar, con nombres claros: por tema o por persona, no por fecha.</p>
+<p>**Ejemplo ficticio:** una persona de la oficina ficticia tiene 2,000 correos sin leer en la bandeja de entrada y no encuentra nada; al crear 4 carpetas (Clientes, Proveedores, Equipo, Facturas) y archivar lo viejo, la bandeja vuelve a ser manejable.</p>
+<p>📺 **Video recomendado:** &quot;CURSO COMPLETO DE OUTLOOK 365 EN UN VIDEO 2024&quot; — Ebm Informatica — https://www.youtube.com/watch?v=Tfcug4zeiPw (1:25:28). Complementa esta lección porque recorre Outlook 365 completo en español: cuentas, correo, calendario, contactos y tareas.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre Outlook y crea 4 carpetas con nombres claros para tus temas de trabajo; mueve 5 correos viejos a su carpeta (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/Tfcug4zeiPw" title="CURSO COMPLETO DE OUTLOOK 365 EN UN VIDEO 2024 — Ebm Informatica" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>CURSO COMPLETO DE OUTLOOK 365 EN UN VIDEO 2024 — Ebm Informatica</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Outlook: correo, bandeja de entrada y carpetas
+Outlook es el correo de Office: bandeja de entrada, enviados, borradores y carpetas. La bandeja de entrada no es un archivo: es una entrada por la que pasan los mensajes. La regla es procesarla, no acumularla: leer, decidir (responder, archivar o borrar) y seguir. Las carpetas sirven para guardar lo que hay que conservar, con nombres claros: por tema o por persona, no por fecha.
+
+**Ejemplo ficticio:** una persona de la oficina ficticia tiene 2,000 correos sin leer en la bandeja de entrada y no encuentra nada; al crear 4 carpetas (Clientes, Proveedores, Equipo, Facturas) y archivar lo viejo, la bandeja vuelve a ser manejable.
+
+📺 **Video recomendado:** &quot;CURSO COMPLETO DE OUTLOOK 365 EN UN VIDEO 2024&quot; — Ebm Informatica — https://www.youtube.com/watch?v=Tfcug4zeiPw (1:25:28). Complementa esta lección porque recorre Outlook 365 completo en español: cuentas, correo, calendario, contactos y tareas.
+Ejercicio: abre Outlook y crea 4 carpetas con nombres claros para tus temas de trabajo; mueve 5 correos viejos a su carpeta (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Escribir un correo de trabajo claro</summary>
+<div class="leccion-texto"><p>Un correo de trabajo claro tiene asunto concreto, saludo corto, un mensaje de pocas líneas y una acción clara al final. El asunto dice de qué trata (&quot;Presupuesto de diciembre para revisión&quot;, no &quot;Hola&quot;). El cuerpo va al grano: qué pasó, qué necesitas y para cuándo. Si el correo tiene más de 5 líneas, quizá es mejor una llamada.</p>
+<p>**Ejemplo ficticio:** la tienda de ropa en línea escribe a un proveedor un correo sin asunto que dice &quot;me pasas lo de siempre&quot;; el proveedor no sabe qué es &quot;lo de siempre&quot;. Con asunto &quot;Pedido de diciembre: 20 playeras talla M&quot; y el detalle en el cuerpo, el pedido sale bien a la primera.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe un correo ficticio de trabajo con asunto concreto, 4 líneas de cuerpo y una acción clara al final (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Escribir un correo de trabajo claro
+Un correo de trabajo claro tiene asunto concreto, saludo corto, un mensaje de pocas líneas y una acción clara al final. El asunto dice de qué trata (&quot;Presupuesto de diciembre para revisión&quot;, no &quot;Hola&quot;). El cuerpo va al grano: qué pasó, qué necesitas y para cuándo. Si el correo tiene más de 5 líneas, quizá es mejor una llamada.
+
+**Ejemplo ficticio:** la tienda de ropa en línea escribe a un proveedor un correo sin asunto que dice &quot;me pasas lo de siempre&quot;; el proveedor no sabe qué es &quot;lo de siempre&quot;. Con asunto &quot;Pedido de diciembre: 20 playeras talla M&quot; y el detalle en el cuerpo, el pedido sale bien a la primera.
+Ejercicio: escribe un correo ficticio de trabajo con asunto concreto, 4 líneas de cuerpo y una acción clara al final (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Calendario: citas y recordatorios</summary>
+<div class="leccion-texto"><p>El calendario de Outlook sirve para poner citas, reuniones y recordatorios con fecha y hora, y para invitar a otras personas. Una cita sin recordatorio se olvida; una reunión sin hora de fin se alarga. La regla es: si algo tiene fecha y hora, va en el calendario, no en la cabeza ni en un papel suelto.</p>
+<p>**Ejemplo ficticio:** la Pastelería Dulce Hogar anota los pedidos en papeles sueltos y se le olvida uno; al poner cada entrega en el calendario con recordatorio de un día antes, ningún pedido se pierde.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea 3 citas ficticias en tu calendario con recordatorio: una entrega, una reunión y un pago (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Calendario: citas y recordatorios
+El calendario de Outlook sirve para poner citas, reuniones y recordatorios con fecha y hora, y para invitar a otras personas. Una cita sin recordatorio se olvida; una reunión sin hora de fin se alarga. La regla es: si algo tiene fecha y hora, va en el calendario, no en la cabeza ni en un papel suelto.
+
+**Ejemplo ficticio:** la Pastelería Dulce Hogar anota los pedidos en papeles sueltos y se le olvida uno; al poner cada entrega en el calendario con recordatorio de un día antes, ningún pedido se pierde.
+Ejercicio: crea 3 citas ficticias en tu calendario con recordatorio: una entrega, una reunión y un pago (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Teams: chat, llamadas y reuniones</summary>
+<div class="leccion-texto"><p>Teams es el lugar del equipo: chat para mensajes rápidos, llamadas para hablar y reuniones con video para verse. El chat no es correo: es corto y al momento. Las reuniones se crean desde el calendario y se les pone el enlace de Teams para que todos entren con un clic. En una reunión, el micrófono apagado cuando no hablas es respeto por los demás.</p>
+<p>**Ejemplo ficticio:** la oficina ficticia tenía todo en correos largos; al pasar los mensajes rápidos al chat de Teams y dejar el correo solo para lo formal, los correos bajaron a la mitad.</p>
+<p>**Caso de práctica:** crea una reunión ficticia en Teams desde el calendario, con título, asistentes y enlace; entra, prueba tu micrófono y sal. **Errores comunes:** mandar por chat lo que debería ir por correo (y que se pierde); crear reuniones sin agenda; dejar el micrófono abierto con ruido de fondo.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea cuándo usarías chat, cuándo correo y cuándo reunión, con un ejemplo de cada uno (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Teams: chat, llamadas y reuniones
+Teams es el lugar del equipo: chat para mensajes rápidos, llamadas para hablar y reuniones con video para verse. El chat no es correo: es corto y al momento. Las reuniones se crean desde el calendario y se les pone el enlace de Teams para que todos entren con un clic. En una reunión, el micrófono apagado cuando no hablas es respeto por los demás.
+
+**Ejemplo ficticio:** la oficina ficticia tenía todo en correos largos; al pasar los mensajes rápidos al chat de Teams y dejar el correo solo para lo formal, los correos bajaron a la mitad.
+
+**Caso de práctica:** crea una reunión ficticia en Teams desde el calendario, con título, asistentes y enlace; entra, prueba tu micrófono y sal. **Errores comunes:** mandar por chat lo que debería ir por correo (y que se pierde); crear reuniones sin agenda; dejar el micrófono abierto con ruido de fondo.
+Ejercicio: escribe en una línea cuándo usarías chat, cuándo correo y cuándo reunión, con un ejemplo de cada uno (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="word-y-office-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Tu semana en Office: un flujo de trabajo completo</summary>
+<div class="leccion-texto"><p>Las cuatro herramientas se usan juntas: en Word escribes el informe, en PowerPoint lo presentas, en Excel llevas los números y en Outlook/Teams coordinas con el equipo. El flujo de una semana puede ser: lunes, revisar el correo y el calendario; martes, actualizar la tabla de Excel; miércoles, escribir el informe en Word; jueves, armar la presentación; viernes, presentar en Teams. Nada de esto necesita funciones avanzadas: lo esencial, bien usado, alcanza.</p>
+<p>**Ejemplo ficticio:** la oficina ficticia organiza su semana así y por primera vez el informe, la presentación y los números cuadran entre sí, porque todos salieron de los mismos datos.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu flujo de una semana ficticia usando las 4 herramientas: qué haces cada día y con qué programa (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Tu semana en Office: un flujo de trabajo completo
+Las cuatro herramientas se usan juntas: en Word escribes el informe, en PowerPoint lo presentas, en Excel llevas los números y en Outlook/Teams coordinas con el equipo. El flujo de una semana puede ser: lunes, revisar el correo y el calendario; martes, actualizar la tabla de Excel; miércoles, escribir el informe en Word; jueves, armar la presentación; viernes, presentar en Teams. Nada de esto necesita funciones avanzadas: lo esencial, bien usado, alcanza.
+
+**Ejemplo ficticio:** la oficina ficticia organiza su semana así y por primera vez el informe, la presentación y los números cuadran entre sí, porque todos salieron de los mismos datos.
+Ejercicio: escribe tu flujo de una semana ficticia usando las 4 herramientas: qué haces cada día y con qué programa (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="word-y-office" data-leccion="word-y-office-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p>¿Prefieres una pregunta por pantalla? Haz el curso en modo examen o practica sin presión: avanzas por niveles, de Básico a Reto, y al final ves tu puntaje.</p><p><a class="btn" href="word-y-office-examen.html"><i class="fa-solid fa-clipboard-check"></i> Modo examen</a> <a class="btn-ghost" href="word-y-office-examen.html?modo=practica"><i class="fa-solid fa-rotate"></i> Modo práctica</a></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="word-y-office"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "nivel": "basico", "leccion": "1.1", "pregunta": "¿Cuál es la regla número uno al escribir en Word?", "opciones": ["Usar cinco fuentes distintas", "Escribir todo en negrita", "Guardar pronto y seguido: si se va la luz, lo guardado se queda", "No ponerle nombre al archivo"], "correcta": 2, "explicacion": "Guardar pronto y seguido es la regla número uno: si se va la luz o se cierra el programa, lo guardado se queda."}, {"id": "a2", "tipo": "vf", "nivel": "basico", "leccion": "1.2", "pregunta": "Si todo el texto de un documento está en negrita, todo destaca.", "correcta": false, "explicacion": "Falso: la negrita es para destacar, no para escribir todo en negrita. Si todo destaca, nada destaca."}, {"id": "a3", "tipo": "completar", "nivel": "intermedio", "leccion": "1.3", "pregunta": "Si usas estilos (Título 1, Título 2, Normal), Word puede crear sola una ___ de contenido automática.", "opciones": ["tabla", "portada", "imagen", "tabla de contenido"], "correcta": 3, "explicacion": "Si usas estilos en vez de agrandar el texto a mano, el documento queda ordenado y Word puede hacer una tabla de contenido automática."}, {"id": "a4", "tipo": "opcion", "nivel": "intermedio", "leccion": "1.4", "pregunta": "La Pastelería Dulce Hogar pasa su lista de pasteles y precios a una tabla. ¿Para qué sirve una tabla en Word?", "opciones": ["Para calcular como una hoja de cálculo", "Para organizar información en filas y columnas y mostrar datos", "Para escribir párrafos largos", "Para guardar el documento"], "correcta": 1, "explicacion": "Las tablas ordenan información en filas y columnas. Una tabla no es una hoja de cálculo: sirve para mostrar datos, no para calcularlos."}, {"id": "a5", "tipo": "relacionar", "nivel": "intermedio", "leccion": "2.2", "pregunta": "Relaciona cada parte de una buena diapositiva con lo que hace.", "pares": [["Título", "Dice la idea, no 'Introducción'"], ["Poco texto", "Frases cortas, no párrafos"], ["Imagen", "Apoya y explica, no solo decora"]], "explicacion": "Una buena diapositiva tiene un título que diga la idea, poco texto y, si se puede, una imagen que la apoye."}, {"id": "a6", "tipo": "vf", "nivel": "avanzado", "leccion": "2.4", "pregunta": "En una presentación, cada diapositiva debe tener una transición distinta para que se vea variada.", "correcta": false, "explicacion": "Falso: una transición sencilla para toda la presentación y animaciones solo donde ayudan a entender. Si el público se fija en los efectos en vez de en el mensaje, hay demasiados."}, {"id": "a7", "tipo": "opcion", "nivel": "avanzado", "leccion": "3.2", "pregunta": "La Pastelería Dulce Hogar quiere el total de sus ventas de la semana. ¿Qué fórmula usa?", "opciones": ["=SUMA(B2:B8)", "=TEXTO(B2:B8)", "=COLOR(B2:B8)", "=HOJA(B2:B8)"], "correcta": 0, "explicacion": "Toda fórmula empieza con = y SUMA suma un rango: =SUMA(B2:B8) suma de la celda B2 a la B8. El botón Autosuma escribe la fórmula por ti."}, {"id": "a8", "tipo": "ordenar", "nivel": "avanzado", "leccion": "3.3", "pregunta": "Ordena cómo armar una tabla ordenada de gastos del mes.", "pasos": ["Pon un solo dato por celda", "Pon los encabezados en la primera fila", "Aplica el formato de tabla"], "explicacion": "Una tabla ordenada tiene una sola cosa por celda, encabezados en la primera fila y nada de celdas combinadas en medio de los datos."}, {"id": "a9", "tipo": "completar", "nivel": "reto", "leccion": "4.2", "pregunta": "Un correo de trabajo claro tiene asunto concreto, saludo corto, un mensaje de pocas líneas y una ___ clara al final.", "opciones": ["foto", "firma larga", "tabla", "acción"], "correcta": 3, "explicacion": "El asunto dice de qué trata, el cuerpo va al grano (qué pasó, qué necesitas y para cuándo) y al final va una acción clara."}, {"id": "a10", "tipo": "relacionar", "nivel": "reto", "leccion": "4.4", "pregunta": "Relaciona cada herramienta de Teams con su uso.", "pares": [["Chat", "Mensajes rápidos y cortos, al momento"], ["Llamadas", "Hablar con el equipo"], ["Reuniones", "Verse por video, con enlace desde el calendario"]], "explicacion": "En Teams, el chat es para mensajes rápidos, las llamadas para hablar y las reuniones con video para verse. El chat no es correo: es corto y al momento."}, {"id": "a11", "tipo": "opcion", "nivel": "reto", "leccion": "4.5", "pregunta": "La oficina ficticia organiza su semana en Office. ¿Qué se hace el viernes, según el ejemplo del flujo?", "opciones": ["Revisar el correo y el calendario", "Actualizar la tabla de Excel", "Presentar en Teams", "Escribir el informe en Word"], "correcta": 2, "explicacion": "El flujo del ejemplo es: lunes, correo y calendario; martes, Excel; miércoles, informe en Word; jueves, presentación; viernes, presentar en Teams."}, {"id": "a12", "tipo": "ordenar", "nivel": "basico", "leccion": "2.1", "pregunta": "Ordena cómo empezar una presentación en PowerPoint.", "pasos": ["Abre una presentación en blanco", "Pon el título en la primera diapositiva", "Añade una diapositiva por idea"], "explicacion": "Para empezar: presentación en blanco, primera diapositiva con el título, y luego una diapositiva por idea. Si una diapositiva tiene 3 ideas, hay que dividirla en 3."}]</script></section>
+<h2>Cierre — Office es una sola caja de herramientas</h2>
+<p>Word escribe, PowerPoint presenta, Excel calcula y Outlook/Teams coordina. Ninguna de las cuatro pide ser experto: lo esencial —documentos con estilos, presentaciones con poco texto, tablas con fórmulas simples y un correo claro— cubre casi todo el trabajo de oficina.</p>
+<p>Las lecciones de este curso se van completando con ejemplos que se puedan probar. Cuando una lección tenga su texto, deja de estar pendiente.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
