@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear videos con inteligencia artificial | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Crear videos con inteligencia artificial | Aula Conjunta | Routicket">
+<meta property="og:description" content="Guion, voz, avatares, edición asistida y subtítulos: cómo hacer videos con ayuda de la IA, sin cámara ni estudio, y revisando todo antes de publicar.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/videos-con-ia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crear videos con inteligencia artificial | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Guion, voz, avatares, edición asistida y subtítulos: cómo hacer videos con ayuda de la IA, sin cámara ni estudio, y revisando todo antes de publicar.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="Crear videos con inteligencia artificial">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Crear videos con inteligencia artificial</h1><p>Guion, voz, avatares, edición asistida y subtítulos: cómo hacer videos con ayuda de la IA, sin cámara ni estudio, y revisando todo antes de publicar.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Crear videos con inteligencia artificial" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/videos-con-ia"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Crear+videos+con+inteligencia+artificial+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-con-ia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-con-ia" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-con-ia&text=Crear+videos+con+inteligencia+artificial+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="videos-con-ia" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres crear videos con ayuda de la inteligencia artificial: guion, voz, avatares y edición, revisando todo antes de publicar.</p></div>
+<div class="card"><h2>Para quién</h2><p>creadores y negocios que quieren hacer videos sin grabarse, usando herramientas de inteligencia artificial, y que quieren entender qué puede hacer la IA y qué sigue siendo trabajo humano.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema desarrollado, un ejemplo ficticio, un ejercicio y, donde encaje, los errores comunes.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. Nada se publica sin revisar: la revisión final siempre la hace una persona, nunca la IA sola.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Qué se puede generar con IA (y qué no)</h2>
+<p><strong>Objetivo:</strong> saber qué partes de un video puede hacer la IA, cuáles no, y cuándo conviene grabar tú mismo.</p>
+<div class="camino">
+<details data-leccion="videos-con-ia-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es un video hecho con IA</summary>
+<div class="leccion-texto"><p>Un video hecho con IA es un video donde alguna parte (o varias) la generó una herramienta de inteligencia artificial: el guion, la voz, las imágenes, los clips o los subtítulos. No es magia: la IA combina lo que le pides con lo que aprendió de millones de ejemplos, y el resultado depende de lo claro que sea tu pedido. La IA es una ayudante rápida, no una directora: tú decides el tema, el mensaje y si el resultado sirve.</p>
+<p>**Ejemplo ficticio:** la tienda de ropa en línea quiere un video de una prenda nueva y no tiene quién lo grabe; con IA genera las imágenes, la voz y el montaje, y en una tarde tiene un video corto listo para revisar.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 partes de un video (guion, voz, imagen, música, subtítulos) y marca cuáles crees que la IA puede hacer y cuáles no (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es un video hecho con IA
+Un video hecho con IA es un video donde alguna parte (o varias) la generó una herramienta de inteligencia artificial: el guion, la voz, las imágenes, los clips o los subtítulos. No es magia: la IA combina lo que le pides con lo que aprendió de millones de ejemplos, y el resultado depende de lo claro que sea tu pedido. La IA es una ayudante rápida, no una directora: tú decides el tema, el mensaje y si el resultado sirve.
+
+**Ejemplo ficticio:** la tienda de ropa en línea quiere un video de una prenda nueva y no tiene quién lo grabe; con IA genera las imágenes, la voz y el montaje, y en una tarde tiene un video corto listo para revisar.
+Ejercicio: anota 3 partes de un video (guion, voz, imagen, música, subtítulos) y marca cuáles crees que la IA puede hacer y cuáles no (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> De texto a video: escribir lo que quieres ver</summary>
+<div class="leccion-texto"><p>Las herramientas de texto a video convierten una descripción escrita en un clip con movimiento: &quot;un atardecer en la playa, olas suaves, cámara lenta&quot;. Cuanto más concreta la descripción, mejor el resultado: qué se ve, desde dónde, con qué luz y qué movimiento. Descripciones vagas dan resultados vagos. Y los clips salen cortos, de pocos segundos: para un video largo se juntan varios clips.</p>
+<p>**Ejemplo ficticio:** el negocio de tours pide &quot;video de la playa&quot; y le sale cualquier playa genérica; cuando pide &quot;atardecer en una playa del Caribe, una lancha blanca acercándose a la orilla, cámara lenta&quot;, el clip se parece a su tour de verdad.</p>
+<p>📺 **Video recomendado:** &quot;Crea Videos QUE VENDEN en Minutos con IA con Genspark (Método PROBADO)&quot; — Rodrigo Olivares - Crea con IA — https://www.youtube.com/watch?v=tjiiZKSUTMg (5:17). Complementa esta lección porque muestra el flujo completo de generar un video de producto con IA, de la imagen al video vertical listo para redes.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 descripciones (prompts) para un clip ficticio: una vaga, una concreta y una muy concreta; anota cuál daría mejor resultado y por qué (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/tjiiZKSUTMg" title="Crea Videos QUE VENDEN en Minutos con IA con Genspark (Método PROBADO) — Rodrigo Olivares - Crea con IA" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Crea Videos QUE VENDEN en Minutos con IA con Genspark (Método PROBADO) — Rodrigo Olivares - Crea con IA</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.2 De texto a video: escribir lo que quieres ver
+Las herramientas de texto a video convierten una descripción escrita en un clip con movimiento: &quot;un atardecer en la playa, olas suaves, cámara lenta&quot;. Cuanto más concreta la descripción, mejor el resultado: qué se ve, desde dónde, con qué luz y qué movimiento. Descripciones vagas dan resultados vagos. Y los clips salen cortos, de pocos segundos: para un video largo se juntan varios clips.
+
+**Ejemplo ficticio:** el negocio de tours pide &quot;video de la playa&quot; y le sale cualquier playa genérica; cuando pide &quot;atardecer en una playa del Caribe, una lancha blanca acercándose a la orilla, cámara lenta&quot;, el clip se parece a su tour de verdad.
+
+📺 **Video recomendado:** &quot;Crea Videos QUE VENDEN en Minutos con IA con Genspark (Método PROBADO)&quot; — Rodrigo Olivares - Crea con IA — https://www.youtube.com/watch?v=tjiiZKSUTMg (5:17). Complementa esta lección porque muestra el flujo completo de generar un video de producto con IA, de la imagen al video vertical listo para redes.
+Ejercicio: escribe 3 descripciones (prompts) para un clip ficticio: una vaga, una concreta y una muy concreta; anota cuál daría mejor resultado y por qué (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> De imagen a video: dar movimiento a una foto</summary>
+<div class="leccion-texto"><p>Las herramientas de imagen a video toman una foto y le dan movimiento: una foto de un pastel que echa humo, una foto de una prenda que se mueve como si hubiera viento, una foto de un paisaje con nubes en movimiento. Es útil cuando ya tienes una buena foto y quieres convertirla en video sin grabar nada. El truco es pedir poco movimiento: si pides mucho, la foto se deforma.</p>
+<p>**Ejemplo ficticio:** la Pastelería Dulce Hogar tiene una foto preciosa de un pastel; con imagen a video le añade un humo suave y un giro lento, y la foto se convierte en un clip para redes sin volver a hornear nada.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige una foto (tuya o ficticia) y escribe qué movimiento le pedirías a la IA en una línea, sin exagerar (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 De imagen a video: dar movimiento a una foto
+Las herramientas de imagen a video toman una foto y le dan movimiento: una foto de un pastel que echa humo, una foto de una prenda que se mueve como si hubiera viento, una foto de un paisaje con nubes en movimiento. Es útil cuando ya tienes una buena foto y quieres convertirla en video sin grabar nada. El truco es pedir poco movimiento: si pides mucho, la foto se deforma.
+
+**Ejemplo ficticio:** la Pastelería Dulce Hogar tiene una foto preciosa de un pastel; con imagen a video le añade un humo suave y un giro lento, y la foto se convierte en un clip para redes sin volver a hornear nada.
+Ejercicio: elige una foto (tuya o ficticia) y escribe qué movimiento le pedirías a la IA en una línea, sin exagerar (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Lo que la IA hace mal: manos, textos y lógica</summary>
+<div class="leccion-texto"><p>La IA falla en lo mismo casi siempre: manos con dedos de más, textos dentro de la imagen con letras inventadas, objetos que cambian de forma entre un clip y otro, y escenas que no tienen lógica (una persona que aparece y desaparece). Por eso hay que mirar cada clip generado con atención: lo que se ve raro a primera vista, se ve peor cuando el video se publica.</p>
+<p>**Ejemplo ficticio:** un músico independiente genera un video donde el cantante toca la guitarra y en un momento tiene seis dedos; lo nota al revisar y regenera el clip antes de publicar. Si no lo hubiera revisado, el video habría salido con el error.</p>
+<p>**Caso de práctica:** mira un clip generado y busca 3 cosas raras: manos, texto en la imagen y objetos que cambian. Anótalas. **Errores comunes:** publicar sin mirar el video completo; aceptar el primer resultado sin regenerar; no revisar los textos que aparecen dentro de la imagen.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu lista personal de 3 cosas que siempre vas a revisar en un clip generado (manos, textos, lógica) (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Lo que la IA hace mal: manos, textos y lógica
+La IA falla en lo mismo casi siempre: manos con dedos de más, textos dentro de la imagen con letras inventadas, objetos que cambian de forma entre un clip y otro, y escenas que no tienen lógica (una persona que aparece y desaparece). Por eso hay que mirar cada clip generado con atención: lo que se ve raro a primera vista, se ve peor cuando el video se publica.
+
+**Ejemplo ficticio:** un músico independiente genera un video donde el cantante toca la guitarra y en un momento tiene seis dedos; lo nota al revisar y regenera el clip antes de publicar. Si no lo hubiera revisado, el video habría salido con el error.
+
+**Caso de práctica:** mira un clip generado y busca 3 cosas raras: manos, texto en la imagen y objetos que cambian. Anótalas. **Errores comunes:** publicar sin mirar el video completo; aceptar el primer resultado sin regenerar; no revisar los textos que aparecen dentro de la imagen.
+Ejercicio: escribe tu lista personal de 3 cosas que siempre vas a revisar en un clip generado (manos, textos, lógica) (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Cuándo conviene grabar tú mismo</summary>
+<div class="leccion-texto"><p>La IA no reemplaza todo: si el video tiene que mostrar tu negocio real, tu cara o tu producto exacto, grabar es mejor. Un tour real se vende mejor con video real del tour; una receta se entiende mejor con manos reales cocinando. La regla es: la IA genera lo que no existe o lo que no puedes grabar; lo real se graba. Mezclar las dos cosas es lo normal: clips reales con voz de IA, o clips de IA con tu voz.</p>
+<p>**Ejemplo ficticio:** el negocio de tours genera con IA un video bonito del mar, pero los clientes preguntan si el tour es así de verdad; cuando combina clips reales del tour con la narración de IA, las reservas suben porque el video muestra lo real.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma un video que quieras hacer y decide qué partes generarías con IA y cuáles grabarías, y por qué (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Cuándo conviene grabar tú mismo
+La IA no reemplaza todo: si el video tiene que mostrar tu negocio real, tu cara o tu producto exacto, grabar es mejor. Un tour real se vende mejor con video real del tour; una receta se entiende mejor con manos reales cocinando. La regla es: la IA genera lo que no existe o lo que no puedes grabar; lo real se graba. Mezclar las dos cosas es lo normal: clips reales con voz de IA, o clips de IA con tu voz.
+
+**Ejemplo ficticio:** el negocio de tours genera con IA un video bonito del mar, pero los clientes preguntan si el tour es así de verdad; cuando combina clips reales del tour con la narración de IA, las reservas suben porque el video muestra lo real.
+Ejercicio: toma un video que quieras hacer y decide qué partes generarías con IA y cuáles grabarías, y por qué (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — Guion con IA</h2>
+<p><strong>Objetivo:</strong> escribir guiones claros con ayuda de la IA, sin que el guion suene a robot.</p>
+<div class="camino">
+<details data-leccion="videos-con-ia-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> La idea primero: de qué trata tu video</summary>
+<div class="leccion-texto"><p>Todo video empieza con una idea en una frase: &quot;cómo hacer un pastel de chocolate en 10 minutos&quot;, &quot;por qué el tour al atardecer vale la pena&quot;, &quot;3 errores al elegir una playera&quot;. Si la idea no cabe en una frase, el video tampoco va a caber en un guion. La IA no inventa la idea por ti: te ayuda a ordenarla, pero la idea es tuya.</p>
+<p>**Ejemplo ficticio:** la Taquería El Faro quiere un video y su idea es &quot;nuestros tacos al pastor, de la parrilla a tu mesa en 2 minutos&quot;. Con esa frase, el guion se escribe solo.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe la idea de tu video ficticio en una sola frase (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 La idea primero: de qué trata tu video
+Todo video empieza con una idea en una frase: &quot;cómo hacer un pastel de chocolate en 10 minutos&quot;, &quot;por qué el tour al atardecer vale la pena&quot;, &quot;3 errores al elegir una playera&quot;. Si la idea no cabe en una frase, el video tampoco va a caber en un guion. La IA no inventa la idea por ti: te ayuda a ordenarla, pero la idea es tuya.
+
+**Ejemplo ficticio:** la Taquería El Faro quiere un video y su idea es &quot;nuestros tacos al pastor, de la parrilla a tu mesa en 2 minutos&quot;. Con esa frase, el guion se escribe solo.
+Ejercicio: escribe la idea de tu video ficticio en una sola frase (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Pedir un guion: cómo escribir un buen prompt</summary>
+<div class="leccion-texto"><p>Un prompt es lo que le pides a la IA, y un buen prompt tiene 4 cosas: el tema, la duración, el tono y la estructura. Por ejemplo: &quot;Escribe el guion de un video de 2 minutos sobre cómo elegir una playera, tono directo y divertido, con gancho al inicio, 3 consejos y un cierre&quot;. Sin duración, la IA escribe demasiado; sin tono, escribe como un manual; sin estructura, escribe sin orden.</p>
+<p>**Ejemplo ficticio:** un músico independiente pide &quot;hazme un guion&quot; y le sale un texto largo y aburrido; cuando pide &quot;guion de 60 segundos para un Reel, tono divertido, gancho en los primeros 3 segundos, 3 momentos de mi canción y cierre invitando a escuchar&quot;, el guion sirve tal cual.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe un prompt completo para tu video ficticio con tema, duración, tono y estructura (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Pedir un guion: cómo escribir un buen prompt
+Un prompt es lo que le pides a la IA, y un buen prompt tiene 4 cosas: el tema, la duración, el tono y la estructura. Por ejemplo: &quot;Escribe el guion de un video de 2 minutos sobre cómo elegir una playera, tono directo y divertido, con gancho al inicio, 3 consejos y un cierre&quot;. Sin duración, la IA escribe demasiado; sin tono, escribe como un manual; sin estructura, escribe sin orden.
+
+**Ejemplo ficticio:** un músico independiente pide &quot;hazme un guion&quot; y le sale un texto largo y aburrido; cuando pide &quot;guion de 60 segundos para un Reel, tono divertido, gancho en los primeros 3 segundos, 3 momentos de mi canción y cierre invitando a escuchar&quot;, el guion sirve tal cual.
+Ejercicio: escribe un prompt completo para tu video ficticio con tema, duración, tono y estructura (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Estructura: gancho, desarrollo y cierre</summary>
+<div class="leccion-texto"><p>Todo guion tiene tres partes: el gancho (los primeros segundos, que hacen que la gente se quede), el desarrollo (el contenido, en 3 bloques como mucho) y el cierre (qué tiene que hacer quien vio el video). Si el gancho no engancha, nadie ve el desarrollo; si el cierre no dice nada, nadie hace nada. El gancho puede ser una pregunta, un dato sorprendente o una frase directa.</p>
+<p>**Ejemplo ficticio:** el video de la tienda de ropa empieza con &quot;3 errores que arruinan tu playera favorita&quot; (gancho), luego explica los 3 errores (desarrollo) y cierra con &quot;guarda este video y síguenos para más consejos&quot; (cierre).</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el gancho, los 3 bloques del desarrollo y el cierre de tu video ficticio, en 5 líneas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Estructura: gancho, desarrollo y cierre
+Todo guion tiene tres partes: el gancho (los primeros segundos, que hacen que la gente se quede), el desarrollo (el contenido, en 3 bloques como mucho) y el cierre (qué tiene que hacer quien vio el video). Si el gancho no engancha, nadie ve el desarrollo; si el cierre no dice nada, nadie hace nada. El gancho puede ser una pregunta, un dato sorprendente o una frase directa.
+
+**Ejemplo ficticio:** el video de la tienda de ropa empieza con &quot;3 errores que arruinan tu playera favorita&quot; (gancho), luego explica los 3 errores (desarrollo) y cierra con &quot;guarda este video y síguenos para más consejos&quot; (cierre).
+Ejercicio: escribe el gancho, los 3 bloques del desarrollo y el cierre de tu video ficticio, en 5 líneas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Revisar y reescribir con tus palabras</summary>
+<div class="leccion-texto"><p>El guion que da la IA es un borrador, no el guion final. Hay que leerlo en voz alta: si una frase se siente rara al decirla, se cambia. Hay que quitar las frases de relleno, poner ejemplos propios y asegurarse de que suena a ti, no a un robot. Reescribir es parte del trabajo, no un fallo de la IA: ningún guion sale perfecto a la primera.</p>
+<p>**Ejemplo ficticio:** la Pastelería Dulce Hogar recibe un guion que dice &quot;este pastel es una experiencia sensorial incomparable&quot;; al leerlo en voz alta suena ridículo y lo cambia por &quot;este pastel es el que más piden los sábados&quot;. El segundo suena a ella.</p>
+<p>**Caso de práctica:** toma un guion generado y léelo en voz alta; marca las frases que no dirías nunca y reescríbelas. **Errores comunes:** publicar el guion tal como salió de la IA; no leerlo en voz alta antes de grabar la voz; dejar frases genéricas que podrían ser de cualquier negocio.</p><div class="ejercicio"><strong>Ejercicio:</strong> reescribe 3 frases de un guion ficticio con tus propias palabras (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Revisar y reescribir con tus palabras
+El guion que da la IA es un borrador, no el guion final. Hay que leerlo en voz alta: si una frase se siente rara al decirla, se cambia. Hay que quitar las frases de relleno, poner ejemplos propios y asegurarse de que suena a ti, no a un robot. Reescribir es parte del trabajo, no un fallo de la IA: ningún guion sale perfecto a la primera.
+
+**Ejemplo ficticio:** la Pastelería Dulce Hogar recibe un guion que dice &quot;este pastel es una experiencia sensorial incomparable&quot;; al leerlo en voz alta suena ridículo y lo cambia por &quot;este pastel es el que más piden los sábados&quot;. El segundo suena a ella.
+
+**Caso de práctica:** toma un guion generado y léelo en voz alta; marca las frases que no dirías nunca y reescríbelas. **Errores comunes:** publicar el guion tal como salió de la IA; no leerlo en voz alta antes de grabar la voz; dejar frases genéricas que podrían ser de cualquier negocio.
+Ejercicio: reescribe 3 frases de un guion ficticio con tus propias palabras (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Guiones cortos para Shorts y Reels</summary>
+<div class="leccion-texto"><p>Un Short o un Reel dura menos de un minuto, así que su guion es corto: gancho en 3 segundos, una sola idea y un cierre de una frase. No caben 3 consejos: cabe uno bien explicado. La regla es: un video corto, una idea. Si tienes 3 ideas, son 3 videos cortos, no uno largo recortado.</p>
+<p>**Ejemplo ficticio:** el negocio de tours convierte su video largo en 3 Shorts: uno del atardecer, uno de las tortugas y uno de la lancha. Cada uno tiene su gancho y su idea, y los tres llevan al mismo tour.</p><div class="ejercicio"><strong>Ejercicio:</strong> convierte tu guion largo en un guion de 30 segundos: gancho, una idea y cierre, en 4 líneas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Guiones cortos para Shorts y Reels
+Un Short o un Reel dura menos de un minuto, así que su guion es corto: gancho en 3 segundos, una sola idea y un cierre de una frase. No caben 3 consejos: cabe uno bien explicado. La regla es: un video corto, una idea. Si tienes 3 ideas, son 3 videos cortos, no uno largo recortado.
+
+**Ejemplo ficticio:** el negocio de tours convierte su video largo en 3 Shorts: uno del atardecer, uno de las tortugas y uno de la lancha. Cada uno tiene su gancho y su idea, y los tres llevan al mismo tour.
+Ejercicio: convierte tu guion largo en un guion de 30 segundos: gancho, una idea y cierre, en 4 líneas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Voz, avatares y presentadores virtuales</h2>
+<p><strong>Objetivo:</strong> ponerle voz y cara a tu video sin grabarte, y que el resultado suene y se vea natural.</p>
+<div class="camino">
+<details data-leccion="videos-con-ia-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Voz con IA: convertir texto en narración</summary>
+<div class="leccion-texto"><p>La voz con IA (texto a voz) convierte tu guion escrito en audio: pegas el texto, eliges una voz y descargas el archivo de audio. Las voces actuales en español suenan bastante naturales, pero hay que escucharlas: algunas suenan planas, otras se comen las comas. La voz se elige según el video: una narración tranquila para un tutorial, una voz con energía para una promo.</p>
+<p>**Ejemplo ficticio:** la tienda de accesorios para mascotas genera la voz de su video con una voz tranquila y clara; al escucharla nota que dice &quot;accesorios&quot; demasiado rápido y ajusta la velocidad antes de montar el video.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma tu guion corto y anota qué tipo de voz le pondrías: tranquila, con energía, formal o divertida, y por qué (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Voz con IA: convertir texto en narración
+La voz con IA (texto a voz) convierte tu guion escrito en audio: pegas el texto, eliges una voz y descargas el archivo de audio. Las voces actuales en español suenan bastante naturales, pero hay que escucharlas: algunas suenan planas, otras se comen las comas. La voz se elige según el video: una narración tranquila para un tutorial, una voz con energía para una promo.
+
+**Ejemplo ficticio:** la tienda de accesorios para mascotas genera la voz de su video con una voz tranquila y clara; al escucharla nota que dice &quot;accesorios&quot; demasiado rápido y ajusta la velocidad antes de montar el video.
+Ejercicio: toma tu guion corto y anota qué tipo de voz le pondrías: tranquila, con energía, formal o divertida, y por qué (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Elegir la voz: tono, idioma y ritmo en español</summary>
+<div class="leccion-texto"><p>No todas las voces en español suenan igual: hay voces de España y de Latinoamérica, voces graves y agudas, rápidas y lentas. La voz tiene que sonar como el público al que va el video. El ritmo también importa: una voz demasiado rápida no se entiende y una demasiado lenta aburre. La regla es escuchar el audio completo antes de usarlo, como si fueras el público.</p>
+<p>**Ejemplo ficticio:** el negocio de tours elige una voz en español neutro con ritmo tranquilo para su video del atardecer; una voz rápida y con energía no pegaba con las imágenes lentas del mar.</p><div class="ejercicio"><strong>Ejercicio:</strong> escucha 2 voces distintas en español leyendo la misma frase y anota cuál te suena más natural y para qué tipo de video serviría cada una (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Elegir la voz: tono, idioma y ritmo en español
+No todas las voces en español suenan igual: hay voces de España y de Latinoamérica, voces graves y agudas, rápidas y lentas. La voz tiene que sonar como el público al que va el video. El ritmo también importa: una voz demasiado rápida no se entiende y una demasiado lenta aburre. La regla es escuchar el audio completo antes de usarlo, como si fueras el público.
+
+**Ejemplo ficticio:** el negocio de tours elige una voz en español neutro con ritmo tranquilo para su video del atardecer; una voz rápida y con energía no pegaba con las imágenes lentas del mar.
+Ejercicio: escucha 2 voces distintas en español leyendo la misma frase y anota cuál te suena más natural y para qué tipo de video serviría cada una (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Avatares y presentadores virtuales</summary>
+<div class="leccion-texto"><p>Un avatar es un presentador virtual que dice tu guion: eliges un rostro, pegas el texto y el avatar lo dice moviendo la boca. Sirve cuando no quieres salir en cámara pero quieres que alguien presente el video. Los avatares funcionan bien para explicar cosas; funcionan mal para emocionar o para vender algo que necesita confianza. Y hay que avisar que es un avatar: que la gente sepa que no es una persona real.</p>
+<p>**Ejemplo ficticio:** la oficina ficticia hace un video de bienvenida para empleados nuevos con un presentador virtual que explica los horarios; para el mensaje del director, en cambio, graban a la persona real, porque ese mensaje necesita confianza.</p>
+<p>📺 **Video recomendado:** &quot;Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory&quot; — VisionStory AI — https://www.youtube.com/watch?v=wow178Fndbk (0:49). Complementa esta lección porque muestra en menos de un minuto cómo un avatar dice un texto escrito: elegir avatar, pegar el guion y generar el video.</p><div class="ejercicio"><strong>Ejercicio:</strong> decide para qué video ficticio usarías un avatar y para cuál no, y por qué en una línea cada uno (5 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/wow178Fndbk" title="Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory — VisionStory AI" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory — VisionStory AI</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Avatares y presentadores virtuales
+Un avatar es un presentador virtual que dice tu guion: eliges un rostro, pegas el texto y el avatar lo dice moviendo la boca. Sirve cuando no quieres salir en cámara pero quieres que alguien presente el video. Los avatares funcionan bien para explicar cosas; funcionan mal para emocionar o para vender algo que necesita confianza. Y hay que avisar que es un avatar: que la gente sepa que no es una persona real.
+
+**Ejemplo ficticio:** la oficina ficticia hace un video de bienvenida para empleados nuevos con un presentador virtual que explica los horarios; para el mensaje del director, en cambio, graban a la persona real, porque ese mensaje necesita confianza.
+
+📺 **Video recomendado:** &quot;Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory&quot; — VisionStory AI — https://www.youtube.com/watch?v=wow178Fndbk (0:49). Complementa esta lección porque muestra en menos de un minuto cómo un avatar dice un texto escrito: elegir avatar, pegar el guion y generar el video.
+Ejercicio: decide para qué video ficticio usarías un avatar y para cuál no, y por qué en una línea cada uno (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Tu voz grabada: limpiarla con ayuda de la IA</summary>
+<div class="leccion-texto"><p>Si prefieres tu voz real, la IA también ayuda: quita el ruido de fondo, iguala el volumen y corta los silencios y los errores. Grabar con tu voz tiene una ventaja que la IA no tiene: suena a ti, y tu público te reconoce. El truco es grabar en un lugar silencioso y dejar que la IA limpie lo demás: no hace falta un estudio, basta una habitación sin eco.</p>
+<p>**Ejemplo ficticio:** un músico independiente graba la voz de su video en su cuarto, con el ventilador prendido; la herramienta de limpieza quita el ruido del ventilador y la voz queda clara sin volver a grabar.</p><div class="ejercicio"><strong>Ejercicio:</strong> grábate diciendo 2 frases con tu teléfono y anota qué ruidos se escuchan de fondo (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Tu voz grabada: limpiarla con ayuda de la IA
+Si prefieres tu voz real, la IA también ayuda: quita el ruido de fondo, iguala el volumen y corta los silencios y los errores. Grabar con tu voz tiene una ventaja que la IA no tiene: suena a ti, y tu público te reconoce. El truco es grabar en un lugar silencioso y dejar que la IA limpie lo demás: no hace falta un estudio, basta una habitación sin eco.
+
+**Ejemplo ficticio:** un músico independiente graba la voz de su video en su cuarto, con el ventilador prendido; la herramienta de limpieza quita el ruido del ventilador y la voz queda clara sin volver a grabar.
+Ejercicio: grábate diciendo 2 frases con tu teléfono y anota qué ruidos se escuchan de fondo (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Sincronización labial y naturalidad: que no se vea raro</summary>
+<div class="leccion-texto"><p>La sincronización labial es que la boca del avatar se mueva al mismo tiempo que la voz. Cuando falla, se nota de inmediato y el video se ve falso. La naturalidad también está en los gestos: un avatar que no parpadea ni mueve la cabeza se ve raro. Si el avatar se ve raro, mejor usar solo la voz con imágenes: un video raro se recuerda por lo raro, no por el mensaje.</p>
+<p>**Ejemplo ficticio:** la tienda de ropa en línea genera un avatar que mueve la boca tarde respecto a la voz; al verlo, decide usar solo la voz con fotos de las prendas, y el video queda mejor.</p>
+<p>**Caso de práctica:** mira un video con avatar y anota si la boca va a tiempo con la voz y si los gestos se ven naturales. **Errores comunes:** usar un avatar que se ve falso para un video que necesita confianza; no revisar la sincronización antes de publicar; elegir un avatar que no tiene nada que ver con el público.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en 2 líneas cuándo usarías un avatar y cuándo preferirías solo voz con imágenes (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Sincronización labial y naturalidad: que no se vea raro
+La sincronización labial es que la boca del avatar se mueva al mismo tiempo que la voz. Cuando falla, se nota de inmediato y el video se ve falso. La naturalidad también está en los gestos: un avatar que no parpadea ni mueve la cabeza se ve raro. Si el avatar se ve raro, mejor usar solo la voz con imágenes: un video raro se recuerda por lo raro, no por el mensaje.
+
+**Ejemplo ficticio:** la tienda de ropa en línea genera un avatar que mueve la boca tarde respecto a la voz; al verlo, decide usar solo la voz con fotos de las prendas, y el video queda mejor.
+
+**Caso de práctica:** mira un video con avatar y anota si la boca va a tiempo con la voz y si los gestos se ven naturales. **Errores comunes:** usar un avatar que se ve falso para un video que necesita confianza; no revisar la sincronización antes de publicar; elegir un avatar que no tiene nada que ver con el público.
+Ejercicio: escribe en 2 líneas cuándo usarías un avatar y cuándo preferirías solo voz con imágenes (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Edición, subtítulos y publicación</h2>
+<p><strong>Objetivo:</strong> montar el video, ponerle subtítulos y revisarlo completo antes de publicarlo.</p>
+<div class="camino">
+<details data-leccion="videos-con-ia-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Montaje: unir voz, imágenes y clips</summary>
+<div class="leccion-texto"><p>El montaje es juntar las piezas: la voz, las imágenes o clips, la música y los textos. El orden es sencillo: primero la voz (que marca el ritmo), luego las imágenes que acompañan cada frase, y al final la música bajita de fondo. Muchas herramientas de edición ya hacen un primer montaje automático a partir del guion: tú solo corriges lo que no encaja.</p>
+<p>**Ejemplo ficticio:** la Taquería El Faro monta su video poniendo primero la voz del guion, luego clips de la parrilla en cada frase y música suave al fondo; el montaje automático le dejó las escenas en orden y solo tuvo que cambiar dos.</p>
+<p>📺 **Video recomendado:** &quot;Probé la Automatización de Meta AI para Imágenes Ilimitadas y Esto Pasó&quot; — Topflow AI — https://www.youtube.com/watch?v=3YdK7BGoWM8 (19:55). Complementa esta lección porque muestra el flujo completo y automático para hacer videos cortos: historia en texto, clips generados, voz con IA y montaje final en CapCut.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el orden de montaje de tu video ficticio: qué va primero, qué imágenes acompañan cada frase y dónde entra la música (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Montaje: unir voz, imágenes y clips
+El montaje es juntar las piezas: la voz, las imágenes o clips, la música y los textos. El orden es sencillo: primero la voz (que marca el ritmo), luego las imágenes que acompañan cada frase, y al final la música bajita de fondo. Muchas herramientas de edición ya hacen un primer montaje automático a partir del guion: tú solo corriges lo que no encaja.
+
+**Ejemplo ficticio:** la Taquería El Faro monta su video poniendo primero la voz del guion, luego clips de la parrilla en cada frase y música suave al fondo; el montaje automático le dejó las escenas en orden y solo tuvo que cambiar dos.
+
+📺 **Video recomendado:** &quot;Probé la Automatización de Meta AI para Imágenes Ilimitadas y Esto Pasó&quot; — Topflow AI — https://www.youtube.com/watch?v=3YdK7BGoWM8 (19:55). Complementa esta lección porque muestra el flujo completo y automático para hacer videos cortos: historia en texto, clips generados, voz con IA y montaje final en CapCut.
+Ejercicio: escribe el orden de montaje de tu video ficticio: qué va primero, qué imágenes acompañan cada frase y dónde entra la música (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Edición asistida: quitar silencios y errores</summary>
+<div class="leccion-texto"><p>La edición asistida usa IA para hacer lo aburrido: quitar silencios largos, cortar los &quot;eh&quot; y los errores, y nivelar el volumen. Algunas herramientas transcriben el video y te dejan editar borrando palabras del texto: borras la palabra y se borra ese pedazo del video. Eso ahorra horas, pero hay que revisar el resultado: la IA a veces corta una palabra que sí hacía falta.</p>
+<p>**Ejemplo ficticio:** un músico independiente edita su video borrando del texto transcrito los silencios y dos frases repetidas; el video pasa de 3 minutos a 2 y se siente más vivo, sin haber tocado la línea de tiempo.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma un audio o video tuyo y anota qué quitarías: silencios, repeticiones y errores, con los tiempos (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Edición asistida: quitar silencios y errores
+La edición asistida usa IA para hacer lo aburrido: quitar silencios largos, cortar los &quot;eh&quot; y los errores, y nivelar el volumen. Algunas herramientas transcriben el video y te dejan editar borrando palabras del texto: borras la palabra y se borra ese pedazo del video. Eso ahorra horas, pero hay que revisar el resultado: la IA a veces corta una palabra que sí hacía falta.
+
+**Ejemplo ficticio:** un músico independiente edita su video borrando del texto transcrito los silencios y dos frases repetidas; el video pasa de 3 minutos a 2 y se siente más vivo, sin haber tocado la línea de tiempo.
+Ejercicio: toma un audio o video tuyo y anota qué quitarías: silencios, repeticiones y errores, con los tiempos (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Subtítulos automáticos: por qué casi nadie ve sin sonido</summary>
+<div class="leccion-texto"><p>Mucha gente ve videos sin sonido: en el transporte, en el trabajo, de noche. Sin subtítulos, ese público no entiende nada. Los subtítulos automáticos se generan solos a partir del audio, y solo hay que revisarlos: la IA a veces escribe mal una palabra o corta una frase a la mitad. Los subtítulos también ayudan a quienes sí escuchan: refuerzan el mensaje.</p>
+<p>**Ejemplo ficticio:** la Pastelería Dulce Hogar publica un video sin subtítulos y sus amigas le dicen que lo vieron en el trabajo sin sonido y no entendieron nada; al añadir subtítulos automáticos y revisarlos, el mismo video se entiende sin sonido.</p>
+<p>**Caso de práctica:** genera los subtítulos automáticos de un video corto y corrige las palabras mal escritas y las frases cortadas. **Errores comunes:** publicar con subtítulos sin revisarlos; subtítulos con letra tan pequeña que no se lee en el teléfono; subtítulos que tapan lo importante de la imagen.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe los subtítulos de un video ficticio de 30 segundos a mano, para notar dónde se cortan las frases (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Subtítulos automáticos: por qué casi nadie ve sin sonido
+Mucha gente ve videos sin sonido: en el transporte, en el trabajo, de noche. Sin subtítulos, ese público no entiende nada. Los subtítulos automáticos se generan solos a partir del audio, y solo hay que revisarlos: la IA a veces escribe mal una palabra o corta una frase a la mitad. Los subtítulos también ayudan a quienes sí escuchan: refuerzan el mensaje.
+
+**Ejemplo ficticio:** la Pastelería Dulce Hogar publica un video sin subtítulos y sus amigas le dicen que lo vieron en el trabajo sin sonido y no entendieron nada; al añadir subtítulos automáticos y revisarlos, el mismo video se entiende sin sonido.
+
+**Caso de práctica:** genera los subtítulos automáticos de un video corto y corrige las palabras mal escritas y las frases cortadas. **Errores comunes:** publicar con subtítulos sin revisarlos; subtítulos con letra tan pequeña que no se lee en el teléfono; subtítulos que tapan lo importante de la imagen.
+Ejercicio: escribe los subtítulos de un video ficticio de 30 segundos a mano, para notar dónde se cortan las frases (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Miniatura y título: la puerta de entrada del video</summary>
+<div class="leccion-texto"><p>La miniatura es la imagen que se ve antes de darle play y el título es lo que se lee junto a ella: entre los dos deciden si alguien ve tu video o pasa de largo. Una buena miniatura tiene una imagen clara, poco texto (3 o 4 palabras como mucho) y contraste. El título promete lo que el video cumple: si promete una cosa y el video es otra, la gente se va y no vuelve.</p>
+<p>**Ejemplo ficticio:** el negocio de tours cambia la miniatura de su video por una foto del atardecer con el texto &quot;TOUR AL ATARDECER&quot; en grande, y el título dice lo mismo que promete el video; las vistas suben porque la miniatura se entiende en un segundo.</p><div class="ejercicio"><strong>Ejercicio:</strong> diseña (en papel o en Canva) una miniatura ficticia para tu video: imagen, 3 palabras y colores con contraste (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Miniatura y título: la puerta de entrada del video
+La miniatura es la imagen que se ve antes de darle play y el título es lo que se lee junto a ella: entre los dos deciden si alguien ve tu video o pasa de largo. Una buena miniatura tiene una imagen clara, poco texto (3 o 4 palabras como mucho) y contraste. El título promete lo que el video cumple: si promete una cosa y el video es otra, la gente se va y no vuelve.
+
+**Ejemplo ficticio:** el negocio de tours cambia la miniatura de su video por una foto del atardecer con el texto &quot;TOUR AL ATARDECER&quot; en grande, y el título dice lo mismo que promete el video; las vistas suben porque la miniatura se entiende en un segundo.
+Ejercicio: diseña (en papel o en Canva) una miniatura ficticia para tu video: imagen, 3 palabras y colores con contraste (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-ia-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Revisar antes de publicar: nada se publica sin revisar</summary>
+<div class="leccion-texto"><p>Nada se publica sin revisar. La lista de revisión del video es: ¿el mensaje se entiende? ¿La voz se escucha bien? ¿Los subtítulos están correctos? ¿No hay nada raro en las imágenes generadas? ¿La miniatura y el título prometen lo que el video da? ¿Avisaste que hay contenido hecho con IA, si lo hay? Si algo falla, se corrige antes de publicar. Publicar un video con un error es peor que publicarlo un día después.</p>
+<p>**Ejemplo ficticio:** la tienda de ropa en línea revisa su video antes de publicarlo y nota que un subtítulo dice &quot;playeras&quot; mal escrito y que un clip generado muestra una prenda distinta a la que venden; corrige las dos cosas en 10 minutos y publica tranquila.</p>
+<p>**Caso de práctica:** toma tu video ficticio y pásale la lista completa de revisión; anota qué corriges. **Errores comunes:** publicar sin ver el video completo de principio a fin; no revisar los subtítulos; olvidar avisar que el contenido fue creado con IA cuando la plataforma lo pide.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz tu primer video ficticio completo (guion, voz o avatar, montaje y subtítulos) y revísalo con la lista antes de darlo por terminado (60 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Revisar antes de publicar: nada se publica sin revisar
+Nada se publica sin revisar. La lista de revisión del video es: ¿el mensaje se entiende? ¿La voz se escucha bien? ¿Los subtítulos están correctos? ¿No hay nada raro en las imágenes generadas? ¿La miniatura y el título prometen lo que el video da? ¿Avisaste que hay contenido hecho con IA, si lo hay? Si algo falla, se corrige antes de publicar. Publicar un video con un error es peor que publicarlo un día después.
+
+**Ejemplo ficticio:** la tienda de ropa en línea revisa su video antes de publicarlo y nota que un subtítulo dice &quot;playeras&quot; mal escrito y que un clip generado muestra una prenda distinta a la que venden; corrige las dos cosas en 10 minutos y publica tranquila.
+
+**Caso de práctica:** toma tu video ficticio y pásale la lista completa de revisión; anota qué corriges. **Errores comunes:** publicar sin ver el video completo de principio a fin; no revisar los subtítulos; olvidar avisar que el contenido fue creado con IA cuando la plataforma lo pide.
+Ejercicio: haz tu primer video ficticio completo (guion, voz o avatar, montaje y subtítulos) y revísalo con la lista antes de darlo por terminado (60 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-ia" data-leccion="videos-con-ia-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p>¿Prefieres una pregunta por pantalla? Haz el curso en modo examen o practica sin presión: avanzas por niveles, de Básico a Reto, y al final ves tu puntaje.</p><p><a class="btn" href="videos-con-ia-examen.html"><i class="fa-solid fa-clipboard-check"></i> Modo examen</a> <a class="btn-ghost" href="videos-con-ia-examen.html?modo=practica"><i class="fa-solid fa-rotate"></i> Modo práctica</a></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="videos-con-ia"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "nivel": "basico", "leccion": "1.1", "pregunta": "¿Qué es un video hecho con IA?", "opciones": ["Un video que la IA hace solo, sin que nadie decida nada", "Un video donde alguna parte (guion, voz, imágenes, clips o subtítulos) la generó una herramienta de IA", "Un video grabado con cámara profesional", "Un video sin sonido"], "correcta": 1, "explicacion": "Un video hecho con IA es un video donde alguna parte la generó una herramienta de IA. La IA es una ayudante rápida, no una directora: tú decides el tema, el mensaje y si el resultado sirve."}, {"id": "a2", "tipo": "vf", "nivel": "basico", "leccion": "1.2", "pregunta": "Las herramientas de texto a video convierten una descripción escrita en un clip con movimiento.", "correcta": true, "explicacion": "Verdadero: escribes una descripción y la herramienta la convierte en un clip. Cuanto más concreta la descripción, mejor el resultado."}, {"id": "a3", "tipo": "completar", "nivel": "intermedio", "leccion": "1.4", "pregunta": "La IA falla casi siempre en lo mismo: manos con dedos de más, textos con letras inventadas y escenas sin ___.", "opciones": ["lógica", "música", "color", "sonido"], "correcta": 0, "explicacion": "La IA falla en manos, textos dentro de la imagen y escenas que no tienen lógica (una persona que aparece y desaparece). Por eso hay que mirar cada clip generado."}, {"id": "a4", "tipo": "opcion", "nivel": "intermedio", "leccion": "2.2", "pregunta": "El músico independiente pide 'hazme un guion' y le sale un texto largo y aburrido. ¿Qué le faltó al prompt?", "opciones": ["Una foto del cantante", "El nombre de la canción", "La fecha de publicación", "El tema, la duración, el tono y la estructura"], "correcta": 3, "explicacion": "Un buen prompt tiene 4 cosas: el tema, la duración, el tono y la estructura. Sin duración, la IA escribe demasiado; sin tono, escribe como un manual."}, {"id": "a5", "tipo": "relacionar", "nivel": "intermedio", "leccion": "2.3", "pregunta": "Relaciona cada parte del guion con lo que hace.", "pares": [["Gancho", "Los primeros segundos, que hacen que la gente se quede"], ["Desarrollo", "El contenido, en 3 bloques como mucho"], ["Cierre", "Qué tiene que hacer quien vio el video"]], "explicacion": "Todo guion tiene tres partes: el gancho, el desarrollo y el cierre. Si el gancho no engancha, nadie ve el desarrollo."}, {"id": "a6", "tipo": "vf", "nivel": "avanzado", "leccion": "2.4", "pregunta": "El guion que da la IA es el guion final: se publica tal como salió.", "correcta": false, "explicacion": "Falso: el guion que da la IA es un borrador. Hay que leerlo en voz alta, quitar las frases de relleno y reescribirlo con tus palabras."}, {"id": "a7", "tipo": "opcion", "nivel": "avanzado", "leccion": "3.3", "pregunta": "La oficina ficticia hace un video de bienvenida con un presentador virtual. ¿Para qué funcionan bien los avatares?", "opciones": ["Para emocionar y vender algo que necesita confianza", "Para reemplazar a una persona real en un mensaje importante", "Para explicar cosas", "Para grabar un tour real"], "correcta": 2, "explicacion": "Los avatares funcionan bien para explicar cosas; funcionan mal para emocionar o para vender algo que necesita confianza."}, {"id": "a8", "tipo": "ordenar", "nivel": "avanzado", "leccion": "4.1", "pregunta": "Ordena el montaje del video de la Taquería El Faro.", "pasos": ["Pon primero la voz, que marca el ritmo", "Añade las imágenes que acompañan cada frase", "Pon la música bajita de fondo al final"], "explicacion": "El orden es sencillo: primero la voz (que marca el ritmo), luego las imágenes que acompañan cada frase, y al final la música bajita de fondo."}, {"id": "a9", "tipo": "completar", "nivel": "reto", "leccion": "4.3", "pregunta": "Mucha gente ve videos sin sonido: en el transporte, en el trabajo, de ___.", "opciones": ["noche", "día", "fiesta", "calle"], "correcta": 0, "explicacion": "Mucha gente ve videos sin sonido: en el transporte, en el trabajo, de noche. Sin subtítulos, ese público no entiende nada."}, {"id": "a10", "tipo": "relacionar", "nivel": "reto", "leccion": "4.5", "pregunta": "Relaciona cada punto de la lista de revisión del video con su pregunta.", "pares": [["Mensaje", "¿Se entiende?"], ["Subtítulos", "¿Están correctos?"], ["Imágenes generadas", "¿No hay nada raro en ellas?"]], "explicacion": "Nada se publica sin revisar: mensaje, voz, subtítulos, imágenes generadas, miniatura y título. Publicar un video con un error es peor que publicarlo un día después."}, {"id": "a11", "tipo": "opcion", "nivel": "reto", "leccion": "4.5", "pregunta": "La tienda de ropa revisa su video y ve un subtítulo mal escrito y un clip con una prenda distinta a la que vende. ¿Qué hace?", "opciones": ["Lo publica igual, nadie lo nota", "Corrige las dos cosas antes de publicar", "Borra el video y no publica nada", "Cambia el título nada más"], "correcta": 1, "explicacion": "Si algo falla, se corrige antes de publicar. La tienda corrige las dos cosas en 10 minutos y publica tranquila."}, {"id": "a12", "tipo": "ordenar", "nivel": "basico", "leccion": "1.5", "pregunta": "Ordena cómo decidir qué partes de un video se generan con IA y cuáles se graban.", "pasos": ["Piensa qué tiene que mostrar el video: ¿tu negocio real, tu cara o tu producto exacto?", "Lo real se graba: un tour real se vende mejor con video real", "Lo que no existe o no puedes grabar, lo genera la IA"], "explicacion": "La regla es: la IA genera lo que no existe o lo que no puedes grabar; lo real se graba. Mezclar las dos cosas es lo normal."}]</script></section>
+<h2>Cierre — La IA ayuda, tú decides</h2>
+<p>La IA escribe borradores, pone voz, genera imágenes y monta videos, pero el video es tuyo: tú eliges la idea, revisas el guion, escuchas la voz, miras cada clip y decides si se publica. Un video hecho con IA y revisado por una persona se ve profesional; un video publicado sin revisar se nota a la primera.</p>
+<p>Las lecciones de este curso se van completando con ejemplos que se puedan probar. Cuando una lección tenga su texto, deja de estar pendiente.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
