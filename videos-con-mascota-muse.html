@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos publicitarios con tu mascota de Muse | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Videos publicitarios con tu mascota de Muse | Aula Conjunta | Routicket">
+<meta property="og:description" content="Que tu mascota presente tus productos en video: guion corto, video con IA y publicación en tus redes.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/videos-con-mascota-muse">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Videos publicitarios con tu mascota de Muse | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Que tu mascota presente tus productos en video: guion corto, video con IA y publicación en tus redes.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="Videos publicitarios con tu mascota de Muse">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a><a class="sub" href="word-y-office.html">Word y Office</a><a class="sub" href="wix-desde-cero.html">Wix desde cero</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a><a class="sub" href="crear-mascota-con-muse.html">Crea la mascota de tu marca con Muse</a></div></div><div class="cat abierta"><button class="cat-btn" type="button" aria-expanded="true"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos"><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="canva-desde-cero.html">Canva desde cero</a><a class="sub" href="capcut-desde-cero.html">CapCut desde cero</a><a class="sub" href="diseno-grafico-basico.html">Diseño gráfico básico</a><a class="sub" href="videos-con-ia.html">Crear videos con inteligencia artificial</a><a class="sub activo" href="videos-con-mascota-muse.html">Videos publicitarios con tu mascota de Muse</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="excel-desde-cero.html">Excel desde cero</a><a class="sub" href="google-sheets-desde-cero.html">Google Sheets desde cero</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a><a class="sub" href="wordpress-desde-cero.html">WordPress desde cero</a><a class="sub" href="plugins-wordpress.html">Plugins de WordPress</a><a class="sub" href="plugin-routicket-wordpress.html">El plugin de Routicket para WordPress</a><a class="sub" href="html-desde-cero.html">HTML desde cero</a><a class="sub" href="css-desde-cero.html">CSS desde cero</a><a class="sub" href="javascript-desde-cero.html">JavaScript desde cero</a><a class="sub" href="xampp-desde-cero.html">Instalar XAMPP desde cero</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Videos publicitarios con tu mascota de Muse</h1><p>Que tu mascota presente tus productos en video: guion corto, video con IA y publicación en tus redes.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Videos publicitarios con tu mascota de Muse" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/videos-con-mascota-muse"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Videos+publicitarios+con+tu+mascota+de+Muse+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-con-mascota-muse" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-con-mascota-muse" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fvideos-con-mascota-muse&text=Videos+publicitarios+con+tu+mascota+de+Muse+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="videos-con-mascota-muse" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si ya creaste la mascota de tu negocio con Muse y quieres hacer videos publicitarios cortos que presenten tus productos: guion de 3 partes, video con IA, voz, música y subtítulos, y publicación en TikTok, Reels, Shorts y Facebook.</p></div>
+<div class="card"><h2>Para quién</h2><p>personas que ya crearon la mascota de su negocio con Muse y quieren usarla para hacer videos cortos que presenten sus productos en TikTok, Reels, Shorts y Facebook, sin grabarse a sí mismas y sin saber de edición.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema desarrollado, un ejemplo ficticio, un ejercicio corto y, donde encaje, los errores comunes. Empieza por el módulo 1 aunque ya tengas tu mascota lista: ahí se decide qué producto presenta y cómo habla.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena. Todos los negocios, mascotas, productos y guiones de este curso son ficticios y solo sirven para practicar.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Tu mascota presenta productos</h2>
+<p><strong>Objetivo:</strong> entender qué es un video publicitario con mascota, elegir qué producto presenta y definir cómo habla y se mueve tu mascota en cámara.</p>
+<div class="camino">
+<details data-leccion="videos-con-mascota-muse-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es un video publicitario con mascota</summary>
+<div class="leccion-texto"><p>**Errores comunes:** querer que el video lo diga todo (historia del negocio, todos los productos, horarios y precios); un video corto solo puede decir una cosa bien.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una frase qué hace tu mascota en tu primer video: quién saluda, qué producto muestra y qué dice al final (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es un video publicitario con mascota
+**Errores comunes:** querer que el video lo diga todo (historia del negocio, todos los productos, horarios y precios); un video corto solo puede decir una cosa bien.
+Ejercicio: escribe en una frase qué hace tu mascota en tu primer video: quién saluda, qué producto muestra y qué dice al final (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Qué producto recomendar y por qué</summary>
+<div class="leccion-texto"><p>**Errores comunes:** elegir el producto más caro o más complicado &quot;porque es el importante&quot;; en video corto gana lo claro, no lo caro.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de 3 productos de tu negocio y marca con un círculo el que mejor se entiende en 5 segundos sin sonido (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Qué producto recomendar y por qué
+**Errores comunes:** elegir el producto más caro o más complicado &quot;porque es el importante&quot;; en video corto gana lo claro, no lo caro.
+Ejercicio: haz una lista de 3 productos de tu negocio y marca con un círculo el que mejor se entiende en 5 segundos sin sonido (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> La mascota como presentadora: tono, voz, gestos</summary>
+<div class="leccion-texto"><p>**Errores comunes:** cambiar la voz o el gesto en cada video; si tu mascota habla distinto cada vez, nadie la reconoce como la misma.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota el tono, la voz y el gesto de tu mascota en tres líneas cortas (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 La mascota como presentadora: tono, voz, gestos
+**Errores comunes:** cambiar la voz o el gesto en cada video; si tu mascota habla distinto cada vez, nadie la reconoce como la misma.
+Ejercicio: anota el tono, la voz y el gesto de tu mascota en tres líneas cortas (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Ejemplo completo: la mascota del Café El Mirador recomienda su café</summary>
+<div class="leccion-texto"><p>**Errores comunes:** escribir el guion como si fuera un texto para leer en papel; un guion de video se escribe para decirlo en voz alta, con frases cortas.</p><div class="ejercicio"><strong>Ejercicio:</strong> lee el guion en voz alta y cuenta los segundos: debe durar entre 15 y 25 segundos. Si dura más, quita palabras (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Ejemplo completo: la mascota del Café El Mirador recomienda su café
+**Errores comunes:** escribir el guion como si fuera un texto para leer en papel; un guion de video se escribe para decirlo en voz alta, con frases cortas.
+Ejercicio: lee el guion en voz alta y cuenta los segundos: debe durar entre 15 y 25 segundos. Si dura más, quita palabras (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Qué hace bueno a un video corto y qué lo arruina</summary>
+<div class="leccion-texto"><p>**Errores comunes:** poner música tan alta que tapa la voz de la mascota; la música acompaña, la voz manda.</p><div class="ejercicio"><strong>Ejercicio:</strong> mira un video publicitario corto en tu celular y anota qué entendiste a los 3 segundos y qué te invitó a hacer al final (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Qué hace bueno a un video corto y qué lo arruina
+**Errores comunes:** poner música tan alta que tapa la voz de la mascota; la música acompaña, la voz manda.
+Ejercicio: mira un video publicitario corto en tu celular y anota qué entendiste a los 3 segundos y qué te invitó a hacer al final (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — El guion corto</h2>
+<p><strong>Objetivo:</strong> escribir guiones de 15 a 30 segundos con una estructura fija de 3 partes, y salir del curso con tres guiones listos para copiar y adaptar.</p>
+<div class="camino">
+<details data-leccion="videos-con-mascota-muse-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> La estructura en 3 partes: gancho, producto, llamado a la acción</summary>
+<div class="leccion-texto"><p>**Errores comunes:** poner el llamado a la acción al principio (&quot;visítanos&quot;) antes de decir qué vendes; nadie va a un lugar sin saber para qué.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma tu producto elegido en la lección 1.2 y escribe sus 3 partes en 3 líneas: gancho, producto con un beneficio, llamado a la acción (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 La estructura en 3 partes: gancho, producto, llamado a la acción
+**Errores comunes:** poner el llamado a la acción al principio (&quot;visítanos&quot;) antes de decir qué vendes; nadie va a un lugar sin saber para qué.
+Ejercicio: toma tu producto elegido en la lección 1.2 y escribe sus 3 partes en 3 líneas: gancho, producto con un beneficio, llamado a la acción (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> El gancho: los primeros 3 segundos</summary>
+<div class="leccion-texto"><p>**Errores comunes:** empezar con el nombre del negocio; primero engancha, el nombre va después, cuando ya te están mirando.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 ganchos distintos para tu producto y elige el que te haría quedarte a ti (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 El gancho: los primeros 3 segundos
+**Errores comunes:** empezar con el nombre del negocio; primero engancha, el nombre va después, cuando ya te están mirando.
+Ejercicio: escribe 3 ganchos distintos para tu producto y elige el que te haría quedarte a ti (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Presentar el producto: un beneficio, no diez</summary>
+<div class="leccion-texto"><p>**Errores comunes:** describir el producto (&quot;está hecho de...&quot;) en lugar de decir qué gana quien lo compra; la gente compra el beneficio, no la descripción.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el beneficio de tu producto en una sola frase de menos de 10 palabras (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Presentar el producto: un beneficio, no diez
+**Errores comunes:** describir el producto (&quot;está hecho de...&quot;) en lugar de decir qué gana quien lo compra; la gente compra el beneficio, no la descripción.
+Ejercicio: escribe el beneficio de tu producto en una sola frase de menos de 10 palabras (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> El llamado a la acción: qué quieres que haga quien ve el video</summary>
+<div class="leccion-texto"><p>**Errores comunes:** terminar con &quot;sígueme&quot; sin más; seguir es gratis para quien mira y no te compra nada. Pide la acción que te acerca a una venta.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige una sola acción para tu video y escríbela como frase final de tu guion (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 El llamado a la acción: qué quieres que haga quien ve el video
+**Errores comunes:** terminar con &quot;sígueme&quot; sin más; seguir es gratis para quien mira y no te compra nada. Pide la acción que te acerca a una venta.
+Ejercicio: elige una sola acción para tu video y escríbela como frase final de tu guion (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Tres guiones listos para copiar y adaptar (cafetería, tienda, tour)</summary>
+<div class="leccion-texto"><p>**Errores comunes:** copiar el guion sin cambiar nada; el guion es una plantilla, y tu video debe sonar a tu negocio, no a otro.</p><div class="ejercicio"><strong>Ejercicio:</strong> copia los tres guiones en tu libreta y adapta uno completo a tu negocio cambiando nombres, producto y llamado a la acción (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Tres guiones listos para copiar y adaptar (cafetería, tienda, tour)
+**Errores comunes:** copiar el guion sin cambiar nada; el guion es una plantilla, y tu video debe sonar a tu negocio, no a otro.
+Ejercicio: copia los tres guiones en tu libreta y adapta uno completo a tu negocio cambiando nombres, producto y llamado a la acción (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Generar el video con IA</h2>
+<p><strong>Objetivo:</strong> pasar de la imagen de tu mascota a un video con movimiento y voz, usando herramientas de IA en general, y revisar el video antes de publicarlo.</p>
+<div class="camino">
+<details data-leccion="videos-con-mascota-muse-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Qué herramientas de IA existen para video y para qué sirve cada una, en general</summary>
+<div class="leccion-texto"><p>**Errores comunes:** querer que una sola herramienta haga todo el video perfecto a la primera; cada herramienta hace bien una parte, y el video se arma por partes.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota qué parte de tu video harás con cada tipo de herramienta: movimiento, voz y edición final (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Qué herramientas de IA existen para video y para qué sirve cada una, en general
+**Errores comunes:** querer que una sola herramienta haga todo el video perfecto a la primera; cada herramienta hace bien una parte, y el video se arma por partes.
+Ejercicio: anota qué parte de tu video harás con cada tipo de herramienta: movimiento, voz y edición final (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> De la imagen de tu mascota al video: cómo se mueven</summary>
+<div class="leccion-texto"><p>**Errores comunes:** pedir muchos movimientos en un solo prompt (&quot;saluda, baila, señala, guiña y salta&quot;); un prompt, un movimiento, un clip.</p>
+<p>**Video recomendado:** &quot;1 Foto + 1 Vídeo de Móvil = Cualquier Personaje 3D Hablando con Tus Gestos Exactos #Shorts&quot; (YouTube, ID pnj3qmXYxfg — https://www.youtube.com/watch?v=pnj3qmXYxfg), canal Jose Marquez, duración aproximada 0:48. Muestra cómo un personaje hecho a partir de una foto habla con los gestos de una persona real, que es justo el paso de la imagen al video con movimiento.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el prompt de movimiento de tu mascota en una frase: qué hace, con qué y cómo está la cámara (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/pnj3qmXYxfg" title="1 Foto + 1 Vídeo de Móvil = Cualquier Personaje 3D Hablando con Tus Gestos Exactos #Shorts — Jose Marquez" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>1 Foto + 1 Vídeo de Móvil = Cualquier Personaje 3D Hablando con Tus Gestos Exactos #Shorts — Jose Marquez</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.2 De la imagen de tu mascota al video: cómo se mueven
+**Errores comunes:** pedir muchos movimientos en un solo prompt (&quot;saluda, baila, señala, guiña y salta&quot;); un prompt, un movimiento, un clip.
+
+**Video recomendado:** &quot;1 Foto + 1 Vídeo de Móvil = Cualquier Personaje 3D Hablando con Tus Gestos Exactos #Shorts&quot; (YouTube, ID pnj3qmXYxfg — https://www.youtube.com/watch?v=pnj3qmXYxfg), canal Jose Marquez, duración aproximada 0:48. Muestra cómo un personaje hecho a partir de una foto habla con los gestos de una persona real, que es justo el paso de la imagen al video con movimiento.
+Ejercicio: escribe el prompt de movimiento de tu mascota en una frase: qué hace, con qué y cómo está la cámara (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> La voz de tu mascota: opciones generales</summary>
+<div class="leccion-texto"><p>**Errores comunes:** elegir una voz que suena a robot o que no se entiende en español; la voz debe sonar como una persona hablando, no como una máquina leyendo.</p>
+<p>**Video recomendado:** &quot;Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory&quot; (YouTube, ID wow178Fndbk — https://www.youtube.com/watch?v=wow178Fndbk), canal VisionStory AI, duración aproximada 0:49. Muestra en menos de un minuto cómo un avatar dice un texto escrito: elegir el personaje, pegar el guion y generar el video.</p><div class="ejercicio"><strong>Ejercicio:</strong> lee tu guion en voz alta y grábalo con el celular; escúchalo y marca las palabras que no se entienden (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/wow178Fndbk" title="Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory — VisionStory AI" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory — VisionStory AI</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="3.3 La voz de tu mascota: opciones generales
+**Errores comunes:** elegir una voz que suena a robot o que no se entiende en español; la voz debe sonar como una persona hablando, no como una máquina leyendo.
+
+**Video recomendado:** &quot;Cómo crear un avatar parlante con IA desde texto | Tutorial de VisionStory&quot; (YouTube, ID wow178Fndbk — https://www.youtube.com/watch?v=wow178Fndbk), canal VisionStory AI, duración aproximada 0:49. Muestra en menos de un minuto cómo un avatar dice un texto escrito: elegir el personaje, pegar el guion y generar el video.
+Ejercicio: lee tu guion en voz alta y grábalo con el celular; escúchalo y marca las palabras que no se entienden (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Música y subtítulos: lo que se escucha y lo que se lee</summary>
+<div class="leccion-texto"><p>**Errores comunes:** subtítulos con el guion entero en una sola pantalla, en letra pequeña; nadie alcanza a leerlo antes de que cambie la escena.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe los subtítulos de tu guion en líneas de 5 palabras como máximo y decide qué música suave usarás (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Música y subtítulos: lo que se escucha y lo que se lee
+**Errores comunes:** subtítulos con el guion entero en una sola pantalla, en letra pequeña; nadie alcanza a leerlo antes de que cambie la escena.
+Ejercicio: escribe los subtítulos de tu guion en líneas de 5 palabras como máximo y decide qué música suave usarás (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Revisar antes de publicar: la lista de verificación</summary>
+<div class="leccion-texto"><p>**Errores comunes:** publicar sin revisar en el celular; en la computadora todo se ve bien, pero en el celular los subtítulos pueden quedar tapados o la voz puede sonar baja.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa un video de práctica con la lista de verificación y anota qué corregirías (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Revisar antes de publicar: la lista de verificación
+**Errores comunes:** publicar sin revisar en el celular; en la computadora todo se ve bien, pero en el celular los subtítulos pueden quedar tapados o la voz puede sonar baja.
+Ejercicio: revisa un video de práctica con la lista de verificación y anota qué corregirías (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Publicar y medir</h2>
+<p><strong>Objetivo:</strong> publicar el primer video en las redes de tu negocio, escribir un buen título y descripción, y aprender a leer qué funcionó para mejorar el siguiente video.</p>
+<div class="camino">
+<details data-leccion="videos-con-mascota-muse-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Dónde publicar: TikTok, Reels, Shorts, Facebook</summary>
+<div class="leccion-texto"><p>**Errores comunes:** querer estar en las cuatro redes el primer día y no atender los comentarios en ninguna; mejor una red bien atendida que cuatro abandonadas.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota en qué red están tus clientes hoy y en qué red publicarás primero tu video (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Dónde publicar: TikTok, Reels, Shorts, Facebook
+**Errores comunes:** querer estar en las cuatro redes el primer día y no atender los comentarios en ninguna; mejor una red bien atendida que cuatro abandonadas.
+Ejercicio: anota en qué red están tus clientes hoy y en qué red publicarás primero tu video (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> El título y la descripción del video</summary>
+<div class="leccion-texto"><p>**Errores comunes:** poner solo hashtags en la descripción sin decir qué vendes; los hashtags ayudan a que te encuentren, pero no venden por sí solos.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe el título y la descripción de tu video en 3 líneas: título, frase del producto e invitación (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 El título y la descripción del video
+**Errores comunes:** poner solo hashtags en la descripción sin decir qué vendes; los hashtags ayudan a que te encuentren, pero no venden por sí solos.
+Ejercicio: escribe el título y la descripción de tu video en 3 líneas: título, frase del producto e invitación (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Publicar el primer video paso a paso</summary>
+<div class="leccion-texto"><p>**Errores comunes:** publicar apurado sin revisar la portada; si la portada es un fotograma borroso o vacío, nadie toca el video.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una lista los 5 pasos de publicación en tu red elegida, en orden (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Publicar el primer video paso a paso
+**Errores comunes:** publicar apurado sin revisar la portada; si la portada es un fotograma borroso o vacío, nadie toca el video.
+Ejercicio: escribe en una lista los 5 pasos de publicación en tu red elegida, en orden (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Qué mirar después: vistas, comentarios, mensajes</summary>
+<div class="leccion-texto"><p>**Errores comunes:** borrar un video porque tuvo pocas vistas en el primer día; algunos videos tardan días en llegar a la gente, y los mensajes valen más que las vistas.</p><div class="ejercicio"><strong>Ejercicio:</strong> prepara una libreta o una hoja con tres columnas: vistas, comentarios, mensajes. Ahí anotarás los números de cada video (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Qué mirar después: vistas, comentarios, mensajes
+**Errores comunes:** borrar un video porque tuvo pocas vistas en el primer día; algunos videos tardan días en llegar a la gente, y los mensajes valen más que las vistas.
+Ejercicio: prepara una libreta o una hoja con tres columnas: vistas, comentarios, mensajes. Ahí anotarás los números de cada video (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="videos-con-mascota-muse-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Tu serie de videos con tu mascota: el plan de la semana</summary>
+<div class="leccion-texto"><p>**Errores comunes:** hacer un video y esperar una semana entera para hacer el siguiente; la mascota se vuelve reconocible cuando aparece seguido, no una vez al mes.</p>
+<p>| Lección | Video | ID | Canal | Duración aprox. |</p>
+<p>|---|---|---|---|---|</p>
+<p>| 3.2 | 1 Foto + 1 Vídeo de Móvil = Cualquier Personaje 3D Hablando con Tus Gestos Exactos #Shorts | pnj3qmXYxfg | Jose Marquez | 0:48 |</p>
+<p>| 3.3 | Cómo crear un avatar parlante con IA desde texto \| Tutorial de VisionStory | wow178Fndbk | VisionStory AI | 0:49 |</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu plan de la semana: 3 videos, con el tema y el producto de cada uno (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Tu serie de videos con tu mascota: el plan de la semana
+**Errores comunes:** hacer un video y esperar una semana entera para hacer el siguiente; la mascota se vuelve reconocible cuando aparece seguido, no una vez al mes.
+
+| Lección | Video | ID | Canal | Duración aprox. |
+
+|---|---|---|---|---|
+
+| 3.2 | 1 Foto + 1 Vídeo de Móvil = Cualquier Personaje 3D Hablando con Tus Gestos Exactos #Shorts | pnj3qmXYxfg | Jose Marquez | 0:48 |
+
+| 3.3 | Cómo crear un avatar parlante con IA desde texto \| Tutorial de VisionStory | wow178Fndbk | VisionStory AI | 0:49 |
+Ejercicio: escribe tu plan de la semana: 3 videos, con el tema y el producto de cada uno (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="videos-con-mascota-muse" data-leccion="videos-con-mascota-muse-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p>¿Prefieres una pregunta por pantalla? Haz el curso en modo examen o practica sin presión: avanzas por niveles, de Básico a Reto, y al final ves tu puntaje.</p><p><a class="btn" href="videos-con-mascota-muse-examen.html"><i class="fa-solid fa-clipboard-check"></i> Modo examen</a> <a class="btn-ghost" href="videos-con-mascota-muse-examen.html?modo=practica"><i class="fa-solid fa-rotate"></i> Modo práctica</a></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="videos-con-mascota-muse"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "nivel": "basico", "leccion": "1.1", "pregunta": "¿Qué es un video publicitario con mascota, según la lección 1.1?", "opciones": ["Un video largo donde el dueño cuenta la historia de su negocio", "Un video corto, de menos de un minuto, en el que la mascota habla a la cámara y presenta un producto", "Una foto de la mascota con el logo del negocio", "Un anuncio de texto sin imágenes ni voz"], "correcta": 1, "explicacion": "Es un video corto, de menos de un minuto, en el que la mascota de tu negocio habla a la cámara y presenta un producto. La mascota es la cara de la marca en video, como ya lo es en tus fotos y publicaciones."}, {"id": "a2", "tipo": "vf", "nivel": "basico", "leccion": "1.2", "pregunta": "Para tu primer video debes elegir todos tus productos a la vez, para que el video lo diga todo.", "correcta": false, "explicacion": "Falso: se elige un solo producto, el más fácil de entender en 5 segundos. Un video corto solo puede decir una cosa bien; los demás productos quedan para los siguientes videos."}, {"id": "a3", "tipo": "completar", "nivel": "basico", "leccion": "1.3", "pregunta": "Antes de escribir el guion hay que decidir el tono, la voz y un ___ que la mascota repita en todos los videos.", "opciones": ["gesto", "precio", "horario", "descuento"], "correcta": 0, "explicacion": "Hay que decidir el tono, la voz y un gesto que se repita, como saludar con la mano o señalar el producto. Ese gesto repetido es lo que la gente reconoce en el segundo video."}, {"id": "a4", "tipo": "opcion", "nivel": "intermedio", "leccion": "2.1", "pregunta": "¿Cuáles son las 3 partes de un video publicitario corto, en orden?", "opciones": ["Precio, horarios y ubicación del negocio", "Presentación del dueño, historia del negocio y despedida", "Gancho, producto con un beneficio y llamado a la acción", "Música, subtítulos y filtros"], "correcta": 2, "explicacion": "Las 3 partes en orden son: gancho (una frase que hace que la persona se quede), producto (qué es y un solo beneficio) y llamado a la acción (qué quieres que haga quien ve el video)."}, {"id": "a5", "tipo": "relacionar", "nivel": "intermedio", "leccion": "2.2", "pregunta": "Relaciona cada frase con lo que es en un guion, según la lección 2.2.", "pares": [["¿Tu mañana necesita un café de verdad?", "Gancho: la primera frase, que hace que la persona se quede a ver el video"], ["Hola, somos una cafetería fundada hace años", "Mal gancho: no dice por qué quedarse a ver el video"], ["Mira cómo suena este pan recién salido del horno", "Gancho: llama la atención con una imagen y un sonido"]], "explicacion": "El gancho es la primera frase y tienes unos 3 segundos para que la persona se quede. Una pregunta o algo sorprendente funciona; empezar con el nombre o la historia del negocio, no."}, {"id": "a6", "tipo": "vf", "nivel": "intermedio", "leccion": "2.3", "pregunta": "Al presentar el producto en el video hay que decir un solo beneficio, porque si dices diez, nadie recuerda ninguno.", "correcta": true, "explicacion": "Verdadero: un solo beneficio por video. Si dices diez beneficios, nadie recuerda ninguno; si dices uno, ese se queda. Además, lo que se ve y lo que se escucha deben decir lo mismo."}, {"id": "a7", "tipo": "opcion", "nivel": "avanzado", "leccion": "3.2", "pregunta": "Según la lección 3.2, ¿qué debes pedir en el prompt para animar a tu mascota?", "opciones": ["Que la herramienta invente sola todo el video sin instrucciones", "Muchos movimientos a la vez: saludar, bailar, señalar, guiñar y saltar", "Que escriba el guion y publique el video por ti", "Un solo movimiento sencillo, como saludar o señalar el producto, con la cámara fija"], "correcta": 3, "explicacion": "Un prompt, un movimiento, un clip: empieza con movimientos sencillos como saludar, asentir o señalar el producto. Los movimientos grandes salen mal más a menudo y la mascota se deforma o cambia de cara."}, {"id": "a8", "tipo": "ordenar", "nivel": "avanzado", "leccion": "3.5", "pregunta": "Ordena cómo se revisa un video antes de publicarlo, según la lista de verificación de la lección 3.5.", "pasos": ["Revisa que el producto se entienda a los 3 segundos y que la cara de la mascota se vea igual que en su imagen", "Revisa que la voz se escuche clara, que la música no la tape y que los subtítulos digan lo mismo que la voz", "Míralo en el celular y pídele a alguien que lo vea sin explicarle nada: si entiende qué vendes y qué debe hacer, está listo"], "explicacion": "La lista revisa: producto claro a los 3 segundos, mascota igual que en su imagen, voz clara con música baja, subtítulos iguales a la voz, duración de 15 a 30 segundos y una sola invitación al final. Y siempre se revisa en el celular."}, {"id": "a9", "tipo": "completar", "nivel": "avanzado", "leccion": "3.3", "pregunta": "Las tres opciones generales para la voz de tu mascota son: grabar tu propia voz, usar una voz generada por IA o ___ y contar todo con texto en pantalla y música.", "opciones": ["contratar a un actor famoso", "no usar voz", "poner solo efectos de sonido", "dejar el video en silencio"], "correcta": 1, "explicacion": "Las tres opciones son: grabar tu propia voz leyendo el guion, usar una voz generada por IA que suene clara en español, o no usar voz y contar todo con texto en pantalla y música. Sin voz, el video pierde la gracia de que la mascota hable."}, {"id": "a10", "tipo": "opcion", "nivel": "reto", "leccion": "4.4", "pregunta": "Después de publicar, ¿qué tres números debes anotar para saber si el video funcionó?", "opciones": ["Vistas, comentarios y mensajes", "Seguidores, me gusta y veces compartido", "Duración del video, tamaño del archivo y fecha de publicación", "Número de hashtags, filtros usados y hora de publicación"], "correcta": 0, "explicacion": "Vistas, comentarios y mensajes. Las vistas dicen cuánta gente vio el video, pero los comentarios y los mensajes dicen si el video vendió algo: quien comenta o escribe está a un paso de comprar."}, {"id": "a11", "tipo": "ordenar", "nivel": "reto", "leccion": "4.5", "pregunta": "Ordena el plan de la semana de la tienda ficticia Huellitas, según la lección 4.5.", "pasos": ["Lunes: Huella presenta el juguete nuevo", "Miércoles: Huella responde a un comentario de un cliente", "Viernes: Huella muestra a un perrito jugando con el juguete"], "explicacion": "El plan es de 3 videos por semana: lunes presentar el producto, miércoles responder una pregunta de un cliente y viernes mostrar el producto en uso. Al final de la semana se repite lo que más mensajes trajo."}, {"id": "a12", "tipo": "relacionar", "nivel": "reto", "leccion": "2.5", "pregunta": "Relaciona cada guion de la lección 2.5 con su negocio ficticio.", "pares": [["¿Tu mañana necesita un café de verdad?", "Café El Mirador, cafetería ficticia"], ["¿Buscas un regalo que nadie más tenga?", "Manos de Barro, tienda ficticia de artesanías"], ["¿Quieres ver el atardecer desde el mejor mirador?", "Paseos El Faro, tour ficticio"]], "explicacion": "Los tres guiones usan la misma estructura (gancho, producto con un beneficio, llamado a la acción) y solo cambian el negocio, el producto y la invitación final. Son plantillas para copiar y adaptar."}]</script></section>
+<h2>Cierre — Tu mascota ya vende en video</h2>
+<p>Ya tienes lo que hace falta para que tu mascota presente tus productos en video: sabes elegir un producto, escribir un guion corto de 3 partes, animar la imagen de tu mascota con IA, ponerle voz, música y subtítulos, y publicar el video en tus redes. No necesitas grabarte, ni saber de edición, ni tener equipo caro: con la imagen de tu mascota, un guion de 20 segundos y tu celular, tu primer video puede estar publicado hoy.</p>
+<p>El trabajo no termina con un video: tu mascota se vuelve la cara de tu negocio cuando aparece cada semana, con la misma voz, el mismo gesto y la misma forma de invitar a tus clientes. Haz tu plan de 3 videos por semana, mira tus números y repite lo que te traiga mensajes. Tu mascota ya no es solo una imagen bonita: ahora vende en video.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 25, "actividades": 0, "total": 25}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "xampp-desde-cero", "titulo": "Instalar XAMPP desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "crear-mascota-con-muse", "titulo": "Crea la mascota de tu marca con Muse", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-mascota-muse", "titulo": "Videos publicitarios con tu mascota de Muse", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
