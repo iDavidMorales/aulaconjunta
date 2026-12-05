@@ -16,7 +16,7 @@ Campus de cursos y aprendizaje. El inicio de sesión usa OAuth 2.0 con PKCE de R
 
 ## Configuración requerida en Vercel
 
-1. Configura `GITHUB_DATA_TOKEN` (token fine-grained con Contents read/write limitado a `aulaconjunta-data`), `GITHUB_DATA_REPO=iDavidMorales/aulaconjunta-data` y `GITHUB_DATA_BRANCH=main`. El token se utiliza solo en el servidor. Las escrituras usan SHA para detectar conflictos.
+1. Configura `GITHUB_DATA_TOKEN` (token fine-grained con Contents read/write limitado a `aulaconjunta-data`), `GITHUB_DATA_REPO=iDavidMorales/aulaconjunta-data` y `GITHUB_DATA_BRANCH=main`. El token se utiliza solo en el servidor. Los datos personales se cifran con AES-256-GCM antes de guardarse en GitHub; configura también `GITHUB_DATA_ENCRYPTION_KEY` con una clave Base64 de 32 bytes. Las escrituras usan SHA para detectar conflictos.
 2. Configura estas variables de entorno en Production (y Preview si corresponde):
    - `AULACONJUNTA_PANEL_PASSWORD`: contraseña administrativa fuerte.
    - `AULACONJUNTA_PANEL_SESSION_SECRET`: secreto aleatorio largo para firmar la sesión del panel.
