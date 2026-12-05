@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea la mascota de tu marca con Muse | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Crea la mascota de tu marca con Muse | Aula Conjunta | Routicket">
+<meta property="og:description" content="Dale cara y personalidad a tu negocio: crea su mascota con ayuda de la IA y úsala en tus redes, tu página y tus productos.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/crear-mascota-con-muse">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crea la mascota de tu marca con Muse | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Dale cara y personalidad a tu negocio: crea su mascota con ayuda de la IA y úsala en tus redes, tu página y tus productos.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="Crea la mascota de tu marca con Muse">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a><a class="sub" href="word-y-office.html">Word y Office</a><a class="sub" href="wix-desde-cero.html">Wix desde cero</a></div></div><div class="cat abierta"><button class="cat-btn" type="button" aria-expanded="true"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos"><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a><a class="sub activo" href="crear-mascota-con-muse.html">Crea la mascota de tu marca con Muse</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="canva-desde-cero.html">Canva desde cero</a><a class="sub" href="capcut-desde-cero.html">CapCut desde cero</a><a class="sub" href="diseno-grafico-basico.html">Diseño gráfico básico</a><a class="sub" href="videos-con-ia.html">Crear videos con inteligencia artificial</a><a class="sub" href="videos-con-mascota-muse.html">Videos publicitarios con tu mascota de Muse</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="excel-desde-cero.html">Excel desde cero</a><a class="sub" href="google-sheets-desde-cero.html">Google Sheets desde cero</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a><a class="sub" href="wordpress-desde-cero.html">WordPress desde cero</a><a class="sub" href="plugins-wordpress.html">Plugins de WordPress</a><a class="sub" href="plugin-routicket-wordpress.html">El plugin de Routicket para WordPress</a><a class="sub" href="html-desde-cero.html">HTML desde cero</a><a class="sub" href="css-desde-cero.html">CSS desde cero</a><a class="sub" href="javascript-desde-cero.html">JavaScript desde cero</a><a class="sub" href="xampp-desde-cero.html">Instalar XAMPP desde cero</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Crea la mascota de tu marca con Muse</h1><p>Dale cara y personalidad a tu negocio: crea su mascota con ayuda de la IA y úsala en tus redes, tu página y tus productos.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Crea la mascota de tu marca con Muse" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/crear-mascota-con-muse"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Crea+la+mascota+de+tu+marca+con+Muse+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fcrear-mascota-con-muse" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fcrear-mascota-con-muse" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fcrear-mascota-con-muse&text=Crea+la+mascota+de+tu+marca+con+Muse+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="crear-mascota-con-muse" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres darle cara y personalidad a tu negocio creando su mascota con ayuda de Muse y usarla en tus redes, tu página y tus productos.</p></div>
+<div class="card"><h2>Para quién</h2><p>personas con un negocio o una marca que quieren crear una mascota —un personaje que represente su negocio— con ayuda de Muse, sin saber dibujar y sin pagar un diseñador.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema desarrollado, un ejemplo ficticio, un ejercicio corto y, donde encaje, los errores comunes. Los textos de ejemplo para escribirle a Muse se pueden copiar y adaptar a tu negocio.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Qué es una mascota de marca</h2>
+<p><strong>Objetivo:</strong> entender qué es una mascota de marca, para qué sirve y qué necesita para funcionar, y hacer el primer boceto de la tuya en palabras.</p>
+<div class="camino">
+<details data-leccion="crear-mascota-con-muse-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es una mascota de marca</summary>
+<div class="leccion-texto"><p>Una mascota de marca es un personaje que representa a tu negocio: puede ser un animal, una persona dibujada, un objeto con vida o una figura inventada. No es el logo: el logo es la firma de tu negocio y casi no cambia; la mascota es la cara con la que tu negocio saluda, explica y vende. La mascota puede sonreír, saludar con la mano, señalar una oferta o aparecer en una foto de perfil, y el logo no puede hacer nada de eso.</p>
+<p>La mascota nace de tu negocio: de lo que vendes, de cómo hablas con tus clientes y de a quién le vendes. Una cafetería puede tener una taza de café con ojos y sonrisa; una tienda de mascotas, un perrito alegre; un tour al atardecer, un solecito con lentes de sol. Lo importante no es que sea un dibujo perfecto, sino que cualquiera que lo vea diga: &quot;eso es de ese negocio&quot;.</p>
+<p>**Ejemplo:** el Café El Mirador, una cafetería ficticia, tiene como mascota a &quot;Miro&quot;, una taza de café con ojos grandes, sonrisa y un delantalito. Cuando alguien ve a Miro en una publicación, sabe de inmediato que es del café, aunque no se lea el nombre.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una frase qué es tu negocio (o un negocio ficticio) y qué personaje podría representarlo: un animal, un objeto o una persona dibujada (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es una mascota de marca
+Una mascota de marca es un personaje que representa a tu negocio: puede ser un animal, una persona dibujada, un objeto con vida o una figura inventada. No es el logo: el logo es la firma de tu negocio y casi no cambia; la mascota es la cara con la que tu negocio saluda, explica y vende. La mascota puede sonreír, saludar con la mano, señalar una oferta o aparecer en una foto de perfil, y el logo no puede hacer nada de eso.
+
+La mascota nace de tu negocio: de lo que vendes, de cómo hablas con tus clientes y de a quién le vendes. Una cafetería puede tener una taza de café con ojos y sonrisa; una tienda de mascotas, un perrito alegre; un tour al atardecer, un solecito con lentes de sol. Lo importante no es que sea un dibujo perfecto, sino que cualquiera que lo vea diga: &quot;eso es de ese negocio&quot;.
+
+**Ejemplo:** el Café El Mirador, una cafetería ficticia, tiene como mascota a &quot;Miro&quot;, una taza de café con ojos grandes, sonrisa y un delantalito. Cuando alguien ve a Miro en una publicación, sabe de inmediato que es del café, aunque no se lea el nombre.
+Ejercicio: escribe en una frase qué es tu negocio (o un negocio ficticio) y qué personaje podría representarlo: un animal, un objeto o una persona dibujada (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Para qué sirve: que te recuerden, confianza, redes</summary>
+<div class="leccion-texto"><p>**Errores comunes:** 1) Pensar que la mascota es solo un dibujo bonito: si no aparece en tus publicaciones ni en tu página, no sirve de nada. 2) Querer que venda sola: la mascota acompaña tu oferta, no la sustituye.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 situaciones de tu negocio en las que una mascota te ayudaría: una publicación, una bienvenida y una oferta (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Para qué sirve: que te recuerden, confianza, redes
+**Errores comunes:** 1) Pensar que la mascota es solo un dibujo bonito: si no aparece en tus publicaciones ni en tu página, no sirve de nada. 2) Querer que venda sola: la mascota acompaña tu oferta, no la sustituye.
+Ejercicio: anota 3 situaciones de tu negocio en las que una mascota te ayudaría: una publicación, una bienvenida y una oferta (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Mascotas famosas que ya conoces (ejemplos generales)</summary>
+<div class="leccion-texto"><p>Seguro ya conoces varias mascotas famosas, aunque nunca las hayas llamado así. El muñeco de Michelin, ese señor blanco hecho de llantas, lleva más de cien años representando a una marca de llantas. El tigre de una marca de cereales saluda en la caja desde hace generaciones, y el payaso de una cadena de comida rápida es reconocido en todo el mundo. También hay mascotas más nuevas: el osito de una marca de pan es la cara de sus empaques, y muchos equipos de deportes tienen un animal que anima a la gente en los partidos.</p>
+<p>Fíjate en lo que tienen en común: todas son simples, se reconocen de lejos, tienen un nombre o una forma inconfundible y siempre se ven igual. Ninguna es un dibujo complicado: el muñeco de Michelin son formas redondas blancas; el tigre, naranja con rayas. La lección es clara: una buena mascota no necesita detalle, necesita ser inconfundible.</p>
+<p>**Ejemplo:** piensa en el osito de una marca de pan: es un oso blanco, sonriente y con gorro de panadero. Con solo esos tres datos —oso, blanco, gorro— cualquiera lo dibuja de memoria. Tu mascota debe poder describirse así de corto.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 mascotas famosas que recuerdes y escribe en una línea qué las hace inconfundibles (color, forma, accesorio) (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Mascotas famosas que ya conoces (ejemplos generales)
+Seguro ya conoces varias mascotas famosas, aunque nunca las hayas llamado así. El muñeco de Michelin, ese señor blanco hecho de llantas, lleva más de cien años representando a una marca de llantas. El tigre de una marca de cereales saluda en la caja desde hace generaciones, y el payaso de una cadena de comida rápida es reconocido en todo el mundo. También hay mascotas más nuevas: el osito de una marca de pan es la cara de sus empaques, y muchos equipos de deportes tienen un animal que anima a la gente en los partidos.
+
+Fíjate en lo que tienen en común: todas son simples, se reconocen de lejos, tienen un nombre o una forma inconfundible y siempre se ven igual. Ninguna es un dibujo complicado: el muñeco de Michelin son formas redondas blancas; el tigre, naranja con rayas. La lección es clara: una buena mascota no necesita detalle, necesita ser inconfundible.
+
+**Ejemplo:** piensa en el osito de una marca de pan: es un oso blanco, sonriente y con gorro de panadero. Con solo esos tres datos —oso, blanco, gorro— cualquiera lo dibuja de memoria. Tu mascota debe poder describirse así de corto.
+Ejercicio: anota 3 mascotas famosas que recuerdes y escribe en una línea qué las hace inconfundibles (color, forma, accesorio) (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Qué necesita tu mascota para funcionar: cara, nombre, personalidad</summary>
+<div class="leccion-texto"><p>**Video recomendado:** &quot;Creando Nuestra Marca [Curso de Branding Gratis - MÓDULO 1] || identidad de marca&quot; (YouTube, ID YII_LkrXAb4 — https://www.youtube.com/watch?v=YII_LkrXAb4), canal Valeria Digital, duración aproximada 14 minutos.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe la cara, el nombre, la personalidad y los colores de tu mascota (o de una ficticia) en 4 líneas, una por cada cosa (10 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/YII_LkrXAb4" title="Creando Nuestra Marca [Curso de Branding Gratis - MÓDULO 1] || identidad de marca — Valeria Digital" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Creando Nuestra Marca [Curso de Branding Gratis - MÓDULO 1] || identidad de marca — Valeria Digital</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Qué necesita tu mascota para funcionar: cara, nombre, personalidad
+**Video recomendado:** &quot;Creando Nuestra Marca [Curso de Branding Gratis - MÓDULO 1] || identidad de marca&quot; (YouTube, ID YII_LkrXAb4 — https://www.youtube.com/watch?v=YII_LkrXAb4), canal Valeria Digital, duración aproximada 14 minutos.
+Ejercicio: escribe la cara, el nombre, la personalidad y los colores de tu mascota (o de una ficticia) en 4 líneas, una por cada cosa (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Tu negocio y su mascota: primer boceto en palabras</summary>
+<div class="leccion-texto"><p>**Errores comunes:** 1) Boceto vago: &quot;algo bonito&quot; no es un boceto; pon nombre, forma y colores. 2) Demasiados detalles a la vez: si tu boceto tiene 20 ideas, la mascota sale revuelta; elige 4 o 5 datos y ya.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu boceto en palabras en un párrafo de 5 a 7 líneas, con negocio, personaje, nombre, personalidad, colores y estilo (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Tu negocio y su mascota: primer boceto en palabras
+**Errores comunes:** 1) Boceto vago: &quot;algo bonito&quot; no es un boceto; pon nombre, forma y colores. 2) Demasiados detalles a la vez: si tu boceto tiene 20 ideas, la mascota sale revuelta; elige 4 o 5 datos y ya.
+Ejercicio: escribe tu boceto en palabras en un párrafo de 5 a 7 líneas, con negocio, personaje, nombre, personalidad, colores y estilo (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — Cómo describirle tu mascota a Muse</h2>
+<p><strong>Objetivo:</strong> aprender a escribirle a Muse para que cree tu mascota: qué contarle, cómo describir la personalidad, los colores y el estilo, y qué esperar de su primera respuesta.</p>
+<div class="camino">
+<details data-leccion="crear-mascota-con-muse-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Qué le cuentas a Muse: negocio, público, tono</summary>
+<div class="leccion-texto"><p>A Muse se le cuenta lo mismo que le contarías a un diseñador, pero en palabras sencillas: qué es tu negocio, qué vendes, quién es tu público y qué tono quieres. El negocio le dice a Muse de qué mundo es la mascota; el público le dice para quién es (niños, familias, jóvenes, adultos); y el tono le dice cómo debe sentirse el dibujo (alegre, tranquilo, elegante, divertido).</p>
+<p>No hace falta escribir mucho: 4 o 5 líneas bastan, una por cada dato. Lo que sí hace falta es que cada dato sea concreto. &quot;Una cafetería&quot; es poco; &quot;una cafetería pequeña y tranquila, con café de la mañana y pan recién hecho, para vecinos y familias&quot; ya es un mundo entero para Muse. Si le das datos concretos, te devuelve una mascota concreta; si le das datos vagos, te devuelve algo genérico.</p>
+<p>**Ejemplo:** para la Panadería La Espiga, ficticia, el texto sería: &quot;Tengo una panadería pequeña de barrio que vende pan recién hecho y pasteles para cumpleaños. Mis clientes son familias del barrio. Quiero una mascota alegre y casera, que se sienta como una vecina simpática.&quot; Ese texto ya le dice a Muse el negocio, el público y el tono.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 4 líneas para tu negocio (o uno ficticio): qué vendes, quién te compra, qué tono quieres y qué no quieres (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Qué le cuentas a Muse: negocio, público, tono
+A Muse se le cuenta lo mismo que le contarías a un diseñador, pero en palabras sencillas: qué es tu negocio, qué vendes, quién es tu público y qué tono quieres. El negocio le dice a Muse de qué mundo es la mascota; el público le dice para quién es (niños, familias, jóvenes, adultos); y el tono le dice cómo debe sentirse el dibujo (alegre, tranquilo, elegante, divertido).
+
+No hace falta escribir mucho: 4 o 5 líneas bastan, una por cada dato. Lo que sí hace falta es que cada dato sea concreto. &quot;Una cafetería&quot; es poco; &quot;una cafetería pequeña y tranquila, con café de la mañana y pan recién hecho, para vecinos y familias&quot; ya es un mundo entero para Muse. Si le das datos concretos, te devuelve una mascota concreta; si le das datos vagos, te devuelve algo genérico.
+
+**Ejemplo:** para la Panadería La Espiga, ficticia, el texto sería: &quot;Tengo una panadería pequeña de barrio que vende pan recién hecho y pasteles para cumpleaños. Mis clientes son familias del barrio. Quiero una mascota alegre y casera, que se sienta como una vecina simpática.&quot; Ese texto ya le dice a Muse el negocio, el público y el tono.
+Ejercicio: escribe 4 líneas para tu negocio (o uno ficticio): qué vendes, quién te compra, qué tono quieres y qué no quieres (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> La personalidad: cómo habla y cómo se comporta</summary>
+<div class="leccion-texto"><p>**Errores comunes:** 1) Rasgos que se contradicen: &quot;seria y bromista a la vez&quot; confunde a Muse; elige una personalidad principal. 2) Solo adjetivos sin ejemplos: &quot;amable&quot; no le dice a Muse qué hacer; &quot;saluda con una sonrisa y dice &#x27;pasa, estás en tu casa&#x27;&quot; sí.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige 3 rasgos para tu mascota y escribe para cada uno un ejemplo de cómo habla o cómo se comporta (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 La personalidad: cómo habla y cómo se comporta
+**Errores comunes:** 1) Rasgos que se contradicen: &quot;seria y bromista a la vez&quot; confunde a Muse; elige una personalidad principal. 2) Solo adjetivos sin ejemplos: &quot;amable&quot; no le dice a Muse qué hacer; &quot;saluda con una sonrisa y dice &#x27;pasa, estás en tu casa&#x27;&quot; sí.
+Ejercicio: elige 3 rasgos para tu mascota y escribe para cada uno un ejemplo de cómo habla o cómo se comporta (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Los colores y el estilo: dibujo, caricatura, realista</summary>
+<div class="leccion-texto"><p>Los colores y el estilo son lo que hace que tu mascota se vea igual siempre. Colores: usa los de tu negocio, dos o tres como mucho, y nómbralos por su nombre (&quot;marrón café, crema y naranja&quot;). Si tu negocio no tiene colores definidos, elige dos que te gusten y úsalos siempre: la mascota, tus publicaciones y tu página con los mismos colores se ven como una sola marca.</p>
+<p>Estilo: hay tres estilos sencillos para pedirle a Muse. Dibujo sencillo o plano: formas simples y colores lisos, ideal para logos y redes. Caricatura: rasgos grandes y divertidos, ojos grandes y sonrisa amplia, ideal para negocios alegres y familiares. Realista: parece una foto o un peluche de verdad, ideal si quieres que la mascota se sienta cercana y tierna. Elige uno y no lo cambies: mezclar estilos es lo que hace que la mascota se vea distinta cada vez.</p>
+<p>**Ejemplo:** el Taller de bicicletas Rueda Libre, ficticio, pide su mascota así: &quot;Estilo caricatura sencilla, colores azul y amarillo, que son los del taller&quot;. Su mascota es &quot;Rueda&quot;, una ruedita de bicicleta con ojos y casco, siempre en azul y amarillo, en caricatura. En todos sus dibujos se ve igual porque el estilo y los colores nunca cambian.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe los 2 o 3 colores de tu mascota y elige su estilo (dibujo sencillo, caricatura o realista), y anota por qué ese estilo va con tu negocio (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Los colores y el estilo: dibujo, caricatura, realista
+Los colores y el estilo son lo que hace que tu mascota se vea igual siempre. Colores: usa los de tu negocio, dos o tres como mucho, y nómbralos por su nombre (&quot;marrón café, crema y naranja&quot;). Si tu negocio no tiene colores definidos, elige dos que te gusten y úsalos siempre: la mascota, tus publicaciones y tu página con los mismos colores se ven como una sola marca.
+
+Estilo: hay tres estilos sencillos para pedirle a Muse. Dibujo sencillo o plano: formas simples y colores lisos, ideal para logos y redes. Caricatura: rasgos grandes y divertidos, ojos grandes y sonrisa amplia, ideal para negocios alegres y familiares. Realista: parece una foto o un peluche de verdad, ideal si quieres que la mascota se sienta cercana y tierna. Elige uno y no lo cambies: mezclar estilos es lo que hace que la mascota se vea distinta cada vez.
+
+**Ejemplo:** el Taller de bicicletas Rueda Libre, ficticio, pide su mascota así: &quot;Estilo caricatura sencilla, colores azul y amarillo, que son los del taller&quot;. Su mascota es &quot;Rueda&quot;, una ruedita de bicicleta con ojos y casco, siempre en azul y amarillo, en caricatura. En todos sus dibujos se ve igual porque el estilo y los colores nunca cambian.
+Ejercicio: escribe los 2 o 3 colores de tu mascota y elige su estilo (dibujo sencillo, caricatura o realista), y anota por qué ese estilo va con tu negocio (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> El texto de ejemplo completo para pedir tu primera mascota</summary>
+<div class="leccion-texto"><p>**Video recomendado:** &quot;Cómo Crear Anuncios con IA Paso a Paso (Tutorial Completo 2026)&quot; (YouTube, ID PnUeiAllQfw — https://www.youtube.com/watch?v=PnUeiAllQfw), canal jacque berardo, duración aproximada 5 minutos.</p><div class="ejercicio"><strong>Ejercicio:</strong> copia uno de los tres textos, cambia el negocio, el nombre, la personalidad y los colores por los tuyos, y escríbelo ya listo para pegarlo en Muse (15 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/PnUeiAllQfw" title="Cómo Crear Anuncios con IA Paso a Paso (Tutorial Completo 2026) — jacque berardo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cómo Crear Anuncios con IA Paso a Paso (Tutorial Completo 2026) — jacque berardo</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="2.4 El texto de ejemplo completo para pedir tu primera mascota
+**Video recomendado:** &quot;Cómo Crear Anuncios con IA Paso a Paso (Tutorial Completo 2026)&quot; (YouTube, ID PnUeiAllQfw — https://www.youtube.com/watch?v=PnUeiAllQfw), canal jacque berardo, duración aproximada 5 minutos.
+Ejercicio: copia uno de los tres textos, cambia el negocio, el nombre, la personalidad y los colores por los tuyos, y escríbelo ya listo para pegarlo en Muse (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Qué esperar de la primera respuesta y qué no pedirle</summary>
+<div class="leccion-texto"><p>**Errores comunes:** 1) Esperar la perfección a la primera: la primera imagen es un borrador, y los ajustes son parte del trabajo. 2) Pedirle que copie personajes famosos: además de no ser tuyo, Muse no lo hará bien y tu marca no tendrá nada propio.</p><div class="ejercicio"><strong>Ejercicio:</strong> imagina que Muse te devuelve tu mascota con un detalle distinto al que pediste; escribe en 2 líneas qué te gustó y qué cambiarías, con palabras concretas (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Qué esperar de la primera respuesta y qué no pedirle
+**Errores comunes:** 1) Esperar la perfección a la primera: la primera imagen es un borrador, y los ajustes son parte del trabajo. 2) Pedirle que copie personajes famosos: además de no ser tuyo, Muse no lo hará bien y tu marca no tendrá nada propio.
+Ejercicio: imagina que Muse te devuelve tu mascota con un detalle distinto al que pediste; escribe en 2 líneas qué te gustó y qué cambiarías, con palabras concretas (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Variaciones y mejoras</h2>
+<p><strong>Objetivo:</strong> pedirle a Muse variaciones de tu mascota, corregir lo que no te gustó, ponerla en diferentes situaciones y elegir la versión final.</p>
+<div class="camino">
+<details data-leccion="crear-mascota-con-muse-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Pedir variaciones: misma mascota, otra pose o expresión</summary>
+<div class="leccion-texto"><p>**Errores comunes:** 1) Pedir la variación sin repetir la descripción: Muse dibuja otra mascota distinta. 2) Cambiar dos cosas a la vez (pose y colores): si algo sale mal, no sabrás qué fue.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 pedidos de variación para tu mascota: una saludando, una señalando un producto y una celebrando, repitiendo su descripción en los tres (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Pedir variaciones: misma mascota, otra pose o expresión
+**Errores comunes:** 1) Pedir la variación sin repetir la descripción: Muse dibuja otra mascota distinta. 2) Cambiar dos cosas a la vez (pose y colores): si algo sale mal, no sabrás qué fue.
+Ejercicio: escribe 3 pedidos de variación para tu mascota: una saludando, una señalando un producto y una celebrando, repitiendo su descripción en los tres (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Corregir lo que no te gustó, con palabras concretas</summary>
+<div class="leccion-texto"><p>Cuando algo no te gusta en el dibujo, corrígelo con palabras concretas, no con &quot;hazlo mejor&quot; o &quot;no me gusta&quot;. Concreto es: &quot;los ojos más grandes&quot;, &quot;el delantal marrón, no azul&quot;, &quot;la sonrisa más amplia&quot;, &quot;sin el sombrero&quot;. Muse no sabe qué significa &quot;mejor&quot; para ti; sí sabe qué significa &quot;más grande&quot;, &quot;marrón&quot; o &quot;sin sombrero&quot;.</p>
+<p>Corrige de una en una: primero lo más importante, y cuando eso quede bien, lo siguiente. Si pides cinco correcciones a la vez, Muse puede arreglar una y estropear otra que ya estaba bien. Una corrección, un resultado, y luego la siguiente.</p>
+<p>**Ejemplo:** el Café El Mirador pidió corregir a Miro: &quot;La taza está bien, pero el delantal salió azul y lo quiero marrón, y los ojos más grandes&quot;. Muse devolvió a Miro con el delantal marrón y los ojos grandes, y todo lo demás igual. Una corrección concreta, un resultado concreto.</p><div class="ejercicio"><strong>Ejercicio:</strong> mira tu mascota (o imagínala) y escribe 3 correcciones con palabras concretas: un tamaño, un color y un detalle que sobra o falta (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Corregir lo que no te gustó, con palabras concretas
+Cuando algo no te gusta en el dibujo, corrígelo con palabras concretas, no con &quot;hazlo mejor&quot; o &quot;no me gusta&quot;. Concreto es: &quot;los ojos más grandes&quot;, &quot;el delantal marrón, no azul&quot;, &quot;la sonrisa más amplia&quot;, &quot;sin el sombrero&quot;. Muse no sabe qué significa &quot;mejor&quot; para ti; sí sabe qué significa &quot;más grande&quot;, &quot;marrón&quot; o &quot;sin sombrero&quot;.
+
+Corrige de una en una: primero lo más importante, y cuando eso quede bien, lo siguiente. Si pides cinco correcciones a la vez, Muse puede arreglar una y estropear otra que ya estaba bien. Una corrección, un resultado, y luego la siguiente.
+
+**Ejemplo:** el Café El Mirador pidió corregir a Miro: &quot;La taza está bien, pero el delantal salió azul y lo quiero marrón, y los ojos más grandes&quot;. Muse devolvió a Miro con el delantal marrón y los ojos grandes, y todo lo demás igual. Una corrección concreta, un resultado concreto.
+Ejercicio: mira tu mascota (o imagínala) y escribe 3 correcciones con palabras concretas: un tamaño, un color y un detalle que sobra o falta (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> La mascota en diferentes situaciones: saludando, vendiendo, celebrando</summary>
+<div class="leccion-texto"><p>Tu mascota no vive en una sola imagen: vive en situaciones. Saludando en la foto de perfil y en la bienvenida; vendiendo junto a un producto, señalándolo o sosteniéndolo; celebrando un aniversario, una fiesta o una oferta especial. Para cada situación, pídele a Muse la misma mascota con la acción de esa situación, repitiendo siempre su descripción.</p>
+<p>Piensa en las situaciones antes de pedirlas: haz una lista de 5 o 6 que tu negocio usa de verdad (bienvenida, producto nuevo, oferta, cumpleaños del negocio, fin de semana, gracias por tu compra). Con esas 6 imágenes ya tienes material para semanas de publicaciones, y todas con la misma mascota.</p>
+<p>**Ejemplo:** Tours del Atardecer, el tour ficticio, tiene a Solcito en 4 situaciones: saludando al empezar el tour, señalando el atardecer, celebrando con los brazos arriba cuando el sol se esconde y despidiéndose con la mano. Con esas 4 imágenes cuenta el tour entero en sus publicaciones.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 5 situaciones de tu negocio (o uno ficticio) en las que tu mascota debería aparecer, y escribe el pedido de una de ellas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 La mascota en diferentes situaciones: saludando, vendiendo, celebrando
+Tu mascota no vive en una sola imagen: vive en situaciones. Saludando en la foto de perfil y en la bienvenida; vendiendo junto a un producto, señalándolo o sosteniéndolo; celebrando un aniversario, una fiesta o una oferta especial. Para cada situación, pídele a Muse la misma mascota con la acción de esa situación, repitiendo siempre su descripción.
+
+Piensa en las situaciones antes de pedirlas: haz una lista de 5 o 6 que tu negocio usa de verdad (bienvenida, producto nuevo, oferta, cumpleaños del negocio, fin de semana, gracias por tu compra). Con esas 6 imágenes ya tienes material para semanas de publicaciones, y todas con la misma mascota.
+
+**Ejemplo:** Tours del Atardecer, el tour ficticio, tiene a Solcito en 4 situaciones: saludando al empezar el tour, señalando el atardecer, celebrando con los brazos arriba cuando el sol se esconde y despidiéndose con la mano. Con esas 4 imágenes cuenta el tour entero en sus publicaciones.
+Ejercicio: anota 5 situaciones de tu negocio (o uno ficticio) en las que tu mascota debería aparecer, y escribe el pedido de una de ellas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Elegir la versión final y guardarla</summary>
+<div class="leccion-texto"><p>**Errores comunes:** 1) Quedarte con la primera versión por pereza de corregir: la versión final merece una o dos correcciones. 2) No guardar el texto: sin el texto no podrás pedir la misma mascota después, y cada dibujo nuevo saldrá distinto.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en 3 líneas cómo vas a guardar tu mascota: nombre de la carpeta, nombre de la imagen final y dónde guardas el texto con el que la pediste (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Elegir la versión final y guardarla
+**Errores comunes:** 1) Quedarte con la primera versión por pereza de corregir: la versión final merece una o dos correcciones. 2) No guardar el texto: sin el texto no podrás pedir la misma mascota después, y cada dibujo nuevo saldrá distinto.
+Ejercicio: escribe en 3 líneas cómo vas a guardar tu mascota: nombre de la carpeta, nombre de la imagen final y dónde guardas el texto con el que la pediste (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Errores comunes al pedirle cosas a la IA</summary>
+<div class="leccion-texto"><p>Los errores más comunes al pedirle cosas a Muse son cinco. Primero, textos vagos: &quot;hazme algo bonito&quot; no dice nada; lo concreto (&quot;una taza de café con ojos y delantal marrón&quot;) sí. Segundo, pedir demasiado a la vez: mascota, logo y publicaciones en un solo texto salen a medias; una cosa por vez. Tercero, no repetir la descripción en cada pedido: sin ella, cada imagen es una mascota distinta.</p>
+<p>Cuarto, corregir con palabras vagas: &quot;hazlo mejor&quot; no se entiende; &quot;los ojos más grandes&quot; sí. Y quinto, copiar mascotas de otros: tu mascota tiene que ser tuya, con tu nombre, tus colores y tu personalidad, porque si se parece a la de otro negocio, nadie te recordará a ti. Si evitas estos cinco errores, casi todo lo que le pidas a Muse saldrá bien.</p>
+<p>**Ejemplo:** el Taller de bicicletas Rueda Libre, ficticio, pidió al principio &quot;una mascota chida para mi taller&quot;. Muse devolvió una bicicleta genérica sin cara ni nombre. Cuando cambió el texto a &quot;Rueda, una ruedita de bicicleta con ojos y casco azul, caricatura sencilla, colores azul y amarillo&quot;, la mascota salió como suya.</p><div class="ejercicio"><strong>Ejercicio:</strong> revisa tus textos de este curso y subraya las palabras vagas; reescríbelas con palabras concretas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Errores comunes al pedirle cosas a la IA
+Los errores más comunes al pedirle cosas a Muse son cinco. Primero, textos vagos: &quot;hazme algo bonito&quot; no dice nada; lo concreto (&quot;una taza de café con ojos y delantal marrón&quot;) sí. Segundo, pedir demasiado a la vez: mascota, logo y publicaciones en un solo texto salen a medias; una cosa por vez. Tercero, no repetir la descripción en cada pedido: sin ella, cada imagen es una mascota distinta.
+
+Cuarto, corregir con palabras vagas: &quot;hazlo mejor&quot; no se entiende; &quot;los ojos más grandes&quot; sí. Y quinto, copiar mascotas de otros: tu mascota tiene que ser tuya, con tu nombre, tus colores y tu personalidad, porque si se parece a la de otro negocio, nadie te recordará a ti. Si evitas estos cinco errores, casi todo lo que le pidas a Muse saldrá bien.
+
+**Ejemplo:** el Taller de bicicletas Rueda Libre, ficticio, pidió al principio &quot;una mascota chida para mi taller&quot;. Muse devolvió una bicicleta genérica sin cara ni nombre. Cuando cambió el texto a &quot;Rueda, una ruedita de bicicleta con ojos y casco azul, caricatura sencilla, colores azul y amarillo&quot;, la mascota salió como suya.
+Ejercicio: revisa tus textos de este curso y subraya las palabras vagas; reescríbelas con palabras concretas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Tu mascota trabajando</h2>
+<p><strong>Objetivo:</strong> usar tu mascota en tus redes, tu página, tus productos y tus promociones, y mantenerla siempre igual con una hoja de estilo.</p>
+<div class="camino">
+<details data-leccion="crear-mascota-con-muse-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> La mascota en tus redes: foto de perfil, publicaciones</summary>
+<div class="leccion-texto"><p>El primer lugar donde trabaja tu mascota es tu foto de perfil: ponla ahí, con fondo de tu color principal, para que te reconozcan en un segundo. Después, úsala en tus publicaciones: saludando los lunes, presentando un producto nuevo, celebrando una oferta o despidiendo la semana. No hace falta publicar a la mascota todos los días: con que aparezca en la foto de perfil y en 2 o 3 publicaciones por semana, la gente ya la asocia contigo.</p>
+<p>Cada publicación con la mascota debe tener un solo mensaje claro: &quot;llegó el pan nuevo&quot;, &quot;hoy hay oferta&quot;, &quot;gracias por venir&quot;. La mascota llama la atención; el texto dice lo importante. Y la mascota habla como su personalidad: si es alegre, saluda con energía; si es tranquila, habla despacio. Así tus publicaciones suenan siempre a ti.</p>
+<p>**Ejemplo:** el Café El Mirador, ficticio, puso a Miro en su foto de perfil y lo usa en 3 publicaciones por semana: los lunes saluda con &quot;¡buenos días, pasa y siéntate!&quot;, los miércoles presenta el pan del día y los viernes celebra el fin de semana. Sus seguidores ya saludan a Miro en los comentarios.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 publicaciones con tu mascota para esta semana: un saludo, un producto y una oferta, cada una en 2 líneas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 La mascota en tus redes: foto de perfil, publicaciones
+El primer lugar donde trabaja tu mascota es tu foto de perfil: ponla ahí, con fondo de tu color principal, para que te reconozcan en un segundo. Después, úsala en tus publicaciones: saludando los lunes, presentando un producto nuevo, celebrando una oferta o despidiendo la semana. No hace falta publicar a la mascota todos los días: con que aparezca en la foto de perfil y en 2 o 3 publicaciones por semana, la gente ya la asocia contigo.
+
+Cada publicación con la mascota debe tener un solo mensaje claro: &quot;llegó el pan nuevo&quot;, &quot;hoy hay oferta&quot;, &quot;gracias por venir&quot;. La mascota llama la atención; el texto dice lo importante. Y la mascota habla como su personalidad: si es alegre, saluda con energía; si es tranquila, habla despacio. Así tus publicaciones suenan siempre a ti.
+
+**Ejemplo:** el Café El Mirador, ficticio, puso a Miro en su foto de perfil y lo usa en 3 publicaciones por semana: los lunes saluda con &quot;¡buenos días, pasa y siéntate!&quot;, los miércoles presenta el pan del día y los viernes celebra el fin de semana. Sus seguidores ya saludan a Miro en los comentarios.
+Ejercicio: escribe 3 publicaciones con tu mascota para esta semana: un saludo, un producto y una oferta, cada una en 2 líneas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> La mascota en tu página web y tus menús</summary>
+<div class="leccion-texto"><p>**Errores comunes:** 1) Poner la mascota en todos lados a la vez: si está en cada esquina, deja de llamar la atención; elige 2 o 3 lugares importantes. 2) Usar una versión distinta en cada lugar: siempre la misma imagen final.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 lugares de tu página o tu menú (o de uno ficticio) donde pondrías a tu mascota y qué haría en cada uno (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 La mascota en tu página web y tus menús
+**Errores comunes:** 1) Poner la mascota en todos lados a la vez: si está en cada esquina, deja de llamar la atención; elige 2 o 3 lugares importantes. 2) Usar una versión distinta en cada lugar: siempre la misma imagen final.
+Ejercicio: anota 3 lugares de tu página o tu menú (o de uno ficticio) donde pondrías a tu mascota y qué haría en cada uno (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> La mascota en tus productos y tus promociones</summary>
+<div class="leccion-texto"><p>Tu mascota también puede estar en tus productos y tus promociones: en una etiqueta, en una bolsa, en un sticker, en una tarjeta de &quot;gracias por tu compra&quot;. Un sticker de tu mascota en la bolsa hace que el cliente se lleve tu marca a casa, y una tarjeta con la mascota despidiéndose hace que la compra se sienta especial.</p>
+<p>En las promociones, la mascota anuncia la oferta: &quot;¡hoy hay oferta!&quot; con la mascota celebrando, o &quot;¡solo este fin de semana!&quot; con la mascota señalando la fecha. La mascota no cambia la oferta: la hace visible. Y cuando la promoción termina, la mascota vuelve a su saludo normal, porque la mascota se queda y las ofertas pasan.</p>
+<p>**Ejemplo:** la Tienda de artesanías Manos de Barro, ficticia, pone a su ollita de barro en un sticker que regala con cada compra, y en sus promociones la ollita celebra con las manos arriba junto al texto de la oferta. Sus clientes coleccionan los stickers y los pegan en sus libretas.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota 3 productos o promociones donde pondrías a tu mascota: una etiqueta, un sticker y una oferta (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 La mascota en tus productos y tus promociones
+Tu mascota también puede estar en tus productos y tus promociones: en una etiqueta, en una bolsa, en un sticker, en una tarjeta de &quot;gracias por tu compra&quot;. Un sticker de tu mascota en la bolsa hace que el cliente se lleve tu marca a casa, y una tarjeta con la mascota despidiéndose hace que la compra se sienta especial.
+
+En las promociones, la mascota anuncia la oferta: &quot;¡hoy hay oferta!&quot; con la mascota celebrando, o &quot;¡solo este fin de semana!&quot; con la mascota señalando la fecha. La mascota no cambia la oferta: la hace visible. Y cuando la promoción termina, la mascota vuelve a su saludo normal, porque la mascota se queda y las ofertas pasan.
+
+**Ejemplo:** la Tienda de artesanías Manos de Barro, ficticia, pone a su ollita de barro en un sticker que regala con cada compra, y en sus promociones la ollita celebra con las manos arriba junto al texto de la oferta. Sus clientes coleccionan los stickers y los pegan en sus libretas.
+Ejercicio: anota 3 productos o promociones donde pondrías a tu mascota: una etiqueta, un sticker y una oferta (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Que tu mascota siempre se vea igual: la hoja de estilo</summary>
+<div class="leccion-texto"><p>La hoja de estilo es una página con las reglas de tu mascota: su nombre, su descripción en palabras, sus colores, su estilo de dibujo, qué puede hacer y qué no. Es la receta que hace que tu mascota se vea igual siempre, la dibuje quien la dibuje o la pida quien la pida. Sin hoja de estilo, cada imagen nueva sale distinta; con ella, todas salen como la misma.</p>
+<p>Tu hoja de estilo tiene 6 líneas: 1) nombre de la mascota; 2) descripción en una frase (qué es y cómo se ve); 3) personalidad en 3 rasgos; 4) colores (2 o 3, con su nombre); 5) estilo (dibujo sencillo, caricatura o realista); 6) cosas que nunca cambian (su cara, su accesorio, su color principal). Guárdala junto a la imagen final y úsala cada vez que le pidas algo a Muse: pega la hoja de estilo en tu texto y la mascota saldrá igual.</p>
+<p>**Ejemplo:** la hoja de estilo de Solcito, del tour ficticio Tours del Atardecer, dice: &quot;Solcito: solecito redondo y sonriente con lentes de sol y mochilita. Alegre, le gusta contar historias, saluda con &#x27;¡qué bonito atardecer!&#x27;. Colores naranja y amarillo. Estilo caricatura sencilla. Nunca cambia: los lentes de sol, la mochila y la sonrisa.&quot; Con esa hoja, cualquier pedido nuevo sale con el mismo Solcito.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe la hoja de estilo de tu mascota en 6 líneas, con nombre, descripción, personalidad, colores, estilo y lo que nunca cambia (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Que tu mascota siempre se vea igual: la hoja de estilo
+La hoja de estilo es una página con las reglas de tu mascota: su nombre, su descripción en palabras, sus colores, su estilo de dibujo, qué puede hacer y qué no. Es la receta que hace que tu mascota se vea igual siempre, la dibuje quien la dibuje o la pida quien la pida. Sin hoja de estilo, cada imagen nueva sale distinta; con ella, todas salen como la misma.
+
+Tu hoja de estilo tiene 6 líneas: 1) nombre de la mascota; 2) descripción en una frase (qué es y cómo se ve); 3) personalidad en 3 rasgos; 4) colores (2 o 3, con su nombre); 5) estilo (dibujo sencillo, caricatura o realista); 6) cosas que nunca cambian (su cara, su accesorio, su color principal). Guárdala junto a la imagen final y úsala cada vez que le pidas algo a Muse: pega la hoja de estilo en tu texto y la mascota saldrá igual.
+
+**Ejemplo:** la hoja de estilo de Solcito, del tour ficticio Tours del Atardecer, dice: &quot;Solcito: solecito redondo y sonriente con lentes de sol y mochilita. Alegre, le gusta contar historias, saluda con &#x27;¡qué bonito atardecer!&#x27;. Colores naranja y amarillo. Estilo caricatura sencilla. Nunca cambia: los lentes de sol, la mochila y la sonrisa.&quot; Con esa hoja, cualquier pedido nuevo sale con el mismo Solcito.
+Ejercicio: escribe la hoja de estilo de tu mascota en 6 líneas, con nombre, descripción, personalidad, colores, estilo y lo que nunca cambia (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="crear-mascota-con-muse-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Tu mascota, tu marca: qué sigue</summary>
+<div class="leccion-texto"><p>| Lección | Video | ID | Canal | Duración aprox. |</p>
+<p>|---|---|---|---|---|</p>
+<p>| 1.4 | Creando Nuestra Marca [Curso de Branding Gratis - MÓDULO 1] \|\| identidad de marca | YII_LkrXAb4 | Valeria Digital | 14 minutos |</p>
+<p>| 2.4 | Cómo Crear Anuncios con IA Paso a Paso (Tutorial Completo 2026) | PnUeiAllQfw | jacque berardo | 5 minutos |</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu plan de 3 pasos para tu mascota este mes: una variación nueva, una publicación importante con ella y un lugar nuevo donde ponerla (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Tu mascota, tu marca: qué sigue
+| Lección | Video | ID | Canal | Duración aprox. |
+
+|---|---|---|---|---|
+
+| 1.4 | Creando Nuestra Marca [Curso de Branding Gratis - MÓDULO 1] \|\| identidad de marca | YII_LkrXAb4 | Valeria Digital | 14 minutos |
+
+| 2.4 | Cómo Crear Anuncios con IA Paso a Paso (Tutorial Completo 2026) | PnUeiAllQfw | jacque berardo | 5 minutos |
+Ejercicio: escribe tu plan de 3 pasos para tu mascota este mes: una variación nueva, una publicación importante con ella y un lugar nuevo donde ponerla (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="crear-mascota-con-muse" data-leccion="crear-mascota-con-muse-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p>¿Prefieres una pregunta por pantalla? Haz el curso en modo examen o practica sin presión: avanzas por niveles, de Básico a Reto, y al final ves tu puntaje.</p><p><a class="btn" href="crear-mascota-con-muse-examen.html"><i class="fa-solid fa-clipboard-check"></i> Modo examen</a> <a class="btn-ghost" href="crear-mascota-con-muse-examen.html?modo=practica"><i class="fa-solid fa-rotate"></i> Modo práctica</a></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="crear-mascota-con-muse"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "nivel": "basico", "leccion": "1.1", "pregunta": "¿Qué es una mascota de marca, según la lección 1.1?", "opciones": ["El logo de tu negocio", "Un personaje que representa a tu negocio: puede ser un animal, una persona dibujada, un objeto con vida o una figura inventada", "Una foto de tu local", "El nombre de tu negocio"], "correcta": 1, "explicacion": "Una mascota de marca es un personaje que representa a tu negocio. No es el logo: el logo es la firma y casi no cambia; la mascota es la cara con la que tu negocio saluda, explica y vende."}, {"id": "a2", "tipo": "vf", "nivel": "basico", "leccion": "1.2", "pregunta": "La mascota vende sola: con tener un dibujo bonito ya no hace falta tener una buena oferta.", "correcta": false, "explicacion": "Falso: la mascota no vende sola. Vende porque te hace visible y memorable y le da una voz a tu negocio, pero acompaña tu oferta, no la sustituye."}, {"id": "a3", "tipo": "completar", "nivel": "basico", "leccion": "1.4", "pregunta": "Para que una mascota funcione necesita cara, nombre, personalidad y ___.", "opciones": ["un local grande", "colores y estilo", "muchos seguidores", "un anuncio en televisión"], "correcta": 3, "explicacion": "Una mascota necesita cara, nombre, personalidad y colores y estilo. Sin colores fijos y un estilo que se repita, cada dibujo parece de otro personaje."}, {"id": "a4", "tipo": "opcion", "nivel": "intermedio", "leccion": "2.1", "pregunta": "Según la lección 2.1, ¿qué 4 datos le cuentas a Muse para que cree tu mascota?", "opciones": ["Tu nombre, tu teléfono, tu dirección y tu horario", "Qué es tu negocio, qué vendes, quién es tu público y qué tono quieres", "Tu logo, tu menú, tus precios y tus redes", "Tu presupuesto, tu competencia, tus ventas y tus planes"], "correcta": 2, "explicacion": "A Muse le cuentas qué es tu negocio, qué vendes, quién es tu público y qué tono quieres. Cada dato tiene que ser concreto: lo concreto te devuelve una mascota concreta."}, {"id": "a5", "tipo": "relacionar", "nivel": "intermedio", "leccion": "2.3", "pregunta": "Relaciona cada estilo de dibujo con cuándo conviene usarlo.", "pares": [["Dibujo sencillo o plano", "Formas simples y colores lisos, ideal para logos y redes"], ["Caricatura", "Rasgos grandes y divertidos, ideal para negocios alegres y familiares"], ["Realista", "Parece una foto o un peluche de verdad, ideal si quieres que la mascota se sienta cercana y tierna"]], "explicacion": "Dibujo sencillo para logos y redes, caricatura para negocios alegres y familiares, y realista para que la mascota se sienta cercana y tierna. Elige uno y no lo cambies."}, {"id": "a6", "tipo": "vf", "nivel": "intermedio", "leccion": "2.5", "pregunta": "La primera imagen que te devuelve Muse es un borrador y casi siempre hay algo que ajustar.", "correcta": true, "explicacion": "Verdadero: no esperes que sea perfecta a la primera. La primera imagen es un borrador: mírala con calma y anota qué te gusta y qué quieres cambiar, con palabras concretas."}, {"id": "a7", "tipo": "opcion", "nivel": "avanzado", "leccion": "3.2", "pregunta": "Muse te devolvió a tu mascota con el delantal azul y lo quieres marrón. Según la lección 3.2, ¿cómo lo corriges?", "opciones": ["Escribiendo \"hazlo mejor\"", "Pidiendo otra mascota nueva desde cero", "Escribiendo \"no me gusta\" y esperando que lo adivine", "Con palabras concretas: \"el delantal marrón, no azul\""], "correcta": 3, "explicacion": "Corrige con palabras concretas: \"el delantal marrón, no azul\". Muse no sabe qué significa \"mejor\" para ti; sí sabe qué significa \"marrón\" o \"más grande\"."}, {"id": "a8", "tipo": "ordenar", "nivel": "avanzado", "leccion": "3.4", "pregunta": "Ordena cómo elegir y guardar tu versión final, según la lección 3.4.", "pasos": ["Compara cada versión con tu boceto en palabras del módulo 1 y elige la que más se parezca", "Descarga la imagen en buena calidad y guárdala con su nombre", "Guarda también el texto con el que la pediste: es tu receta para pedir más variaciones iguales"], "explicacion": "La versión que más se parezca a tu boceto es la final. Guárdala en buena calidad junto con el texto que usaste para pedirla, porque ese texto es tu receta."}, {"id": "a9", "tipo": "completar", "nivel": "avanzado", "leccion": "3.5", "pregunta": "Uno de los cinco errores comunes al pedirle cosas a la IA es pedir demasiado a la vez: mascota, logo y publicaciones en un solo texto salen a medias; hay que pedir ___.", "opciones": ["una cosa por vez", "todo en mayúsculas", "solo dibujos", "sin dar detalles"], "correcta": 0, "explicacion": "Una cosa por vez: cuando le pides demasiado en un solo texto, todo sale a medias. Una petición, un resultado; luego la siguiente."}, {"id": "a10", "tipo": "opcion", "nivel": "reto", "leccion": "4.1", "pregunta": "Según la lección 4.1, ¿dónde trabaja primero tu mascota en tus redes?", "opciones": ["En los comentarios de otras cuentas", "En tu foto de perfil, con fondo de tu color principal, y en 2 o 3 publicaciones por semana", "Solo en las historias que se borran en un día", "En la foto de perfil de tus clientes"], "correcta": 1, "explicacion": "Primero en tu foto de perfil, con fondo de tu color principal, para que te reconozcan en un segundo; después en 2 o 3 publicaciones por semana, con un solo mensaje claro en cada una."}, {"id": "a11", "tipo": "relacionar", "nivel": "reto", "leccion": "4.4", "pregunta": "Relaciona cada parte de la hoja de estilo con lo que lleva.", "pares": [["Nombre y descripción", "Cómo se llama la mascota y cómo se ve en una frase"], ["Personalidad", "Sus 3 rasgos y cómo habla"], ["Colores y estilo", "Sus 2 o 3 colores y si es dibujo sencillo, caricatura o realista"]], "explicacion": "La hoja de estilo tiene nombre, descripción, personalidad, colores, estilo y lo que nunca cambia. Es la receta que hace que tu mascota se vea igual siempre."}, {"id": "a12", "tipo": "ordenar", "nivel": "reto", "leccion": "2.4", "pregunta": "Ordena las 4 partes del texto de ejemplo completo para pedir tu primera mascota, según la lección 2.4.", "pasos": ["Tu negocio en una línea", "El personaje que quieres", "Su nombre y personalidad", "Los colores y el estilo"], "explicacion": "El texto completo tiene 4 partes: tu negocio en una línea, el personaje que quieres, su nombre y personalidad, y los colores y el estilo. Con eso Muse te devuelve una primera imagen de tu mascota."}]</script></section>
+<h2>Cierre — Tu marca ya tiene cara</h2>
+<p>Ya sabes qué es una mascota de marca y para qué sirve, cómo describirle la tuya a Muse con un texto claro, cómo pedir variaciones y corregirla con palabras concretas, y cómo ponerla a trabajar en tus redes, tu página y tus productos, siempre igual gracias a tu hoja de estilo. Tu negocio ya no es solo un nombre: tiene cara, nombre y personalidad.</p>
+<p>Lo que sigue es usarla: ponla en tu foto de perfil, publícala esta semana y guárdala bien con su hoja de estilo. Cada vez que alguien la vea, te recordará a ti. Y si quieres seguir creciendo tu marca, el curso de marketing básico te enseña a hablar de tu negocio, ponerle precio a lo que vendes y medir qué funciona.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 25, "actividades": 0, "total": 25}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "xampp-desde-cero", "titulo": "Instalar XAMPP desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "crear-mascota-con-muse", "titulo": "Crea la mascota de tu marca con Muse", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-mascota-muse", "titulo": "Videos publicitarios con tu mascota de Muse", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
