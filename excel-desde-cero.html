@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel desde cero | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Excel desde cero | Aula Conjunta | Routicket">
+<meta property="og:description" content="Aprende a usar Excel desde la primera celda: datos, fórmulas, formato, gráficos y tablas dinámicas.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/excel-desde-cero">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Excel desde cero | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Aprende a usar Excel desde la primera celda: datos, fórmulas, formato, gráficos y tablas dinámicas.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+<meta name="twitter:image:alt" content="Excel desde cero">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.app-topbar .brand small{display:block;font-size:12px;color:var(--verde);font-weight:400;line-height:1}
+.area-usuario{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;max-width:150px}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde);font-weight:700;text-decoration:none}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <div class="area-usuario" id="area-usuario">
+    <form id="form-usuario">
+      <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+      <button type="submit">Entrar / Registrarme</button>
+    </form>
+    <span id="saludo-usuario" hidden></span>
+    <button id="boton-salir" type="button" hidden>Salir</button>
+    <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Excel desde cero</h1><p>Aprende a usar Excel desde la primera celda: datos, fórmulas, formato, gráficos y tablas dinámicas.</p></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Excel desde cero" loading="lazy">
+<p class="chips"><span>4 módulos</span><span>20 lecciones</span><span>12 actividades</span><span>Gratis</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/excel-desde-cero"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Excel+desde+cero+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fexcel-desde-cero" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fexcel-desde-cero" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fexcel-desde-cero&text=Excel+desde+cero+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="excel-desde-cero" data-total="32"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 32 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card cuando"><h2>Cuándo te sirve este curso</h2><p>Te sirve si quieres dejar de hacer cuentas a mano: tu hoja, tus fórmulas, tus tablas y tus gráficos, desde cero y sin saber nada antes.</p></div>
+<div class="card"><h2>Para quién</h2><p>personas que nunca han usado Excel y quieren aprender desde cero, paso a paso, para llevar cuentas, listas y registros.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>un módulo a la vez, en orden. Cada lección trae su tema, un ejemplo ficticio y un ejercicio para practicar.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. Sin precios reales ni datos de negocios reales.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — La interfaz y las celdas</h2>
+<p><strong>Objetivo:</strong> abrir Excel sin miedo: saber dónde está cada cosa y escribir tus primeros datos.</p>
+<div class="camino">
+<details data-leccion="excel-desde-cero-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Qué es Excel y para qué sirve</summary>
+<div class="leccion-texto"><p>Excel es una hoja de cálculo: una cuadrícula de celdas donde escribes datos y haces cuentas. Sirve para llevar ventas, gastos, listas, inventarios y cualquier registro con números. No es un programa de diseño ni un procesador de textos: su fuerza está en calcular y ordenar datos.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja anota sus ventas del día en un cuaderno; en Excel, esas mismas ventas quedan en una tabla que suma sola.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una hoja qué 3 cosas llevarías en Excel (por ejemplo: gastos, ventas, lista de clientes) (5 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/Sa06B8LS1LU" title="Tutorial básico de Excel para principiantes ✅ Microsoft 365 — Ciudadano 2.0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Tutorial básico de Excel para principiantes ✅ Microsoft 365 — Ciudadano 2.0</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Qué es Excel y para qué sirve
+Excel es una hoja de cálculo: una cuadrícula de celdas donde escribes datos y haces cuentas. Sirve para llevar ventas, gastos, listas, inventarios y cualquier registro con números. No es un programa de diseño ni un procesador de textos: su fuerza está en calcular y ordenar datos.
+
+**Ejemplo ficticio:** la Papelería La Hoja anota sus ventas del día en un cuaderno; en Excel, esas mismas ventas quedan en una tabla que suma sola.
+Ejercicio: escribe en una hoja qué 3 cosas llevarías en Excel (por ejemplo: gastos, ventas, lista de clientes) (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> La interfaz: cinta, celdas, filas y columnas</summary>
+<div class="leccion-texto"><p>Al abrir Excel ves la cinta de opciones arriba (Inicio, Insertar, Fórmulas, Datos...), la barra de fórmulas, y la cuadrícula: las columnas se nombran con letras (A, B, C) y las filas con números (1, 2, 3). Cada cruce es una celda, con su dirección: A1, B2, C5. La celda activa es donde escribes.</p>
+<p>**Ejemplo ficticio:** en la hoja de la Papelería La Hoja, la columna A lleva el producto, la B la cantidad y la C el precio; la celda B2 dice cuántos cuadernos se vendieron.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre Excel, haz clic en 5 celdas distintas y lee su dirección en voz alta (3 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/IXtr1OoLO6I" title="Clase 1 Curso de Excel desde cero: Crear archivo e ingresar datos 🚀📊 (Clase inicial principiantes) — De punto y línea - Tech" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Clase 1 Curso de Excel desde cero: Crear archivo e ingresar datos 🚀📊 (Clase inicial principiantes) — De punto y línea - Tech</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="1.2 La interfaz: cinta, celdas, filas y columnas
+Al abrir Excel ves la cinta de opciones arriba (Inicio, Insertar, Fórmulas, Datos...), la barra de fórmulas, y la cuadrícula: las columnas se nombran con letras (A, B, C) y las filas con números (1, 2, 3). Cada cruce es una celda, con su dirección: A1, B2, C5. La celda activa es donde escribes.
+
+**Ejemplo ficticio:** en la hoja de la Papelería La Hoja, la columna A lleva el producto, la B la cantidad y la C el precio; la celda B2 dice cuántos cuadernos se vendieron.
+Ejercicio: abre Excel, haz clic en 5 celdas distintas y lee su dirección en voz alta (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Escribir y editar datos</summary>
+<div class="leccion-texto"><p>Para escribir, haz clic en una celda y teclea; Enter baja a la siguiente fila y Tab pasa a la celda de la derecha. Para corregir, haz doble clic en la celda o pulsa F2 y edita. Para borrar, selecciona y pulsa Supr. Una celda puede tener texto, un número o una fecha: Excel distingue el tipo por lo que escribes.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja escribe &quot;Cuaderno&quot; en A2, 5 en B2 y la fecha de hoy en D2; si se equivoca en la cantidad, hace doble clic en B2 y la corrige.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe una mini lista de 5 productos ficticios con su cantidad en una hoja (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Escribir y editar datos
+Para escribir, haz clic en una celda y teclea; Enter baja a la siguiente fila y Tab pasa a la celda de la derecha. Para corregir, haz doble clic en la celda o pulsa F2 y edita. Para borrar, selecciona y pulsa Supr. Una celda puede tener texto, un número o una fecha: Excel distingue el tipo por lo que escribes.
+
+**Ejemplo ficticio:** la Papelería La Hoja escribe &quot;Cuaderno&quot; en A2, 5 en B2 y la fecha de hoy en D2; si se equivoca en la cantidad, hace doble clic en B2 y la corrige.
+Ejercicio: escribe una mini lista de 5 productos ficticios con su cantidad en una hoja (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-1.3">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-1.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.4</span> Mover, copiar y pegar</summary>
+<div class="leccion-texto"><p>Selecciona una celda o un rango, cópialo con Ctrl + C y pégalo con Ctrl + V donde quieras. Para mover, corta con Ctrl + X. También puedes arrastrar el borde de la selección para moverla, y arrastrar el tirador de la esquina inferior derecha para copiar una serie o una fórmula hacia abajo.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja copia la lista de precios de enero a la hoja de febrero y solo cambia los precios que subieron, en vez de escribir todo de nuevo.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 3 datos, cópialos a otra parte de la hoja y luego muévelos a un tercer lugar (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.4 Mover, copiar y pegar
+Selecciona una celda o un rango, cópialo con Ctrl + C y pégalo con Ctrl + V donde quieras. Para mover, corta con Ctrl + X. También puedes arrastrar el borde de la selección para moverla, y arrastrar el tirador de la esquina inferior derecha para copiar una serie o una fórmula hacia abajo.
+
+**Ejemplo ficticio:** la Papelería La Hoja copia la lista de precios de enero a la hoja de febrero y solo cambia los precios que subieron, en vez de escribir todo de nuevo.
+Ejercicio: escribe 3 datos, cópialos a otra parte de la hoja y luego muévelos a un tercer lugar (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-1.4">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-1.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.5</span> Guardar y abrir archivos</summary>
+<div class="leccion-texto"><p>Guarda con Ctrl + S: la primera vez Excel te pide el nombre y la carpeta. El archivo se llama libro y dentro tiene hojas (Hoja1, Hoja2...). Guarda a menudo mientras trabajas: un corte de luz no avisa. Para abrir un archivo guardado, usa Archivo &gt; Abrir o haz doble clic en el archivo.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja guarda su libro como &quot;ventas-2026.xlsx&quot; y cada mes agrega una hoja nueva: enero, febrero, marzo.</p><div class="ejercicio"><strong>Ejercicio:</strong> crea un libro, escribe 3 datos, guárdalo con un nombre claro, ciérralo y vuelve a abrirlo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.5 Guardar y abrir archivos
+Guarda con Ctrl + S: la primera vez Excel te pide el nombre y la carpeta. El archivo se llama libro y dentro tiene hojas (Hoja1, Hoja2...). Guarda a menudo mientras trabajas: un corte de luz no avisa. Para abrir un archivo guardado, usa Archivo &gt; Abrir o haz doble clic en el archivo.
+
+**Ejemplo ficticio:** la Papelería La Hoja guarda su libro como &quot;ventas-2026.xlsx&quot; y cada mes agrega una hoja nueva: enero, febrero, marzo.
+Ejercicio: crea un libro, escribe 3 datos, guárdalo con un nombre claro, ciérralo y vuelve a abrirlo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-1.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — Fórmulas básicas</h2>
+<p><strong>Objetivo:</strong> hacer que Excel calcule por ti: sumas, promedios, decisiones y búsquedas.</p>
+<div class="camino">
+<details data-leccion="excel-desde-cero-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Tu primera fórmula</summary>
+<div class="leccion-texto"><p>Toda fórmula empieza con el signo igual (=). Escribe `=2+3` y pulsa Enter: Excel muestra 5, no el texto. Las fórmulas pueden usar celdas: `=B2+B3` suma lo que haya en esas dos celdas, y si cambias un valor, el resultado se actualiza solo. Esa es la gracia de Excel: el resultado vive, no es un número escrito a mano.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja escribe en C2 `=B2*10` para calcular cuánto valen 5 cuadernos a 10 pesos; si cambia la cantidad, el total cambia solo.</p><div class="ejercicio"><strong>Ejercicio:</strong> en una hoja vacía, escribe dos números en A1 y A2 y en A3 pon `=A1+A2` (3 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Tu primera fórmula
+Toda fórmula empieza con el signo igual (=). Escribe `=2+3` y pulsa Enter: Excel muestra 5, no el texto. Las fórmulas pueden usar celdas: `=B2+B3` suma lo que haya en esas dos celdas, y si cambias un valor, el resultado se actualiza solo. Esa es la gracia de Excel: el resultado vive, no es un número escrito a mano.
+
+**Ejemplo ficticio:** la Papelería La Hoja escribe en C2 `=B2*10` para calcular cuánto valen 5 cuadernos a 10 pesos; si cambia la cantidad, el total cambia solo.
+Ejercicio: en una hoja vacía, escribe dos números en A1 y A2 y en A3 pon `=A1+A2` (3 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> SUMA y PROMEDIO</summary>
+<div class="leccion-texto"><p>SUMA suma un rango: `=SUMA(B2:B10)` suma de B2 a B10. PROMEDIO calcula la media: `=PROMEDIO(B2:B10)`. Puedes escribir el rango a mano o seleccionarlo con el ratón mientras escribes la fórmula. Son las dos funciones que más se usan, y con ellas ya llevas totales y medias de cualquier lista.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja suma sus ventas de la semana con `=SUMA(B2:B8)` y calcula el promedio diario con `=PROMEDIO(B2:B8)`.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe 7 números inventados en una columna y calcula su suma y su promedio (5 minutos).</div></div>
+<figure class="video-leccion"><iframe src="https://www.youtube-nocookie.com/embed/stRd64hplfQ" title="Cómo Usar Excel para Principiantes 2026: Curso Básico Completo — HubSpot Español" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cómo Usar Excel para Principiantes 2026: Curso Básico Completo — HubSpot Español</figcaption></figure>
+<button class="btn-copiar" type="button" data-copy-text="2.2 SUMA y PROMEDIO
+SUMA suma un rango: `=SUMA(B2:B10)` suma de B2 a B10. PROMEDIO calcula la media: `=PROMEDIO(B2:B10)`. Puedes escribir el rango a mano o seleccionarlo con el ratón mientras escribes la fórmula. Son las dos funciones que más se usan, y con ellas ya llevas totales y medias de cualquier lista.
+
+**Ejemplo ficticio:** la Papelería La Hoja suma sus ventas de la semana con `=SUMA(B2:B8)` y calcula el promedio diario con `=PROMEDIO(B2:B8)`.
+Ejercicio: escribe 7 números inventados en una columna y calcula su suma y su promedio (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> SI: decisiones en la hoja</summary>
+<div class="leccion-texto"><p>La función SI decide por ti: `=SI(B2&gt;=100;&quot;Meta lograda&quot;;&quot;Falta&quot;)`. Tiene tres partes: la condición, lo que pasa si es verdad y lo que pasa si es mentira. Sirve para marcar metas, aprobar, clasificar o avisar. El texto dentro de la fórmula va entre comillas.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja marca cada día como &quot;Buen día&quot; o &quot;Día flojo&quot; según si vendió más de 20 artículos: `=SI(B2&gt;20;&quot;Buen día&quot;;&quot;Día flojo&quot;)`.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de 5 números inventados y usa SI para marcar cuáles pasan de 50 (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 SI: decisiones en la hoja
+La función SI decide por ti: `=SI(B2&gt;=100;&quot;Meta lograda&quot;;&quot;Falta&quot;)`. Tiene tres partes: la condición, lo que pasa si es verdad y lo que pasa si es mentira. Sirve para marcar metas, aprobar, clasificar o avisar. El texto dentro de la fórmula va entre comillas.
+
+**Ejemplo ficticio:** la Papelería La Hoja marca cada día como &quot;Buen día&quot; o &quot;Día flojo&quot; según si vendió más de 20 artículos: `=SI(B2&gt;20;&quot;Buen día&quot;;&quot;Día flojo&quot;)`.
+Ejercicio: haz una lista de 5 números inventados y usa SI para marcar cuáles pasan de 50 (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> BUSCARV y BUSCARX</summary>
+<div class="leccion-texto"><p>BUSCARV busca un valor en una tabla y trae un dato de esa fila: `=BUSCARV(&quot;Cuaderno&quot;;A2:C10;3;FALSO)` busca &quot;Cuaderno&quot; en la primera columna del rango y devuelve lo que hay en la tercera columna. BUSCARX es su versión moderna y más flexible: `=BUSCARX(&quot;Cuaderno&quot;;A2:A10;C2:C10)`. FALSO al final significa &quot;búsqueda exacta&quot;.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja tiene una lista de productos con precios; con BUSCARV escribe el nombre del producto y Excel trae el precio solo, sin buscarlo a mano.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una tablita ficticia de 4 productos con precio y usa BUSCARV para traer el precio de uno de ellos (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 BUSCARV y BUSCARX
+BUSCARV busca un valor en una tabla y trae un dato de esa fila: `=BUSCARV(&quot;Cuaderno&quot;;A2:C10;3;FALSO)` busca &quot;Cuaderno&quot; en la primera columna del rango y devuelve lo que hay en la tercera columna. BUSCARX es su versión moderna y más flexible: `=BUSCARX(&quot;Cuaderno&quot;;A2:A10;C2:C10)`. FALSO al final significa &quot;búsqueda exacta&quot;.
+
+**Ejemplo ficticio:** la Papelería La Hoja tiene una lista de productos con precios; con BUSCARV escribe el nombre del producto y Excel trae el precio solo, sin buscarlo a mano.
+Ejercicio: haz una tablita ficticia de 4 productos con precio y usa BUSCARV para traer el precio de uno de ellos (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-2.4">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-2.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.5</span> Referencias relativas y absolutas ($)</summary>
+<div class="leccion-texto"><p>Cuando copias una fórmula, las referencias se mueven: `=B2*10` copiado una fila abajo se vuelve `=B3*10`. Eso es una referencia relativa. Si quieres que una celda no se mueva al copiar, usa el dólar: `=$B$2` fija la celda, `=$B2` fija solo la columna. Es el detalle que hace que una fórmula copiada funcione o se rompa.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja tiene el precio del cuaderno en una sola celda; al calcular el total de cada día usa `=$B$2` para que el precio no se mueva al copiar la fórmula.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe una fórmula con una referencia normal, cópiala 3 filas abajo y observa cómo cambia; luego repite con `$` y compara (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.5 Referencias relativas y absolutas ($)
+Cuando copias una fórmula, las referencias se mueven: `=B2*10` copiado una fila abajo se vuelve `=B3*10`. Eso es una referencia relativa. Si quieres que una celda no se mueva al copiar, usa el dólar: `=$B$2` fija la celda, `=$B2` fija solo la columna. Es el detalle que hace que una fórmula copiada funcione o se rompa.
+
+**Ejemplo ficticio:** la Papelería La Hoja tiene el precio del cuaderno en una sola celda; al calcular el total de cada día usa `=$B$2` para que el precio no se mueva al copiar la fórmula.
+Ejercicio: escribe una fórmula con una referencia normal, cópiala 3 filas abajo y observa cómo cambia; luego repite con `$` y compara (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-2.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Formato y tablas</h2>
+<p><strong>Objetivo:</strong> que la hoja se lea bien: formato claro, orden, filtros y tablas que se entienden de un vistazo.</p>
+<div class="camino">
+<details data-leccion="excel-desde-cero-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Formato de celdas</summary>
+<div class="leccion-texto"><p>El formato cambia cómo se ve un dato, no el dato: negrita, tamaño, color de fondo, bordes y formato de número (moneda, porcentaje, fecha). Selecciona las celdas y usa la pestaña Inicio. Un buen formato separa el título, los encabezados y los datos: el que lee la hoja entiende qué es cada cosa sin preguntar.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja pone los encabezados en negrita con fondo gris, los precios en formato de moneda y el total en negrita.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma tu lista de práctica y dale formato: encabezados en negrita, precios en moneda, total con borde (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Formato de celdas
+El formato cambia cómo se ve un dato, no el dato: negrita, tamaño, color de fondo, bordes y formato de número (moneda, porcentaje, fecha). Selecciona las celdas y usa la pestaña Inicio. Un buen formato separa el título, los encabezados y los datos: el que lee la hoja entiende qué es cada cosa sin preguntar.
+
+**Ejemplo ficticio:** la Papelería La Hoja pone los encabezados en negrita con fondo gris, los precios en formato de moneda y el total en negrita.
+Ejercicio: toma tu lista de práctica y dale formato: encabezados en negrita, precios en moneda, total con borde (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Formato condicional</summary>
+<div class="leccion-texto"><p>El formato condicional colorea las celdas solo: por ejemplo, marca en verde las ventas altas y en rojo las bajas. Está en Inicio &gt; Formato condicional &gt; Reglas para resaltar celdas. Sirve para ver de un vistazo qué va bien y qué no, sin leer número por número.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja marca en verde los días con más de 20 ventas y en rojo los de menos de 5; al abrir la hoja, los días flojos saltan a la vista.</p><div class="ejercicio"><strong>Ejercicio:</strong> en una columna de números inventados, pon una regla que marque en verde los mayores de 50 (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Formato condicional
+El formato condicional colorea las celdas solo: por ejemplo, marca en verde las ventas altas y en rojo las bajas. Está en Inicio &gt; Formato condicional &gt; Reglas para resaltar celdas. Sirve para ver de un vistazo qué va bien y qué no, sin leer número por número.
+
+**Ejemplo ficticio:** la Papelería La Hoja marca en verde los días con más de 20 ventas y en rojo los de menos de 5; al abrir la hoja, los días flojos saltan a la vista.
+Ejercicio: en una columna de números inventados, pon una regla que marque en verde los mayores de 50 (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> Ordenar y filtrar</summary>
+<div class="leccion-texto"><p>Ordenar pone los datos de mayor a menor o de la A a la Z: Datos &gt; Ordenar. Filtrar muestra solo lo que cumple una condición: Datos &gt; Filtro, y luego eliges en la flecha del encabezado. Filtrar no borra nada: solo esconde lo que no quieres ver ahora.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja ordena sus productos del más vendido al menos vendido, y filtra para ver solo los de la categoría &quot;útiles&quot;.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una lista ficticia de 8 productos con categoría y cantidad; ordénala por cantidad y luego filtra una categoría (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 Ordenar y filtrar
+Ordenar pone los datos de mayor a menor o de la A a la Z: Datos &gt; Ordenar. Filtrar muestra solo lo que cumple una condición: Datos &gt; Filtro, y luego eliges en la flecha del encabezado. Filtrar no borra nada: solo esconde lo que no quieres ver ahora.
+
+**Ejemplo ficticio:** la Papelería La Hoja ordena sus productos del más vendido al menos vendido, y filtra para ver solo los de la categoría &quot;útiles&quot;.
+Ejercicio: haz una lista ficticia de 8 productos con categoría y cantidad; ordénala por cantidad y luego filtra una categoría (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Tablas de Excel</summary>
+<div class="leccion-texto"><p>Convierte un rango en tabla con Insertar &gt; Tabla: los encabezados quedan fijos, aparecen filtros y las filas se alternan de color. La ventaja grande: al agregar una fila nueva, la tabla crece sola y las fórmulas se copian solas. Es la forma ordenada de llevar un registro que crece.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja convierte su registro de ventas en tabla; cada día agrega una fila y los totales se actualizan sin tocar las fórmulas.</p><div class="ejercicio"><strong>Ejercicio:</strong> convierte una lista de práctica en tabla y agrega 2 filas nuevas para ver cómo crece (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Tablas de Excel
+Convierte un rango en tabla con Insertar &gt; Tabla: los encabezados quedan fijos, aparecen filtros y las filas se alternan de color. La ventaja grande: al agregar una fila nueva, la tabla crece sola y las fórmulas se copian solas. Es la forma ordenada de llevar un registro que crece.
+
+**Ejemplo ficticio:** la Papelería La Hoja convierte su registro de ventas en tabla; cada día agrega una fila y los totales se actualizan sin tocar las fórmulas.
+Ejercicio: convierte una lista de práctica en tabla y agrega 2 filas nuevas para ver cómo crece (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Imprimir bien</summary>
+<div class="leccion-texto"><p>Antes de imprimir, mira la vista previa: Archivo &gt; Imprimir. Ajusta la orientación (horizontal o vertical), el tamaño de página y repite los encabezados en cada página (Diseño de página &gt; Imprimir títulos). Una hoja que se ve bien en pantalla puede salir cortada en papel si no se revisa antes.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja imprime su reporte mensual en horizontal, con los encabezados repetidos en cada página, para revisarlo en papel.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre la vista previa de impresión de tu hoja de práctica y ajusta la orientación hasta que todo quepa (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Imprimir bien
+Antes de imprimir, mira la vista previa: Archivo &gt; Imprimir. Ajusta la orientación (horizontal o vertical), el tamaño de página y repite los encabezados en cada página (Diseño de página &gt; Imprimir títulos). Una hoja que se ve bien en pantalla puede salir cortada en papel si no se revisa antes.
+
+**Ejemplo ficticio:** la Papelería La Hoja imprime su reporte mensual en horizontal, con los encabezados repetidos en cada página, para revisarlo en papel.
+Ejercicio: abre la vista previa de impresión de tu hoja de práctica y ajusta la orientación hasta que todo quepa (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-3.5">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Gráficos, tablas dinámicas y atajos</h2>
+<p><strong>Objetivo:</strong> resumir los datos en gráficos y tablas dinámicas, y trabajar más rápido con atajos.</p>
+<div class="camino">
+<details data-leccion="excel-desde-cero-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Gráficos</summary>
+<div class="leccion-texto"><p>Un gráfico convierte números en imagen: selecciona los datos y usa Insertar &gt; Gráfico. El de columnas compara cantidades, el de líneas muestra evolución en el tiempo y el circular muestra partes de un total. Un gráfico bueno tiene título y se entiende sin leer la tabla.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja hace un gráfico de columnas con sus ventas por día de la semana y ve de un vistazo que el sábado es el mejor día.</p><div class="ejercicio"><strong>Ejercicio:</strong> con 7 números inventados, crea un gráfico de columnas y ponle título (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Gráficos
+Un gráfico convierte números en imagen: selecciona los datos y usa Insertar &gt; Gráfico. El de columnas compara cantidades, el de líneas muestra evolución en el tiempo y el circular muestra partes de un total. Un gráfico bueno tiene título y se entiende sin leer la tabla.
+
+**Ejemplo ficticio:** la Papelería La Hoja hace un gráfico de columnas con sus ventas por día de la semana y ve de un vistazo que el sábado es el mejor día.
+Ejercicio: con 7 números inventados, crea un gráfico de columnas y ponle título (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> Tablas dinámicas</summary>
+<div class="leccion-texto"><p>Una tabla dinámica resume miles de filas en pocas: Insertar &gt; Tabla dinámica. Arrastra campos a filas, columnas y valores: por ejemplo, filas = producto, valores = suma de ventas. Así ves el total por producto sin escribir una sola fórmula. Si cambian los datos, actualizas la tabla con un clic.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja tiene 200 ventas registradas; con una tabla dinámica ve en segundos cuánto vendió de cada producto en el mes.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una tablita ficticia de 10 ventas (producto y cantidad) y crea una tabla dinámica con el total por producto (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 Tablas dinámicas
+Una tabla dinámica resume miles de filas en pocas: Insertar &gt; Tabla dinámica. Arrastra campos a filas, columnas y valores: por ejemplo, filas = producto, valores = suma de ventas. Así ves el total por producto sin escribir una sola fórmula. Si cambian los datos, actualizas la tabla con un clic.
+
+**Ejemplo ficticio:** la Papelería La Hoja tiene 200 ventas registradas; con una tabla dinámica ve en segundos cuánto vendió de cada producto en el mes.
+Ejercicio: haz una tablita ficticia de 10 ventas (producto y cantidad) y crea una tabla dinámica con el total por producto (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Filtros avanzados y segmentación</summary>
+<div class="leccion-texto"><p>Además del filtro normal, la tabla dinámica admite segmentación de datos: botones para filtrar por mes, por producto o por categoría con un clic. Y el filtro avanzado (Datos &gt; Avanzadas) permite condiciones complejas, como &quot;ventas mayores de 50 y de la categoría útiles&quot;. Son herramientas para cuando la lista ya es grande.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja agrega una segmentación por mes a su tabla dinámica y cambia de mes con un clic para comparar enero con febrero.</p><div class="ejercicio"><strong>Ejercicio:</strong> en tu tabla dinámica de práctica, agrega un filtro por un campo y prueba a cambiarlo (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Filtros avanzados y segmentación
+Además del filtro normal, la tabla dinámica admite segmentación de datos: botones para filtrar por mes, por producto o por categoría con un clic. Y el filtro avanzado (Datos &gt; Avanzadas) permite condiciones complejas, como &quot;ventas mayores de 50 y de la categoría útiles&quot;. Son herramientas para cuando la lista ya es grande.
+
+**Ejemplo ficticio:** la Papelería La Hoja agrega una segmentación por mes a su tabla dinámica y cambia de mes con un clic para comparar enero con febrero.
+Ejercicio: en tu tabla dinámica de práctica, agrega un filtro por un campo y prueba a cambiarlo (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Atajos de teclado</summary>
+<div class="leccion-texto"><p>Los atajos ahorran más tiempo que cualquier truco: Ctrl + S guardar, Ctrl + C / Ctrl + V copiar y pegar, Ctrl + Z deshacer, Ctrl + flecha saltar al final de los datos, Ctrl + Mayús + L poner o quitar filtros, F2 editar la celda, Ctrl + T seleccionar toda la tabla. Aprende uno por semana y en un mes trabajas al doble de velocidad.</p>
+<p>**Ejemplo ficticio:** la Papelería La Hoja revisa sus ventas con Ctrl + flecha para saltar al final de la lista, en vez de bajar con la rueda del ratón fila por fila.</p><div class="ejercicio"><strong>Ejercicio:</strong> practica 5 atajos en tu hoja: copiar, pegar, deshacer, guardar y saltar al final de los datos (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Atajos de teclado
+Los atajos ahorran más tiempo que cualquier truco: Ctrl + S guardar, Ctrl + C / Ctrl + V copiar y pegar, Ctrl + Z deshacer, Ctrl + flecha saltar al final de los datos, Ctrl + Mayús + L poner o quitar filtros, F2 editar la celda, Ctrl + T seleccionar toda la tabla. Aprende uno por semana y en un mes trabajas al doble de velocidad.
+
+**Ejemplo ficticio:** la Papelería La Hoja revisa sus ventas con Ctrl + flecha para saltar al final de la lista, en vez de bajar con la rueda del ratón fila por fila.
+Ejercicio: practica 5 atajos en tu hoja: copiar, pegar, deshacer, guardar y saltar al final de los datos (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-4.4">Marcar como terminada</button>
+</details>
+<details data-leccion="excel-desde-cero-4.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.5</span> Errores comunes y cómo revisarlos</summary>
+<div class="leccion-texto"><p>| Lección | Video (ID) | Título exacto | Canal | Duración aprox. | Por qué complementa la lección |</p>
+<p>|---|---|---|---|---|---|</p>
+<p>| 1.1 | Sa06B8LS1LU | Tutorial básico de Excel para principiantes ✅ Microsoft 365 | Ciudadano 2.0 | ≈12 min | Recorre los conceptos previos, la interfaz y las pestañas antes de empezar a usar Excel. |</p>
+<p>| 1.2 | IXtr1OoLO6I | Clase 1 Curso de Excel desde cero: Crear archivo e ingresar datos 🚀📊 (Clase inicial principiantes) | De punto y línea - Tech | ≈36 min | Crea el primer archivo paso a paso: filas, columnas, celdas e ingreso de datos. |</p>
+<p>| 2.2, 2.3, 2.4, 4.1, 4.2 | stRd64hplfQ | Cómo Usar Excel para Principiantes 2026: Curso Básico Completo | HubSpot Español | ≈11 min | Cubre fórmulas básicas, SI, BUSCARV, gráficos y tablas dinámicas en un solo recorrido. |</p><div class="ejercicio"><strong>Ejercicio:</strong> provoca a propósito un `#¡DIV/0!` dividiendo entre una celda vacía y luego arréglalo con SI.ERROR (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.5 Errores comunes y cómo revisarlos
+| Lección | Video (ID) | Título exacto | Canal | Duración aprox. | Por qué complementa la lección |
+
+|---|---|---|---|---|---|
+
+| 1.1 | Sa06B8LS1LU | Tutorial básico de Excel para principiantes ✅ Microsoft 365 | Ciudadano 2.0 | ≈12 min | Recorre los conceptos previos, la interfaz y las pestañas antes de empezar a usar Excel. |
+
+| 1.2 | IXtr1OoLO6I | Clase 1 Curso de Excel desde cero: Crear archivo e ingresar datos 🚀📊 (Clase inicial principiantes) | De punto y línea - Tech | ≈36 min | Crea el primer archivo paso a paso: filas, columnas, celdas e ingreso de datos. |
+
+| 2.2, 2.3, 2.4, 4.1, 4.2 | stRd64hplfQ | Cómo Usar Excel para Principiantes 2026: Curso Básico Completo | HubSpot Español | ≈11 min | Cubre fórmulas básicas, SI, BUSCARV, gráficos y tablas dinámicas en un solo recorrido. |
+Ejercicio: provoca a propósito un `#¡DIV/0!` dividiendo entre una celda vacía y luego arréglalo con SI.ERROR (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="excel-desde-cero" data-leccion="excel-desde-cero-4.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card" id="seccion-actividades"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Responde después de leer: cada actividad bien hecha suma 10 puntos y avanza tu progreso. <span class="puntos-chip"><i class="fa-solid fa-star"></i> <span id="puntos-curso">0 puntos</span></span> <span class="racha-chip"><i class="fa-solid fa-fire"></i> <span id="racha-curso">Racha: 0</span></span></p><p>¿Prefieres una pregunta por pantalla? Haz el curso en modo examen o practica sin presión: avanzas por niveles, de Básico a Reto, y al final ves tu puntaje.</p><p><a class="btn" href="excel-desde-cero-examen.html"><i class="fa-solid fa-clipboard-check"></i> Modo examen</a> <a class="btn-ghost" href="excel-desde-cero-examen.html?modo=practica"><i class="fa-solid fa-rotate"></i> Modo práctica</a></p><p id="hechos-actividades">0 de 12 actividades</p><div id="actividades" data-curso="excel-desde-cero"></div><script type="application/json" id="datos-actividades">[{"id": "a1", "tipo": "opcion", "nivel": "basico", "leccion": "1.1", "pregunta": "¿Qué es Excel, según la lección 1.1?", "opciones": ["Un programa de diseño", "Una hoja de cálculo: una cuadrícula de celdas donde escribes datos y haces cuentas", "Un procesador de textos", "Un editor de video"], "correcta": 1, "explicacion": "Excel es una hoja de cálculo: una cuadrícula de celdas donde escribes datos y haces cuentas. Su fuerza está en calcular y ordenar datos, no en diseñar ni en escribir documentos."}, {"id": "a2", "tipo": "vf", "nivel": "basico", "leccion": "1.2", "pregunta": "En Excel, las columnas se nombran con letras y las filas con números, y cada celda tiene una dirección como B2.", "correcta": true, "explicacion": "Verdadero: las columnas son letras (A, B, C), las filas son números (1, 2, 3) y cada cruce es una celda con su dirección: A1, B2, C5."}, {"id": "a3", "tipo": "completar", "nivel": "intermedio", "leccion": "1.3", "pregunta": "Para corregir una celda sin borrarla, haces doble clic en ella o pulsas ___.", "opciones": ["F1", "F5", "F12", "F2"], "correcta": 3, "explicacion": "Doble clic en la celda o F2 te deja editarla. Para borrar, seleccionas y pulsas Supr."}, {"id": "a4", "tipo": "opcion", "nivel": "intermedio", "leccion": "2.1", "pregunta": "La Papelería La Hoja escribe =B2*10 para calcular cuánto valen 5 cuadernos. ¿Con qué signo empieza toda fórmula?", "opciones": ["=", "+", "#", "$"], "correcta": 0, "explicacion": "Toda fórmula empieza con el signo igual (=). Sin el =, Excel muestra el texto tal cual y no calcula nada."}, {"id": "a5", "tipo": "relacionar", "nivel": "intermedio", "leccion": "2.2", "pregunta": "Relaciona cada función con lo que hace.", "pares": [["SUMA", "Suma un rango de celdas"], ["PROMEDIO", "Calcula la media de un rango"], ["B2:B10", "El rango de la celda B2 a la B10"]], "explicacion": "SUMA suma un rango, PROMEDIO calcula su media, y B2:B10 es el rango de B2 a B10. Son las dos funciones que más se usan."}, {"id": "a6", "tipo": "vf", "nivel": "avanzado", "leccion": "2.3", "pregunta": "En la función SI, el texto que devuelve va sin comillas.", "correcta": false, "explicacion": "Falso: el texto dentro de la fórmula va entre comillas, como en =SI(B2>20;\"Buen día\";\"Día flojo\")."}, {"id": "a7", "tipo": "opcion", "nivel": "avanzado", "leccion": "2.4", "pregunta": "La Papelería La Hoja busca 'Cuaderno' en su lista de productos y quiere que Excel traiga el precio solo. ¿Qué función usa?", "opciones": ["SUMA", "PROMEDIO", "BUSCARV", "SI"], "correcta": 2, "explicacion": "BUSCARV busca un valor en una tabla y trae un dato de esa fila: =BUSCARV(\"Cuaderno\";A2:C10;3;FALSO) trae el precio de la tercera columna."}, {"id": "a8", "tipo": "ordenar", "nivel": "avanzado", "leccion": "2.5", "pregunta": "Ordena los pasos para copiar una fórmula sin que la celda clave se mueva.", "pasos": ["Escribe la fórmula con $ en la celda clave, por ejemplo =$B$2", "Copia la fórmula con Ctrl + C", "Pégala con Ctrl + V en las celdas de abajo"], "explicacion": "El dólar fija la celda: =$B$2 no se mueve al copiar. Sin $, la referencia se mueve y la fórmula se rompe."}, {"id": "a9", "tipo": "completar", "nivel": "reto", "leccion": "3.2", "pregunta": "El formato condicional colorea las celdas solo: la Papelería La Hoja marca en verde los días con más de ___ ventas.", "opciones": ["5", "10", "50", "20"], "correcta": 3, "explicacion": "La Papelería La Hoja marca en verde los días con más de 20 ventas y en rojo los de menos de 5; al abrir la hoja, los días flojos saltan a la vista."}, {"id": "a10", "tipo": "relacionar", "nivel": "reto", "leccion": "3.4", "pregunta": "Relaciona cada ventaja de convertir un rango en tabla con lo que significa.", "pares": [["Encabezados fijos", "Quedan fijos al bajar por la hoja"], ["Filtros", "Aparecen en la tabla para filtrar"], ["Filas nuevas", "La tabla crece sola y las fórmulas se copian solas"]], "explicacion": "Al convertir un rango en tabla los encabezados quedan fijos, aparecen filtros y al agregar una fila la tabla crece sola y las fórmulas se copian solas."}, {"id": "a11", "tipo": "opcion", "nivel": "reto", "leccion": "4.1", "pregunta": "La Papelería La Hoja quiere ver cómo evolucionan sus ventas en el tiempo. ¿Qué gráfico usa?", "opciones": ["Circular", "De líneas", "De columnas", "De barras"], "correcta": 1, "explicacion": "El gráfico de líneas muestra la evolución en el tiempo. El de columnas compara cantidades y el circular muestra partes de un total."}, {"id": "a12", "tipo": "ordenar", "nivel": "basico", "leccion": "3.3", "pregunta": "Ordena los pasos para filtrar la lista de productos de la Papelería La Hoja y ver solo la categoría 'útiles'.", "pasos": ["Selecciona la lista de productos", "Ve a Datos > Filtro", "Elige 'útiles' en la flecha del encabezado"], "explicacion": "Filtrar no borra nada: solo esconde lo que no quieres ver ahora. Para ver todo de nuevo, quitas el filtro."}]</script></section>
+<h2>Cierre — Excel desde cero</h2>
+<p>Ya sabes abrir Excel, escribir datos, calcular con fórmulas, dar formato, ordenar, filtrar, graficar y resumir con tablas dinámicas. La práctica es lo que sigue: una hoja real, aunque sea pequeña, enseña más que diez lecciones leídas.</p>
+<p>Las lecciones de este curso están desarrolladas con ejemplos ficticios que se pueden probar. Cuando quieras profundizar, los videos recomendados muestran cada tema en pantalla.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
