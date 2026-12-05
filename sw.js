@@ -27,7 +27,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   /* El HTML y el código siempre consultan primero a producción. */
-  const isCode = /\\.(js|css)$/i.test(url.pathname);
+  const isCode = /\.(js|css)$/i.test(url.pathname);
   if (request.mode === "navigate" || isCode) {
     event.respondWith(
       fetch(request).then((response) => {
