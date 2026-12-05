@@ -1,8 +1,5 @@
-import { get, put } from "@vercel/blob";
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
-const DATA_PATH = "aula-conjunta/alumnos.json";
-const CAPACITY = 200;
 const SITE_ORIGIN = "https://aulaconjunta.vercel.app";
 const REMINDER_AFTER_MS = 24 * 60 * 60 * 1000;
 const CATEGORY_KEYS = new Set([
@@ -34,31 +31,106 @@ function requireEnv(name) {
   return value;
 }
 
+const DATA_PATH = "data/registro.json";
+const CAPACITY_PATH = "configuracion/capacidad.json";
+const GITHUB_API = "https://api.github.com";
+
+function githubConfig() {
+  return { token: requireEnv("GITHUB_DATA_TOKEN"), repo: requireEnv("GITHUB_DATA_REPO"), branch: process.env.GITHUB_DATA_BRANCH || "main" };
+}
+
+async function githubRequest(path, options = {}) {
+  const config = githubConfig();
+  const url = `${GITHUB_API}/repos/${config.repo}/contents/${path}${options.method === "PUT" ? "" : `?ref=${encodeURIComponent(config.branch)}`}`;
+  const response = await fetch(url, {
+    method: options.method || "GET",
+    headers: {
+      Authorization: `Bearer ${config.token}`, Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.method === "PUT" ? { "Content-Type": "application/json" } : {})
+    },
+    ...(options.body ? { body: JSON.stringify(options.body) } : {}), cache: "no-store"
+  });
+  if (response.status === 404 && options.method !== "PUT") return null;
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(response.status === 401 || response.status === 403 ? "github_data_access_denied" : "github_data_request_failed");
+    error.status = response.status === 409 || response.status === 422 ? 409 : 503;
+    throw error;
+  }
+  return payload;
+}
+
+async function readGithubText(path) {
+  const file = await githubRequest(path);
+  if (!file) return null;
+  if (file.encoding !== "base64" || typeof file.content !== "string") throw Object.assign(new Error("github_data_file_unavailable"), { status: 503 });
+  return { text: Buffer.from(file.content.replace(/\n/g, ""), "base64").toString("utf8"), sha: file.sha };
+}
+
+async function readGithubJson(path) {
+  const result = await readGithubText(path);
+  return result ? { data: JSON.parse(result.text), sha: result.sha } : null;
+}
+
+function dataEncryptionKey() {
+  const key = Buffer.from(requireEnv("GITHUB_DATA_ENCRYPTION_KEY"), "base64");
+  if (key.length !== 32) throw Object.assign(new Error("invalid_data_encryption_key"), { status: 503 });
+  return key;
+}
+
+function encryptStore(data) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", dataEncryptionKey(), iv);
+  const encrypted = Buffer.concat([cipher.update(JSON.stringify(data), "utf8"), cipher.final()]);
+  return ["ACG1", iv.toString("base64"), cipher.getAuthTag().toString("base64"), encrypted.toString("base64")].join(".");
+}
+
+function decryptStore(value) {
+  if (!value.startsWith("ACG1.")) return JSON.parse(value);
+  const [, iv, tag, encrypted] = value.split(".");
+  if (!iv || !tag || !encrypted) throw Object.assign(new Error("invalid_encrypted_student_store"), { status: 503 });
+  try {
+    const decipher = createDecipheriv("aes-256-gcm", dataEncryptionKey(), Buffer.from(iv, "base64"));
+    decipher.setAuthTag(Buffer.from(tag, "base64"));
+    return JSON.parse(Buffer.concat([decipher.update(Buffer.from(encrypted, "base64")), decipher.final()]).toString("utf8"));
+  } catch (_) {
+    throw Object.assign(new Error("student_store_decryption_failed"), { status: 503 });
+  }
+}
+
 async function readStore() {
-  const result = await get(DATA_PATH, { access: "private" });
-  if (!result) return { data: newStore(), etag: null };
-  const data = JSON.parse(await new Response(result.stream).text());
-  if (!data || data.schemaVersion !== 1 || !data.students || !data.chat) throw new Error("Invalid student JSON store");
-  return { data, etag: result.blob.etag };
+  const result = await readGithubText(DATA_PATH);
+  if (!result) return { data: newStore(), sha: null };
+  const data = decryptStore(result.text);
+  if (!data || data.schemaVersion !== 1 || !data.students || !data.chat) throw Object.assign(new Error("Invalid private student JSON store"), { status: 503 });
+  return { data, sha: result.sha };
 }
 
 async function updateStore(mutator) {
   for (let attempt = 0; attempt < 8; attempt++) {
     const current = await readStore();
     const next = await mutator(structuredClone(current.data));
+    const config = githubConfig();
+    const content = Buffer.from(encryptStore(next), "utf8").toString("base64");
     try {
-      await put(DATA_PATH, JSON.stringify(next), {
-        access: "private", contentType: "application/json; charset=utf-8",
-        cacheControlMaxAge: 60, allowOverwrite: Boolean(current.etag),
-        ...(current.etag ? { ifMatch: current.etag } : {})
-      });
+      await githubRequest(DATA_PATH, { method: "PUT", body: {
+        message: "Aula Conjunta: actualizar datos privados", content, branch: config.branch,
+        ...(current.sha ? { sha: current.sha } : {})
+      }});
       return next;
     } catch (error) {
-      if (attempt === 7) throw error;
-      await new Promise(resolve => setTimeout(resolve, 20 * (attempt + 1)));
+      if (error.status !== 409 || attempt === 7) throw error;
     }
   }
-  throw new Error("Could not update student JSON store");
+  throw Object.assign(new Error("github_data_write_conflict"), { status: 503 });
+}
+
+async function getCapacity() {
+  const result = await readGithubJson(CAPACITY_PATH);
+  const value = Number(result?.data?.capacity);
+  if (!Number.isInteger(value) || value < 1 || value > 10000) throw Object.assign(new Error("invalid_capacity_configuration"), { status: 503 });
+  return value;
 }
 
 function assertSameOrigin(req) {
@@ -188,11 +260,12 @@ async function studentSync(req, res) {
     }
   }
   const lastStep = validateLastStep(body.lastStep);
+  const capacity = await getCapacity();
   let responseStudent;
   let full = false;
   await updateStore(store => {
     const existing = store.students[profile.email];
-    if (!existing && Object.keys(store.students).length >= CAPACITY) { full = true; return store; }
+    if (!existing && Object.keys(store.students).length >= capacity) { full = true; return store; }
     const now = Date.now();
     const previous = existing || { progress: {}, progressEvents: {}, points: {}, exams: [], reminders: { enabled: false } };
     const previousEvents = previous.progressEvents || normalizeProgressEvents(null, previous.progress, Date.parse(previous.joinedAt) || now);
@@ -224,8 +297,8 @@ async function studentSync(req, res) {
     responseStudent.lastSeenAt = new Date(now).toISOString();
     return store;
   });
-  if (full) return json(res, 409, { ok: false, error: "capacity_reached", capacity: CAPACITY });
-  return json(res, 200, { ok: true, student: responseStudent, capacity: CAPACITY });
+  if (full) return json(res, 409, { ok: false, error: "capacity_reached", capacity: capacity });
+  return json(res, 200, { ok: true, student: responseStudent, capacity: capacity });
 }
 
 function signPanelCookie(value) {
@@ -271,7 +344,7 @@ async function adminLogin(req, res) {
 
 async function adminStudents(req, res) {
   if (!isPanelAuthenticated(req)) return json(res, 401, { ok: false, error: "not_authenticated" });
-  const { data } = await readStore();
+  const [{ data }, capacity] = await Promise.all([readStore(), getCapacity()]);
   const students = Object.values(data.students).map(student => ({
     email: student.email, name: student.name, photo: student.photo,
     joinedAt: student.joinedAt, lastSeenAt: student.lastSeenAt,
@@ -279,13 +352,13 @@ async function adminStudents(req, res) {
     progress: student.progress, points: student.points, totals: student.totals, exams: student.exams,
     reminders: student.reminders
   })).sort((a, b) => String(b.lastSeenAt).localeCompare(String(a.lastSeenAt)));
-  return json(res, 200, { ok: true, students, capacity: CAPACITY, count: students.length, price: 250, currency: "MXN", plan: "Premium" });
+  return json(res, 200, { ok: true, students, capacity: capacity, count: students.length, price: 250, currency: "MXN", plan: "Premium" });
 }
 
 async function publicCapacity(res) {
-  const { data } = await readStore();
+  const [{ data }, capacity] = await Promise.all([readStore(), getCapacity()]);
   const registered = Object.keys(data.students).length;
-  return json(res, 200, { ok: true, capacity: CAPACITY, registered, available: Math.max(0, CAPACITY - registered), plan: "Premium", price: 250, currency: "MXN" });
+  return json(res, 200, { ok: true, capacity: capacity, registered, available: Math.max(0, capacity - registered), plan: "Premium", price: 250, currency: "MXN" });
 }
 
 async function saveChat(req, res) {
@@ -323,7 +396,7 @@ async function emailReport(req, res) {
   if (!isPanelAuthenticated(req)) return json(res, 401, { ok: false, error: "not_authenticated" });
   const to = normalizeEmail(req.body?.to);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return json(res, 400, { ok: false, error: "invalid_email" });
-  const { data } = await readStore();
+  const [{ data }, capacity] = await Promise.all([readStore(), getCapacity()]);
   const students = Object.values(data.students);
   const rows = students.map(student => {
     const completed = Object.keys(student.progress || {}).length;
@@ -331,7 +404,7 @@ async function emailReport(req, res) {
     const evaluations = (student.exams || []).filter(exam => exam.completed).length;
     return `<tr><td>${escapeHtml(student.name)}</td><td>${escapeHtml(student.email)}</td><td>${completed}${total ? ` / ${total} (${Math.round(completed / total * 100)}%)` : ""}</td><td>${evaluations}</td><td>${new Date(student.lastSeenAt).toLocaleDateString("es-MX")}</td></tr>`;
   }).join("");
-  const html = `<div style="font-family:Arial,sans-serif"><h1>Reporte Aula Conjunta Premium</h1><p>${students.length}/${CAPACITY} lugares ocupados · $250 MXN al mes</p><table border="1" cellpadding="8" cellspacing="0"><thead><tr><th>Alumno</th><th>Correo</th><th>Pasos completados</th><th>Evaluaciones</th><th>Último acceso</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const html = `<div style="font-family:Arial,sans-serif"><h1>Reporte Aula Conjunta Premium</h1><p>${students.length}/${capacity} lugares ocupados · $250 MXN al mes</p><table border="1" cellpadding="8" cellspacing="0"><thead><tr><th>Alumno</th><th>Correo</th><th>Pasos completados</th><th>Evaluaciones</th><th>Último acceso</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   await sendMail(to, "Reporte de alumnos · Aula Conjunta", html);
   return json(res, 200, { ok: true, sent: true, count: students.length });
 }
@@ -390,6 +463,11 @@ async function sendReminders(req, res) {
 export default async function handler(req, res) {
   try {
     const action = String(req.query?.action || "");
+    if (req.method === "GET" && action === "storage-check") {
+      if (!isPanelAuthenticated(req)) return json(res, 401, { ok: false, error: "not_authenticated" });
+      const [{ data }, capacity] = await Promise.all([readStore(), getCapacity()]);
+      return json(res, 200, { ok: true, provider: "github-private-repository", registered: Object.keys(data.students).length, capacity });
+    }
     if (req.method === "GET" && action === "capacity") return await publicCapacity(res);
     if (req.method === "POST" && action === "sync") return await studentSync(req, res);
     if (req.method === "POST" && action === "admin-login") return await adminLogin(req, res);
