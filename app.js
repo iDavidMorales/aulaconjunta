@@ -227,7 +227,7 @@ if (typeof document !== "undefined") {
       chip.type = "button";
       chip.setAttribute("aria-live", "polite");
       chip.addEventListener("click", function () {
-        if (chip.dataset.needsScope === "true") window.startRouticketLogin().catch(function () {
+        if (chip.dataset.needsScope === "true" || chip.dataset.needsLogin === "true") window.startRouticketLogin().catch(function () {
           window.alert("No se pudo actualizar el permiso de Wallet. Inténtalo otra vez.");
         });
         else window.location.assign("https://routicket.com/plugins/bank2/user/fondos.php");
@@ -237,9 +237,16 @@ if (typeof document !== "undefined") {
     chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · consultando</span>';
     chip.setAttribute("aria-label", "Consultar Wallet de Routicket"); chip.title = "Wallet de Routicket";
     chip.dataset.needsScope = "false";
+    chip.dataset.needsLogin = "false";
     var tokens;
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
-    if (!tokens.access_token) return;
+    if (!tokens.access_token) {
+      chip.dataset.needsLogin = "true";
+      chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
+      chip.setAttribute("aria-label", "Conectar Routicket para consultar tu Wallet");
+      chip.title = "Conectar Routicket para consultar tu Wallet";
+      return;
+    }
     fetch("/api/aula-conjunta?action=wallet", {
       headers: { Authorization: "Bearer " + tokens.access_token, Accept: "application/json" }, cache: "no-store"
     }).then(function (response) {
@@ -248,6 +255,13 @@ if (typeof document !== "undefined") {
           chip.dataset.needsScope = "true";
           chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Autorizar Wallet</span>';
           chip.setAttribute("aria-label", "Autorizar consulta de Wallet"); chip.title = "Autorizar Wallet";
+          return;
+        }
+        if (response.status === 401) {
+          chip.dataset.needsLogin = "true";
+          chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
+          chip.setAttribute("aria-label", "Conectar Routicket para consultar tu Wallet");
+          chip.title = "La sesión venció. Vuelve a conectar Wallet.";
           return;
         }
         if (!response.ok || !data.ok) throw new Error("wallet_unavailable");
@@ -260,6 +274,8 @@ if (typeof document !== "undefined") {
       chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet Routicket</span>';
       chip.setAttribute("aria-label", "Wallet Routicket no disponible");
       chip.title = "No se pudo consultar el saldo. Intenta de nuevo más tarde.";
+      chip.dataset.needsLogin = "false";
+      chip.dataset.needsScope = "false";
     });
   }
   function cargarProRouticket() {

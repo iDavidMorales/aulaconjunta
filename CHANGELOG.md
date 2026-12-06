@@ -1,5 +1,10 @@
 # Cambios recientes
 
+### 2026-12-06 — Wallet y precios piloto de cursos
+- Corregido el lector de saldo: Routicket publica el endpoint OAuth en `/oauth/wallet.php` y devuelve el saldo como `wallet.MXN`; la ruta anterior `/plugins/bank2/api/wallet_me.php` responde 404.
+- Diez cursos existentes muestran el precio piloto de $10 MXN: De cero a vender, Tu asistente de IA de 0 a 100, Automatización con tu asistente de IA, Marketing en redes sociales, Campañas publicitarias, Ventas por WhatsApp y compraventa, Negocios locales, Contabilidad básica, Excel e Integraciones con Mercado Pago y Mercado Libre.
+- El cobro no está activo: Routicket sí tiene `/bank2/curso_buy.php` para cursos de `cursosx`, con sesión web y matrícula, pero no para los slugs estáticos de este sitio. Revisión de producción: solo siete cursos publicados pertenecen a la cuenta dueña; otros listados son de terceros. El contenido de Aula sigue abierto, así que el catálogo avisa y no intenta descontar saldo.
+
 ### 2026-12-05 — OAuth y portada en producción
 - Confirmado el enlace de acceso desplegado; Routicket valida app, scopes y callback, y responde con redirección a `/login/v2/`. El proxy de token de Vercel reenvía un POST ficticio hasta OAuth y devuelve el rechazo PKCE esperado.
 - La portada ahora organiza los cursos y temas de “Lo nuevo” en grids adaptables; suma más de 30 ajustes de jerarquía, espacios, lectura, estados, interacción, accesibilidad y respuesta móvil.

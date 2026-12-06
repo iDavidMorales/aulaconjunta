@@ -210,7 +210,7 @@ async function routicketProStatus(profile) {
 async function walletSummary(req, res) {
   const accessToken = bearer(req);
   await routicketProfile(accessToken, ["wallet"]);
-  const response = await fetch("https://routicket.com/plugins/bank2/api/wallet_me.php", {
+  const response = await fetch("https://routicket.com/oauth/wallet.php", {
     method: "GET",
     headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" },
     cache: "no-store",
@@ -223,8 +223,8 @@ async function walletSummary(req, res) {
   }
   return json(res, 200, {
     ok: true,
-    currency: String(data.currency || "MXN").slice(0, 3),
-    balance: Number(data.balance) || 0,
+    currency: "MXN",
+    balance: Number(data.wallet?.MXN) || 0,
     readOnly: true
   });
 }

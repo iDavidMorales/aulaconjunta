@@ -13,7 +13,9 @@ Campus de cursos y aprendizaje. El inicio de sesión usa OAuth 2.0 con PKCE de R
 - Los alumnos pueden activar recordatorios desde **Mi estudio → Preferencias**. En el plan Hobby, Vercel ejecuta el Cron una vez al día a las 09:00 UTC; revisa inactividad de 24 horas y envía avisos pendientes con enlace al último paso.
 - El panel puede enviar bajo demanda un resumen por correo. Falta definir un destinatario y una periodicidad antes de automatizar esos reportes.
 - El chat general es para alumnos registrados y las salas por curso requieren Routicket Pro activo. Ably distribuye mensajes al instante; el servidor verifica OAuth y permisos, limita cada token a una sala y publica los mensajes. El historial persistente requiere activar “Persist all messages” para `aula-conjunta-chat-*` en las reglas de canales de Ably.
-- La app solicita el scope OAuth `wallet` y muestra el saldo Routicket de solo lectura. Aula Conjunta no descuenta fondos; el servidor consulta el ledger oficial Bank2 usando el token del alumno.
+- La app solicita el scope OAuth `wallet` y muestra el saldo Routicket de solo lectura mediante `GET https://routicket.com/oauth/wallet.php` (`wallet.MXN`). Routicket tiene una compra existente con Wallet para cursos de su base `cursosx` (`/bank2/curso_buy.php`), pero usa sesión web y matrícula de esa base; no compra los cursos estáticos de este sitio.
+- La compra de los cursos estáticos no está habilitada: no hay un endpoint OAuth de débito idempotente para ellos y su contenido se publica como HTML abierto. El precio piloto no se cobra hasta conectar un acceso protegido real.
+- Diez cursos muestran un precio piloto de $10 MXN. El aviso del catálogo aclara que no se descuenta saldo mientras el cobro y el acceso protegido no estén conectados.
 - Routicket Pro se verifica del lado servidor mediante el estado de suscripción de Routicket. Se conserva separado del precio informativo de Aula Conjunta.
 - Las páginas de curso todavía son HTML público estático. La insignia y las salas reconocen Routicket Pro, pero proteger el contenido de las lecciones requiere moverlo a almacenamiento privado y servirlo después de validar la suscripción.
 
