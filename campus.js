@@ -564,6 +564,7 @@
         }).join("") : '<p class="ac-empty">Aún no tienes notificaciones. Te avisaremos cuando respondan o te mencionen.</p>';
       }).catch(function () {});
   }
+  window.addEventListener("ac-promo-balance-updated", refreshPromoAndNotifications);
   function renderTasks() {
     if (!state.tasks.length) return '<p class="ac-empty">Todavía no tienes tareas. Añade una meta pequeña para comenzar.</p>';
     return state.tasks.slice().sort(function (a, b) {
