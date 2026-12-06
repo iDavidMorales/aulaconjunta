@@ -1,5 +1,10 @@
 # Cambios recientes
 
+### 2026-12-06 — Checkout individual de Aula con Wallet Routicket
+- Endpoint de Routicket publicado en `/plugins/bank2/user/aula_course_purchase.php`; lint remoto y `OPTIONS` 204 confirmados. Cobra $10 MXN por curso, valida OAuth Wallet, serializa cargos por usuario y evita duplicados por curso.
+- Aula guarda el acceso en el almacén privado y entrega el HTML tras validar una cookie firmada. El código del sitio sigue pendiente de publicar porque `main` local y GitHub divergieron.
+- No se hizo un cargo real: este entorno no tiene la sesión OAuth del usuario. Para probarlo, iniciar sesión en Aula y confirmar una sola compra de demo.
+
 ### 2026-12-06 — Aula Premium: checkout Wallet y acceso protegido (local)
 - Se conectó una membresía de catálogo completo a $250 MXN por 30 días: ver saldo, agregar saldo SPEI, volver a validar/actualizar, comprar con OAuth Wallet y regresar al curso solicitado.
 - Los depósitos MXN verificados se abonan al ledger MXN; la consulta de fondeos usa `limit`/`marker=fid`. Se añadió compra Routicket idempotente, con cargo y abono al user 31 en una transacción.
@@ -7,8 +12,8 @@
 - Cambios locales, no publicados ni verificados con un pago real. Primero desplegar el endpoint Routicket; luego Vercel y prueba controlada de pago/idempotencia.
 
 ### 2026-12-06 — Wallet visible en sidebar y CTA de compra en tarjetas
-- El saldo de Routicket aparece también en el menú lateral, sincronizado con el chip del encabezado; sin sesión muestra la acción para conectar Wallet.
-- Las tarjetas y páginas de los diez cursos piloto muestran «Comprar con Wallet · $10 MXN». El control queda deshabilitado y explica que no habrá descuento hasta conectar el checkout real.
+- El saldo de Routicket aparece arriba del sidebar, sincronizado con el chip del encabezado; el control de ojo permite ocultarlo y recordar la preferencia. Sin sesión ofrece conectar Wallet.
+- Las diez tarjetas piloto y las páginas de curso quedan preparadas para el checkout de $10 MXN; el código de compra está conectado localmente y espera publicarse junto con el API de Aula.
 
 ### 2026-12-06 — Wallet y precios piloto de cursos
 - Corregido el lector de saldo: Routicket publica el endpoint OAuth en `/oauth/wallet.php` y devuelve el saldo como `wallet.MXN`; la ruta anterior `/plugins/bank2/api/wallet_me.php` responde 404.
