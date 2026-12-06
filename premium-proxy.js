@@ -48,68 +48,95 @@ async function servePrivateCourse(request, page) {
 function courseLoader(request, page, course) {
   const pageJson = JSON.stringify(page);
   const courseJson = JSON.stringify(course);
+  const titles = {
+    "de-cero-a-vender": "De cero a vender con tu negocio",
+    "muse-de-0-a-100": "Tu asistente de IA de 0 a 100",
+    "automatizacion-con-muse": "Automatización con tu asistente de IA",
+    "marketing-redes-sociales": "Marketing en redes sociales",
+    "campanas-publicitarias": "Campañas publicitarias",
+    "ventas-whatsapp-marketplace": "Ventas por WhatsApp y compraventa",
+    "routicket-para-negocios": "Negocios locales: menús, reservas y mapa",
+    "contabilidad-basica": "Contabilidad básica para empezar un negocio",
+    "excel-desde-cero": "Excel desde cero",
+    "integraciones-mercado-pago-libre": "Integraciones con Mercado Pago y Mercado Libre"
+  };
+  const titleJson = JSON.stringify(titles[course] || "Este curso");
   const destination = new URL("/index.html", request.url);
   destination.searchParams.set("curso-requerido", course);
   destination.hash = "catalogo";
   const catalogUrl = JSON.stringify(destination.toString());
-  const html = `<!doctype html>
+  const html = \`<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Abriendo curso · Aula Conjunta</title>
+<meta name="robots" content="noindex,nofollow"><title>Acceso al curso · Aula Conjunta</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f7fb;color:#17243b;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(100%,520px);padding:32px;border:1px solid #e2e8f0;border-radius:20px;background:#fff;box-shadow:0 18px 55px #14213d12;text-align:center}
-h1{font-size:1.35rem;margin:0 0 8px}p{color:#526078;margin:8px 0 20px}.spinner{width:34px;height:34px;margin:0 auto 18px;border:3px solid #dbe5ef;border-top-color:#00aeb8;border-radius:50%;animation:spin .8s linear infinite}
-a,button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:#00aeb8;color:#fff;text-decoration:none;font:inherit;font-weight:650;cursor:pointer}
-a.secondary{margin-left:8px;background:#edf2f7;color:#24324a}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f7fb;color:#17243b;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100%,560px);padding:clamp(24px,5vw,38px);border:1px solid #e2e8f0;border-radius:22px;background:#fff;box-shadow:0 18px 55px #14213d12;text-align:center}
+.mark{width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;background:#e7f8f8;color:#009da6;font-size:27px;font-weight:800}
+h1{font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.2;margin:0 0 10px}p{color:#526078;margin:8px 0 20px}
+.actions{display:grid;gap:10px;margin-top:22px}
+a{display:flex;justify-content:center;align-items:center;min-height:48px;padding:12px 18px;border:0;border-radius:12px;background:#00aeb8;color:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+a.secondary{background:#edf2f7;color:#24324a}a.tertiary{background:transparent;color:#087e87;border:1px solid #cce8e9}
+small{display:block;color:#738096;margin-top:18px}
+.spinner{width:34px;height:34px;margin:0 auto 18px;border:3px solid #dbe5ef;border-top-color:#00aeb8;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style></head>
-<body><main><div class="spinner" aria-hidden="true"></div><h1 id="title">Verificando tu acceso al curso…</h1><p id="message" role="status" aria-live="polite">Estamos comprobando tu sesión y tu compra antes de cargar el contenido.</p><div id="actions"></div></main>
+<body><main><div class="spinner" aria-hidden="true"></div><div class="mark" id="mark" hidden>AC</div><h1 id="title">Verificando tu acceso al curso…</h1><p id="message" role="status" aria-live="polite">Estamos comprobando tu sesión y los permisos de acceso.</p><div class="actions" id="actions"></div><small id="footnote">Aula Conjunta · Cursos y aprendizaje</small></main>
 <script>
 (function(){
 "use strict";
-var page=${pageJson}, course=${courseJson}, catalog=${catalogUrl};
-var title=document.getElementById("title"), message=document.getElementById("message"), actions=document.getElementById("actions");
-function showError(text, login){
- title.textContent="No pudimos abrir el curso";
+var page=\${pageJson},course=\${courseJson},courseTitle=\${titleJson},catalog=\${catalogUrl};
+var title=document.getElementById("title"),message=document.getElementById("message"),actions=document.getElementById("actions");
+var spinner=document.querySelector(".spinner"),mark=document.getElementById("mark"),footnote=document.getElementById("footnote");
+function addLink(label,href,kind){var a=document.createElement("a");a.textContent=label;a.href=href;if(kind)a.className=kind;actions.appendChild(a);}
+function showLocked(needsLogin){
+ spinner.hidden=true;mark.hidden=false;mark.textContent="🔒";
+ title.textContent="Curso no accesible";
+ message.textContent="“"+courseTitle+"” requiere una suscripción activa de Aula Premium/Routicket Pro o una compra individual. Elige cómo quieres obtener acceso.";
+ actions.replaceChildren();
+ addLink("Suscribirme · ver planes","https://routicket.com/pro");
+ addLink("Comprar este curso",catalog,"secondary");
+ if(needsLogin)addLink("Iniciar sesión o crear cuenta Routicket","/oauth-login.html","tertiary");
+ footnote.textContent=needsLogin?"Necesitas una cuenta Routicket para validar tu suscripción o completar la compra.":"Si ya compraste este curso, inicia sesión con la cuenta Routicket usada para el pago y vuelve a abrirlo.";
+}
+function showError(text){
+ spinner.hidden=true;mark.hidden=false;mark.textContent="!";
+ title.textContent="No pudimos verificar el acceso";
  message.textContent=text;
- document.querySelector(".spinner").hidden=true;
- actions.innerHTML="";
- var a=document.createElement("a");a.href=login?"/oauth-login.html":catalog;a.textContent=login?"Conectar Routicket":"Volver al catálogo";actions.appendChild(a);
- var retry=document.createElement("button");retry.type="button";retry.className="secondary";retry.textContent="Reintentar";retry.style.marginLeft="8px";retry.onclick=load;actions.appendChild(retry);
+ actions.replaceChildren();addLink("Reintentar",location.pathname+location.search);addLink("Volver al catálogo",catalog,"secondary");
+ footnote.textContent="No se realizó ningún cobro. Tu compra no se modifica.";
 }
 async function load(){
- actions.innerHTML="";
+ actions.replaceChildren();spinner.hidden=false;mark.hidden=true;
  title.textContent="Verificando tu acceso al curso…";
- message.textContent="Estamos comprobando tu sesión y tu compra antes de cargar el contenido.";
- document.querySelector(".spinner").hidden=false;
+ message.textContent="Estamos comprobando tu sesión y los permisos de acceso.";
  var tokens={};
  try{tokens=JSON.parse(sessionStorage.getItem("ac-oauth-tokens")||"{}")}catch(_){}
- if(!tokens.access_token){location.replace(catalog);return}
+ if(!tokens.access_token){showLocked(true);return;}
  try{
   var access=await fetch("/api/aula-conjunta?action=course-access",{method:"GET",credentials:"same-origin",cache:"no-store",headers:{Authorization:"Bearer "+tokens.access_token,Accept:"application/json"}});
   var accessData=await access.json().catch(function(){return{}});
   if(!access.ok||!accessData.ok){
-   if(access.status===401){showError("Tu sesión de Routicket venció. Conecta tu cuenta y vuelve a abrir el curso.",true);return}
+   if(access.status===401){showLocked(true);footnote.textContent="Tu sesión Routicket venció. Vuelve a conectarte para recuperar tu acceso.";return;}
    throw new Error(accessData.error||"No se pudo validar tu acceso.");
   }
-  if(!accessData.active&&!(Array.isArray(accessData.purchasedCourses)&&accessData.purchasedCourses.includes(course))){
-   location.replace(catalog);return;
-  }
+  var owned=Array.isArray(accessData.purchasedCourses)&&accessData.purchasedCourses.includes(course);
+  if(!accessData.active&&!owned){showLocked(false);return;}
   message.textContent="Acceso confirmado. Cargando el contenido del curso…";
-  var content=await fetch("/api/aula-conjunta?action=course-content&page="+encodeURIComponent(page+".html"),{credentials:"same-origin",cache:"no-store",headers:{Accept:"text/html"}});
+  var content=await fetch("/api/aula-conjunta?action=course-content&page="+encodeURIComponent(page),{credentials:"same-origin",cache:"no-store",headers:{Accept:"text/html"}});
   var type=(content.headers.get("content-type")||"").toLowerCase();
-  if(!content.ok||!type.includes("text/html")) throw new Error("El servidor no pudo entregar el contenido ("+content.status+").");
+  if(!content.ok||!type.includes("text/html"))throw new Error("El servidor no pudo entregar el contenido ("+content.status+").");
   var html=await content.text();
-  if(html.length<1000||!/<body\\b/i.test(html)||!/<\\/html>/i.test(html)) throw new Error("El contenido recibido está incompleto o tiene un formato incorrecto.");
+  if(html.length<1000||!/<body\\b/i.test(html)||!/<\\/html>/i.test(html))throw new Error("El contenido recibido está incompleto o tiene un formato incorrecto.");
   document.open();document.write(html);document.close();
  }catch(error){
-  showError(error&&error.message?error.message:"Ocurrió un error al cargar el curso. Inténtalo de nuevo.",false);
+  showError(error&&error.message?error.message:"Ocurrió un error al cargar el curso. Inténtalo de nuevo.");
  }
 }
 load();
 })();
-</script></body></html>`;
+</script></body></html>\`;
   return new Response(html, { status: 200, headers: {
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "private, no-store, max-age=0",
@@ -117,7 +144,6 @@ load();
     "X-Content-Type-Options": "nosniff"
   }});
 }
-
 function notFound() {
   return new Response("No encontrado", {
     status: 404,
