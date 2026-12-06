@@ -226,11 +226,39 @@ if (typeof document !== "undefined") {
     node.dataset.needsScope = needsScope ? "true" : "false";
     node.dataset.needsLogin = needsLogin ? "true" : "false";
   }
+  var WALLET_HIDE_KEY = "ac-wallet-hide-balance";
+  function walletBalanceHidden() {
+    try { return localStorage.getItem(WALLET_HIDE_KEY) === "true"; } catch (_) { return false; }
+  }
+  function actualizarWalletVisibilityToggle(toggle) {
+    if (!toggle) return;
+    var hidden = walletBalanceHidden();
+    toggle.innerHTML = '<i class="fa-solid ' + (hidden ? "fa-eye" : "fa-eye-slash") + '" aria-hidden="true"></i>';
+    toggle.setAttribute("aria-label", hidden ? "Mostrar saldo de Wallet" : "Ocultar saldo de Wallet");
+    toggle.title = hidden ? "Mostrar saldo" : "Ocultar saldo";
+    toggle.setAttribute("aria-pressed", hidden ? "true" : "false");
+  }
+  function mostrarSaldoWalletSidebar(balance) {
+    var button = document.getElementById("ac-wallet-sidebar");
+    if (!button) return;
+    var text = button.querySelector("span");
+    if (text) text.textContent = walletBalanceHidden() ? "Wallet · ••••••" : "Wallet · " + balance;
+    button.setAttribute("aria-label", walletBalanceHidden() ? "Saldo de Routicket oculto. Mostrarlo con el botón junto a Wallet." : "Saldo de Routicket: " + balance + ". Solo lectura.");
+    button.title = walletBalanceHidden() ? "Saldo oculto" : "Saldo Routicket · solo lectura";
+    button.dataset.balance = balance;
+    var topbarChip = document.getElementById("ac-wallet-chip");
+    if (topbarChip) {
+      topbarChip.setAttribute("aria-label", walletBalanceHidden() ? "Saldo de Routicket oculto" : "Saldo de Routicket: " + balance + ". Solo lectura.");
+      topbarChip.title = walletBalanceHidden() ? "Saldo oculto" : "Saldo Routicket · solo lectura";
+    }
+  }
   function crearWalletSidebar() {
     var nav = document.querySelector(".sidebar nav");
     if (!nav) return null;
     var button = document.getElementById("ac-wallet-sidebar");
     if (!button) {
+      var wallet = document.createElement("div");
+      wallet.className = "ac-wallet-sidebar-wrap";
       button = document.createElement("button");
       button.id = "ac-wallet-sidebar";
       button.className = "ac-wallet-sidebar";
@@ -243,7 +271,20 @@ if (typeof document !== "undefined") {
           window.location.assign("https://routicket.com/plugins/bank2/user/fondos.php");
         }
       });
-      nav.appendChild(button);
+      var toggle = document.createElement("button");
+      toggle.id = "ac-wallet-visibility";
+      toggle.className = "ac-wallet-visibility";
+      toggle.type = "button";
+      toggle.addEventListener("click", function () {
+        try { localStorage.setItem(WALLET_HIDE_KEY, walletBalanceHidden() ? "false" : "true"); } catch (_) {}
+        actualizarWalletVisibilityToggle(toggle);
+        if (button.dataset.balance) mostrarSaldoWalletSidebar(button.dataset.balance);
+      });
+      actualizarWalletVisibilityToggle(toggle);
+      wallet.append(button, toggle);
+      var brand = document.querySelector(".sidebar > .brand");
+      if (brand && brand.nextSibling) brand.parentNode.insertBefore(wallet, brand.nextSibling);
+      else nav.parentNode.insertBefore(wallet, nav);
     }
     return button;
   }
@@ -303,6 +344,7 @@ if (typeof document !== "undefined") {
           if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · ' + balance + '</span>';
           actualizarNodoWallet(node, "Wallet · " + balance, "Saldo de Routicket: " + balance + ". Solo lectura.", "Saldo Routicket · solo lectura", false, false);
         });
+        mostrarSaldoWalletSidebar(balance);
       });
     }).catch(function () {
       [chip, sidebarChip].forEach(function (node) {

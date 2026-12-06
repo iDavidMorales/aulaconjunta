@@ -1,7 +1,7 @@
 # Cambios recientes
 
 ### 2026-12-06 — Wallet visible en sidebar y CTA de compra en tarjetas
-- El saldo de Routicket aparece también en el menú lateral, sincronizado con el chip del encabezado; sin sesión muestra la acción para conectar Wallet.
+- El saldo de Routicket aparece en la parte superior del menú lateral; puede ocultarse con el control de ojo y la preferencia se conserva.
 - Las tarjetas y páginas de los diez cursos piloto muestran «Comprar con Wallet · $10 MXN». El control queda deshabilitado y explica que no habrá descuento hasta conectar el checkout real.
 
 ### 2026-12-06 — Wallet y precios piloto de cursos

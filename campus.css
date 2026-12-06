@@ -10,9 +10,13 @@ html{font-size:var(--ac-font-scale)}
 .app-topbar .ac-wallet-chip:hover{background:#ffffff24}
 .app-topbar .ac-pro-chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 11px;border:1px solid rgba(255,202,40,.55);border-radius:10px;background:rgba(255,202,40,.12);color:#fff7d2;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .app-topbar .ac-pro-chip:hover{background:rgba(255,202,40,.2)}
-.sidebar nav .ac-wallet-sidebar{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 8px;padding:12px 10px;border:1px solid #c8d9a8;border-radius:11px;background:#f4f9e9;color:#34451e;text-align:left;font:inherit;font-weight:700;cursor:pointer}
-.sidebar nav .ac-wallet-sidebar i{width:22px;text-align:center;color:#5b7a1e}
-.sidebar nav .ac-wallet-sidebar:hover{background:#eaf3d8}
+.sidebar .ac-wallet-sidebar-wrap{display:flex;align-items:center;gap:5px;margin:12px 0 8px;padding:6px;border:1px solid #c8d9a8;border-radius:12px;background:#f4f9e9}
+.sidebar .ac-wallet-sidebar{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:8px 6px;border:0;border-radius:8px;background:transparent;color:#34451e;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.sidebar .ac-wallet-sidebar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar .ac-wallet-sidebar i{width:22px;flex:0 0 22px;text-align:center;color:#5b7a1e}
+.sidebar .ac-wallet-sidebar:hover{background:#eaf3d8}
+.sidebar .ac-wallet-visibility{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #d7e5c1;border-radius:9px;background:#fff;color:#526b2a;cursor:pointer}
+.sidebar .ac-wallet-visibility:hover{background:#eaf3d8}
 .ac-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .ac-buy-button{background:#97ca3f;color:#121f3d}
 .ac-buy-button:disabled{opacity:.72;cursor:not-allowed;filter:saturate(.7)}
