@@ -10,6 +10,16 @@ html{font-size:var(--ac-font-scale)}
 .app-topbar .ac-wallet-chip:hover{background:#ffffff24}
 .app-topbar .ac-pro-chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 11px;border:1px solid rgba(255,202,40,.55);border-radius:10px;background:rgba(255,202,40,.12);color:#fff7d2;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .app-topbar .ac-pro-chip:hover{background:rgba(255,202,40,.2)}
+.sidebar nav .ac-wallet-sidebar{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 8px;padding:12px 10px;border:1px solid #c8d9a8;border-radius:11px;background:#f4f9e9;color:#34451e;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.sidebar nav .ac-wallet-sidebar i{width:22px;text-align:center;color:#5b7a1e}
+.sidebar nav .ac-wallet-sidebar:hover{background:#eaf3d8}
+.ac-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ac-buy-button{background:#97ca3f;color:#121f3d}
+.ac-buy-button:disabled{opacity:.72;cursor:not-allowed;filter:saturate(.7)}
+.ac-buy-note{display:block;flex-basis:100%;color:#52613b;font-size:11px;line-height:1.4}
+.ac-buy-detail{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0;padding:14px;border:1px solid #d9e7bf;border-radius:13px;background:#f4f9e9;color:#34451e}
+.ac-buy-detail>strong{margin-right:auto}
+.ac-buy-detail .ac-buy-note{flex-basis:100%}
 @media(max-width:640px){.app-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:8px 12px}.app-topbar .brand{font-size:16px;gap:7px}.app-topbar .brand small{display:none}.area-usuario{grid-column:1/-1;margin:0;gap:6px;justify-content:flex-end}.app-topbar .link-routicket,.app-topbar #boton-salir,.app-topbar .ac-wallet-chip,.app-topbar .ac-pro-chip{min-height:36px;padding:6px 10px;font-size:12px}.app-topbar #saludo-usuario{font-size:12px;margin-right:auto}.app-topbar .ac-course-tools{grid-column:1/-1;width:100%;margin:0;justify-content:flex-start}.app-topbar .ac-course-tools button{min-height:34px;padding:6px 9px}}
 .ac-cloud-status{font-size:11px;color:#d9e8c1;white-space:nowrap}
 .ac-capacity-banner{display:flex;align-items:center;gap:12px;max-width:660px;margin-top:18px;padding:13px 15px;border:1px solid rgba(151,202,63,.55);border-radius:15px;background:rgba(255,255,255,.1);color:#fff}

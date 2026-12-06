@@ -1,5 +1,9 @@
 # Cambios recientes
 
+### 2026-12-06 — Wallet visible en sidebar y CTA de compra en tarjetas
+- El saldo de Routicket aparece también en el menú lateral, sincronizado con el chip del encabezado; sin sesión muestra la acción para conectar Wallet.
+- Las tarjetas y páginas de los diez cursos piloto muestran «Comprar con Wallet · $10 MXN». El control queda deshabilitado y explica que no habrá descuento hasta conectar el checkout real.
+
 ### 2026-12-06 — Wallet y precios piloto de cursos
 - Corregido el lector de saldo: Routicket publica el endpoint OAuth en `/oauth/wallet.php` y devuelve el saldo como `wallet.MXN`; la ruta anterior `/plugins/bank2/api/wallet_me.php` responde 404.
 - Diez cursos existentes muestran el precio piloto de $10 MXN: De cero a vender, Tu asistente de IA de 0 a 100, Automatización con tu asistente de IA, Marketing en redes sociales, Campañas publicitarias, Ventas por WhatsApp y compraventa, Negocios locales, Contabilidad básica, Excel e Integraciones con Mercado Pago y Mercado Libre.

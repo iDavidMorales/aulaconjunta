@@ -217,11 +217,42 @@ if (typeof document !== "undefined") {
     if (cuentaCambio) { window.location.reload(); return; }
     queueCloudSync(true);
   }
+  function actualizarNodoWallet(node, label, ariaLabel, title, needsScope, needsLogin) {
+    if (!node) return;
+    var text = node.querySelector("span");
+    if (text) text.textContent = label;
+    node.setAttribute("aria-label", ariaLabel);
+    node.title = title;
+    node.dataset.needsScope = needsScope ? "true" : "false";
+    node.dataset.needsLogin = needsLogin ? "true" : "false";
+  }
+  function crearWalletSidebar() {
+    var nav = document.querySelector(".sidebar nav");
+    if (!nav) return null;
+    var button = document.getElementById("ac-wallet-sidebar");
+    if (!button) {
+      button = document.createElement("button");
+      button.id = "ac-wallet-sidebar";
+      button.className = "ac-wallet-sidebar";
+      button.type = "button";
+      button.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet Routicket</span>';
+      button.addEventListener("click", function () {
+        if (button.dataset.needsScope === "true" || button.dataset.needsLogin === "true") {
+          window.startRouticketLogin().catch(function () { window.alert("No se pudo conectar con Routicket. Inténtalo otra vez."); });
+        } else {
+          window.location.assign("https://routicket.com/plugins/bank2/user/fondos.php");
+        }
+      });
+      nav.appendChild(button);
+    }
+    return button;
+  }
   function cargarWalletRouticket() {
     var area = document.getElementById("area-usuario");
-    if (!area) return;
+    var sidebarChip = crearWalletSidebar();
+    if (!area && !sidebarChip) return;
     var chip = document.getElementById("ac-wallet-chip");
-    if (!chip) {
+    if (area && !chip) {
       chip = document.createElement("button");
       chip.id = "ac-wallet-chip";
       chip.className = "ac-wallet-chip";
@@ -235,17 +266,17 @@ if (typeof document !== "undefined") {
       });
       area.appendChild(chip);
     }
-    chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · consultando</span>';
-    chip.setAttribute("aria-label", "Consultar Wallet de Routicket"); chip.title = "Wallet de Routicket";
-    chip.dataset.needsScope = "false";
-    chip.dataset.needsLogin = "false";
+    [chip, sidebarChip].forEach(function (node) {
+      if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · consultando</span>';
+      actualizarNodoWallet(node, "Wallet · consultando", "Consultar Wallet de Routicket", "Wallet de Routicket", false, false);
+    });
     var tokens;
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
     if (!tokens.access_token) {
-      chip.dataset.needsLogin = "true";
-      chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
-      chip.setAttribute("aria-label", "Conectar Routicket para consultar tu Wallet");
-      chip.title = "Conectar Routicket para consultar tu Wallet";
+      [chip, sidebarChip].forEach(function (node) {
+        if (node) node.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
+        actualizarNodoWallet(node, "Conectar Wallet", "Conectar Routicket para consultar tu Wallet", "Conectar Routicket para consultar tu Wallet", false, true);
+      });
       return;
     }
     fetch("/api/aula-conjunta?action=wallet", {
@@ -253,32 +284,89 @@ if (typeof document !== "undefined") {
     }).then(function (response) {
       return response.json().then(function (data) {
         if (response.status === 403 && data.error === "wallet_scope_required") {
-          chip.dataset.needsScope = "true";
-          chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Autorizar Wallet</span>';
-          chip.setAttribute("aria-label", "Autorizar consulta de Wallet"); chip.title = "Autorizar Wallet";
+          [chip, sidebarChip].forEach(function (node) {
+            if (node) node.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Autorizar Wallet</span>';
+            actualizarNodoWallet(node, "Autorizar Wallet", "Autorizar consulta de Wallet", "Autorizar Wallet", true, false);
+          });
           return;
         }
         if (response.status === 401) {
-          chip.dataset.needsLogin = "true";
-          chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
-          chip.setAttribute("aria-label", "Conectar Routicket para consultar tu Wallet");
-          chip.title = "La sesión venció. Vuelve a conectar Wallet.";
+          [chip, sidebarChip].forEach(function (node) {
+            if (node) node.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
+            actualizarNodoWallet(node, "Conectar Wallet", "Conectar Routicket para consultar tu Wallet", "La sesión venció. Vuelve a conectar Wallet.", false, true);
+          });
           return;
         }
         if (!response.ok || !data.ok) throw new Error("wallet_unavailable");
         var balance = new Intl.NumberFormat("es-MX", { style: "currency", currency: data.currency || "MXN" }).format(data.balance);
-        chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>' + balance + '</span>';
-        chip.setAttribute("aria-label", "Saldo de Routicket: " + balance + ". Solo lectura.");
-        chip.title = "Saldo Routicket · solo lectura";
+        [chip, sidebarChip].forEach(function (node) {
+          if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · ' + balance + '</span>';
+          actualizarNodoWallet(node, "Wallet · " + balance, "Saldo de Routicket: " + balance + ". Solo lectura.", "Saldo Routicket · solo lectura", false, false);
+        });
       });
     }).catch(function () {
-      chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet Routicket</span>';
-      chip.setAttribute("aria-label", "Wallet Routicket no disponible");
-      chip.title = "No se pudo consultar el saldo. Intenta de nuevo más tarde.";
-      chip.dataset.needsLogin = "false";
-      chip.dataset.needsScope = "false";
+      [chip, sidebarChip].forEach(function (node) {
+        if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet Routicket</span>';
+        actualizarNodoWallet(node, "Wallet Routicket", "Wallet Routicket no disponible", "No se pudo consultar el saldo. Intenta de nuevo más tarde.", false, false);
+      });
     });
   }
+  cargarWalletRouticket();
+  var CURSOS_PRECIO_PILOTO = {
+    "de-cero-a-vender": true,
+    "muse-de-0-a-100": true,
+    "automatizacion-con-muse": true,
+    "marketing-redes-sociales": true,
+    "campanas-publicitarias": true,
+    "ventas-whatsapp-marketplace": true,
+    "routicket-para-negocios": true,
+    "contabilidad-basica": true,
+    "excel-desde-cero": true,
+    "integraciones-mercado-pago-libre": true
+  };
+  function crearBotonCompraPiloto() {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn ac-buy-button";
+    button.disabled = true;
+    button.setAttribute("aria-label", "Comprar con Wallet Routicket por 10 pesos. Compra en preparación.");
+    button.textContent = "Comprar con Wallet · $10 MXN";
+    return button;
+  }
+  function agregarComprasPiloto() {
+    document.querySelectorAll("#catalogo .mini-progreso[data-curso]").forEach(function (progress) {
+      var slug = progress.getAttribute("data-curso");
+      if (!CURSOS_PRECIO_PILOTO[slug]) return;
+      var card = progress.closest(".card");
+      if (!card || card.querySelector(".ac-buy-button")) return;
+      var actions = card.querySelector(".btn") && card.querySelector(".btn").parentElement;
+      if (!actions) return;
+      actions.classList.add("ac-card-actions");
+      actions.appendChild(crearBotonCompraPiloto());
+      var note = document.createElement("small");
+      note.className = "ac-buy-note";
+      note.textContent = "Compra con Wallet en preparación; no se descontará saldo.";
+      actions.appendChild(note);
+    });
+    var slug = String(window.location.pathname || "").split("/").pop().replace(/\.html?$/i, "");
+    if (!CURSOS_PRECIO_PILOTO[slug] || document.querySelector(".ac-buy-detail")) return;
+    var main = document.querySelector("main");
+    if (!main) return;
+    var panel = document.createElement("section");
+    panel.className = "ac-buy-detail";
+    panel.setAttribute("aria-label", "Precio piloto del curso");
+    var heading = document.createElement("strong");
+    heading.textContent = "Precio piloto: $10 MXN";
+    var button = crearBotonCompraPiloto();
+    var note = document.createElement("small");
+    note.className = "ac-buy-note";
+    note.textContent = "Compra con Wallet en preparación; no se descontará saldo.";
+    panel.append(heading, button, note);
+    var progress = main.querySelector(".progreso");
+    if (progress) main.insertBefore(panel, progress);
+    else main.insertBefore(panel, main.firstChild);
+  }
+  agregarComprasPiloto();
   function cargarProRouticket() {
     var area = document.getElementById("area-usuario");
     if (!area) return;
