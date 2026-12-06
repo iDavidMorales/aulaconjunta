@@ -527,6 +527,7 @@
     var greeting = profile && profile.nombre ? "Hola, " + escapeHtml(profile.nombre) : "Tu espacio de estudio";
     root.innerHTML =
       '<section class="ac-welcome"><div><p class="ac-eyebrow">CAMPUS ROUTICKET</p><h2>' + greeting + '</h2><p>Organiza tus clases, retoma tu aprendizaje y convierte cada sesión en un avance.</p><span class="ac-local-note"><i class="fa-solid fa-cloud-arrow-up"></i> El progreso se sincroniza con tu correo Routicket.</span></div><div class="ac-welcome-actions"><a class="ac-btn-primary" href="index.html#catalogo"><i class="fa-solid fa-compass"></i> Explorar cursos</a><a class="ac-btn-secondary" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Ver progreso</a><a class="ac-btn-secondary" href="comunidad.html"><i class="fa-solid fa-comments"></i> Chat por categoría</a></div></section>' +
+      '<section class="ac-commerce-grid"><article class="ac-panel ac-promo-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">BENEFICIO DE BIENVENIDA</p><h3>Tu saldo promocional</h3></div><i class="fa-solid fa-gift"></i></div><strong class="ac-promo-amount" id="ac-promo-amount">$200.00 <small>MXN</small></strong><p>Crédito interno de Aula Conjunta por iniciar sesión con Routicket. Se conserva en tu cuenta para aplicarlo al comprar cursos.</p><span class="ac-promo-footnote">No es efectivo ni saldo retirable. El checkout de cursos debe aplicar este crédito antes de cobrar el restante.</span></article><article class="ac-panel ac-wallet-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">PAGOS ROUTICKET</p><h3>Tu Wallet</h3></div><i class="fa-solid fa-wallet"></i></div><p>Consulta aquí tu saldo de Routicket. Es independiente del crédito promocional de Aula Conjunta.</p><a class="ac-btn-secondary" href="https://routicket.com/plugins/bank2/user/fondos.php" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Wallet Routicket</a><small class="ac-small-print">La consulta integrada requiere autorizar el permiso Wallet en tu sesión.</small></article><article class="ac-panel ac-community-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">COMUNIDAD</p><h3>Aprende con otros</h3></div><i class="fa-solid fa-comments"></i></div><p>Participa en conversaciones, comparte ideas y propón talleres o actividades con otros estudiantes.</p><div class="ac-community-actions"><a class="ac-btn-primary" href="comunidad.html"><i class="fa-solid fa-comments"></i> Abrir comunidad</a><a class="ac-btn-secondary" href="comunidad.html#global"><i class="fa-solid fa-inbox"></i> Conversaciones</a></div></article><article class="ac-panel ac-notification-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">ACTIVIDAD</p><h3>Notificaciones</h3></div><span class="ac-count" id="ac-notification-count">0</span></div><div id="ac-notification-list"><p class="ac-empty">Inicia sesión con Routicket para recibir avisos de respuestas y menciones.</p></div></article></section>' +
       '<section class="ac-stats"><article><span class="ac-stat-icon"><i class="fa-solid fa-chart-line"></i></span><strong>' + overall.percent + '%</strong><small>Avance global</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-clock"></i></span><strong id="ac-campus-weekly-time">' + formatMinutes(mins) + '</strong><small>Estudio activo (7 días)</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-fire"></i></span><strong>' + getStreak() + '</strong><small>Días de racha</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-star"></i></span><strong>' + totalPoints() + '</strong><small>Puntos obtenidos</small></article></section>' +
       '<section class="ac-campus-grid">' +
         '<article class="ac-panel ac-panel-wide"><div class="ac-panel-heading"><div><p class="ac-eyebrow">SIGUE DONDE TE QUEDASTE</p><h3>Continuar estudiando</h3></div><a href="progreso.html">Mi progreso</a></div>' + courseLink(recent, "Reanudar curso") + '</article>' +
@@ -540,6 +541,28 @@
         '<article class="ac-panel" id="ac-backup"><div class="ac-panel-heading"><div><p class="ac-eyebrow">PORTABILIDAD</p><h3>Respaldo de estudio</h3></div><i class="fa-solid fa-cloud-arrow-down"></i></div><p>Exporta o recupera tu perfil local, tus notas, tareas, favoritos y métricas de este navegador.</p><div class="ac-backup-actions"><button class="ac-btn-primary" type="button" id="ac-export">Descargar respaldo</button><label class="ac-btn-secondary" for="ac-import-file">Importar respaldo</label><input id="ac-import-file" type="file" accept="application/json,.json" hidden></div><p class="ac-small-print">El archivo de respaldo contiene información de estudio personal. Guárdalo en un lugar privado.</p></article>' +
       '</section>';
     bindDashboard();
+    refreshPromoAndNotifications();
+  }
+  function refreshPromoAndNotifications() {
+    var amount = document.getElementById("ac-promo-amount");
+    var cents = Number(localStorage.getItem("ac-promo-balance-cents"));
+    if (amount && Number.isFinite(cents)) amount.innerHTML = (cents / 100).toLocaleString("es-MX", { style: "currency", currency: "MXN" }) + ' <small>MXN</small>';
+    var tokens = {};
+    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) {}
+    if (!tokens.access_token) return;
+    fetch("/api/aula-conjunta?action=notifications", { headers: { Authorization: "Bearer " + tokens.access_token }, cache: "no-store" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok) return;
+        var count = document.getElementById("ac-notification-count");
+        var list = document.getElementById("ac-notification-list");
+        if (count) count.textContent = String(data.unread || 0);
+        if (!list) return;
+        list.innerHTML = data.notifications && data.notifications.length ? data.notifications.slice(0, 6).map(function (item) {
+          var course = getCourse(item.course);
+          return '<a class="ac-notification-row" href="' + escapeHtml(item.course) + '.html#comentarios"><i class="fa-solid ' + (item.type === "reply" ? "fa-reply" : "fa-at") + '"></i><span><strong>' + escapeHtml(item.from || "Aula Conjunta") + '</strong><small>' + escapeHtml(item.text || "Nueva actividad") + ' · ' + escapeHtml(course ? course.titulo : item.course) + '</small></span></a>';
+        }).join("") : '<p class="ac-empty">Aún no tienes notificaciones. Te avisaremos cuando respondan o te mencionen.</p>';
+      }).catch(function () {});
   }
   function renderTasks() {
     if (!state.tasks.length) return '<p class="ac-empty">Todavía no tienes tareas. Añade una meta pequeña para comenzar.</p>';
