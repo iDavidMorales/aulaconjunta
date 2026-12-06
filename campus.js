@@ -550,6 +550,36 @@
     if (amount && Number.isFinite(cents)) amount.innerHTML = (cents / 100).toLocaleString("es-MX", { style: "currency", currency: "MXN" }) + ' <small>MXN</small>';
     var tokens = {};
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) {}
+    var walletPanel = document.querySelector(".ac-wallet-panel");
+    var walletBody = walletPanel && walletPanel.querySelector(".ac-wallet-balance");
+    if (walletBody) {
+      if (!tokens.access_token) {
+        walletBody.innerHTML = '<p class="ac-empty">Inicia sesión con Routicket para consultar tu saldo real.</p><a class="ac-btn-secondary" href="/oauth-login.html">Conectar Routicket</a>';
+      } else {
+        walletBody.innerHTML = '<p class="ac-wallet-loading"><i class="fa-solid fa-spinner fa-spin"></i> Consultando tu saldo…</p>';
+        fetch("/api/aula-conjunta?action=wallet", { headers: { Authorization: "Bearer " + tokens.access_token, Accept: "application/json" }, cache: "no-store" })
+          .then(function (response) { return response.json().then(function (data) { return { response: response, data: data }; }); })
+          .then(function (result) {
+            if (result.response.status === 403 && result.data.error === "wallet_scope_required") {
+              walletBody.innerHTML = '<p>Tu sesión necesita autorizar el permiso Wallet.</p><button type="button" class="ac-btn-primary" id="ac-wallet-authorize">Autorizar Wallet</button>';
+              var authorize = document.getElementById("ac-wallet-authorize");
+              if (authorize) authorize.addEventListener("click", function () {
+                if (window.startRouticketLogin) window.startRouticketLogin().catch(function () { showToast("No se pudo iniciar la autorización de Wallet."); });
+                else window.location.href = "/oauth-login.html";
+              });
+              return;
+            }
+            if (!result.response.ok || !result.data.ok) throw new Error("wallet_unavailable");
+            var balance = new Intl.NumberFormat("es-MX", { style: "currency", currency: result.data.currency || "MXN" }).format(Number(result.data.balance) || 0);
+            walletBody.innerHTML = '<strong class="ac-wallet-real-balance">' + balance + '</strong><p class="ac-small-print">Saldo oficial de Routicket · consulta de solo lectura</p><a class="ac-btn-secondary" href="https://routicket.com/plugins/bank2/user/fondos.php" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Administrar Wallet</a>';
+          })
+          .catch(function () {
+            walletBody.innerHTML = '<p>No pudimos consultar tu Wallet en este momento.</p><button type="button" class="ac-btn-secondary" id="ac-wallet-retry">Reintentar</button>';
+            var retry = document.getElementById("ac-wallet-retry");
+            if (retry) retry.addEventListener("click", refreshPromoAndNotifications);
+          });
+      }
+    }
     if (!tokens.access_token) return;
     fetch("/api/aula-conjunta?action=notifications", { headers: { Authorization: "Bearer " + tokens.access_token }, cache: "no-store" })
       .then(function (response) { return response.ok ? response.json() : null; })
