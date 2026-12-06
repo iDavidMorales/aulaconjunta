@@ -595,6 +595,15 @@
         showToast(reminder.checked ? "Recordatorio por correo activado." : "Recordatorio por correo desactivado.");
       });
     }
+    var progressEmail = document.getElementById("ac-progress-email-toggle");
+    if (progressEmail) {
+      progressEmail.checked = localStorage.getItem("ac-progress-emails-enabled") !== "false";
+      progressEmail.addEventListener("change", function () {
+        localStorage.setItem("ac-progress-emails-enabled", progressEmail.checked ? "true" : "false");
+        if (window.queueAulaCloudSync) window.queueAulaCloudSync(true);
+        showToast(progressEmail.checked ? "Felicitaciones por correo activadas." : "Avisos de avance desactivados.");
+      });
+    }
     var focus = document.getElementById("ac-focus-toggle");
     if (focus) focus.addEventListener("click", toggleFocusMode);
     var exp = document.getElementById("ac-export");
