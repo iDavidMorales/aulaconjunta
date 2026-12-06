@@ -303,14 +303,28 @@ if (typeof document !== "undefined") {
     var courseData = [];
     try { courseData = JSON.parse((document.getElementById("datos-cursos") || {}).textContent || "[]"); } catch (_) { courseData = []; }
     var totals = {};
-    courseData.forEach(function (course) { if (course && course.slug) totals[course.slug] = Number(course.total) || 0; });
+    var courseTitles = {};
+    courseData.forEach(function (course) {
+      if (course && course.slug) {
+        totals[course.slug] = Number(course.total) || 0;
+        courseTitles[course.slug] = course.titulo || course.title || course.slug;
+      }
+    });
+    var currentProgressBar = document.getElementById("progreso-curso");
+    if (currentProgressBar) {
+      var currentCourseSlug = currentProgressBar.getAttribute("data-curso") || "";
+      var currentCourseTotal = Number(currentProgressBar.getAttribute("data-total")) || 0;
+      var currentHeading = document.querySelector("main h1") || document.querySelector("h1");
+      if (currentCourseSlug && currentCourseTotal) totals[currentCourseSlug] = currentCourseTotal;
+      if (currentCourseSlug && currentHeading) courseTitles[currentCourseSlug] = currentHeading.textContent.trim();
+    }
     fetch("/api/aula-conjunta?action=sync", {
       method: "POST", credentials: "same-origin", cache: "no-store",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + tokens.access_token },
       body: JSON.stringify({
         progress: localProgress, progressEvents: localProgressEvents, points: localPoints,
         exams: localExams, lastStep: lastStep,
-        remindersEnabled: localStorage.getItem("ac-reminders-enabled") === "true", progressEmailsEnabled: localStorage.getItem("ac-progress-emails-enabled") !== "false", courseTitles: courseData.reduce(function (map, course) { if (course && course.slug) map[course.slug] = course.titulo || course.title || course.slug; return map; }, {}), totals: totals
+        remindersEnabled: localStorage.getItem("ac-reminders-enabled") === "true", progressEmailsEnabled: localStorage.getItem("ac-progress-emails-enabled") !== "false", courseTitles: courseTitles, totals: totals
       })
     }).then(function (response) {
       return response.json().then(function (data) {
