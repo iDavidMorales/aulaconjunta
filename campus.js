@@ -560,7 +560,7 @@
         if (!list) return;
         list.innerHTML = data.notifications && data.notifications.length ? data.notifications.slice(0, 6).map(function (item) {
           var course = getCourse(item.course);
-          return '<a class="ac-notification-row" href="' + escapeHtml(item.course) + '.html#comentarios"><i class="fa-solid ' + (item.type === "reply" ? "fa-reply" : "fa-at") + '"></i><span><strong>' + escapeHtml(item.from || "Aula Conjunta") + '</strong><small>' + escapeHtml(item.text || "Nueva actividad") + ' · ' + escapeHtml(course ? course.titulo : item.course) + '</small></span></a>';
+          return '<a class="ac-notification-row" href="' + escapeHtml(item.course) + '.html#comentarios"><i class="fa-solid ' + (item.type === "reply" ? "fa-reply" : item.type === "new_course" ? "fa-book-open" : "fa-at") + '"></i><span><strong>' + escapeHtml(item.from || "Aula Conjunta") + '</strong><small>' + escapeHtml(item.text || "Nueva actividad") + ' · ' + escapeHtml(course ? course.titulo : item.course) + '</small></span></a>';
         }).join("") : '<p class="ac-empty">Aún no tienes notificaciones. Te avisaremos cuando respondan o te mencionen.</p>';
       }).catch(function () {});
   }
