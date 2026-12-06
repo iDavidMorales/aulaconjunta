@@ -253,7 +253,8 @@
     if (state.studySecondsByDay[day] >= 60) markStudyDay();
     if (now - lastSavedAt > 45000) persist();
     lastSavedAt = now;
-    if (document.getElementById("campus-dashboard")) renderDashboard();
+    /* Actualiza solo el dato dinámico; reconstruir todo el dashboard cada 15 s
+       interrumpe foco/lectura y genera trabajo de DOM innecesario. */
     if (document.getElementById("ac-campus-weekly-time")) {
       document.getElementById("ac-campus-weekly-time").textContent = formatMinutes(weeklySeconds());
     }
