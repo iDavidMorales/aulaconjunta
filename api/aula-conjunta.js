@@ -327,12 +327,14 @@ async function studentSync(req, res) {
   const lastStep = validateLastStep(body.lastStep);
   const capacity = await getCapacity();
   let responseStudent;
+  let previousProgressForEmail = null;
   let full = false;
   await updateStore(store => {
     const existing = store.students[profile.email];
     if (!existing && Object.keys(store.students).length >= capacity) { full = true; return store; }
     const now = Date.now();
     const previous = existing || { progress: {}, progressEvents: {}, points: {}, exams: [], reminders: { enabled: false } };
+    previousProgressForEmail = existing ? { ...(existing.progress || {}) } : null;
     const previousEvents = previous.progressEvents || normalizeProgressEvents(null, previous.progress, Date.parse(previous.joinedAt) || now);
     const progressEvents = mergeProgressEvents(previousEvents, incomingEvents);
     const exams = Array.isArray(body.exams) ? body.exams.slice(-300).map(item => ({
@@ -357,12 +359,46 @@ async function studentSync(req, res) {
       exams: mergeExams(previous.exams, exams),
       reminders: { ...(existing?.reminders || { enabled: false }),
         enabled: typeof body.remindersEnabled === "boolean" ? body.remindersEnabled : Boolean(existing?.reminders?.enabled) },
+      progressEmailsEnabled: typeof body.progressEmailsEnabled === "boolean" ? body.progressEmailsEnabled : (existing?.progressEmailsEnabled !== false),
+      emailMilestones: { ...(existing?.emailMilestones || {}) },
       reportEmail: existing?.reportEmail || ""
     };
     responseStudent.lastSeenAt = new Date(now).toISOString();
     return store;
   });
   if (full) return json(res, 409, { ok: false, error: "capacity_reached", capacity: capacity });
+  /* Notificaciones de avance: un correo por hito (25/50/75/100) y curso. */
+  if (responseStudent.progressEmailsEnabled && previousProgressForEmail) {
+    const titles = body.courseTitles && typeof body.courseTitles === "object" && !Array.isArray(body.courseTitles) ? body.courseTitles : {};
+    const currentProgress = responseStudent.progress || {};
+    const notifications = [];
+    for (const [slug, totalValue] of Object.entries(responseStudent.totals || {})) {
+      const total = Number(totalValue) || 0;
+      if (!/^[a-z0-9-]{2,100}$/i.test(slug) || total < 1) continue;
+      const countFor = progress => Object.keys(progress).filter(key => key.startsWith(slug + "-") && progress[key] === true).length;
+      const before = Math.min(100, Math.floor(countFor(previousProgressForEmail) / total * 100));
+      const after = Math.min(100, Math.floor(countFor(currentProgress) / total * 100));
+      const sent = Array.isArray(responseStudent.emailMilestones?.[slug]) ? responseStudent.emailMilestones[slug] : [];
+      const crossed = [25, 50, 75, 100].filter(mark => before < mark && after >= mark && !sent.includes(mark));
+      if (crossed.length) notifications.push({ slug, milestone: Math.max(...crossed), title: String(titles[slug] || slug).slice(0, 140), percent: after });
+    }
+    for (const item of notifications) {
+      const reserved = await updateStore(store => {
+        const student = store.students[profile.email];
+        if (!student || !student.progressEmailsEnabled) return store;
+        const sent = Array.isArray(student.emailMilestones?.[item.slug]) ? student.emailMilestones[item.slug] : [];
+        if (!sent.includes(item.milestone)) student.emailMilestones = { ...(student.emailMilestones || {}), [item.slug]: [...sent, item.milestone] };
+        return store;
+      });
+      if (!(reserved.students[profile.email]?.emailMilestones?.[item.slug] || []).includes(item.milestone)) continue;
+      const completed = item.milestone === 100;
+      const subject = completed ? "¡Curso completado! " + item.title : "¡Vas muy bien! " + item.percent + "% de " + item.title;
+      const link = SITE_ORIGIN + "/" + item.slug + ".html";
+      const html = '<div style="font-family:Arial,sans-serif;max-width:580px;margin:auto;color:#121f3d;line-height:1.6"><div style="background:#121f3d;padding:24px;border-radius:16px;color:#fff"><p style="color:#c9e99a;font-weight:bold">AULA CONJUNTA · ROUTICKET</p><h1>' + (completed ? "¡Lo lograste!" : "¡Cada paso cuenta!") + '</h1><p>Hola, ' + escapeHtml(responseStudent.name) + '.</p><p>' + (completed ? "Terminaste " + escapeHtml(item.title) + ". ¡Felicidades por completar este curso!" : "Ya alcanzaste el " + item.percent + "% de " + escapeHtml(item.title) + ". Sigue así, estás construyendo algo importante.") + '</p></div><p style="margin:22px 0"><a href="' + link + '" style="display:inline-block;background:#97ca3f;color:#121f3d;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:bold">' + (completed ? "Ver mi curso completado" : "Continuar aprendiendo") + '</a></p><p style="font-size:12px;color:#637087">Puedes desactivar estos correos desde Ajustes en Mi estudio.</p></div>';
+      try { await sendMail(profile.email, subject, html); }
+      catch (error) { console.error("[Aula Conjunta] No se pudo enviar el correo de avance:", error.message); }
+    }
+  }
   return json(res, 200, { ok: true, student: responseStudent, capacity: capacity });
 }
 
