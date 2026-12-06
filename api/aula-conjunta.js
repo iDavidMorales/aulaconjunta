@@ -662,14 +662,19 @@ async function courseComment(req, res) {
 
 async function studentNotifications(req, res, markRead = false) {
   const profile = await routicketProfile(bearer(req));
-  let notifications = [];
-  await updateStore(store => {
-    const feed = Array.isArray(store.notifications?.[profile.email]) ? store.notifications[profile.email] : [];
-    if (markRead) feed.forEach(item => { item.read = true; });
-    notifications = feed.slice(-50).reverse();
-    store.notifications[profile.email] = feed;
-    return store;
-  });
+  let feed = [];
+  if (markRead) {
+    await updateStore(store => {
+      feed = Array.isArray(store.notifications?.[profile.email]) ? store.notifications[profile.email] : [];
+      feed.forEach(item => { item.read = true; });
+      store.notifications[profile.email] = feed;
+      return store;
+    });
+  } else {
+    const { data } = await readStore();
+    feed = Array.isArray(data.notifications?.[profile.email]) ? data.notifications[profile.email] : [];
+  }
+  const notifications = feed.slice(-50).reverse();
   return json(res, 200, { ok: true, notifications, unread: notifications.filter(item => !item.read).length });
 }
 
