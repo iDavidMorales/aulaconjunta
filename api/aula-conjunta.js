@@ -336,6 +336,18 @@ async function studentSync(req, res) {
   let previousProgressForEmail = null;
   let full = false;
   await updateStore(store => {
+    store.knownCourses = store.knownCourses || Object.fromEntries(Array.from(COURSE_KEYS).map(slug => [slug, true]));
+    store.notifications = store.notifications || {};
+    for (const [slug, title] of Object.entries(courseTitles)) {
+      if (!store.knownCourses[slug]) {
+        for (const studentEmail of Object.keys(store.students)) {
+          const feed = Array.isArray(store.notifications[studentEmail]) ? store.notifications[studentEmail] : [];
+          feed.push({ id: randomBytes(10).toString("hex"), type: "new_course", course: slug, from: "Aula Conjunta", text: "Nuevo curso disponible: " + String(title).slice(0, 120), createdAt: Date.now(), read: false });
+          store.notifications[studentEmail] = feed.slice(-100);
+        }
+        store.knownCourses[slug] = true;
+      }
+    }
     const existing = store.students[profile.email];
     if (!existing && Object.keys(store.students).length >= capacity) { full = true; return store; }
     const now = Date.now();
