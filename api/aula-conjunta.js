@@ -291,6 +291,21 @@ function purchasedCourseSlugs(student) {
   );
 }
 
+function purchasedCourseHistory(student) {
+  return purchasedCourseSlugs(student).map(slug => {
+    const purchase = student.purchasedCourses[slug] || {};
+    return {
+      courseSlug: slug,
+      title: PILOT_COURSES[slug],
+      purchaseId: String(purchase.purchaseId || ""),
+      purchasedAt: String(purchase.purchasedAt || ""),
+      price: Number(purchase.priceMxn) || 10,
+      currency: "MXN",
+      provider: String(purchase.provider || "routicket-wallet")
+    };
+  }).sort((a, b) => Date.parse(b.purchasedAt || "") - Date.parse(a.purchasedAt || ""));
+}
+
 function issueCourseAccessCookie(res, profile, slugs) {
   const identityExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
   res.setHeader("Set-Cookie", [
@@ -376,10 +391,11 @@ async function courseAccessStatus(req, res) {
   const { data } = await readStore();
   const student = data.students?.[profile.email];
   const purchasedCourses = purchasedCourseSlugs(student);
+  const purchaseHistory = purchasedCourseHistory(student);
   const entitlement = activePremium(student);
   if (entitlement) {
     issuePremiumCookie(res, profile, entitlement.expiresAt);
-    return json(res, 200, { ok: true, active: true, provider: "aula-premium", purchasedCourses, expiresAt: entitlement.expiresAt });
+    return json(res, 200, { ok: true, active: true, provider: "aula-premium", purchasedCourses, purchaseHistory, expiresAt: entitlement.expiresAt });
   }
   let pro;
   try {
@@ -388,14 +404,14 @@ async function courseAccessStatus(req, res) {
     // A Pro status outage must not hide an already purchased individual course.
     if (!purchasedCourses.length) throw error;
     issueCourseAccessCookie(res, profile, purchasedCourses);
-    return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, proStatusUnavailable: true });
+    return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory, proStatusUnavailable: true });
   }
   if (pro.active) {
     issuePremiumCookie(res, profile, pro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString());
-    return json(res, 200, { ok: true, active: true, provider: "routicket-pro", purchasedCourses, expiresAt: pro.expiresAt });
+    return json(res, 200, { ok: true, active: true, provider: "routicket-pro", purchasedCourses, purchaseHistory, expiresAt: pro.expiresAt });
   }
   issueCourseAccessCookie(res, profile, purchasedCourses);
-  return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses });
+  return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory });
 }
 
 async function coursePurchase(req, res) {
@@ -469,12 +485,13 @@ async function coursePurchase(req, res) {
     return store;
   });
   const purchasedCourses = purchasedCourseSlugs(updated.students?.[profile.email]);
+  const purchaseHistory = purchasedCourseHistory(updated.students?.[profile.email]);
   issueCourseAccessCookie(res, profile, purchasedCourses);
   return json(res, 200, {
     ok: true, alreadyPurchased: purchase.already_purchased === true,
     courseSlug: slug, purchaseId: String(purchase.purchase_id),
     price: 10, currency: "MXN", balance: Number(purchase.balance_mxn) || 0,
-    purchasedCourses
+    purchasedCourses, purchaseHistory
   });
 }
 
