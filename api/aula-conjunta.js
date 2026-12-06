@@ -324,6 +324,12 @@ async function studentSync(req, res) {
       if (/^[a-z0-9-]+$/i.test(slug) && Number.isInteger(Number(count)) && Number(count) >= 0 && Number(count) <= 5000) totals[slug] = Number(count);
     }
   }
+  const courseTitles = {};
+  if (body.courseTitles && typeof body.courseTitles === "object" && !Array.isArray(body.courseTitles)) {
+    for (const [slug, title] of Object.entries(body.courseTitles).slice(0, 100)) {
+      if (/^[a-z0-9-]{2,100}$/i.test(slug)) courseTitles[slug] = String(title || slug).slice(0, 140);
+    }
+  }
   const lastStep = validateLastStep(body.lastStep);
   const capacity = await getCapacity();
   let responseStudent;
@@ -356,6 +362,7 @@ async function studentSync(req, res) {
       progressEvents,
       points: mergePoints(previous.points, incomingPoints),
       totals: { ...(previous.totals || {}), ...totals },
+      courseTitles: { ...(existing?.courseTitles || {}), ...courseTitles },
       exams: mergeExams(previous.exams, exams),
       reminders: { ...(existing?.reminders || { enabled: false }),
         enabled: typeof body.remindersEnabled === "boolean" ? body.remindersEnabled : Boolean(existing?.reminders?.enabled) },
@@ -369,7 +376,7 @@ async function studentSync(req, res) {
   if (full) return json(res, 409, { ok: false, error: "capacity_reached", capacity: capacity });
   /* Notificaciones de avance: un correo por hito (25/50/75/100) y curso. */
   if (responseStudent.progressEmailsEnabled && previousProgressForEmail) {
-    const titles = body.courseTitles && typeof body.courseTitles === "object" && !Array.isArray(body.courseTitles) ? body.courseTitles : {};
+    const titles = responseStudent.courseTitles || {};
     const currentProgress = responseStudent.progress || {};
     const notifications = [];
     for (const [slug, totalValue] of Object.entries(responseStudent.totals || {})) {
