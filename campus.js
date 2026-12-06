@@ -596,6 +596,7 @@
       }).catch(function () {});
   }
   window.addEventListener("ac-promo-balance-updated", refreshPromoAndNotifications);
+  window.addEventListener("ac-routicket-session-ready", refreshPromoAndNotifications);
   function renderTasks() {
     if (!state.tasks.length) return '<p class="ac-empty">Todavía no tienes tareas. Añade una meta pequeña para comenzar.</p>';
     return state.tasks.slice().sort(function (a, b) {
