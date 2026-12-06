@@ -801,23 +801,101 @@
   if (routicketNavLink) routicketNavLink.remove();
   var footer = document.querySelector("footer");
   if (footer) footer.textContent = "Aula Conjunta · Routicket — El avance de esta versión se guarda en este navegador. Exporta un respaldo para cambiar de dispositivo.";
-  if (topbar && !topbar.querySelector(".ac-install-button")) {
-    var installButton = document.createElement("button");
-    installButton.type = "button";
-    installButton.className = "ac-install-button";
-    installButton.textContent = "Instalar app";
-    installButton.hidden = true;
-    topbar.appendChild(installButton);
-    var installPrompt = null;
+  /* Instalación PWA: botón persistente en escritorio + acceso flotante al ocultarse el header. */
+  (function setupAppInstall() {
+    var installed = false;
+    var deferredPrompt = null;
+    var installStyle = document.createElement("style");
+    installStyle.id = "ac-install-styles";
+    installStyle.textContent =
+      ".ac-install-button,.ac-install-float{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#97CA3F!important;color:#121F3D!important;border:1px solid #83b52f!important;border-radius:12px;padding:11px 16px;min-height:44px;font:700 14px Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(18,31,61,.18);transition:transform .18s,box-shadow .18s,opacity .18s;}" +
+      ".ac-install-button:hover,.ac-install-float:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(18,31,61,.22);}" +
+      ".ac-install-button[hidden],.ac-install-float[hidden]{display:none!important;}" +
+      ".ac-install-float{position:fixed;right:22px;bottom:24px;z-index:1000;border-radius:999px;padding:14px 19px;}" +
+      ".ac-install-help{position:fixed;right:22px;bottom:82px;z-index:1001;width:min(330px,calc(100vw - 32px));padding:16px 18px;background:#fff;color:#121F3D;border:1px solid #dfe6d5;border-radius:16px;box-shadow:0 12px 36px rgba(18,31,61,.2);font:14px/1.5 Roboto,Arial,sans-serif;}" +
+      ".ac-install-help strong{display:block;margin-bottom:6px;font-size:15px;}" +
+      ".ac-install-help button{float:right;border:0;background:transparent;color:#526078;font-size:18px;cursor:pointer;}" +
+      "@media(max-width:767px){.ac-install-float{right:14px;bottom:78px;padding:12px 15px;}}";
+    if (!document.getElementById("ac-install-styles")) document.head.appendChild(installStyle);
+
+    function isInstalled() {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true;
+    }
+    function createButton(className, parent) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i><span>Instalar Aula Conjunta</span>';
+      button.setAttribute("aria-label", "Instalar Aula Conjunta en esta computadora");
+      parent.appendChild(button);
+      return button;
+    }
+    var headerButton = topbar ? createButton("ac-install-button", topbar) : null;
+    var floatingButton = createButton("ac-install-float", document.body);
+    var help = null;
+
+    function hideHelp() {
+      if (help) { help.remove(); help = null; }
+    }
+    function showHelp() {
+      hideHelp();
+      help = document.createElement("div");
+      help.className = "ac-install-help";
+      help.setAttribute("role", "dialog");
+      help.setAttribute("aria-label", "Cómo instalar Aula Conjunta");
+      var browser = /Edg\//.test(navigator.userAgent) ? "Microsoft Edge" :
+        /Chrome\//.test(navigator.userAgent) ? "Google Chrome" :
+        /Firefox\//.test(navigator.userAgent) ? "Firefox" :
+        /Safari\//.test(navigator.userAgent) ? "Safari" : "tu navegador";
+      help.innerHTML = '<button type="button" aria-label="Cerrar">×</button><strong>Instala Aula Conjunta</strong><span>En ' + browser + ', abre el menú del navegador y busca “Instalar Aula Conjunta”, “Instalar página como aplicación” o “Añadir al Dock”. Después podrás abrir la escuela desde tu computadora como una app independiente.</span>';
+      document.body.appendChild(help);
+      help.querySelector("button").addEventListener("click", hideHelp);
+    }
+    function syncInstallUI() {
+      installed = isInstalled();
+      if (headerButton) headerButton.hidden = installed;
+      floatingButton.hidden = installed || (!!topbar && !topbar.classList.contains("ac-header-hidden"));
+      if (installed) hideHelp();
+    }
+    async function install() {
+      if (installed || isInstalled()) { syncInstallUI(); return; }
+      if (!deferredPrompt) { showHelp(); return; }
+      var promptEvent = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        await promptEvent.prompt();
+        var choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") hideHelp();
+      } catch (error) {
+        showHelp();
+      }
+      syncInstallUI();
+    }
+    if (headerButton) headerButton.addEventListener("click", install);
+    floatingButton.addEventListener("click", install);
     window.addEventListener("beforeinstallprompt", function (event) {
-      event.preventDefault(); installPrompt = event; installButton.hidden = false;
+      event.preventDefault();
+      deferredPrompt = event;
+      syncInstallUI();
     });
-    installButton.addEventListener("click", function () {
-      if (!installPrompt) return;
-      installPrompt.prompt();
-      installPrompt.userChoice.finally(function () { installPrompt = null; installButton.hidden = true; });
+    window.addEventListener("appinstalled", function () {
+      installed = true;
+      deferredPrompt = null;
+      syncInstallUI();
     });
-   }
+    if (window.matchMedia) {
+      var standaloneQuery = window.matchMedia("(display-mode: standalone)");
+      if (standaloneQuery.addEventListener) standaloneQuery.addEventListener("change", syncInstallUI);
+      else if (standaloneQuery.addListener) standaloneQuery.addListener(syncInstallUI);
+    }
+    if (topbar) {
+      var observer = new MutationObserver(syncInstallUI);
+      observer.observe(topbar, { attributes: true, attributeFilter: ["class"] });
+    }
+    syncInstallUI();
+  })();
 
   } catch (error) {
     console.error("[Aula Conjunta] No se pudo iniciar el espacio de estudio:", error);
