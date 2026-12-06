@@ -528,7 +528,7 @@
     var greeting = profile && profile.nombre ? "Hola, " + escapeHtml(profile.nombre) : "Tu espacio de estudio";
     root.innerHTML =
       '<section class="ac-welcome"><div><p class="ac-eyebrow">CAMPUS ROUTICKET</p><h2>' + greeting + '</h2><p>Organiza tus clases, retoma tu aprendizaje y convierte cada sesión en un avance.</p><span class="ac-local-note"><i class="fa-solid fa-cloud-arrow-up"></i> El progreso se sincroniza con tu correo Routicket.</span></div><div class="ac-welcome-actions"><a class="ac-btn-primary" href="index.html#catalogo"><i class="fa-solid fa-compass"></i> Explorar cursos</a><a class="ac-btn-secondary" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Ver progreso</a><a class="ac-btn-secondary" href="comunidad.html"><i class="fa-solid fa-comments"></i> Chat por categoría</a></div></section>' +
-      '<section class="ac-commerce-grid"><article class="ac-panel ac-promo-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">BENEFICIO DE BIENVENIDA</p><h3>Tu saldo promocional</h3></div><i class="fa-solid fa-gift"></i></div><strong class="ac-promo-amount" id="ac-promo-amount">$200.00 <small>MXN</small></strong><p>Crédito interno de Aula Conjunta por iniciar sesión con Routicket. Se conserva en tu cuenta para aplicarlo al comprar cursos.</p><span class="ac-promo-footnote">No es efectivo ni saldo retirable. El checkout de cursos debe aplicar este crédito antes de cobrar el restante.</span></article><article class="ac-panel ac-wallet-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">PAGOS ROUTICKET</p><h3>Tu Wallet</h3></div><i class="fa-solid fa-wallet"></i></div><p>Consulta aquí tu saldo de Routicket. Es independiente del crédito promocional de Aula Conjunta.</p><a class="ac-btn-secondary" href="https://routicket.com/plugins/bank2/user/fondos.php" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Wallet Routicket</a><small class="ac-small-print">La consulta integrada requiere autorizar el permiso Wallet en tu sesión.</small></article><article class="ac-panel ac-community-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">COMUNIDAD</p><h3>Aprende con otros</h3></div><i class="fa-solid fa-comments"></i></div><p>Participa en conversaciones, comparte ideas y propón talleres o actividades con otros estudiantes.</p><div class="ac-community-actions"><a class="ac-btn-primary" href="comunidad.html"><i class="fa-solid fa-comments"></i> Abrir comunidad</a><a class="ac-btn-secondary" href="comunidad.html#global"><i class="fa-solid fa-inbox"></i> Conversaciones</a></div></article><article class="ac-panel ac-notification-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">ACTIVIDAD</p><h3>Notificaciones</h3></div><span class="ac-count" id="ac-notification-count">0</span></div><div id="ac-notification-list"><p class="ac-empty">Inicia sesión con Routicket para recibir avisos de respuestas y menciones.</p></div></article></section>' +
+      '<section class="ac-commerce-grid"><article class="ac-panel ac-promo-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">BENEFICIO DE BIENVENIDA</p><h3>Tu saldo promocional</h3></div><i class="fa-solid fa-gift"></i></div><strong class="ac-promo-amount" id="ac-promo-amount">$200.00 <small>MXN</small></strong><p>Crédito interno de Aula Conjunta por iniciar sesión con Routicket. Se conserva en tu cuenta para aplicarlo al comprar cursos.</p><span class="ac-promo-footnote">No es efectivo ni saldo retirable. El checkout de cursos debe aplicar este crédito antes de cobrar el restante.</span></article><article class="ac-panel ac-wallet-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">PAGOS ROUTICKET</p><h3>Tu Wallet</h3></div><i class="fa-solid fa-wallet"></i></div><p>Consulta aquí tu saldo oficial de Routicket. Es independiente de cualquier beneficio promocional de Aula Conjunta.</p><div class="ac-wallet-balance" aria-live="polite"><p>Preparando consulta segura del Wallet…</p></div></article><article class="ac-panel ac-community-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">COMUNIDAD</p><h3>Aprende con otros</h3></div><i class="fa-solid fa-comments"></i></div><p>Participa en conversaciones, comparte ideas y propón talleres o actividades con otros estudiantes.</p><div class="ac-community-actions"><a class="ac-btn-primary" href="comunidad.html"><i class="fa-solid fa-comments"></i> Abrir comunidad</a><a class="ac-btn-secondary" href="comunidad.html#global"><i class="fa-solid fa-inbox"></i> Conversaciones</a></div></article><article class="ac-panel ac-notification-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">ACTIVIDAD</p><h3>Notificaciones</h3></div><span class="ac-count" id="ac-notification-count">0</span></div><div id="ac-notification-list"><p class="ac-empty">Inicia sesión con Routicket para recibir avisos de respuestas y menciones.</p></div></article></section>' +
       '<section class="ac-stats"><article><span class="ac-stat-icon"><i class="fa-solid fa-chart-line"></i></span><strong>' + overall.percent + '%</strong><small>Avance global</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-clock"></i></span><strong id="ac-campus-weekly-time">' + formatMinutes(mins) + '</strong><small>Estudio activo (7 días)</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-fire"></i></span><strong>' + getStreak() + '</strong><small>Días de racha</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-star"></i></span><strong>' + totalPoints() + '</strong><small>Puntos obtenidos</small></article></section>' +
       '<section class="ac-campus-grid">' +
         '<article class="ac-panel ac-panel-wide"><div class="ac-panel-heading"><div><p class="ac-eyebrow">SIGUE DONDE TE QUEDASTE</p><h3>Continuar estudiando</h3></div><a href="progreso.html">Mi progreso</a></div>' + courseLink(recent, "Reanudar curso") + '</article>' +
@@ -550,6 +550,36 @@
     if (amount && Number.isFinite(cents)) amount.innerHTML = (cents / 100).toLocaleString("es-MX", { style: "currency", currency: "MXN" }) + ' <small>MXN</small>';
     var tokens = {};
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) {}
+    var walletPanel = document.querySelector(".ac-wallet-panel");
+    var walletBody = walletPanel && walletPanel.querySelector(".ac-wallet-balance");
+    if (walletBody) {
+      if (!tokens.access_token) {
+        walletBody.innerHTML = '<p class="ac-empty">Inicia sesión con Routicket para consultar tu saldo real.</p><a class="ac-btn-secondary" href="/oauth-login.html">Conectar Routicket</a>';
+      } else {
+        walletBody.innerHTML = '<p class="ac-wallet-loading"><i class="fa-solid fa-spinner fa-spin"></i> Consultando tu saldo…</p>';
+        fetch("/api/aula-conjunta?action=wallet", { headers: { Authorization: "Bearer " + tokens.access_token, Accept: "application/json" }, cache: "no-store" })
+          .then(function (response) { return response.json().then(function (data) { return { response: response, data: data }; }); })
+          .then(function (result) {
+            if (result.response.status === 403 && result.data.error === "wallet_scope_required") {
+              walletBody.innerHTML = '<p>Tu sesión necesita autorizar el permiso Wallet.</p><button type="button" class="ac-btn-primary" id="ac-wallet-authorize">Autorizar Wallet</button>';
+              var authorize = document.getElementById("ac-wallet-authorize");
+              if (authorize) authorize.addEventListener("click", function () {
+                if (window.startRouticketLogin) window.startRouticketLogin().catch(function () { showToast("No se pudo iniciar la autorización de Wallet."); });
+                else window.location.href = "/oauth-login.html";
+              });
+              return;
+            }
+            if (!result.response.ok || !result.data.ok) throw new Error("wallet_unavailable");
+            var balance = new Intl.NumberFormat("es-MX", { style: "currency", currency: result.data.currency || "MXN" }).format(Number(result.data.balance) || 0);
+            walletBody.innerHTML = '<strong class="ac-wallet-real-balance">' + balance + '</strong><p class="ac-small-print">Saldo oficial de Routicket · consulta de solo lectura</p><a class="ac-btn-secondary" href="https://routicket.com/plugins/bank2/user/fondos.php" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Administrar Wallet</a>';
+          })
+          .catch(function () {
+            walletBody.innerHTML = '<p>No pudimos consultar tu Wallet en este momento.</p><button type="button" class="ac-btn-secondary" id="ac-wallet-retry">Reintentar</button>';
+            var retry = document.getElementById("ac-wallet-retry");
+            if (retry) retry.addEventListener("click", refreshPromoAndNotifications);
+          });
+      }
+    }
     if (!tokens.access_token) return;
     fetch("/api/aula-conjunta?action=notifications", { headers: { Authorization: "Bearer " + tokens.access_token }, cache: "no-store" })
       .then(function (response) { return response.ok ? response.json() : null; })
@@ -566,6 +596,7 @@
       }).catch(function () {});
   }
   window.addEventListener("ac-promo-balance-updated", refreshPromoAndNotifications);
+  window.addEventListener("ac-routicket-session-ready", refreshPromoAndNotifications);
   function renderTasks() {
     if (!state.tasks.length) return '<p class="ac-empty">Todavía no tienes tareas. Añade una meta pequeña para comenzar.</p>';
     return state.tasks.slice().sort(function (a, b) {

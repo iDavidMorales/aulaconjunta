@@ -8,7 +8,7 @@ const COURSE_KEYS = new Set([
   "musica-urbana-tu-campana", "ventas-whatsapp-marketplace", "boletin-y-noticias-diarias", "routicket-para-negocios",
   "de-cero-a-vender", "ingles-desde-cero", "tarjetas-credito-debito", "integraciones-mercado-pago-libre",
   "integraciones-redes-plataformas", "taller-digital", "punto-de-venta", "libros-kindle", "ia-creativa",
-  "curso-de-routicket", "redes-sociales-2-0", "ableton-desde-cero", "produccion-fl-studio", "corte-de-cabello"
+  "curso-de-routicket", "redes-sociales-2-0", "ableton-desde-cero", "produccion-fl-studio", "corte-de-cabello", "canva-desde-cero"
 ]);
 const chatSendTimes = new Map();
 const chatAccessCache = new Map();
