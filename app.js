@@ -203,6 +203,7 @@ if (typeof document !== "undefined") {
     pintarUsuario();
     cargarWalletRouticket();
     cargarProRouticket();
+    window.dispatchEvent(new CustomEvent("ac-routicket-session-ready"));
     if (loginLink) { loginLink.hidden = true; loginLink.removeAttribute("aria-busy"); }
     var cloudStatus = document.getElementById("ac-cloud-status");
     if (!cloudStatus && document.getElementById("area-usuario")) {
