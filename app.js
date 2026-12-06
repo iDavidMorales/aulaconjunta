@@ -85,6 +85,17 @@ if (typeof document !== "undefined") {
   function borrar(clave) {
     try { window.localStorage.removeItem(clave); } catch (e) {}
   }
+  function goToSavedReturnPath() {
+    var returnPath = sessionStorage.getItem("ac-oauth-return-path") || "";
+    sessionStorage.removeItem("ac-oauth-return-path");
+    if (!returnPath) return false;
+    try {
+      var target = new URL(returnPath, window.location.origin);
+      if (target.origin !== window.location.origin) return false;
+      window.location.replace(target.pathname + target.search + target.hash);
+      return true;
+    } catch (_) { return false; }
+  }
 
   /* OAuth PKCE: la sesión del proveedor vive solo en la pestaña actual. */
   var form = document.getElementById("form-usuario");
@@ -128,6 +139,7 @@ if (typeof document !== "undefined") {
   }
   if (salir) {
     salir.addEventListener("click", function () {
+      fetch("/api/aula-conjunta?action=premium-logout", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}", keepalive: true }).catch(function () {});
       sessionStorage.removeItem("ac-oauth-tokens");
       sessionStorage.removeItem("ac-cloud-refresh");
       var walletChip = document.getElementById("ac-wallet-chip");
@@ -158,6 +170,7 @@ if (typeof document !== "undefined") {
     loginLink.setAttribute("aria-label", "Iniciar sesión con Routicket");
     loginLink.title = "Iniciar sesión con Routicket";
     loginLink.addEventListener("click", function () {
+      sessionStorage.setItem("ac-oauth-return-path", window.location.pathname + window.location.search + window.location.hash);
       loginLink.setAttribute("aria-busy", "true");
       loginLink.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Conectando con Routicket…</span>';
     });
@@ -171,6 +184,17 @@ if (typeof document !== "undefined") {
     studyHeaderLink.setAttribute("aria-label", "Abrir Mi estudio");
     studyHeaderLink.title = "Mi estudio";
     headerArea.parentNode.insertBefore(studyHeaderLink, headerArea);
+  }
+  if (headerArea && !document.querySelector(".ac-header-premium-link")) {
+    var premiumHeaderLink = document.createElement("a");
+    premiumHeaderLink.className = "ac-header-premium-link";
+    premiumHeaderLink.href = "/premium.html";
+    premiumHeaderLink.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Aula Premium</span>';
+    premiumHeaderLink.setAttribute("aria-label", "Ver o activar Aula Premium");
+    premiumHeaderLink.title = "Aula Premium";
+    premiumHeaderLink.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 11px;border:1px solid rgba(255,255,255,.3);border-radius:11px;background:#97CA3F;color:#121F3D;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap";
+    premiumHeaderLink.querySelector("i").style.color = "#5B7A1E";
+    headerArea.parentNode.insertBefore(premiumHeaderLink, headerArea);
   }
 
   window.startRouticketLogin = async function () {
@@ -186,6 +210,7 @@ if (typeof document !== "undefined") {
     sessionStorage.setItem("ac-oauth-verifier", verifier);
     sessionStorage.setItem("ac-oauth-state", stateValue);
     sessionStorage.setItem("ac-oauth-created", String(Date.now()));
+    sessionStorage.setItem("ac-oauth-return-path", window.location.pathname + window.location.search + window.location.hash);
     var params = new URLSearchParams({
       client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
       redirect_uri: "https://aulaconjunta.vercel.app/",
@@ -214,7 +239,10 @@ if (typeof document !== "undefined") {
       document.getElementById("area-usuario").appendChild(cloudStatus);
     }
     if (cloudStatus) cloudStatus.textContent = "Sincronizando…";
-    if (cuentaCambio) { window.location.reload(); return; }
+    if (cuentaCambio) {
+      if (!goToSavedReturnPath()) window.location.reload();
+      return;
+    }
     queueCloudSync(true);
   }
   function actualizarNodoWallet(node, label, ariaLabel, title, needsScope, needsLogin) {
@@ -226,11 +254,39 @@ if (typeof document !== "undefined") {
     node.dataset.needsScope = needsScope ? "true" : "false";
     node.dataset.needsLogin = needsLogin ? "true" : "false";
   }
+  var WALLET_HIDE_KEY = "ac-wallet-hide-balance";
+  function walletBalanceHidden() {
+    try { return localStorage.getItem(WALLET_HIDE_KEY) === "true"; } catch (_) { return false; }
+  }
+  function actualizarWalletVisibilityToggle(toggle) {
+    if (!toggle) return;
+    var hidden = walletBalanceHidden();
+    toggle.innerHTML = '<i class="fa-solid ' + (hidden ? "fa-eye" : "fa-eye-slash") + '" aria-hidden="true"></i>';
+    toggle.setAttribute("aria-label", hidden ? "Mostrar saldo de Wallet" : "Ocultar saldo de Wallet");
+    toggle.title = hidden ? "Mostrar saldo" : "Ocultar saldo";
+    toggle.setAttribute("aria-pressed", hidden ? "true" : "false");
+  }
+  function mostrarSaldoWalletSidebar(balance) {
+    var button = document.getElementById("ac-wallet-sidebar");
+    if (!button) return;
+    var text = button.querySelector("span");
+    if (text) text.textContent = walletBalanceHidden() ? "Wallet · ••••••" : "Wallet · " + balance;
+    button.setAttribute("aria-label", walletBalanceHidden() ? "Saldo de Routicket oculto. Mostrarlo con el botón junto a Wallet." : "Saldo de Routicket: " + balance + ". Solo lectura.");
+    button.title = walletBalanceHidden() ? "Saldo oculto" : "Saldo Routicket · solo lectura";
+    button.dataset.balance = balance;
+    var topbarChip = document.getElementById("ac-wallet-chip");
+    if (topbarChip) {
+      topbarChip.setAttribute("aria-label", walletBalanceHidden() ? "Saldo de Routicket oculto" : "Saldo de Routicket: " + balance + ". Solo lectura.");
+      topbarChip.title = walletBalanceHidden() ? "Saldo oculto" : "Saldo Routicket · solo lectura";
+    }
+  }
   function crearWalletSidebar() {
     var nav = document.querySelector(".sidebar nav");
     if (!nav) return null;
     var button = document.getElementById("ac-wallet-sidebar");
     if (!button) {
+      var wallet = document.createElement("div");
+      wallet.className = "ac-wallet-sidebar-wrap";
       button = document.createElement("button");
       button.id = "ac-wallet-sidebar";
       button.className = "ac-wallet-sidebar";
@@ -243,7 +299,20 @@ if (typeof document !== "undefined") {
           window.location.assign("https://routicket.com/plugins/bank2/user/fondos.php");
         }
       });
-      nav.appendChild(button);
+      var toggle = document.createElement("button");
+      toggle.id = "ac-wallet-visibility";
+      toggle.className = "ac-wallet-visibility";
+      toggle.type = "button";
+      toggle.addEventListener("click", function () {
+        try { localStorage.setItem(WALLET_HIDE_KEY, walletBalanceHidden() ? "false" : "true"); } catch (_) {}
+        actualizarWalletVisibilityToggle(toggle);
+        if (button.dataset.balance) mostrarSaldoWalletSidebar(button.dataset.balance);
+      });
+      actualizarWalletVisibilityToggle(toggle);
+      wallet.append(button, toggle);
+      var brand = document.querySelector(".sidebar > .brand");
+      if (brand && brand.nextSibling) brand.parentNode.insertBefore(wallet, brand.nextSibling);
+      else nav.parentNode.insertBefore(wallet, nav);
     }
     return button;
   }
@@ -303,6 +372,7 @@ if (typeof document !== "undefined") {
           if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · ' + balance + '</span>';
           actualizarNodoWallet(node, "Wallet · " + balance, "Saldo de Routicket: " + balance + ". Solo lectura.", "Saldo Routicket · solo lectura", false, false);
         });
+        mostrarSaldoWalletSidebar(balance);
       });
     }).catch(function () {
       [chip, sidebarChip].forEach(function (node) {
@@ -312,61 +382,201 @@ if (typeof document !== "undefined") {
     });
   }
   cargarWalletRouticket();
-  var CURSOS_PRECIO_PILOTO = {
-    "de-cero-a-vender": true,
-    "muse-de-0-a-100": true,
-    "automatizacion-con-muse": true,
-    "marketing-redes-sociales": true,
-    "campanas-publicitarias": true,
-    "ventas-whatsapp-marketplace": true,
-    "routicket-para-negocios": true,
-    "contabilidad-basica": true,
-    "excel-desde-cero": true,
-    "integraciones-mercado-pago-libre": true
+  var PILOT_COURSES = {
+    "de-cero-a-vender": "De cero a vender con tu negocio",
+    "muse-de-0-a-100": "Tu asistente de IA de 0 a 100",
+    "automatizacion-con-muse": "Automatización con tu asistente de IA",
+    "marketing-redes-sociales": "Marketing en redes sociales",
+    "campanas-publicitarias": "Campañas publicitarias",
+    "ventas-whatsapp-marketplace": "Ventas por WhatsApp y compraventa",
+    "routicket-para-negocios": "Negocios locales: menús, reservas y mapa",
+    "contabilidad-basica": "Contabilidad básica para empezar un negocio",
+    "excel-desde-cero": "Excel desde cero",
+    "integraciones-mercado-pago-libre": "Integraciones con Mercado Pago y Mercado Libre"
   };
-  function crearBotonCompraPiloto() {
+  function currentTokens() {
+    try { return JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { return {}; }
+  }
+  function purchaseRequestKey(slug) {
+    var keyName = "ac-course-purchase-key-" + slug;
+    var value = sessionStorage.getItem(keyName);
+    if (!value) {
+      value = window.crypto && crypto.randomUUID ? crypto.randomUUID() : (String(Date.now()) + Math.random().toString(36).slice(2));
+      value = value.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+      sessionStorage.setItem(keyName, value);
+    }
+    return value;
+  }
+  function purchaseNote(button, message, kind) {
+    var parent = button && button.parentElement;
+    if (!parent) return;
+    var note = parent.querySelector(".ac-buy-note");
+    if (!note) {
+      note = document.createElement("small");
+      note.className = "ac-buy-note";
+      parent.appendChild(note);
+    }
+    note.textContent = message;
+    note.dataset.state = kind || "";
+  }
+  function setPurchaseButton(button, label, state, disabled) {
+    button.textContent = label;
+    button.dataset.accessState = state;
+    button.disabled = Boolean(disabled);
+    button.setAttribute("aria-label", label + " · " + (PILOT_COURSES[button.dataset.courseSlug] || "curso"));
+  }
+  function ensurePurchaseButton(slug) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "btn ac-buy-button";
-    button.disabled = true;
-    button.setAttribute("aria-label", "Comprar con Wallet Routicket por 10 pesos. Compra en preparación.");
-    button.textContent = "Comprar con Wallet · $10 MXN";
+    button.dataset.courseSlug = slug;
+    setPurchaseButton(button, "Comprar con Wallet · $10 MXN", "unverified", false);
+    button.addEventListener("click", function () { iniciarCompraCurso(button); });
     return button;
   }
-  function agregarComprasPiloto() {
+  function actualizarEstadoCompras() {
+    var buttons = Array.from(document.querySelectorAll(".ac-buy-button[data-course-slug]"));
+    if (!buttons.length) return;
+    var auth = currentTokens();
+    if (!auth.access_token) {
+      buttons.forEach(function (button) { setPurchaseButton(button, "Comprar con Wallet · $10 MXN", "unverified", false); });
+      return;
+    }
+    fetch("/api/aula-conjunta?action=course-access", {
+      headers: { Authorization: "Bearer " + auth.access_token, Accept: "application/json" }, cache: "no-store"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || !data.ok) throw new Error(data.error || "course_access_unavailable");
+        var owned = new Set(Array.isArray(data.purchasedCourses) ? data.purchasedCourses : []);
+        buttons.forEach(function (button) {
+          var slug = button.dataset.courseSlug;
+          if (data.active || owned.has(slug)) {
+            setPurchaseButton(button, data.active ? "Abrir con acceso Premium" : "Comprado · Abrir curso", "owned", false);
+            purchaseNote(button, data.active ? "Tu acceso activo incluye este curso." : "Compra confirmada en tu Wallet.", "success");
+          } else {
+            setPurchaseButton(button, "Comprar con Wallet · $10 MXN", "unowned", false);
+            purchaseNote(button, "Acceso permanente · cargo único de $10 MXN.", "");
+          }
+        });
+      });
+    }).catch(function () {
+      buttons.forEach(function (button) { setPurchaseButton(button, "Comprar con Wallet · $10 MXN", "unverified", false); });
+    });
+  }
+  function iniciarCompraCurso(button) {
+    var slug = button.dataset.courseSlug;
+    if (!PILOT_COURSES[slug] || button.disabled) return;
+    if (button.dataset.accessState === "owned") {
+      window.location.assign("/" + slug + ".html");
+      return;
+    }
+    var auth = currentTokens();
+    if (!auth.access_token) {
+      if (window.startRouticketLogin) window.startRouticketLogin().catch(function () { window.alert("No se pudo iniciar sesión con Routicket."); });
+      else window.location.assign("/oauth-login.html");
+      return;
+    }
+    if (!window.confirm("Comprar “" + PILOT_COURSES[slug] + "” por $10 MXN desde tu Wallet Routicket? El acceso al curso será permanente.")) return;
+
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    purchaseNote(button, "Confirmando el cargo de $10 MXN…", "pending");
+    fetch("/api/aula-conjunta?action=course-purchase", {
+      method: "POST", headers: {
+        Authorization: "Bearer " + auth.access_token,
+        "Content-Type": "application/json", Accept: "application/json"
+      },
+      body: JSON.stringify({ courseSlug: slug, idempotencyKey: purchaseRequestKey(slug) }), cache: "no-store"
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) { return { response: response, data: data }; });
+    }).then(function (result) {
+      var data = result.data;
+      if (result.response.ok && data.ok && (data.purchaseId || data.alreadyAccessible || data.alreadyPurchased)) {
+        sessionStorage.removeItem("ac-course-purchase-key-" + slug);
+        cargarWalletRouticket();
+        setPurchaseButton(button, "Compra confirmada · abriendo…", "owned", true);
+        purchaseNote(button, data.alreadyAccessible ? "Tu plan ya incluye este curso." : "Pago confirmado. Acceso permanente activado.", "success");
+        window.location.assign("/" + slug + ".html");
+        return;
+      }
+      if (data.error === "insufficient_funds") {
+        var balance = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(Number(data.balance) || 0);
+        purchaseNote(button, "Saldo disponible " + balance + ". Agrega fondos en Routicket y vuelve a intentar.", "error");
+        return;
+      }
+      if (data.error === "wallet_scope_required" || data.error === "oauth_session_expired") {
+        purchaseNote(button, "Vuelve a conectar Routicket y autoriza Wallet para comprar.", "error");
+        return;
+      }
+      purchaseNote(button, "No se pudo confirmar. Puedes reintentar; la misma solicitud no duplicará el cargo.", "error");
+    }).catch(function () {
+      purchaseNote(button, "No hubo confirmación del servidor. Reintenta con seguridad; se consultará la misma compra.", "error");
+    }).finally(function () {
+      button.removeAttribute("aria-busy");
+      if (button.dataset.accessState !== "owned") button.disabled = false;
+    });
+  }
+  function mostrarCursoRequerido() {
+    var params = new URLSearchParams(window.location.search);
+    var slug = params.get("curso-requerido");
+    var catalog = document.getElementById("catalogo");
+    if (!slug || !PILOT_COURSES[slug] || !catalog || catalog.querySelector(".ac-course-required")) return;
+    var note = document.createElement("p");
+    note.className = "ac-course-required";
+    note.setAttribute("role", "status");
+    note.textContent = "“" + PILOT_COURSES[slug] + "” requiere compra individual por $10 MXN o acceso Aula Premium. Puedes comprarlo aquí.";
+    catalog.insertBefore(note, catalog.firstChild);
+  }
+  function agregarEnlacesPremium() {
     document.querySelectorAll("#catalogo .mini-progreso[data-curso]").forEach(function (progress) {
       var slug = progress.getAttribute("data-curso");
-      if (!CURSOS_PRECIO_PILOTO[slug]) return;
       var card = progress.closest(".card");
-      if (!card || card.querySelector(".ac-buy-button")) return;
+      if (!card) return;
       var actions = card.querySelector(".btn") && card.querySelector(".btn").parentElement;
       if (!actions) return;
       actions.classList.add("ac-card-actions");
-      actions.appendChild(crearBotonCompraPiloto());
-      var note = document.createElement("small");
-      note.className = "ac-buy-note";
-      note.textContent = "Compra con Wallet en preparación; no se descontará saldo.";
-      actions.appendChild(note);
+      if (PILOT_COURSES[slug] && !card.querySelector(".ac-buy-button")) actions.appendChild(ensurePurchaseButton(slug));
+      if (!card.querySelector(".ac-premium-link")) {
+        var link = document.createElement("a");
+        link.className = "btn ac-premium-link";
+        link.href = "/premium.html?next=" + encodeURIComponent(slug + ".html");
+        link.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i> Aula Premium · $250 / 30 días';
+        actions.appendChild(link);
+      }
     });
-    var slug = String(window.location.pathname || "").split("/").pop().replace(/\.html?$/i, "");
-    if (!CURSOS_PRECIO_PILOTO[slug] || document.querySelector(".ac-buy-detail")) return;
+    var courseContent = document.querySelector("#actividades[data-curso], #examen[data-curso]");
+    if (!courseContent || document.querySelector(".ac-premium-detail")) return;
     var main = document.querySelector("main");
     if (!main) return;
     var panel = document.createElement("section");
-    panel.className = "ac-buy-detail";
-    panel.setAttribute("aria-label", "Precio piloto del curso");
+    panel.className = "ac-buy-detail ac-premium-detail";
+    var slug = courseContent.getAttribute("data-curso");
+    panel.setAttribute("aria-label", PILOT_COURSES[slug] ? "Compra del curso" : "Acceso al catálogo Premium");
     var heading = document.createElement("strong");
-    heading.textContent = "Precio piloto: $10 MXN";
-    var button = crearBotonCompraPiloto();
-    var note = document.createElement("small");
-    note.className = "ac-buy-note";
-    note.textContent = "Compra con Wallet en preparación; no se descontará saldo.";
-    panel.append(heading, button, note);
+    if (PILOT_COURSES[slug]) {
+      heading.textContent = "Compra individual · $10 MXN · acceso permanente";
+      panel.append(heading, ensurePurchaseButton(slug));
+      var premiumLink = document.createElement("a");
+      premiumLink.className = "btn ac-premium-link";
+      premiumLink.href = "/premium.html?next=" + encodeURIComponent(window.location.pathname + window.location.search);
+      premiumLink.textContent = "Ver Aula Premium";
+      panel.appendChild(premiumLink);
+    } else {
+      heading.textContent = "Catálogo completo con Aula Premium · $250 MXN por 30 días";
+      var link = document.createElement("a");
+      link.className = "btn ac-premium-link";
+      link.href = "/premium.html?next=" + encodeURIComponent(window.location.pathname + window.location.search);
+      link.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i> Consultar acceso Premium';
+      panel.append(heading, link);
+    }
     var progress = main.querySelector(".progreso");
     if (progress) main.insertBefore(panel, progress);
     else main.insertBefore(panel, main.firstChild);
   }
-  agregarComprasPiloto();
+  agregarEnlacesPremium();
+  mostrarCursoRequerido();
+  actualizarEstadoCompras();
+  window.addEventListener("ac-routicket-session-ready", actualizarEstadoCompras);
   function cargarProRouticket() {
     var area = document.getElementById("area-usuario");
     if (!area) return;
@@ -505,8 +715,15 @@ if (typeof document !== "undefined") {
     }).then(function (response) {
       return response.json().then(function (data) {
         if (!response.ok || !data.ok) throw new Error("La sesión de Routicket venció.");
-        mostrarSesion(data.user);
-        return data.user;
+        return fetch("/api/aula-conjunta?action=login-session", {
+          method: "POST", credentials: "same-origin",
+          headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json", Accept: "application/json" },
+          body: "{}", cache: "no-store"
+        }).then(function (sessionResponse) {
+          if (!sessionResponse.ok) throw new Error("No se pudo asegurar la sesión para tus cursos.");
+          mostrarSesion(data.user);
+          return data.user;
+        });
       });
     });
   }
@@ -578,7 +795,10 @@ if (typeof document !== "undefined") {
           sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(tokens));
           return pedirUsuario(tokens.access_token);
         });
+      }).then(function () {
+        goToSavedReturnPath();
       }).catch(function (error) {
+        sessionStorage.removeItem("ac-oauth-return-path");
         window.alert(error.message || "No se pudo completar el acceso con Routicket.");
       });
     }
@@ -1093,7 +1313,7 @@ if (typeof document !== "undefined") {
 /* Carga la capa común del campus en portada, progreso y páginas de curso. */
 if (typeof document !== "undefined" && !document.querySelector("[data-ac-campus-loader]")) {
   var campusScript = document.createElement("script");
-  campusScript.src = "/campus.js?v=20261205-1";
+  campusScript.src = "/campus.js?v=20261206-2";
   campusScript.setAttribute("data-ac-campus-loader", "true");
   document.head.appendChild(campusScript);
 }

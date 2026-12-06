@@ -1,4 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 
 const SITE_ORIGIN = "https://aulaconjunta.vercel.app";
 const REMINDER_AFTER_MS = 24 * 60 * 60 * 1000;
@@ -8,8 +9,24 @@ const COURSE_KEYS = new Set([
   "musica-urbana-tu-campana", "ventas-whatsapp-marketplace", "boletin-y-noticias-diarias", "routicket-para-negocios",
   "de-cero-a-vender", "ingles-desde-cero", "tarjetas-credito-debito", "integraciones-mercado-pago-libre",
   "integraciones-redes-plataformas", "taller-digital", "punto-de-venta", "libros-kindle", "ia-creativa",
-  "curso-de-routicket", "redes-sociales-2-0", "ableton-desde-cero", "produccion-fl-studio", "corte-de-cabello", "canva-desde-cero"
+  "curso-de-routicket", "redes-sociales-2-0", "ableton-desde-cero", "produccion-fl-studio", "corte-de-cabello", "canva-desde-cero",
+  "capcut-desde-cero", "como-vivir-de-internet", "contabilidad-basica", "css-desde-cero", "diseno-grafico-basico",
+  "excel-desde-cero", "google-sheets-desde-cero", "html-desde-cero", "javascript-desde-cero", "marketing-basico",
+  "videos-con-ia", "videos-con-mascota-muse", "wix-desde-cero", "word-y-office", "wordpress-desde-cero",
+  "plugin-routicket-wordpress", "plugins-wordpress", "xampp-desde-cero", "crear-mascota-con-muse"
 ]);
+const PILOT_COURSES = Object.freeze({
+  "de-cero-a-vender": "De cero a vender con tu negocio",
+  "muse-de-0-a-100": "Tu asistente de IA de 0 a 100",
+  "automatizacion-con-muse": "Automatización con tu asistente de IA",
+  "marketing-redes-sociales": "Marketing en redes sociales",
+  "campanas-publicitarias": "Campañas publicitarias",
+  "ventas-whatsapp-marketplace": "Ventas por WhatsApp y compraventa",
+  "routicket-para-negocios": "Negocios locales: menús, reservas y mapa",
+  "contabilidad-basica": "Contabilidad básica para empezar un negocio",
+  "excel-desde-cero": "Excel desde cero",
+  "integraciones-mercado-pago-libre": "Integraciones con Mercado Pago y Mercado Libre"
+});
 const chatSendTimes = new Map();
 const chatAccessCache = new Map();
 const proStatusCache = new Map();
@@ -229,6 +246,327 @@ async function walletSummary(req, res) {
   });
 }
 
+function activePremium(student) {
+  const expiresAt = Date.parse(student?.premium?.expiresAt || "");
+  return Number.isFinite(expiresAt) && expiresAt > Date.now()
+    ? { expiresAt: new Date(expiresAt).toISOString(), purchaseId: String(student.premium.purchaseId || "") }
+    : null;
+}
+
+function premiumSigningKey() {
+  const masterKey = Buffer.from(requireEnv("GITHUB_DATA_ENCRYPTION_KEY"), "base64");
+  if (masterKey.length !== 32) throw Object.assign(new Error("invalid_access_secret"), { status: 503 });
+  return createHmac("sha256", masterKey).update("aulaconjunta-premium-access-v1").digest();
+}
+
+function signedAccessCookie(name, kind, profile, expiresAt) {
+  const exp = Math.floor(Date.parse(expiresAt) / 1000);
+  if (!Number.isFinite(exp) || exp <= Math.floor(Date.now() / 1000)) throw Object.assign(new Error("premium_expired"), { status: 403 });
+  const payload = Buffer.from(JSON.stringify({ v: 1, kind, sub: profile.userId, email: createHash("sha256").update(profile.email).digest("hex"), exp })).toString("base64url");
+  const signature = createHmac("sha256", premiumSigningKey()).update(payload).digest("base64url");
+  const maxAge = Math.max(0, exp - Math.floor(Date.now() / 1000));
+  return `${name}=${payload}.${signature}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
+}
+
+function courseSigningKey() {
+  const masterKey = Buffer.from(requireEnv("GITHUB_DATA_ENCRYPTION_KEY"), "base64");
+  if (masterKey.length !== 32) throw Object.assign(new Error("invalid_access_secret"), { status: 503 });
+  return createHmac("sha256", masterKey).update("aulaconjunta-course-access-v1").digest();
+}
+
+function signedCourseCookie(profile, slugs) {
+  const exp = Math.floor(Date.now() / 1000) + 365 * 24 * 60 * 60;
+  const payload = Buffer.from(JSON.stringify({
+    v: 1, kind: "courses", sub: profile.userId,
+    email: createHash("sha256").update(profile.email).digest("hex"),
+    courses: slugs.filter(slug => Object.hasOwn(PILOT_COURSES, slug)), exp
+  })).toString("base64url");
+  const signature = createHmac("sha256", courseSigningKey()).update(payload).digest("base64url");
+  return `ac_course_access=${payload}.${signature}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${365 * 24 * 60 * 60}`;
+}
+
+function purchasedCourseSlugs(student) {
+  return Object.keys(student?.purchasedCourses || {}).filter(slug =>
+    Object.hasOwn(PILOT_COURSES, slug) && Boolean(student.purchasedCourses[slug]?.purchaseId)
+  );
+}
+
+function issueCourseAccessCookie(res, profile, slugs) {
+  const identityExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  res.setHeader("Set-Cookie", [
+    signedAccessCookie("ac_user", "user", profile, identityExpiry),
+    signedCourseCookie(profile, slugs),
+    "ac_premium=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+  ]);
+}
+
+function cookieFromRequest(req, name) {
+  const cookies = String(req.headers.cookie || "").split(";");
+  const prefix = name + "=";
+  const item = cookies.map(value => value.trim()).find(value => value.startsWith(prefix));
+  return item ? item.slice(prefix.length) : "";
+}
+
+function verifiedCookiePayload(value, kind, key) {
+  const split = String(value || "").lastIndexOf(".");
+  if (split < 1) return null;
+  const payload = value.slice(0, split);
+  const supplied = Buffer.from(value.slice(split + 1));
+  const expected = Buffer.from(createHmac("sha256", key).update(payload).digest("base64url"));
+  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+    if (parsed.v !== 1 || parsed.kind !== kind || !Number.isInteger(parsed.sub) || parsed.sub < 1 || Number(parsed.exp) <= Math.floor(Date.now() / 1000)) return null;
+    return parsed;
+  } catch (_) { return null; }
+}
+
+function canReadPilotCourse(req, slug) {
+  const premium = verifiedCookiePayload(cookieFromRequest(req, "ac_premium"), "premium", premiumSigningKey());
+  if (premium) return true;
+  const courses = verifiedCookiePayload(cookieFromRequest(req, "ac_course_access"), "courses", courseSigningKey());
+  return Boolean(courses && Array.isArray(courses.courses) && courses.courses.includes(slug));
+}
+
+function issueIdentityCookie(res, profile) {
+  const expiry = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  res.setHeader("Set-Cookie", signedAccessCookie("ac_user", "user", profile, expiry));
+}
+
+function issuePremiumCookie(res, profile, expiresAt) {
+  const identityExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  res.setHeader("Set-Cookie", [
+    signedAccessCookie("ac_user", "user", profile, identityExpiry),
+    signedAccessCookie("ac_premium", "premium", profile, expiresAt)
+  ]);
+}
+
+async function premiumPurchase(req, res) {
+  assertSameOrigin(req);
+  const profile = await routicketProfile(bearer(req), ["wallet"]);
+  const idempotencyKey = String(req.body?.idempotencyKey || "").trim();
+  if (!/^[A-Za-z0-9_-]{16,80}$/.test(idempotencyKey)) return json(res, 422, { ok: false, error: "invalid_idempotency_key" });
+
+  const routicketPro = await routicketProStatus(profile);
+  if (routicketPro.active) {
+    const proExpiry = routicketPro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString();
+    issuePremiumCookie(res, profile, proExpiry);
+    return json(res, 200, { ok: true, active: true, alreadyActive: true, provider: "routicket-pro", expiresAt: proExpiry });
+  }
+
+  const { data: current } = await readStore();
+  const existing = activePremium(current.students?.[profile.email]);
+  if (existing) {
+    issuePremiumCookie(res, profile, existing.expiresAt);
+    return json(res, 200, { ok: true, active: true, alreadyActive: true, expiresAt: existing.expiresAt });
+  }
+  const capacity = await getCapacity();
+  if (!current.students?.[profile.email] && Object.keys(current.students || {}).length >= capacity) {
+    return json(res, 409, { ok: false, error: "capacity_reached", capacity });
+  }
+
+  const response = await fetch("https://routicket.com/plugins/bank2/user/aula_premium_purchase.php", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${bearer(req)}`, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ idempotency_key: idempotencyKey }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000)
+  });
+  const purchase = await response.json().catch(() => ({}));
+  if (!response.ok || !purchase.ok) {
+    if (response.status === 409 && purchase.error === "insufficient_funds") {
+      return json(res, 409, { ok: false, error: "insufficient_funds", required: Number(purchase.required_mxn) || 250, balance: Number(purchase.balance_mxn) || 0 });
+    }
+    return json(res, response.status >= 400 && response.status < 500 ? response.status : 503, { ok: false, error: purchase.error || "purchase_unavailable" });
+  }
+
+  const expiresAt = String(purchase.expires_at || "");
+  const expiresMs = Date.parse(expiresAt);
+  if (Number.isFinite(expiresMs) && expiresMs <= Date.now()) {
+    return json(res, 409, { ok: false, error: "idempotency_key_expired" });
+  }
+  if (!purchase.purchase_id || !Number.isFinite(expiresMs)) {
+    return json(res, 503, { ok: false, error: "invalid_purchase_confirmation" });
+  }
+  const joinedAt = new Date().toISOString();
+  await updateStore(store => {
+    store.students = store.students || {};
+    const student = store.students[profile.email] || {
+      email: profile.email, name: profile.name, photo: profile.photo, joinedAt,
+      progress: {}, progressEvents: {}, points: {}, exams: [], reminders: { enabled: false },
+      promoBalanceCents: 20000, promoGrantedAt: joinedAt,
+      promoLedger: [{ id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20), type: "welcome_credit", amountCents: 20000, createdAt: joinedAt, description: "Saldo promocional de bienvenida" }]
+    };
+    student.premium = { plan: "mensual", priceMxn: 250, startsAt: String(purchase.purchased_at || joinedAt), expiresAt: new Date(expiresMs).toISOString(), purchaseId: String(purchase.purchase_id), provider: "routicket-wallet" };
+    student.lastSeenAt = new Date().toISOString();
+    store.students[profile.email] = student;
+    return store;
+  });
+  const storedExpiry = new Date(expiresMs).toISOString();
+  issuePremiumCookie(res, profile, storedExpiry);
+  return json(res, 200, {
+    ok: true, active: true, expiresAt: storedExpiry, price: Number(purchase.price_mxn) || 250,
+    currency: "MXN", balance: Number(purchase.balance_mxn) || 0, purchaseId: String(purchase.purchase_id)
+  });
+}
+
+async function premiumMembership(req, res) {
+  assertSameOrigin(req);
+  const profile = await routicketProfile(bearer(req));
+  const identityExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const { data } = await readStore();
+  const entitlement = activePremium(data.students?.[profile.email]);
+  if (entitlement) {
+    issuePremiumCookie(res, profile, entitlement.expiresAt);
+    return json(res, 200, { ok: true, active: true, provider: "aula-premium", expiresAt: entitlement.expiresAt });
+  }
+  const pro = await routicketProStatus(profile);
+  if (pro.active) {
+    const proExpiry = pro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString();
+    issuePremiumCookie(res, profile, proExpiry);
+    return json(res, 200, { ok: true, active: true, provider: "routicket-pro", expiresAt: proExpiry });
+  }
+  res.setHeader("Set-Cookie", [
+    signedAccessCookie("ac_user", "user", profile, identityExpiry),
+    "ac_premium=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+  ]);
+  return json(res, 200, { ok: true, active: false, price: 250, currency: "MXN" });
+}
+
+async function loginSession(req, res) {
+  assertSameOrigin(req);
+  const profile = await routicketProfile(bearer(req));
+  issueIdentityCookie(res, profile);
+  return json(res, 200, { ok: true, expiresIn: 86400 });
+}
+
+async function courseAccessStatus(req, res) {
+  const profile = await routicketProfile(bearer(req));
+  const { data } = await readStore();
+  const student = data.students?.[profile.email];
+  const purchasedCourses = purchasedCourseSlugs(student);
+  const entitlement = activePremium(student);
+  if (entitlement) {
+    issuePremiumCookie(res, profile, entitlement.expiresAt);
+    return json(res, 200, { ok: true, active: true, provider: "aula-premium", purchasedCourses, expiresAt: entitlement.expiresAt });
+  }
+  const pro = await routicketProStatus(profile);
+  if (pro.active) {
+    issuePremiumCookie(res, profile, pro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString());
+    return json(res, 200, { ok: true, active: true, provider: "routicket-pro", purchasedCourses, expiresAt: pro.expiresAt });
+  }
+  issueCourseAccessCookie(res, profile, purchasedCourses);
+  return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses });
+}
+
+async function coursePurchase(req, res) {
+  assertSameOrigin(req);
+  const accessToken = bearer(req);
+  const profile = await routicketProfile(accessToken, ["wallet"]);
+  const slug = String(req.body?.courseSlug || req.body?.course_slug || "").trim().toLowerCase();
+  const idempotencyKey = String(req.body?.idempotencyKey || req.body?.idempotency_key || "").trim();
+  if (!Object.hasOwn(PILOT_COURSES, slug)) return json(res, 404, { ok: false, error: "course_not_for_sale" });
+  if (!/^[A-Za-z0-9_-]{16,80}$/.test(idempotencyKey)) return json(res, 422, { ok: false, error: "invalid_idempotency_key" });
+
+  const { data: current } = await readStore();
+  const studentBefore = current.students?.[profile.email];
+  const existingSlugs = purchasedCourseSlugs(studentBefore);
+  if (existingSlugs.includes(slug)) {
+    issueCourseAccessCookie(res, profile, existingSlugs);
+    return json(res, 200, { ok: true, alreadyPurchased: true, courseSlug: slug, price: 10, currency: "MXN" });
+  }
+
+  const membership = activePremium(studentBefore);
+  if (membership) {
+    issuePremiumCookie(res, profile, membership.expiresAt);
+    return json(res, 200, { ok: true, alreadyAccessible: true, provider: "aula-premium", courseSlug: slug });
+  }
+  const pro = await routicketProStatus(profile);
+  if (pro.active) {
+    issuePremiumCookie(res, profile, pro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString());
+    return json(res, 200, { ok: true, alreadyAccessible: true, provider: "routicket-pro", courseSlug: slug });
+  }
+
+  const capacity = await getCapacity();
+  if (!studentBefore && Object.keys(current.students || {}).length >= capacity) {
+    return json(res, 409, { ok: false, error: "capacity_reached", capacity });
+  }
+
+  const response = await fetch("https://routicket.com/plugins/bank2/user/aula_course_purchase.php", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ course_slug: slug, idempotency_key: idempotencyKey }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000)
+  });
+  const purchase = await response.json().catch(() => ({}));
+  if (!response.ok || !purchase.ok) {
+    if (response.status === 409 && purchase.error === "insufficient_funds") {
+      return json(res, 409, { ok: false, error: "insufficient_funds", required: 10, balance: Number(purchase.balance_mxn) || 0 });
+    }
+    const status = response.status >= 400 && response.status < 500 ? response.status : 503;
+    return json(res, status, { ok: false, error: purchase.error || "purchase_unavailable" });
+  }
+  if (purchase.course_slug !== slug || Number(purchase.price_mxn) !== 10 || !purchase.purchase_id) {
+    return json(res, 503, { ok: false, error: "invalid_purchase_confirmation" });
+  }
+
+  const joinedAt = new Date().toISOString();
+  const updated = await updateStore(store => {
+    store.students = store.students || {};
+    const student = store.students[profile.email] || {
+      email: profile.email, name: profile.name, photo: profile.photo, joinedAt,
+      progress: {}, progressEvents: {}, points: {}, exams: [], reminders: { enabled: false },
+      promoBalanceCents: 20000, promoGrantedAt: joinedAt,
+      promoLedger: [{ id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20), type: "welcome_credit", amountCents: 20000, createdAt: joinedAt, description: "Saldo promocional de bienvenida" }]
+    };
+    student.purchasedCourses = student.purchasedCourses || {};
+    student.purchasedCourses[slug] = {
+      purchaseId: String(purchase.purchase_id), priceMxn: 10,
+      purchasedAt: String(purchase.purchased_at || joinedAt), provider: "routicket-wallet"
+    };
+    student.lastSeenAt = new Date().toISOString();
+    store.students[profile.email] = student;
+    return store;
+  });
+  const purchasedCourses = purchasedCourseSlugs(updated.students?.[profile.email]);
+  issueCourseAccessCookie(res, profile, purchasedCourses);
+  return json(res, 200, {
+    ok: true, alreadyPurchased: purchase.already_purchased === true,
+    courseSlug: slug, purchaseId: String(purchase.purchase_id),
+    price: 10, currency: "MXN", balance: Number(purchase.balance_mxn) || 0,
+    purchasedCourses
+  });
+}
+
+async function courseContent(req, res) {
+  const page = String(req.query?.page || "").toLowerCase();
+  const match = /^([a-z0-9-]+)(-examen)?\.html$/.exec(page);
+  const slug = match?.[1] || "";
+  const filename = match ? `${slug}${match[2] || ""}.html` : "";
+  if (!Object.hasOwn(PILOT_COURSES, slug)) return json(res, 404, { ok: false, error: "course_not_found" });
+  if (!canReadPilotCourse(req, slug)) return json(res, 403, { ok: false, error: "course_purchase_required" });
+  const content = await readGithubText(`courses/${filename}.gz.b64`);
+  if (!content) return json(res, 404, { ok: false, error: "course_content_not_found" });
+  const html = gunzipSync(Buffer.from(content.text, "base64"));
+  if (html.length > 1024 * 1024) return json(res, 503, { ok: false, error: "course_content_too_large" });
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "private, no-store, max-age=0");
+  res.setHeader("X-Robots-Tag", "noindex, noarchive, nofollow");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.end(html);
+}
+
+function premiumLogout(req, res) {
+  assertSameOrigin(req);
+  res.setHeader("Set-Cookie", [
+    "ac_user=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+    "ac_premium=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+  ]);
+  return json(res, 200, { ok: true });
+}
+
 function mergeTrueMaps(oldMap, newMap, maxKeys = 5000) {
   const result = {};
   for (const source of [oldMap, newMap]) {
@@ -383,7 +721,9 @@ async function studentSync(req, res) {
         enabled: typeof body.remindersEnabled === "boolean" ? body.remindersEnabled : Boolean(existing?.reminders?.enabled) },
       progressEmailsEnabled: typeof body.progressEmailsEnabled === "boolean" ? body.progressEmailsEnabled : (existing?.progressEmailsEnabled !== false),
       emailMilestones: { ...(existing?.emailMilestones || {}) },
-      reportEmail: existing?.reportEmail || ""
+      reportEmail: existing?.reportEmail || "",
+      premium: existing?.premium || null,
+      purchasedCourses: existing?.purchasedCourses || {}
     };
     responseStudent.lastSeenAt = new Date(now).toISOString();
     return store;
@@ -498,13 +838,15 @@ async function authorizedChatRoom(accessToken, roomValue) {
   let access = chatAccessCache.get(profile.email);
   if (!access || access.until <= Date.now()) {
     const { data } = await readStore();
-    access = { registered: Boolean(data.students[profile.email]), until: Date.now() + 60 * 1000 };
+    access = { registered: Boolean(data.students[profile.email]), aulaPremium: Boolean(activePremium(data.students?.[profile.email])), until: Date.now() + 60 * 1000 };
     chatAccessCache.set(profile.email, access);
   }
   if (!access.registered) throw Object.assign(new Error("student_not_registered"), { status: 403 });
   if (room.course) {
-    const pro = await routicketProStatus(profile);
-    if (!pro.active) throw Object.assign(new Error("routicket_pro_required"), { status: 403 });
+    if (!access.aulaPremium) {
+      const pro = await routicketProStatus(profile);
+      if (!pro.active) throw Object.assign(new Error("aula_premium_required"), { status: 403 });
+    }
   }
   return { profile, room };
 }
@@ -776,6 +1118,13 @@ export default async function handler(req, res) {
     }
     if (req.method === "GET" && action === "capacity") return await publicCapacity(res);
     if (req.method === "GET" && action === "wallet") return await walletSummary(req, res);
+    if (req.method === "POST" && action === "login-session") return await loginSession(req, res);
+    if (req.method === "GET" && action === "premium-access") return await premiumMembership(req, res);
+    if (req.method === "GET" && action === "course-access") return await courseAccessStatus(req, res);
+    if (req.method === "POST" && action === "course-purchase") return await coursePurchase(req, res);
+    if (req.method === "GET" && action === "course-content") return await courseContent(req, res);
+    if (req.method === "POST" && action === "premium-purchase") return await premiumPurchase(req, res);
+    if (req.method === "POST" && action === "premium-logout") return premiumLogout(req, res);
     if (req.method === "GET" && action === "pro-status") {
       const profile = await routicketProfile(bearer(req));
       return json(res, 200, { ok: true, provider: "routicket-pro", ...(await routicketProStatus(profile)) });

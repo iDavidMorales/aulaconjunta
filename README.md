@@ -12,12 +12,17 @@ Campus de cursos y aprendizaje. El inicio de sesión usa OAuth 2.0 con PKCE de R
 - Las evaluaciones registradas son los intentos/completados de las actividades que ya existen en los cursos; todavía no hay exámenes formales separados.
 - Los alumnos pueden activar recordatorios desde **Mi estudio → Preferencias**. En el plan Hobby, Vercel ejecuta el Cron una vez al día a las 09:00 UTC; revisa inactividad de 24 horas y envía avisos pendientes con enlace al último paso.
 - El panel puede enviar bajo demanda un resumen por correo. Falta definir un destinatario y una periodicidad antes de automatizar esos reportes.
-- El chat general es para alumnos registrados y las salas por curso requieren Routicket Pro activo. Ably distribuye mensajes al instante; el servidor verifica OAuth y permisos, limita cada token a una sala y publica los mensajes. El historial persistente requiere activar “Persist all messages” para `aula-conjunta-chat-*` en las reglas de canales de Ably.
-- La app solicita el scope OAuth `wallet` y muestra el saldo Routicket de solo lectura mediante `GET https://routicket.com/oauth/wallet.php` (`wallet.MXN`). Routicket tiene una compra existente con Wallet para cursos de su base `cursosx` (`/bank2/curso_buy.php`), pero usa sesión web y matrícula de esa base; no compra los cursos estáticos de este sitio.
-- La compra de los cursos estáticos no está habilitada: no hay un endpoint OAuth de débito idempotente para ellos y su contenido se publica como HTML abierto. El precio piloto no se cobra hasta conectar un acceso protegido real.
-- Diez cursos muestran un precio piloto de $10 MXN. El aviso del catálogo aclara que no se descuenta saldo mientras el cobro y el acceso protegido no estén conectados.
-- Routicket Pro se verifica del lado servidor mediante el estado de suscripción de Routicket. Se conserva separado del precio informativo de Aula Conjunta.
-- Las páginas de curso todavía son HTML público estático. La insignia y las salas reconocen Routicket Pro, pero proteger el contenido de las lecciones requiere moverlo a almacenamiento privado y servirlo después de validar la suscripción.
+- El chat general es para alumnos registrados y las salas por curso requieren Aula Premium o Routicket Pro vigente. Ably distribuye mensajes al instante; el servidor verifica OAuth y permisos, limita cada token a una sala y publica los mensajes. El historial persistente requiere activar “Persist all messages” para `aula-conjunta-chat-*` en las reglas de canales de Ably.
+- La app solicita el scope OAuth `wallet` y muestra el saldo Routicket de solo lectura mediante `GET https://routicket.com/oauth/wallet.php` (`wallet.MXN`).
+
+## Aula Premium · pago y acceso a cursos
+
+- El plan cuesta **$250 MXN por 30 días** y da acceso al catálogo de Aula Conjunta. No renueva automáticamente. El estado de Routicket Pro también habilita los cursos mientras esté vigente.
+- `premium.html` consulta Wallet y permite iniciar sesión, depositar SPEI, validar el fondeo y volver a actualizar el saldo. `plugins/bank2/user/fondos.php` acredita en MXN las entradas de Bitso cuya moneda sea MXN; cripto continúa abonándose como USDC. El reclamo MXN y su registro de fondeo se guardan en una transacción.
+- `plugins/bank2/user/aula_premium_purchase.php` valida un token OAuth de Aula con scope `wallet`, bloquea compras simultáneas por usuario, descuenta $250 MXN con una clave idempotente y acredita la cuenta Routicket 31 dentro de la misma transacción. Una compra repetida dentro de los 30 días no cobra de nuevo.
+- `api/aula-conjunta.js` registra la membresía en el archivo privado cifrado de alumnos y emite una cookie HttpOnly firmada. `premium-proxy.js` valida la cookie antes de servir páginas de cursos, exámenes y fuentes Markdown; usuarios sin acceso van a `premium.html` y regresan al curso solicitado tras pagar. Los enlaces de cursos y Mi estudio llevan al plan.
+- El bono de bienvenida de Aula se mantiene independiente: no se resta de Wallet ni del precio Premium.
+- El código está preparado localmente, **aún no publicado**. Publica primero el endpoint PHP de Routicket; después despliega Aula Conjunta para activar el checkout y las reglas de acceso. Antes de anunciar cobros, se requiere probar en producción controlada con una compra autorizada de $250 MXN, verificar el cargo/abono, el acceso en otra ruta y el vencimiento, y comprobar que un segundo envío idempotente no cobre otra vez.
 
 ## Configuración requerida en Vercel
 
@@ -29,8 +34,9 @@ Campus de cursos y aprendizaje. El inicio de sesión usa OAuth 2.0 con PKCE de R
    - `RESEND_API_KEY`: clave de envío de Resend.
    - `AULACONJUNTA_FROM_EMAIL`: remitente validado en Resend.
    - `ABLY_API_KEY`: llave privada Ably con permisos de publicación, historial y emisión de tokens; nunca se envía al navegador.
+   - `GITHUB_DATA_ENCRYPTION_KEY` también firma las cookies de acceso Premium mediante una clave derivada con contexto separado; debe seguir siendo una clave Base64 de 32 bytes y no puede incluirse en el cliente.
 3. En Ably, activa “Persist all messages” para el namespace `aula-conjunta-chat-*` si quieres historial durable.
-4. Despliega para habilitar `/api/aula-conjunta` y el Cron diario definido en `vercel.json`.
+4. Instala la dependencia `@vercel/functions` del `package.json` y despliega para habilitar `/api/aula-conjunta`, el proxy de rutas Premium y el Cron diario definido en `vercel.json`.
 
 El backend usa una función de Vercel para acceder al repositorio privado de GitHub, verificar sesiones Routicket y enviar correos. Los datos se escriben en el repositorio privado; nunca deben copiarse al repositorio público. La API puede responder temporalmente con 503 si GitHub limita solicitudes o el token carece de permisos.
 

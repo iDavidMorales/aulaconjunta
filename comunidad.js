@@ -16,7 +16,7 @@
     ["corte-de-cabello", "Corte de cabello"]
   ].map(function (item) { return { key: "course:" + item[0], title: item[1] }; });
   var rooms = [{ key: "global", title: "Comunidad general" }].concat(courses);
-  var active = rooms[0], client = null, channel = null, proActive = false, seen = Object.create(null), pendingLive = [], loadingHistory = false;
+  var active = rooms[0], client = null, channel = null, courseAccess = false, seen = Object.create(null), pendingLive = [], loadingHistory = false;
   var root = document.getElementById("chat-categories"), messages = document.getElementById("chat-messages");
   var form = document.getElementById("chat-form"), subtitle = document.getElementById("chat-category-subtitle");
   var title = document.getElementById("chat-category-title"), login = document.getElementById("chat-login-needed");
@@ -60,9 +60,9 @@
     title.textContent = room.title;
     messages.innerHTML = '<p class="chat-empty">Conectando…</p>';
     if (!token()) { login.hidden = false; form.hidden = true; return; }
-    if (room.key !== "global" && !proActive) {
-      messages.innerHTML = '<p class="chat-empty">Esta sala requiere una suscripción Routicket Pro vigente.</p>';
-      form.hidden = true; subtitle.textContent = "Los cursos y sus salas se habilitan con Routicket Pro."; return;
+    if (room.key !== "global" && !courseAccess) {
+      messages.innerHTML = '<p class="chat-empty">Esta sala requiere Aula Premium o Routicket Pro vigente.</p>';
+      form.hidden = true; subtitle.textContent = "Activa Aula Premium o Routicket Pro para entrar a las salas de curso."; return;
     }
     login.hidden = true; form.hidden = false; closeRoom();
     if (!window.Ably || !window.Ably.Realtime) {
@@ -98,8 +98,8 @@
     var room = rooms.find(function (item) { return item.key === "course:" + event.target.value; });
     if (room) openRoom(room);
   });
-  request("pro-status").then(function (data) { proActive = data.active === true; }).catch(function () { proActive = false; }).finally(function () {
-    document.getElementById("chat-course-select").disabled = !proActive;
+  request("course-access").then(function (data) { courseAccess = data.active === true; }).catch(function () { courseAccess = false; }).finally(function () {
+    document.getElementById("chat-course-select").disabled = !courseAccess;
     openRoom(active);
   });
   document.getElementById("chat-refresh").addEventListener("click", function () { loadHistory().catch(function () {}); });
