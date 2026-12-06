@@ -819,6 +819,11 @@
     installStyle.id = "ac-install-styles";
     installStyle.textContent =
       ".ac-install-button,.ac-install-float{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#97CA3F!important;color:#121F3D!important;border:1px solid #83b52f!important;border-radius:12px;padding:11px 16px;min-height:44px;font:700 14px Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(18,31,61,.18);transition:transform .18s,box-shadow .18s,opacity .18s;}" +
+      ".ac-install-button{width:40px;height:40px;min-height:40px;flex:0 0 40px;padding:0;font-size:0;border-radius:11px;}" +
+      ".ac-install-button i{font-size:16px;}" +
+      ".ac-install-button span,.ac-campus-top-link span{display:none;}" +
+      ".ac-campus-top-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.09);color:#fff;text-decoration:none;font-size:0;}" +
+      ".ac-campus-top-link i{font-size:16px;}" +
       ".ac-install-button:hover,.ac-install-float:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(18,31,61,.22);}" +
       ".ac-install-button[hidden],.ac-install-float[hidden]{display:none!important;}" +
       ".ac-install-float{position:fixed;right:22px;bottom:24px;z-index:1000;border-radius:999px;padding:14px 19px;}" +
