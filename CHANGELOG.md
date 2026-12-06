@@ -2,6 +2,7 @@
 
 ### 2026-12-06 — Checkout individual de Aula con Wallet Routicket
 - Endpoint de Routicket publicado en `/plugins/bank2/user/aula_course_purchase.php`; lint remoto y `OPTIONS` 204 confirmados. Cobra $10 MXN por curso, valida OAuth Wallet, serializa cargos por usuario y evita duplicados por curso.
+<<<<<<< HEAD
 - Aula guarda el acceso en el almacén privado y entrega el HTML tras validar una cookie firmada. El código del sitio sigue pendiente de publicar porque `main` local y GitHub divergieron.
 - No se hizo un cargo real: este entorno no tiene la sesión OAuth del usuario. Para probarlo, iniciar sesión en Aula y confirmar una sola compra de demo.
 
@@ -10,6 +11,10 @@
 - Los depósitos MXN verificados se abonan al ledger MXN; la consulta de fondeos usa `limit`/`marker=fid`. Se añadió compra Routicket idempotente, con cargo y abono al user 31 en una transacción.
 - Se firma una cookie HttpOnly de membresía y Routing Middleware protege rutas de cursos, exámenes y fuentes Markdown; Aula Premium y Routicket Pro habilitan acceso. Las notas y CTAs de precio piloto por curso fueron sustituidos.
 - Cambios locales, no publicados ni verificados con un pago real. Primero desplegar el endpoint Routicket; luego Vercel y prueba controlada de pago/idempotencia.
+=======
+- Aula guarda el acceso en el almacén privado y entrega el HTML tras validar una cookie firmada. El sitio se publicó en GitHub tras unir los commits divergentes; queda confirmar el despliegue automático de Vercel.
+- No se hizo un cargo real: este entorno no tiene acceso a la sesión OAuth del usuario. Para probarlo, iniciar sesión en Aula y confirmar una sola compra de demo.
+>>>>>>> de4e9509e6c5b625169bd4634538a8521ff88721
 
 ### 2026-12-06 — Wallet visible en sidebar y CTA de compra en tarjetas
 - El saldo de Routicket aparece arriba del sidebar, sincronizado con el chip del encabezado; el control de ojo permite ocultarlo y recordar la preferencia. Sin sesión ofrece conectar Wallet.

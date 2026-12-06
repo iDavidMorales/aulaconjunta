@@ -341,6 +341,7 @@ function issuePremiumCookie(res, profile, expiresAt) {
   ]);
 }
 
+<<<<<<< HEAD
 async function premiumPurchase(req, res) {
   assertSameOrigin(req);
   const profile = await routicketProfile(bearer(req), ["wallet"]);
@@ -410,6 +411,8 @@ async function premiumPurchase(req, res) {
   });
 }
 
+=======
+>>>>>>> de4e9509e6c5b625169bd4634538a8521ff88721
 async function premiumMembership(req, res) {
   assertSameOrigin(req);
   const profile = await routicketProfile(bearer(req));
@@ -1123,7 +1126,10 @@ export default async function handler(req, res) {
     if (req.method === "GET" && action === "course-access") return await courseAccessStatus(req, res);
     if (req.method === "POST" && action === "course-purchase") return await coursePurchase(req, res);
     if (req.method === "GET" && action === "course-content") return await courseContent(req, res);
+<<<<<<< HEAD
     if (req.method === "POST" && action === "premium-purchase") return await premiumPurchase(req, res);
+=======
+>>>>>>> de4e9509e6c5b625169bd4634538a8521ff88721
     if (req.method === "POST" && action === "premium-logout") return premiumLogout(req, res);
     if (req.method === "GET" && action === "pro-status") {
       const profile = await routicketProfile(bearer(req));
