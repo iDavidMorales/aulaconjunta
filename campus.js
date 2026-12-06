@@ -216,8 +216,8 @@
   if (bottomNav && !bottomNav.querySelector('[data-nav="estudio"]')) {
     var bottom = makeNavLink("");
     bottom.setAttribute("data-nav", "estudio");
-    var courseLink = bottomNav.querySelector('[data-nav="cursos"]');
-    if (courseLink && courseLink.nextSibling) bottomNav.insertBefore(bottom, courseLink.nextSibling);
+    var studyNavCourseLink = bottomNav.querySelector('[data-nav="cursos"]');
+    if (studyNavCourseLink && studyNavCourseLink.nextSibling) bottomNav.insertBefore(bottom, studyNavCourseLink.nextSibling);
     else bottomNav.appendChild(bottom);
   }
   document.querySelectorAll('[data-nav="estudio"]').forEach(function (link) {
