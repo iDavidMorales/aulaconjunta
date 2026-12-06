@@ -310,7 +310,7 @@ if (typeof document !== "undefined") {
       body: JSON.stringify({
         progress: localProgress, progressEvents: localProgressEvents, points: localPoints,
         exams: localExams, lastStep: lastStep,
-        remindersEnabled: localStorage.getItem("ac-reminders-enabled") === "true", totals: totals
+        remindersEnabled: localStorage.getItem("ac-reminders-enabled") === "true", progressEmailsEnabled: localStorage.getItem("ac-progress-emails-enabled") !== "false", courseTitles: courseData.reduce(function (map, course) { if (course && course.slug) map[course.slug] = course.titulo || course.title || course.slug; return map; }, {}), totals: totals
       })
     }).then(function (response) {
       return response.json().then(function (data) {
