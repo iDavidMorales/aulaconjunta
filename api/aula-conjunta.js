@@ -341,78 +341,6 @@ function issuePremiumCookie(res, profile, expiresAt) {
   ]);
 }
 
-<<<<<<< HEAD
-async function premiumPurchase(req, res) {
-  assertSameOrigin(req);
-  const profile = await routicketProfile(bearer(req), ["wallet"]);
-  const idempotencyKey = String(req.body?.idempotencyKey || "").trim();
-  if (!/^[A-Za-z0-9_-]{16,80}$/.test(idempotencyKey)) return json(res, 422, { ok: false, error: "invalid_idempotency_key" });
-
-  const routicketPro = await routicketProStatus(profile);
-  if (routicketPro.active) {
-    const proExpiry = routicketPro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString();
-    issuePremiumCookie(res, profile, proExpiry);
-    return json(res, 200, { ok: true, active: true, alreadyActive: true, provider: "routicket-pro", expiresAt: proExpiry });
-  }
-
-  const { data: current } = await readStore();
-  const existing = activePremium(current.students?.[profile.email]);
-  if (existing) {
-    issuePremiumCookie(res, profile, existing.expiresAt);
-    return json(res, 200, { ok: true, active: true, alreadyActive: true, expiresAt: existing.expiresAt });
-  }
-  const capacity = await getCapacity();
-  if (!current.students?.[profile.email] && Object.keys(current.students || {}).length >= capacity) {
-    return json(res, 409, { ok: false, error: "capacity_reached", capacity });
-  }
-
-  const response = await fetch("https://routicket.com/plugins/bank2/user/aula_premium_purchase.php", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${bearer(req)}`, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ idempotency_key: idempotencyKey }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(15000)
-  });
-  const purchase = await response.json().catch(() => ({}));
-  if (!response.ok || !purchase.ok) {
-    if (response.status === 409 && purchase.error === "insufficient_funds") {
-      return json(res, 409, { ok: false, error: "insufficient_funds", required: Number(purchase.required_mxn) || 250, balance: Number(purchase.balance_mxn) || 0 });
-    }
-    return json(res, response.status >= 400 && response.status < 500 ? response.status : 503, { ok: false, error: purchase.error || "purchase_unavailable" });
-  }
-
-  const expiresAt = String(purchase.expires_at || "");
-  const expiresMs = Date.parse(expiresAt);
-  if (Number.isFinite(expiresMs) && expiresMs <= Date.now()) {
-    return json(res, 409, { ok: false, error: "idempotency_key_expired" });
-  }
-  if (!purchase.purchase_id || !Number.isFinite(expiresMs)) {
-    return json(res, 503, { ok: false, error: "invalid_purchase_confirmation" });
-  }
-  const joinedAt = new Date().toISOString();
-  await updateStore(store => {
-    store.students = store.students || {};
-    const student = store.students[profile.email] || {
-      email: profile.email, name: profile.name, photo: profile.photo, joinedAt,
-      progress: {}, progressEvents: {}, points: {}, exams: [], reminders: { enabled: false },
-      promoBalanceCents: 20000, promoGrantedAt: joinedAt,
-      promoLedger: [{ id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20), type: "welcome_credit", amountCents: 20000, createdAt: joinedAt, description: "Saldo promocional de bienvenida" }]
-    };
-    student.premium = { plan: "mensual", priceMxn: 250, startsAt: String(purchase.purchased_at || joinedAt), expiresAt: new Date(expiresMs).toISOString(), purchaseId: String(purchase.purchase_id), provider: "routicket-wallet" };
-    student.lastSeenAt = new Date().toISOString();
-    store.students[profile.email] = student;
-    return store;
-  });
-  const storedExpiry = new Date(expiresMs).toISOString();
-  issuePremiumCookie(res, profile, storedExpiry);
-  return json(res, 200, {
-    ok: true, active: true, expiresAt: storedExpiry, price: Number(purchase.price_mxn) || 250,
-    currency: "MXN", balance: Number(purchase.balance_mxn) || 0, purchaseId: String(purchase.purchase_id)
-  });
-}
-
-=======
->>>>>>> de4e9509e6c5b625169bd4634538a8521ff88721
 async function premiumMembership(req, res) {
   assertSameOrigin(req);
   const profile = await routicketProfile(bearer(req));
@@ -1126,10 +1054,6 @@ export default async function handler(req, res) {
     if (req.method === "GET" && action === "course-access") return await courseAccessStatus(req, res);
     if (req.method === "POST" && action === "course-purchase") return await coursePurchase(req, res);
     if (req.method === "GET" && action === "course-content") return await courseContent(req, res);
-<<<<<<< HEAD
-    if (req.method === "POST" && action === "premium-purchase") return await premiumPurchase(req, res);
-=======
->>>>>>> de4e9509e6c5b625169bd4634538a8521ff88721
     if (req.method === "POST" && action === "premium-logout") return premiumLogout(req, res);
     if (req.method === "GET" && action === "pro-status") {
       const profile = await routicketProfile(bearer(req));
