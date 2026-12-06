@@ -360,6 +360,11 @@ if (typeof document !== "undefined") {
         }
         if (!response.ok || !data.ok) throw new Error(data.error || "No se pudo sincronizar.");
         var remote = data.student || {};
+        if (Number.isInteger(remote.promoBalanceCents)) {
+          localStorage.setItem("ac-promo-balance-cents", String(remote.promoBalanceCents));
+          localStorage.setItem("ac-promo-granted-at", String(remote.promoGrantedAt || ""));
+          window.dispatchEvent(new CustomEvent("ac-promo-balance-updated", { detail: { balanceCents: remote.promoBalanceCents } }));
+        }
         var mergedPoints = Object.assign({}, remote.points || {});
         Object.keys(localPoints).forEach(function (key) {
           mergedPoints[key] = Math.max(Number(mergedPoints[key]) || 0, Number(localPoints[key]) || 0);
