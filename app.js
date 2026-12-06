@@ -47,6 +47,14 @@ if (typeof document !== "undefined") {
   var LS_EXAMS = "ac-exams";
   var LS_LAST_STEP = "ac-last-step";
   var LS_PROGRESS_EVENTS = "ac-progreso-eventos";
+  /* Cabecera compacta: controles por icono, conservando accesibilidad. */
+  if (!document.getElementById("ac-header-compact-style")) {
+    var headerStyle = document.createElement("style");
+    headerStyle.id = "ac-header-compact-style";
+    headerStyle.textContent = ".app-topbar{gap:8px;min-height:58px}.app-topbar .area-usuario{gap:6px;flex-wrap:nowrap;min-width:0}.app-topbar #saludo-usuario{display:inline-flex;align-items:center;gap:7px;max-width:min(34vw,220px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700;color:#fff}.app-topbar #saludo-usuario[hidden]{display:none!important}.app-topbar #saludo-usuario i{color:#97CA3F}.app-topbar #boton-salir,.app-topbar #ac-wallet-chip,.app-topbar #ac-pro-chip,.app-topbar .link-routicket,.app-topbar .ac-header-study-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:11px;background:rgba(255,255,255,.09);color:#fff;text-decoration:none;font-size:0;cursor:pointer;box-shadow:none}.app-topbar #boton-salir i,.app-topbar #ac-wallet-chip i,.app-topbar #ac-pro-chip i,.app-topbar .link-routicket i,.app-topbar .ac-header-study-link i{font-size:16px}.app-topbar #ac-wallet-chip span,.app-topbar #ac-pro-chip span,.app-topbar .link-routicket span,.app-topbar .ac-header-study-link span{display:none}.app-topbar #boton-salir:hover,.app-topbar #ac-wallet-chip:hover,.app-topbar #ac-pro-chip:hover,.app-topbar .link-routicket:hover,.app-topbar .ac-header-study-link:hover{background:rgba(151,202,63,.2);border-color:#97CA3F}.app-topbar .link-routicket{color:#fff}.app-topbar .link-routicket[hidden]{display:none!important}.app-topbar .brand{flex:0 0 auto}.app-topbar #ac-cloud-status{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}@media(max-width:560px){.app-topbar{padding:8px 10px;gap:6px}.app-topbar .brand{font-size:16px;gap:5px}.app-topbar .brand small{display:none}.app-topbar .area-usuario{gap:5px}.app-topbar #saludo-usuario{max-width:110px;font-size:12px}.app-topbar #boton-salir,.app-topbar #ac-wallet-chip,.app-topbar #ac-pro-chip,.app-topbar .link-routicket,.app-topbar .ac-header-study-link{width:36px;height:36px;flex-basis:36px;min-height:36px}}";
+    document.head.appendChild(headerStyle);
+  }
+
 
   function leer(clave) {
     try {
@@ -114,9 +122,9 @@ if (typeof document !== "undefined") {
     if (form) form.hidden = true;
     if (saludo) {
       saludo.hidden = !autenticado;
-      if (autenticado) saludo.textContent = "Hola, " + u.nombre;
+      if (autenticado) { saludo.replaceChildren(); var greetingIcon = document.createElement("i"); greetingIcon.className = "fa-solid fa-circle-user"; greetingIcon.setAttribute("aria-hidden", "true"); var greetingText = document.createElement("span"); greetingText.textContent = "Hola, " + u.nombre; saludo.append(greetingIcon, greetingText); saludo.setAttribute("title", "Sesión iniciada: " + u.nombre); }
     }
-    if (salir) salir.hidden = !autenticado;
+    if (salir) { salir.hidden = !autenticado; salir.innerHTML = '<i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>'; salir.setAttribute("aria-label", "Cerrar sesión"); salir.title = "Cerrar sesión"; }
   }
   if (salir) {
     salir.addEventListener("click", function () {
@@ -145,10 +153,25 @@ if (typeof document !== "undefined") {
     if (oldIcon) oldIcon.replaceWith(logo); else brand.prepend(logo);
   });
   var loginLink = document.querySelector(".link-routicket");
-  if (loginLink) loginLink.addEventListener("click", function () {
-    loginLink.setAttribute("aria-busy", "true");
-    loginLink.textContent = "Conectando con Routicket…";
-  });
+  if (loginLink) {
+    loginLink.innerHTML = '<i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i><span>Entrar con Routicket</span>';
+    loginLink.setAttribute("aria-label", "Iniciar sesión con Routicket");
+    loginLink.title = "Iniciar sesión con Routicket";
+    loginLink.addEventListener("click", function () {
+      loginLink.setAttribute("aria-busy", "true");
+      loginLink.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Conectando con Routicket…</span>';
+    });
+  }
+  var headerArea = document.getElementById("area-usuario");
+  if (headerArea && !document.querySelector(".ac-header-study-link")) {
+    var studyHeaderLink = document.createElement("a");
+    studyHeaderLink.className = "ac-header-study-link";
+    studyHeaderLink.href = "/estudio.html";
+    studyHeaderLink.innerHTML = '<i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Mi estudio</span>';
+    studyHeaderLink.setAttribute("aria-label", "Abrir Mi estudio");
+    studyHeaderLink.title = "Mi estudio";
+    headerArea.parentNode.insertBefore(studyHeaderLink, headerArea);
+  }
 
   window.startRouticketLogin = async function () {
     var bytes = new Uint8Array(64);
@@ -212,6 +235,7 @@ if (typeof document !== "undefined") {
       area.appendChild(chip);
     }
     chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · consultando</span>';
+    chip.setAttribute("aria-label", "Consultar Wallet de Routicket"); chip.title = "Wallet de Routicket";
     chip.dataset.needsScope = "false";
     var tokens;
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
@@ -223,6 +247,7 @@ if (typeof document !== "undefined") {
         if (response.status === 403 && data.error === "wallet_scope_required") {
           chip.dataset.needsScope = "true";
           chip.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Autorizar Wallet</span>';
+          chip.setAttribute("aria-label", "Autorizar consulta de Wallet"); chip.title = "Autorizar Wallet";
           return;
         }
         if (!response.ok || !data.ok) throw new Error("wallet_unavailable");
@@ -233,6 +258,7 @@ if (typeof document !== "undefined") {
       });
     }).catch(function () {
       chip.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet Routicket</span>';
+      chip.setAttribute("aria-label", "Wallet Routicket no disponible");
       chip.title = "No se pudo consultar el saldo. Intenta de nuevo más tarde.";
     });
   }
@@ -250,6 +276,7 @@ if (typeof document !== "undefined") {
       area.appendChild(chip);
     }
     chip.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Routicket Pro · verificando</span>';
+    chip.setAttribute("aria-label", "Consultar Routicket Pro"); chip.title = "Routicket Pro";
     var tokens;
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
     if (!tokens.access_token) return;
