@@ -129,7 +129,11 @@ async function load(){
   if(!content.ok||!type.includes("text/html"))throw new Error("El servidor no pudo entregar el contenido ("+content.status+").");
   var html=await content.text();
   if(html.length<1000||!/<body\\b/i.test(html)||!/<\\/html>/i.test(html))throw new Error("El contenido recibido está incompleto o tiene un formato incorrecto.");
-  document.open();document.write(html);document.close();
+  var view=new URL("/api/aula-conjunta",location.origin);
+  view.searchParams.set("action","course-content");
+  view.searchParams.set("page",page);
+  view.searchParams.set("view","1");
+  location.replace(view.toString());
  }catch(error){
   showError(error&&error.message?error.message:"Ocurrió un error al cargar el curso. Inténtalo de nuevo.");
  }

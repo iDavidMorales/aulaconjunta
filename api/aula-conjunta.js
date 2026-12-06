@@ -504,8 +504,18 @@ async function courseContent(req, res) {
   if (!canReadPilotCourse(req, slug)) return json(res, 403, { ok: false, error: "course_purchase_required" });
   const content = await readGithubText(`courses/${filename}.gz.b64`);
   if (!content) return json(res, 404, { ok: false, error: "course_content_not_found" });
-  const html = gunzipSync(Buffer.from(content.text, "base64"));
+  let html = gunzipSync(Buffer.from(content.text, "base64"));
   if (html.length > 1024 * 1024) return json(res, 503, { ok: false, error: "course_content_too_large" });
+  if (String(req.query?.view || "") === "1") {
+    const canonicalPath = `/${slug}${match?.[2] || ""}`;
+    let source = html.toString("utf8");
+    const bootstrap = `<base href="${canonicalPath}"><script>try{history.replaceState(null,"",${JSON.stringify(canonicalPath)})}catch(_){}</script>`;
+    if (!/<base\b/i.test(source)) {
+      if (/<head(?:\s[^>]*)?>/i.test(source)) source = source.replace(/<head(?:\s[^>]*)?>/i, head => head + bootstrap);
+      else source = source.replace(/<body(?:\s[^>]*)?>/i, head => `<head>${bootstrap}</head>${head}`);
+      html = Buffer.from(source, "utf8");
+    }
+  }
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "private, no-store, max-age=0");
