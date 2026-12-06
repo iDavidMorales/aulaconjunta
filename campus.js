@@ -757,6 +757,15 @@
     root.appendChild(link);
   }
 
+  /* Comentarios y contador de visitas en cada ficha de curso. */
+  if (currentCourse && !document.querySelector('script[data-ac-course-community]')) {
+    var courseCommunityScript = document.createElement("script");
+    courseCommunityScript.src = "/course-community.js?v=20261206-1";
+    courseCommunityScript.defer = true;
+    courseCommunityScript.setAttribute("data-ac-course-community", "true");
+    document.body.appendChild(courseCommunityScript);
+  }
+
   /* Estado de conexión y soporte PWA/offline. */
   function injectStatus() {
     if (!document.getElementById("ac-offline-status")) {
