@@ -422,6 +422,77 @@ if (typeof document !== "undefined") {
     button.addEventListener("click", function () { iniciarCompraCurso(button); });
     return button;
   }
+  function ensurePurchaseHistory() {
+    var catalog = document.getElementById("catalogo");
+    if (!catalog) return null;
+    var panel = document.getElementById("ac-purchase-history");
+    if (panel) return panel;
+    panel = document.createElement("section");
+    panel.id = "ac-purchase-history";
+    panel.className = "ac-purchase-history";
+    panel.setAttribute("aria-labelledby", "ac-purchase-history-title");
+    var heading = document.createElement("h2");
+    heading.id = "ac-purchase-history-title";
+    heading.textContent = "Mis compras";
+    var content = document.createElement("div");
+    content.className = "ac-purchase-history-list";
+    content.setAttribute("aria-live", "polite");
+    var message = document.createElement("p");
+    message.className = "ac-purchase-history-message";
+    message.textContent = "Conecta tu cuenta Routicket para consultar tus cursos comprados.";
+    panel.append(heading, content, message);
+    var priceNote = catalog.querySelector(".ac-price-note");
+    if (priceNote && priceNote.nextSibling) catalog.insertBefore(panel, priceNote.nextSibling);
+    else catalog.insertBefore(panel, catalog.firstChild);
+    return panel;
+  }
+  function renderPurchaseHistory(history) {
+    var panel = ensurePurchaseHistory();
+    if (!panel) return;
+    var list = panel.querySelector(".ac-purchase-history-list");
+    var message = panel.querySelector(".ac-purchase-history-message");
+    list.replaceChildren();
+    if (!Array.isArray(history) || !history.length) {
+      message.textContent = "Aún no hay cursos comprados en esta cuenta.";
+      return;
+    }
+    message.textContent = "Acceso permanente · pagos verificados en Wallet Routicket.";
+    history.forEach(function (purchase) {
+      if (!purchase || !PILOT_COURSES[purchase.courseSlug]) return;
+      var row = document.createElement("article");
+      row.className = "ac-purchase-history-item";
+      var details = document.createElement("div");
+      var title = document.createElement("strong");
+      title.textContent = purchase.title || PILOT_COURSES[purchase.courseSlug];
+      details.appendChild(title);
+      var meta = document.createElement("small");
+      var purchasedDate = purchase.purchasedAt ? new Date(purchase.purchasedAt) : null;
+      var dateLabel = purchasedDate && !Number.isNaN(purchasedDate.getTime())
+        ? new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeStyle: "short" }).format(purchasedDate)
+        : "Fecha registrada";
+      meta.textContent = dateLabel + " · $" + (Number(purchase.price) || 10).toFixed(2) + " MXN · " + (purchase.purchaseId || "Compra confirmada");
+      details.appendChild(meta);
+      var open = document.createElement("button");
+      open.type = "button";
+      open.className = "btn ac-history-open";
+      open.textContent = "Abrir curso";
+      open.addEventListener("click", function () {
+        var auth = currentTokens();
+        if (!auth.access_token) { window.location.assign("/oauth-login.html"); return; }
+        open.disabled = true;
+        open.textContent = "Verificando acceso…";
+        verificarVistaCurso(purchase.courseSlug, auth.access_token).then(function () {
+          window.location.assign("/" + purchase.courseSlug + ".html");
+        }).catch(function () {
+          open.disabled = false;
+          open.textContent = "Reintentar apertura";
+          message.textContent = "No pudimos cargar el curso. Tu compra sigue guardada; vuelve a intentar en unos segundos.";
+        });
+      });
+      row.append(details, open);
+      list.appendChild(row);
+    });
+  }
   function verificarVistaCurso(slug, accessToken) {
     return fetch("/api/aula-conjunta?action=course-access", {
       headers: { Authorization: "Bearer " + accessToken, Accept: "application/json" },
@@ -459,6 +530,7 @@ if (typeof document !== "undefined") {
       return response.json().then(function (data) {
         if (!response.ok || !data.ok) throw new Error(data.error || "course_access_unavailable");
         var owned = new Set(Array.isArray(data.purchasedCourses) ? data.purchasedCourses : []);
+        renderPurchaseHistory(data.purchaseHistory || []);
         buttons.forEach(function (button) {
           var slug = button.dataset.courseSlug;
           if (data.active || owned.has(slug)) {
@@ -471,14 +543,32 @@ if (typeof document !== "undefined") {
         });
       });
     }).catch(function () {
-      buttons.forEach(function (button) { setPurchaseButton(button, "Comprar con Wallet · $10 MXN", "unverified", false); });
+      renderPurchaseHistory([]);
+      var historyMessage = ensurePurchaseHistory().querySelector(".ac-purchase-history-message");
+      historyMessage.textContent = "No se pudo consultar el historial. Pulsa un botón para reintentar la verificación; no se realizará ningún cobro.";
+      buttons.forEach(function (button) {
+        setPurchaseButton(button, "Reintentar verificación", "verify", false);
+        purchaseNote(button, "Estamos comprobando el acceso con Routicket. Este botón no cobrará.", "error");
+      });
     });
   }
   function iniciarCompraCurso(button) {
     var slug = button.dataset.courseSlug;
     if (!PILOT_COURSES[slug] || button.disabled) return;
     if (button.dataset.accessState === "owned") {
-      window.location.assign("/" + slug + ".html");
+      var ownedAuth = currentTokens();
+      if (!ownedAuth.access_token) { window.location.assign("/oauth-login.html"); return; }
+      setPurchaseButton(button, "Verificando acceso…", "owned", true);
+      verificarVistaCurso(slug, ownedAuth.access_token).then(function () {
+        window.location.assign("/" + slug + ".html");
+      }).catch(function () {
+        setPurchaseButton(button, "Reintentar apertura", "owned", false);
+        purchaseNote(button, "Tu compra está confirmada, pero el contenido no respondió. Intenta abrirlo de nuevo; no se hará otro cobro.", "error");
+      });
+      return;
+    }
+    if (button.dataset.accessState === "verify") {
+      actualizarEstadoCompras();
       return;
     }
     var auth = currentTokens();
@@ -573,6 +663,7 @@ if (typeof document !== "undefined") {
     else main.insertBefore(panel, main.firstChild);
   }
   agregarComprasPiloto();
+  ensurePurchaseHistory();
   mostrarCursoRequerido();
   actualizarEstadoCompras();
   window.addEventListener("ac-routicket-session-ready", actualizarEstadoCompras);

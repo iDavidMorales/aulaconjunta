@@ -1,5 +1,11 @@
 # Cambios recientes
 
+### 2026-12-06 — Historial de compras y reapertura segura de cursos
+- El endpoint de acceso devuelve un historial mínimo de compras confirmadas (curso, fecha, precio y referencia), sin exponer datos de otros estudiantes.
+- El catálogo añade “Mis compras” con acceso directo a cada curso. Cada apertura renueva la cookie firmada y comprueba que el HTML privado cargue; ante un error deja reintentar sin volver a cobrar.
+- Si no se puede verificar el estado de una compra, el CTA ahora reintenta la consulta de acceso y aclara que no hará un cargo.
+- Node syntax check y `git diff --check` correctos. Despliegue aún pendiente: Vercel rechazó builds de `main` por límite de 24 horas; pendiente probar el historial y contenido con la sesión del comprador.
+
 ### 2026-12-06 — Checkout individual de Aula con Wallet Routicket
 - Endpoint de Routicket publicado en `/plugins/bank2/user/aula_course_purchase.php`; lint remoto y `OPTIONS` 204 confirmados. Cobra $10 MXN por curso, valida OAuth Wallet, serializa cargos por usuario y evita duplicados por curso.
 - Aula guarda el acceso en el almacén privado y entrega HTML tras validar una cookie firmada. Vercel sirve el checkout y protege la ruta individual; sin cookie responde con redirección al catálogo y la API privada devuelve 403, como se espera.
