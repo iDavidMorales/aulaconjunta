@@ -287,6 +287,7 @@
   injectCourseTools();
 
   /* Catálogo: búsqueda, áreas, estado, orden y favoritos. */
+  function normalizeSearch(value) { return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
   function categoryMap() {
     var map = {};
     document.querySelectorAll(".sidebar .cat").forEach(function (cat) {
@@ -340,7 +341,7 @@
       }
     });
     function filter() {
-      var query = (document.getElementById("ac-course-search").value || "").toLowerCase().trim();
+      var query = normalizeSearch(document.getElementById("ac-course-search").value || "");
       var category = document.getElementById("ac-course-category").value;
       var status = document.getElementById("ac-course-status").value;
       var sort = document.getElementById("ac-course-sort").value;
@@ -349,11 +350,11 @@
         var course = getCourse(slug) || {};
         var p = progressFor(course);
         var favorite = state.favorites.indexOf(slug) !== -1;
-        var haystack = (card.textContent || "").toLowerCase();
+        var haystack = normalizeSearch((card.textContent || "") + " " + (card.getAttribute("data-tags") || "") + " " + (card.getAttribute("data-etiquetas") || "") + " " + (card.getAttribute("data-keywords") || "") + " " + (course.descripcion || course.description || ""));
         return { card: card, slug: slug, index: index, p: p, favorite: favorite, haystack: haystack, category: categories[slug] || "Otros", at: state.lastCourse && state.lastCourse.slug === slug ? state.lastCourse.at : 0 };
       });
       var shown = enriched.filter(function (item) {
-        if (query && item.haystack.indexOf(query) === -1) return false;
+        if (query && !query.split(" ").every(function (term) { return item.haystack.indexOf(term) !== -1; })) return false;
         if (category && item.category !== category) return false;
         if (status === "new" && item.p.done > 0) return false;
         if (status === "progress" && (item.p.done === 0 || item.p.percent === 100)) return false;
