@@ -22,7 +22,7 @@ const json = (res, status, value) => {
   res.end(JSON.stringify(value));
 };
 
-const newStore = () => ({ schemaVersion: 1, students: {}, chat: {}, loginAttempts: {} });
+const newStore = () => ({ schemaVersion: 1, students: {}, chat: {}, loginAttempts: {}, courseVisits: {}, comments: {}, notifications: {} });
 const normalizeEmail = value => String(value || "").trim().toLowerCase();
 const safeEqual = (left, right) => {
   const a = Buffer.from(String(left));
@@ -353,6 +353,9 @@ async function studentSync(req, res) {
     responseStudent = store.students[profile.email] = {
       email: profile.email,
       name: profile.name || existing?.name || "Alumno",
+      promoBalanceCents: Number.isInteger(existing?.promoBalanceCents) ? existing.promoBalanceCents : 20000,
+      promoGrantedAt: existing?.promoGrantedAt || new Date(now).toISOString(),
+      promoLedger: Array.isArray(existing?.promoLedger) ? existing.promoLedger : [{ id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20), type: "welcome_credit", amountCents: 20000, createdAt: new Date(now).toISOString(), description: "Saldo promocional de bienvenida" }],
       photo: profile.photo || existing?.photo || "",
       joinedAt: existing?.joinedAt || new Date(now).toISOString(),
       lastSeenAt: existing?.lastSeenAt || new Date(now).toISOString(),
@@ -571,6 +574,105 @@ async function chatPublish(req, res) {
   return json(res, 201, { ok: true, id });
 }
 
+
+function validCourseSlug(value) {
+  const slug = String(value || "").toLowerCase();
+  if (!COURSE_KEYS.has(slug)) throw Object.assign(new Error("invalid_course"), { status: 400 });
+  return slug;
+}
+
+async function courseVisit(req, res) {
+  assertSameOrigin(req);
+  const slug = validCourseSlug(req.body?.course);
+  const day = new Date().toISOString().slice(0, 10);
+  const visitor = createHmac("sha256", dataEncryptionKey())
+    .update(getClientIp(req) + "|" + String(req.headers["user-agent"] || "").slice(0, 240) + "|" + day)
+    .digest("hex").slice(0, 32);
+  let count = 0;
+  await updateStore(store => {
+    store.courseVisits = store.courseVisits || {};
+    const visits = store.courseVisits[slug] || {};
+    visits[visitor] = Date.now();
+    const cutoff = Date.now() - 180 * 24 * 60 * 60 * 1000;
+    for (const [key, at] of Object.entries(visits)) if (Number(at) < cutoff) delete visits[key];
+    store.courseVisits[slug] = visits;
+    count = Object.keys(visits).length;
+    return store;
+  });
+  return json(res, 200, { ok: true, visits: count });
+}
+
+async function courseStats(req, res) {
+  const slug = validCourseSlug(req.query?.course);
+  const { data } = await readStore();
+  const comments = Array.isArray(data.comments?.[slug]) ? data.comments[slug] : [];
+  return json(res, 200, {
+    ok: true,
+    visits: Object.keys(data.courseVisits?.[slug] || {}).length,
+    comments: comments.slice(-50).map(item => ({
+      id: item.id, name: item.name, text: item.text, createdAt: item.createdAt,
+      replyTo: item.replyTo || null
+    }))
+  });
+}
+
+async function courseComment(req, res) {
+  assertSameOrigin(req);
+  const profile = await routicketProfile(bearer(req));
+  const slug = validCourseSlug(req.body?.course);
+  const content = String(req.body?.text || "").trim();
+  if (!content || content.length > 1500) return json(res, 400, { ok: false, error: "invalid_comment" });
+  const id = randomBytes(12).toString("hex");
+  const replyTo = String(req.body?.replyTo || "").slice(0, 40);
+  let saved = null;
+  await updateStore(store => {
+    const student = store.students[profile.email];
+    if (!student) throw Object.assign(new Error("student_not_registered"), { status: 403 });
+    store.comments = store.comments || {};
+    store.notifications = store.notifications || {};
+    const list = Array.isArray(store.comments[slug]) ? store.comments[slug] : [];
+    const parent = replyTo ? list.find(item => item.id === replyTo) : null;
+    saved = { id, name: profile.name, email: profile.email, text: content, createdAt: Date.now(), replyTo: parent ? parent.id : null };
+    list.push(saved);
+    store.comments[slug] = list.slice(-500);
+    const recipients = new Set();
+    if (parent && parent.email !== profile.email) recipients.add(parent.email);
+    for (const match of content.matchAll(/@([\p{L}\p{N}_.-]{2,40})/gu)) {
+      const mention = String(match[1]).toLowerCase();
+      const target = Object.values(store.students).find(item =>
+        String(item.name || "").toLowerCase().replace(/\s+/g, "") === mention.replace(/\s+/g, "")
+      );
+      if (target && target.email !== profile.email) recipients.add(target.email);
+    }
+    for (const email of recipients) {
+      const feed = Array.isArray(store.notifications[email]) ? store.notifications[email] : [];
+      feed.push({
+        id: randomBytes(10).toString("hex"),
+        type: parent && parent.email === email ? "reply" : "mention",
+        course: slug, commentId: id, from: profile.name,
+        text: parent && parent.email === email ? "Respondió a tu comentario" : "Te mencionó en un comentario",
+        createdAt: Date.now(), read: false
+      });
+      store.notifications[email] = feed.slice(-100);
+    }
+    return store;
+  });
+  return json(res, 201, { ok: true, comment: { id: saved.id, name: saved.name, text: saved.text, createdAt: saved.createdAt, replyTo: saved.replyTo } });
+}
+
+async function studentNotifications(req, res, markRead = false) {
+  const profile = await routicketProfile(bearer(req));
+  let notifications = [];
+  await updateStore(store => {
+    const feed = Array.isArray(store.notifications?.[profile.email]) ? store.notifications[profile.email] : [];
+    if (markRead) feed.forEach(item => { item.read = true; });
+    notifications = feed.slice(-50).reverse();
+    store.notifications[profile.email] = feed;
+    return store;
+  });
+  return json(res, 200, { ok: true, notifications, unread: notifications.filter(item => !item.read).length });
+}
+
 async function emailReport(req, res) {
   assertSameOrigin(req);
   if (!isPanelAuthenticated(req)) return json(res, 401, { ok: false, error: "not_authenticated" });
@@ -654,6 +756,11 @@ export default async function handler(req, res) {
       const profile = await routicketProfile(bearer(req));
       return json(res, 200, { ok: true, provider: "routicket-pro", ...(await routicketProStatus(profile)) });
     }
+    if (req.method === "GET" && action === "course-stats") return await courseStats(req, res);
+    if (req.method === "POST" && action === "course-visit") return await courseVisit(req, res);
+    if (req.method === "POST" && action === "course-comment") return await courseComment(req, res);
+    if (req.method === "GET" && action === "notifications") return await studentNotifications(req, res, false);
+    if (req.method === "POST" && action === "notifications-read") return await studentNotifications(req, res, true);
     if (req.method === "GET" && action === "chat-auth") return await chatAuth(req, res);
     if (req.method === "GET" && action === "chat-history") return await chatHistory(req, res);
     if (req.method === "POST" && action === "chat-publish") return await chatPublish(req, res);
