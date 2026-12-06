@@ -1,6 +1,11 @@
 /* Cache versioned: never pin old application code or API responses. */
-const CACHE = "aula-conjunta-campus-v2";
+const CACHE = "aula-conjunta-campus-v3";
 const CORE = ["/", "/index.html", "/estudio", "/estudio.html", "/progreso", "/progreso.html", "/app.js", "/campus.js", "/campus.css", "/manifest.webmanifest", "/icon.svg"];
+const PRIVATE_COURSES = new Set([
+  "de-cero-a-vender", "muse-de-0-a-100", "automatizacion-con-muse", "marketing-redes-sociales",
+  "campanas-publicitarias", "ventas-whatsapp-marketplace", "routicket-para-negocios",
+  "contabilidad-basica", "excel-desde-cero", "integraciones-mercado-pago-libre"
+]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -22,6 +27,15 @@ self.addEventListener("fetch", (event) => {
 
   /* Datos personales, progreso, Wallet y chat nunca se guardan en caché. */
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/oauth/")) {
+    event.respondWith(fetch(request));
+    return;
+  }
+
+  // Never cache protected course routes: the same URL can return a loader or paid HTML
+  // depending on the signed access cookie, which is not part of a Cache Storage key.
+  const courseRoute = /^\/([a-z0-9-]+)(?:\.html?)?$/i.exec(url.pathname);
+  const courseSlug = courseRoute ? courseRoute[1].replace(/-examen$/i, "") : "";
+  if (PRIVATE_COURSES.has(courseSlug)) {
     event.respondWith(fetch(request));
     return;
   }
