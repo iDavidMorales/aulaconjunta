@@ -600,6 +600,13 @@ async function courseVisit(req, res) {
   const visitor = createHmac("sha256", dataEncryptionKey())
     .update(getClientIp(req) + "|" + String(req.headers["user-agent"] || "").slice(0, 240) + "|" + day)
     .digest("hex").slice(0, 32);
+  /* La visita es única por visitante/curso/día. Si ya existe, no crear
+     otro commit del JSON privado: basta con responder con el contador actual. */
+  const current = await readStore();
+  const currentVisits = current.data.courseVisits?.[slug] || {};
+  if (Object.prototype.hasOwnProperty.call(currentVisits, visitor)) {
+    return json(res, 200, { ok: true, visits: Object.keys(currentVisits).length, counted: false });
+  }
   let count = 0;
   await updateStore(store => {
     store.courseVisits = store.courseVisits || {};
@@ -611,7 +618,7 @@ async function courseVisit(req, res) {
     count = Object.keys(visits).length;
     return store;
   });
-  return json(res, 200, { ok: true, visits: count });
+  return json(res, 200, { ok: true, visits: count, counted: true });
 }
 
 async function courseStats(req, res) {
