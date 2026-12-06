@@ -2,12 +2,12 @@
 
 ### 2026-12-06 — Checkout individual de Aula con Wallet Routicket
 - Endpoint de Routicket publicado en `/plugins/bank2/user/aula_course_purchase.php`; lint remoto y `OPTIONS` 204 confirmados. Cobra $10 MXN por curso, valida OAuth Wallet, serializa cargos por usuario y evita duplicados por curso.
-- Aula guarda el acceso en el almacén privado y entrega el HTML tras validar una cookie firmada. El checkout está conectado en GitHub; falta confirmar el despliegue automático de Vercel.
-- No se hizo un cargo real: este entorno no tiene acceso a la sesión OAuth del usuario. Para probarlo, iniciar sesión en Aula y confirmar una sola compra de demo.
+- Aula guarda el acceso en el almacén privado y entrega HTML tras validar una cookie firmada. Vercel sirve el checkout y protege la ruta individual; sin cookie responde con redirección al catálogo y la API privada devuelve 403, como se espera.
+- El usuario reporta que la pantalla confirmó el pago, pero la vista individual quedó en blanco. Se añadió una verificación previa de acceso y contenido; si falla, la página mostrará un reintento y conservará el estado de compra. No se repitió ningún cargo ni se consultó el ledger.
 
 ### 2026-12-06 — Wallet visible en sidebar y CTA de compra en tarjetas
 - El saldo de Routicket aparece arriba del sidebar, sincronizado con el chip del encabezado; el control de ojo permite ocultarlo y recordar la preferencia. Sin sesión ofrece conectar Wallet.
-- Las diez tarjetas piloto ofrecen compra individual por $10 MXN con Wallet; el checkout quedó publicado en GitHub y el endpoint de Routicket está activo.
+- Las diez tarjetas piloto ofrecen compra individual por $10 MXN con Wallet; antes de abrir la página, el sitio vuelve a emitir la cookie de acceso y valida que el HTML privado esté listo.
 
 ### 2026-12-06 — Wallet y precios piloto de cursos
 - Corregido el lector de saldo: Routicket publica el endpoint OAuth en `/oauth/wallet.php` y devuelve el saldo como `wallet.MXN`; la ruta anterior `/plugins/bank2/api/wallet_me.php` responde 404.

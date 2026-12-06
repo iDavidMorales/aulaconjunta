@@ -422,6 +422,29 @@ if (typeof document !== "undefined") {
     button.addEventListener("click", function () { iniciarCompraCurso(button); });
     return button;
   }
+  function verificarVistaCurso(slug, accessToken) {
+    return fetch("/api/aula-conjunta?action=course-access", {
+      headers: { Authorization: "Bearer " + accessToken, Accept: "application/json" },
+      credentials: "same-origin", cache: "no-store"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || !data.ok) throw new Error(data.error || "course_access_unavailable");
+        var owned = Array.isArray(data.purchasedCourses) && data.purchasedCourses.indexOf(slug) !== -1;
+        if (!data.active && !owned) throw new Error("course_access_not_saved");
+        return fetch("/api/aula-conjunta?action=course-content&page=" + encodeURIComponent(slug + ".html"), {
+          credentials: "same-origin", cache: "no-store", headers: { Accept: "text/html" }
+        });
+      });
+    }).then(function (response) {
+      if (!response.ok || !(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+        throw new Error("course_content_unavailable");
+      }
+      return response.text();
+    }).then(function (html) {
+      if (html.length < 1000 || !/<body\b/i.test(html) || !/<\/html>/i.test(html)) throw new Error("course_content_invalid");
+      return true;
+    });
+  }
   function actualizarEstadoCompras() {
     var buttons = Array.from(document.querySelectorAll(".ac-buy-button[data-course-slug]"));
     if (!buttons.length) return;
@@ -474,7 +497,8 @@ if (typeof document !== "undefined") {
         Authorization: "Bearer " + auth.access_token,
         "Content-Type": "application/json", Accept: "application/json"
       },
-      body: JSON.stringify({ courseSlug: slug, idempotencyKey: purchaseRequestKey(slug) }), cache: "no-store"
+      body: JSON.stringify({ courseSlug: slug, idempotencyKey: purchaseRequestKey(slug) }),
+      credentials: "same-origin", cache: "no-store"
     }).then(function (response) {
       return response.json().catch(function () { return {}; }).then(function (data) { return { response: response, data: data }; });
     }).then(function (result) {
@@ -482,9 +506,16 @@ if (typeof document !== "undefined") {
       if (result.response.ok && data.ok && (data.purchaseId || data.alreadyAccessible || data.alreadyPurchased)) {
         sessionStorage.removeItem("ac-course-purchase-key-" + slug);
         cargarWalletRouticket();
-        setPurchaseButton(button, "Compra confirmada · abriendo…", "owned", true);
-        purchaseNote(button, data.alreadyAccessible ? "Tu plan ya incluye este curso." : "Pago confirmado. Acceso permanente activado.", "success");
-        window.location.assign("/" + slug + ".html");
+        setPurchaseButton(button, "Pago confirmado · verificando curso…", "owned", true);
+        purchaseNote(button, data.alreadyAccessible ? "Tu plan ya incluye este curso." : "Pago confirmado. Verificando que la vista individual esté lista…", "pending");
+        verificarVistaCurso(slug, auth.access_token).then(function () {
+          sessionStorage.removeItem("ac-course-purchase-key-" + slug);
+          purchaseNote(button, data.alreadyAccessible ? "Acceso verificado. Abriendo curso…" : "Pago y contenido verificados. Acceso permanente activado.", "success");
+          window.location.assign("/" + slug + ".html");
+        }).catch(function () {
+          setPurchaseButton(button, "Abrir curso · compra confirmada", "owned", false);
+          purchaseNote(button, "El pago quedó registrado, pero la vista aún no respondió. No vuelvas a pagar; pulsa aquí para intentar abrirla de nuevo.", "error");
+        });
         return;
       }
       if (data.error === "insufficient_funds") {

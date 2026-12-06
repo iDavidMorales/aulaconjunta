@@ -381,7 +381,15 @@ async function courseAccessStatus(req, res) {
     issuePremiumCookie(res, profile, entitlement.expiresAt);
     return json(res, 200, { ok: true, active: true, provider: "aula-premium", purchasedCourses, expiresAt: entitlement.expiresAt });
   }
-  const pro = await routicketProStatus(profile);
+  let pro;
+  try {
+    pro = await routicketProStatus(profile);
+  } catch (error) {
+    // A Pro status outage must not hide an already purchased individual course.
+    if (!purchasedCourses.length) throw error;
+    issueCourseAccessCookie(res, profile, purchasedCourses);
+    return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, proStatusUnavailable: true });
+  }
   if (pro.active) {
     issuePremiumCookie(res, profile, pro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString());
     return json(res, 200, { ok: true, active: true, provider: "routicket-pro", purchasedCourses, expiresAt: pro.expiresAt });
