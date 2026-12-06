@@ -65,7 +65,7 @@ function courseLoader(request, page, course) {
   destination.searchParams.set("curso-requerido", course);
   destination.hash = "catalogo";
   const catalogUrl = JSON.stringify(destination.toString());
-  const html = \`<!doctype html>
+  const html = `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -86,7 +86,7 @@ small{display:block;color:#738096;margin-top:18px}
 <script>
 (function(){
 "use strict";
-var page=\${pageJson},course=\${courseJson},courseTitle=\${titleJson},catalog=\${catalogUrl};
+var page=${pageJson},course=${courseJson},courseTitle=${titleJson},catalog=${catalogUrl};
 var title=document.getElementById("title"),message=document.getElementById("message"),actions=document.getElementById("actions");
 var spinner=document.querySelector(".spinner"),mark=document.getElementById("mark"),footnote=document.getElementById("footnote");
 function addLink(label,href,kind){var a=document.createElement("a");a.textContent=label;a.href=href;if(kind)a.className=kind;actions.appendChild(a);}
@@ -136,7 +136,7 @@ async function load(){
 }
 load();
 })();
-</script></body></html>\`;
+</script></body></html>`;
   return new Response(html, { status: 200, headers: {
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "private, no-store, max-age=0",
