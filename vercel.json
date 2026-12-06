@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "proxy": {
+    "entrypoint": "premium-proxy.js",
+    "matcher": ["/:slug", "/fuentes/cursos/:path*", "/descargables/:path*"]
+  },
   "rewrites": [
     {
       "source": "/oauth/token.php",
