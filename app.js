@@ -185,18 +185,6 @@ if (typeof document !== "undefined") {
     studyHeaderLink.title = "Mi estudio";
     headerArea.parentNode.insertBefore(studyHeaderLink, headerArea);
   }
-  if (headerArea && !document.querySelector(".ac-header-premium-link")) {
-    var premiumHeaderLink = document.createElement("a");
-    premiumHeaderLink.className = "ac-header-premium-link";
-    premiumHeaderLink.href = "/premium.html";
-    premiumHeaderLink.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Aula Premium</span>';
-    premiumHeaderLink.setAttribute("aria-label", "Ver o activar Aula Premium");
-    premiumHeaderLink.title = "Aula Premium";
-    premiumHeaderLink.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 11px;border:1px solid rgba(255,255,255,.3);border-radius:11px;background:#97CA3F;color:#121F3D;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap";
-    premiumHeaderLink.querySelector("i").style.color = "#5B7A1E";
-    headerArea.parentNode.insertBefore(premiumHeaderLink, headerArea);
-  }
-
   window.startRouticketLogin = async function () {
     var bytes = new Uint8Array(64);
     crypto.getRandomValues(bytes);
@@ -527,53 +515,33 @@ if (typeof document !== "undefined") {
     note.textContent = "“" + PILOT_COURSES[slug] + "” requiere compra individual por $10 MXN o acceso Aula Premium. Puedes comprarlo aquí.";
     catalog.insertBefore(note, catalog.firstChild);
   }
-  function agregarEnlacesPremium() {
+  function agregarComprasPiloto() {
     document.querySelectorAll("#catalogo .mini-progreso[data-curso]").forEach(function (progress) {
       var slug = progress.getAttribute("data-curso");
+      if (!PILOT_COURSES[slug]) return;
       var card = progress.closest(".card");
       if (!card) return;
       var actions = card.querySelector(".btn") && card.querySelector(".btn").parentElement;
       if (!actions) return;
       actions.classList.add("ac-card-actions");
-      if (PILOT_COURSES[slug] && !card.querySelector(".ac-buy-button")) actions.appendChild(ensurePurchaseButton(slug));
-      if (!card.querySelector(".ac-premium-link")) {
-        var link = document.createElement("a");
-        link.className = "btn ac-premium-link";
-        link.href = "/premium.html?next=" + encodeURIComponent(slug + ".html");
-        link.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i> Aula Premium · $250 / 30 días';
-        actions.appendChild(link);
-      }
+      if (!card.querySelector(".ac-buy-button")) actions.appendChild(ensurePurchaseButton(slug));
     });
     var courseContent = document.querySelector("#actividades[data-curso], #examen[data-curso]");
-    if (!courseContent || document.querySelector(".ac-premium-detail")) return;
+    var slug = courseContent && courseContent.getAttribute("data-curso");
+    if (!PILOT_COURSES[slug] || document.querySelector(".ac-buy-detail")) return;
     var main = document.querySelector("main");
     if (!main) return;
     var panel = document.createElement("section");
-    panel.className = "ac-buy-detail ac-premium-detail";
-    var slug = courseContent.getAttribute("data-curso");
-    panel.setAttribute("aria-label", PILOT_COURSES[slug] ? "Compra del curso" : "Acceso al catálogo Premium");
+    panel.className = "ac-buy-detail";
+    panel.setAttribute("aria-label", "Compra del curso");
     var heading = document.createElement("strong");
-    if (PILOT_COURSES[slug]) {
-      heading.textContent = "Compra individual · $10 MXN · acceso permanente";
-      panel.append(heading, ensurePurchaseButton(slug));
-      var premiumLink = document.createElement("a");
-      premiumLink.className = "btn ac-premium-link";
-      premiumLink.href = "/premium.html?next=" + encodeURIComponent(window.location.pathname + window.location.search);
-      premiumLink.textContent = "Ver Aula Premium";
-      panel.appendChild(premiumLink);
-    } else {
-      heading.textContent = "Catálogo completo con Aula Premium · $250 MXN por 30 días";
-      var link = document.createElement("a");
-      link.className = "btn ac-premium-link";
-      link.href = "/premium.html?next=" + encodeURIComponent(window.location.pathname + window.location.search);
-      link.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i> Consultar acceso Premium';
-      panel.append(heading, link);
-    }
+    heading.textContent = "Compra individual · $10 MXN · acceso permanente";
+    panel.append(heading, ensurePurchaseButton(slug));
     var progress = main.querySelector(".progreso");
     if (progress) main.insertBefore(panel, progress);
     else main.insertBefore(panel, main.firstChild);
   }
-  agregarEnlacesPremium();
+  agregarComprasPiloto();
   mostrarCursoRequerido();
   actualizarEstadoCompras();
   window.addEventListener("ac-routicket-session-ready", actualizarEstadoCompras);
