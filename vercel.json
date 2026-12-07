@@ -24,6 +24,15 @@
   ],
   "headers": [
     {
+      "source": "/limpiar.html",
+      "headers": [
+        {
+          "key": "Clear-Site-Data",
+          "value": "\"cache\", \"storage\""
+        }
+      ]
+    },
+    {
       "source": "/sw.js",
       "headers": [
         {

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Limpieza del navegador &middot; Aula Conjunta</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f7fb;color:#17243b;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100%,560px);padding:clamp(24px,5vw,38px);border:1px solid #e2e8f0;border-radius:22px;background:#fff;box-shadow:0 18px 55px #14213d12;text-align:center}
+h1{font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.2;margin:0 0 10px}
+p{color:#526078;margin:8px 0 14px}
+.actions{display:grid;gap:10px;margin-top:22px}
+.actions a{display:flex;justify-content:center;align-items:center;min-height:48px;padding:12px 18px;border:0;border-radius:12px;background:#00aeb8;color:#fff;text-decoration:none;font:inherit;font-weight:700}
+.actions a.secondary{background:#edf2f7;color:#24324a}
+small{display:block;color:#738096;margin-top:18px}</style>
+</head>
+<body><main>
+<h1>Limpiando el navegador&hellip;</h1>
+<p id="estado">Borrando el trabajador viejo y sus cach&eacute;s de Aula Conjunta. Esto tarda unos segundos.</p>
+<div class="actions">
+<a id="ir-curso" href="/muse-de-0-a-100" hidden>Ir al curso: Tu asistente de IA de 0 a 100</a>
+<a href="/index.html#catalogo" class="secondary">Volver al cat&aacute;logo</a>
+</div>
+<small>Esta p&aacute;gina solo limpia los datos guardados de Aula Conjunta en este navegador. Si al abrir el curso te pide iniciar sesi&oacute;n, entra con tu cuenta Routicket de siempre: tu compra sigue guardada.</small>
+</main>
+<script>
+(function(){
+  "use strict";
+  var status=document.getElementById("estado");
+  var link=document.getElementById("ir-curso");
+  function showLink(){ if(link) link.hidden=false; }
+  function done(msg){ if(status) status.textContent=msg; showLink(); }
+  var jobs=[];
+  try{
+    if("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations){
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+        return Promise.all(regs.map(function(r){ return r.unregister().catch(function(){}); }));
+      }).catch(function(){}));
+    }
+  }catch(_){}
+  try{
+    if("caches" in window){
+      jobs.push(caches.keys().then(function(keys){
+        return Promise.all(keys.map(function(k){ return caches.delete(k).catch(function(){}); }));
+      }).catch(function(){}));
+    }
+  }catch(_){}
+  Promise.all(jobs).then(function(){
+    done("Limpieza hecha. El trabajador viejo y sus cachés ya no están. Abre el curso:");
+  }).catch(function(){ done("Limpieza hecha. Abre el curso:"); });
+  setTimeout(showLink, 5000);
+})();
+</script>
+</body>
+</html>
