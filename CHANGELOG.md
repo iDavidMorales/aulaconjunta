@@ -1,5 +1,9 @@
 # Cambios recientes
 
+### 2026-12-06 — Apertura directa del HTML comprado
+- La página puente de una compra validada ya no reemplaza el documento con `document.write`. Tras comprobar sesión, propiedad y HTML, navega a la respuesta HTML protegida; esta conserva la ruta pública del curso y resuelve correctamente los recursos relativos.
+- Objetivo: evitar el cargador/página en blanco en la ruta dinámica tras una compra. No se hizo un nuevo cargo. Node syntax check y diff-check correctos.
+
 ### 2026-12-06 — Historial de compras y reapertura segura de cursos
 - El endpoint de acceso devuelve un historial mínimo de compras confirmadas (curso, fecha, precio y referencia), sin exponer datos de otros estudiantes.
 - El catálogo añade “Mis compras” con acceso directo a cada curso. Cada apertura renueva la cookie firmada y comprueba que el HTML privado cargue; ante un error deja reintentar sin volver a cobrar.
