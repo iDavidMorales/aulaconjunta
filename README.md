@@ -45,3 +45,25 @@ El backend usa una función de Vercel para acceder al repositorio privado de Git
 Sirve la carpeta raíz con un servidor estático para revisar la interfaz. Las funciones de API, la sincronización privada, OAuth, Wallet, Routicket Pro, Ably y correo requieren el despliegue y las variables indicadas arriba.
 
 El contenido se genera desde fuentes Markdown mediante `fuentes/generar-estatico.py`. La capa compartida de interfaz está en `campus.js` y `campus.css`; las páginas del panel y comunidad usan `panel.*` y `comunidad.*`.
+
+## Distribución pública de cursos · RSS & API
+
+El catálogo público se puede consumir desde otros sitios sin exponer cuentas, progreso, compras ni contenido privado de los cursos:
+
+- JSON: `https://aulaconjunta.vercel.app/api/courses-feed?format=json`
+- RSS 2.0: `https://aulaconjunta.vercel.app/api/courses-feed?format=rss`
+
+El endpoint lee el bloque `datos-cursos` de la portada publicada, valida los slugs y devuelve título, URL canónica, número de lecciones y actividades. Se actualiza al cambiar el catálogo de la portada; la respuesta se almacena en caché durante 5 minutos y permite consumo cross-origin (CORS). No publica precios porque el catálogo no contiene una fuente de precios fiable y estos deben confirmarse en la ficha del curso. El acceso y la compra siguen validándose dentro de Aula Conjunta.
+
+Ejemplo de consumo desde otra web:
+
+```js
+const response = await fetch("https://aulaconjunta.vercel.app/api/courses-feed?format=json");
+const catalog = await response.json();
+
+catalog.courses.forEach(course => {
+  console.log(course.title, course.url);
+});
+```
+
+En el Panel administrativo aparece el apartado **Distribución de cursos · RSS & API** con ambos enlaces. La portada anuncia el RSS mediante `rel="alternate"` para facilitar su descubrimiento.
