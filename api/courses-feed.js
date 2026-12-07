@@ -20,7 +20,22 @@ function xml(value) {
   })[char]);
 }
 
-function cleanCourses(value) {
+function extractCourseImages(html) {
+  const images = new Map();
+  const pattern = /<img\\b[^>]*class=["'][^"']*card-img[^"']*["'][^>]*src=["']([^"']+)["'][^>]*alt=["']([^"']*)["'][^>]*>[\\s\\S]{0,1800}?<a\\b[^>]*href=["']([^"'#?]+)(?:[?#][^"']*)?["']/gi;
+  let match;
+  while ((match = pattern.exec(html))) {
+    const slug = match[3].split("/").pop().replace(/\\.html?$/i, "").toLowerCase();
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) continue;
+    const src = match[1].replace(/&amp;/g, "&");
+    let image = "";
+    try { image = new URL(src, SITE_ORIGIN).href; } catch (_) {}
+    if (image && /^https:\\/\\//i.test(image)) images.set(slug, { image, imageAlt: String(match[2] || "").trim() });
+  }
+  return images;
+}
+
+function cleanCourses(value, images) {
   if (!Array.isArray(value)) throw new Error("catalog_not_found");
   return value.slice(0, MAX_COURSES).map(item => {
     const slug = String(item?.slug || "").trim().toLowerCase();
@@ -29,6 +44,7 @@ function cleanCourses(value) {
     const lessons = Math.max(0, Math.min(10000, Number(item.lecciones) || 0));
     const activities = Math.max(0, Math.min(10000, Number(item.actividades) || 0));
     const total = Math.max(0, Math.min(20000, Number(item.total) || lessons + activities));
+    const visual = images.get(slug) || {};
     return {
       id: slug,
       slug,
@@ -36,6 +52,8 @@ function cleanCourses(value) {
       lessons,
       activities,
       total,
+      image: visual.image || null,
+      imageAlt: visual.imageAlt || title,
       url: `${SITE_ORIGIN}/${encodeURIComponent(slug)}`,
       platform: "Aula Conjunta",
       language: "es-MX"
@@ -54,7 +72,7 @@ async function loadCatalog() {
   const match = html.match(/<script\b[^>]*id=["']datos-cursos["'][^>]*>([\s\S]*?)<\/script>/i);
   if (!match) throw new Error("catalog_not_found");
   const parsed = JSON.parse(match[1]);
-  const courses = cleanCourses(parsed);
+  const images = extractCourseImages(html);\n  const courses = cleanCourses(parsed, images);
   if (!courses.length) throw new Error("empty_catalog");
   return courses;
 }
@@ -85,7 +103,7 @@ function rssFeed(courses) {
     </item>`;
   }).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Aula Conjunta · Cursos</title>
     <link>${SITE_ORIGIN}/</link>
