@@ -1,5 +1,9 @@
 /* Cache versioned: never pin old application code or API responses. */
-const CACHE = "aula-conjunta-campus-v4";
+/* v5 (7 dic 2026): la vista del curso privado se reescribió desde cero y ya
+   no existe la página "Verificando tu acceso…". Subir la versión obliga al
+   navegador a instalar este SW y a borrar las cachés viejas, para que
+   ninguna pestaña siga sirviendo el loader anterior desde caché. */
+const CACHE = "aula-conjunta-campus-v5";
 const CORE = ["/", "/index.html", "/estudio", "/estudio.html", "/progreso", "/progreso.html", "/app.js", "/campus.js", "/campus.css", "/manifest.webmanifest", "/icon.svg"];
 const PRIVATE_COURSES = new Set([
   "de-cero-a-vender", "muse-de-0-a-100", "automatizacion-con-muse", "marketing-redes-sociales",

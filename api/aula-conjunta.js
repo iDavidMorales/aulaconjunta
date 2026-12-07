@@ -209,18 +209,29 @@ async function routicketProStatus(profile) {
   if (cached && cached.until > Date.now()) return cached.value;
   if (!profile.userId || !profile.rawEmail || !profile.rawName) throw Object.assign(new Error("pro_status_unavailable"), { status: 503 });
   const legacyToken = createHash("sha256").update(`${profile.userId}|${profile.rawEmail}|${profile.rawName}`).digest("hex");
-  const response = await fetch("https://routicket.com/plugins/pwapp/rtk-app/api/pro-subscription.php", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ action: "status", user_id: profile.userId, token: legacyToken }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(10000)
-  });
+  // Si pro-subscription no responde (red, timeout, caída), el error es 503
+  // pro_status_unavailable, no un 500 genérico: el paywall lo muestra en
+  // línea y sigue usable.
+  let response;
+  try {
+    response = await fetch("https://routicket.com/plugins/pwapp/rtk-app/api/pro-subscription.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ action: "status", user_id: profile.userId, token: legacyToken }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000)
+    });
+  } catch (_) {
+    throw Object.assign(new Error("pro_status_unavailable"), { status: 503 });
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.ok || data.available === false) throw Object.assign(new Error("pro_status_unavailable"), { status: 503 });
   const value = {
     active: data.active === true,
-    expiresAt: Number(data.expires) > 0 ? Number(data.expires) * 1000 : null,
+    // expires viene como segundos Unix: se devuelve como ISO, porque
+    // signedAccessCookie hace Date.parse() y un número en ms da NaN
+    // (antes esto rompía el acceso Pro con 403 premium_expired).
+    expiresAt: Number(data.expires) > 0 ? new Date(Number(data.expires) * 1000).toISOString() : null,
     plan: data.plan && typeof data.plan === "object" ? {
       key: String(data.plan.key || "").slice(0, 50),
       label: String(data.plan.label || "Routicket Pro").slice(0, 80)
@@ -406,15 +417,18 @@ async function courseAccessStatus(req, res) {
     issuePremiumCookie(res, profile, entitlement.expiresAt);
     return json(res, 200, { ok: true, active: true, provider: "aula-premium", purchasedCourses, purchaseHistory, expiresAt: entitlement.expiresAt });
   }
-  let pro;
-  try {
-    pro = await routicketProStatus(profile);
-  } catch (error) {
-    // A Pro status outage must not hide an already purchased individual course.
-    if (!purchasedCourses.length) throw error;
+  // Compra individual: el acceso a un curso ya pagado NO depende del estado
+  // de Routicket Pro. Si el alumno ya lo compró, la cookie se emite aquí
+  // mismo sin llamar a pro-subscription: ese endpoint no debe poder esconder
+  // un curso pagado cuando está lento o caído.
+  if (purchasedCourses.length) {
     issueCourseAccessCookie(res, profile, purchasedCourses);
-    return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory, proStatusUnavailable: true });
+    return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory });
   }
+  // Sin compra individual: solo aquí se consulta Pro/Premium. Si ese
+  // endpoint falla, el error 503 sube tal cual (el paywall lo muestra
+  // en línea y sigue usable); no hay compra que proteger aquí.
+  const pro = await routicketProStatus(profile);
   if (pro.active) {
     issuePremiumCookie(res, profile, pro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString());
     return json(res, 200, { ok: true, active: true, provider: "routicket-pro", purchasedCourses, purchaseHistory, expiresAt: pro.expiresAt });
@@ -515,7 +529,13 @@ async function courseContent(req, res) {
   if (!content) return json(res, 404, { ok: false, error: "course_content_not_found" });
   let html = gunzipSync(Buffer.from(content.text, "base64"));
   if (html.length > 1024 * 1024) return json(res, 503, { ok: false, error: "course_content_too_large" });
-  if (String(req.query?.view || "") === "1") {
+  // El HTML del curso siempre se sirve para verse (el proxy lo entrega en
+  // la propia URL del curso; ya no existe la navegación a ?view=1). El
+  // <base> deja las rutas relativas apuntando a la raíz del sitio y el
+  // replaceState deja la URL del curso en la barra. El parámetro ?view=
+  // se sigue aceptando por compatibilidad con cargas viejas en caché, pero
+  // ya no cambia nada: la inyección es la misma con o sin él.
+  {
     const canonicalPath = `/${slug}${match?.[2] || ""}`;
     let source = html.toString("utf8");
     const bootstrap = `<base href="${canonicalPath}"><script>try{history.replaceState(null,"",${JSON.stringify(canonicalPath)})}catch(_){}</script>`;

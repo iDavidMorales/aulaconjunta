@@ -1,11 +1,50 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { next } from "@vercel/functions";
 
+/*
+ * Vista del curso privado — reescrita desde cero (v2, 7 dic 2026).
+ *
+ * Principio: la navegación a un curso de paga SIEMPRE devuelve un documento
+ * final y usable, sin pasos intermedios que se puedan quedar colgados.
+ *
+ * - Con cookie de acceso válida -> se sirve el HTML del curso directamente.
+ * - Sin cookie válida -> se sirve la pantalla de compra (paywall) completa:
+ *   precio, compra con Wallet, inicio de sesión y verificación de acceso.
+ *   La página es usable sin JavaScript; el JS solo mejora (verificación
+ *   automática en segundo plano + recarga al confirmar el acceso).
+ * - Si el contenido no se puede entregar -> página de error con reintento.
+ *
+ * Lo que YA NO EXISTE: la página "Verificando tu acceso…" (loader), el
+ * segundo fetch al contenido desde el navegador, ni la navegación a
+ * /api/aula-conjunta?action=course-content&view=1 con history.replaceState.
+ * Cada uno de esos pasos podía dejar la pestaña en blanco y ninguno
+ * aportaba nada que el proxy no pueda hacer en la propia navegación.
+ */
+
 const PAID_COURSES = new Set([
   "de-cero-a-vender", "muse-de-0-a-100", "automatizacion-con-muse", "marketing-redes-sociales",
   "campanas-publicitarias", "ventas-whatsapp-marketplace", "routicket-para-negocios",
   "contabilidad-basica", "excel-desde-cero", "integraciones-mercado-pago-libre"
 ]);
+
+const COURSE_TITLES = {
+  "de-cero-a-vender": "De cero a vender con tu negocio",
+  "muse-de-0-a-100": "Tu asistente de IA de 0 a 100",
+  "automatizacion-con-muse": "Automatización con tu asistente de IA",
+  "marketing-redes-sociales": "Marketing en redes sociales",
+  "campanas-publicitarias": "Campañas publicitarias",
+  "ventas-whatsapp-marketplace": "Ventas por WhatsApp y compraventa",
+  "routicket-para-negocios": "Negocios locales: menús, reservas y mapa",
+  "contabilidad-basica": "Contabilidad básica para empezar un negocio",
+  "excel-desde-cero": "Excel desde cero",
+  "integraciones-mercado-pago-libre": "Integraciones con Mercado Pago y Mercado Libre"
+};
+
+const COURSE_PRICE_MXN = 10;
+const CONTENT_TIMEOUT_MS = 12000;
+const ACCESS_CHECK_TIMEOUT_MS = 8000;
+
+/* --- Cookies firmadas (misma firma y validación que antes, sin cambios) --- */
 
 function cookieValue(header, name) {
   const prefix = name + "=";
@@ -35,129 +74,153 @@ function validCookie(value, kind, purpose) {
   } catch (_) { return null; }
 }
 
-async function servePrivateCourse(request, page) {
+/* --- Contenido del curso: una sola llamada, con límite, o nada --- */
+
+async function fetchCourseContent(request, page) {
   const endpoint = new URL("/api/aula-conjunta", request.url);
   endpoint.searchParams.set("action", "course-content");
   endpoint.searchParams.set("page", page);
-  return fetch(endpoint, {
-    headers: { Cookie: request.headers.get("cookie") || "" },
+  const response = await fetch(endpoint, {
+    headers: { Cookie: request.headers.get("cookie") || "", Accept: "text/html" },
     cache: "no-store",
-    signal: AbortSignal.timeout(15000)
+    signal: AbortSignal.timeout(CONTENT_TIMEOUT_MS)
+  });
+  const contentType = (response.headers.get("content-type") || "").toLowerCase();
+  if (!response.ok || !contentType.includes("text/html")) return null;
+  return response;
+}
+
+function htmlResponse(html, status) {
+  return new Response(html, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "private, no-store, max-age=0",
+      "X-Robots-Tag": "noindex, noarchive, nofollow",
+      "X-Content-Type-Options": "nosniff"
+    }
   });
 }
 
-function courseLoader(request, page, course) {
-  const pageJson = JSON.stringify(page);
-  const courseJson = JSON.stringify(course);
-  const titles = {
-    "de-cero-a-vender": "De cero a vender con tu negocio",
-    "muse-de-0-a-100": "Tu asistente de IA de 0 a 100",
-    "automatizacion-con-muse": "Automatización con tu asistente de IA",
-    "marketing-redes-sociales": "Marketing en redes sociales",
-    "campanas-publicitarias": "Campañas publicitarias",
-    "ventas-whatsapp-marketplace": "Ventas por WhatsApp y compraventa",
-    "routicket-para-negocios": "Negocios locales: menús, reservas y mapa",
-    "contabilidad-basica": "Contabilidad básica para empezar un negocio",
-    "excel-desde-cero": "Excel desde cero",
-    "integraciones-mercado-pago-libre": "Integraciones con Mercado Pago y Mercado Libre"
-  };
-  const titleJson = JSON.stringify(titles[course] || "Este curso");
+const PAGE_STYLE = `*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f7fb;color:#17243b;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100%,560px);padding:clamp(24px,5vw,38px);border:1px solid #e2e8f0;border-radius:22px;background:#fff;box-shadow:0 18px 55px #14213d12;text-align:center}
+.mark{width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;background:#e7f8f8;color:#009da6;font-size:27px;font-weight:800}
+h1{font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.2;margin:0 0 10px}
+p{color:#526078;margin:8px 0 14px}.price{color:#17243b;font-weight:700}
+.actions{display:grid;gap:10px;margin-top:22px}
+.actions button,.actions a{display:flex;justify-content:center;align-items:center;min-height:48px;padding:12px 18px;border:0;border-radius:12px;background:#00aeb8;color:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+.actions button.secondary,.actions a.secondary{background:#edf2f7;color:#24324a}
+.actions a.tertiary,.actions button.tertiary{background:transparent;color:#087e87;border:1px solid #cce8e9}
+.actions button:disabled{opacity:.6;cursor:wait}
+small{display:block;color:#738096;margin-top:18px}
+.note{margin-top:16px;padding:12px 14px;border-radius:12px;background:#f4f7fb;color:#526078;font-size:14px;text-align:left}
+#error{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdecea;color:#7a271a;font-size:14px}
+[hidden]{display:none!important}`;
+
+/*
+ * Pantalla de compra (paywall). Es la ÚNICA página que ve quien no tiene
+ * cookie de acceso. No hay spinner ni "verificando": todo el contenido
+ * está en el HTML desde el primer byte.
+ *
+ * - El botón "Comprar con Wallet" lo inyecta app.js (que ya sabe comprar)
+ *   al encontrar el marcador #actividades[data-curso]; si app.js no carga,
+ *   sigue el enlace al catálogo, donde la compra también funciona.
+ * - El script en línea solo hace dos cosas, y ninguna puede dejar la
+ *   página en blanco: verificar el acceso en segundo plano (si hay token)
+ *   y guardar la ruta de regreso antes de ir al login.
+ */
+function coursePaywall(request, page, course) {
+  const title = COURSE_TITLES[course] || "Este curso";
+  const titleJson = JSON.stringify(title);
+  const slugJson = JSON.stringify(course);
   const destination = new URL("/index.html", request.url);
   destination.searchParams.set("curso-requerido", course);
   destination.hash = "catalogo";
   const catalogUrl = JSON.stringify(destination.toString());
+  const catalogPlain = `/index.html?curso-requerido=${encodeURIComponent(course)}#catalogo`;
   const html = `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Acceso al curso · Aula Conjunta</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f7fb;color:#17243b;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(100%,560px);padding:clamp(24px,5vw,38px);border:1px solid #e2e8f0;border-radius:22px;background:#fff;box-shadow:0 18px 55px #14213d12;text-align:center}
-.mark{width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;background:#e7f8f8;color:#009da6;font-size:27px;font-weight:800}
-h1{font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.2;margin:0 0 10px}p{color:#526078;margin:8px 0 20px}
-.actions{display:grid;gap:10px;margin-top:22px}
-a{display:flex;justify-content:center;align-items:center;min-height:48px;padding:12px 18px;border:0;border-radius:12px;background:#00aeb8;color:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
-a.secondary{background:#edf2f7;color:#24324a}a.tertiary{background:transparent;color:#087e87;border:1px solid #cce8e9}
-small{display:block;color:#738096;margin-top:18px}
-.spinner{width:34px;height:34px;margin:0 auto 18px;border:3px solid #dbe5ef;border-top-color:#00aeb8;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
-</style></head>
-<body><main><div class="spinner" aria-hidden="true"></div><div class="mark" id="mark" hidden>AC</div><h1 id="title">Verificando tu acceso al curso…</h1><p id="message" role="status" aria-live="polite">Estamos comprobando tu sesión y los permisos de acceso.</p><div class="actions" id="actions"></div><small id="footnote">Aula Conjunta · Cursos y aprendizaje</small></main>
+<meta name="robots" content="noindex,nofollow"><title>${title} · Aula Conjunta</title>
+<style>${PAGE_STYLE}</style></head>
+<body><main><div class="mark" aria-hidden="true">🔒</div><h1>${title}</h1><p class="price">Curso de pago · $${COURSE_PRICE_MXN} MXN · acceso permanente</p><p>Este curso se compra una sola vez con tu Wallet Routicket. También está incluido con una suscripción activa de Aula Premium o Routicket Pro.</p><p id="ac-paywall-status" role="status" aria-live="polite">Si ya compraste este curso, inicia sesión con la cuenta Routicket usada para el pago y se abrirá solo.</p><p id="ac-paywall-error" hidden></p><div class="actions" id="actions"><button type="button" id="ac-paywall-verify">Ya lo compré · Verificar mi acceso</button><button type="button" id="ac-paywall-login" class="secondary">Iniciar sesión con Routicket</button><a href="${catalogPlain}">Ver este curso en el catálogo</a><a href="/index.html#catalogo" class="tertiary">Volver al catálogo</a></div><div id="actividades" data-curso="${course}"><p class="note">Compra individual · $${COURSE_PRICE_MXN} MXN · acceso permanente. El pago se confirma con tu Wallet Routicket y no se vuelve a cobrar al abrir el curso.</p></div><small>Aula Conjunta · Cursos y aprendizaje — No se realizará ningún cobro al verificar el acceso.</small></main>
+<script src="/app.js" defer></script>
 <script>
 (function(){
 "use strict";
-var page=${pageJson},course=${courseJson},courseTitle=${titleJson},catalog=${catalogUrl};
-var title=document.getElementById("title"),message=document.getElementById("message"),actions=document.getElementById("actions");
-var spinner=document.querySelector(".spinner"),mark=document.getElementById("mark"),footnote=document.getElementById("footnote");
-function addLink(label,href,kind){var a=document.createElement("a");a.textContent=label;a.href=href;if(kind)a.className=kind;actions.appendChild(a);}
-function showLocked(needsLogin){
- spinner.hidden=true;mark.hidden=false;mark.textContent="🔒";
- title.textContent="Curso no accesible";
- message.textContent="“"+courseTitle+"” requiere una suscripción activa de Aula Premium/Routicket Pro o una compra individual. Elige cómo quieres obtener acceso.";
- actions.replaceChildren();
- addLink("Suscribirme · ver planes","https://routicket.com/pro");
- addLink("Comprar este curso",catalog,"secondary");
- if(needsLogin)addLink("Iniciar sesión o crear cuenta Routicket","/oauth-login.html","tertiary");
- footnote.textContent=needsLogin?"Necesitas una cuenta Routicket para validar tu suscripción o completar la compra.":"Si ya compraste este curso, inicia sesión con la cuenta Routicket usada para el pago y vuelve a abrirlo.";
+var slug=${slugJson},courseTitle=${titleJson},catalog=${catalogUrl};
+var status=document.getElementById("ac-paywall-status"),errorBox=document.getElementById("ac-paywall-error");
+var verifyBtn=document.getElementById("ac-paywall-verify"),loginBtn=document.getElementById("ac-paywall-login");
+function setStatus(text){if(status)status.textContent=text;}
+function setError(text){if(!errorBox)return;if(text){errorBox.textContent=text;errorBox.hidden=false;}else{errorBox.hidden=true;}}
+function readTokens(){try{return JSON.parse(sessionStorage.getItem("ac-oauth-tokens")||"{}");}catch(_){return{};}}
+function checkAccess(){
+ var tokens=readTokens();
+ if(!tokens.access_token){setStatus("Inicia sesión con Routicket para verificar tu acceso.");return Promise.resolve(false);}
+ setStatus("Comprobando tu acceso…");setError("");
+ var controller=null,timer=null;
+ try{controller=new AbortController();timer=setTimeout(function(){try{controller.abort();}catch(_){}},${ACCESS_CHECK_TIMEOUT_MS});}catch(_){}
+ var opts={method:"GET",credentials:"same-origin",cache:"no-store",headers:{Authorization:"Bearer "+tokens.access_token,Accept:"application/json"}};
+ if(controller)opts.signal=controller.signal;
+ return fetch("/api/aula-conjunta?action=course-access",opts).then(function(res){
+  if(timer)clearTimeout(timer);
+  return res.json().catch(function(){return{};}).then(function(data){return{res:res,data:data};});
+ }).then(function(out){
+  var res=out.res,data=out.data||{};
+  if(res.status===401){setStatus("Tu sesión Routicket venció. Inicia sesión de nuevo para recuperar tu acceso.");return false;}
+  if(!res.ok||!data.ok){setError("No pudimos verificar tu acceso ahora mismo. Si ya compraste el curso, pulsa «Verificar mi acceso» para reintentarlo.");setStatus("La verificación falló, pero puedes comprar el curso o iniciar sesión.");return false;}
+  var owned=Array.isArray(data.purchasedCourses)&&data.purchasedCourses.indexOf(slug)!==-1;
+  if(data.active||owned){setStatus("Acceso confirmado. Abriendo el curso…");setTimeout(function(){location.reload();},400);return true;}
+  setStatus("Aún no tienes acceso a este curso. Puedes comprarlo aquí por $${COURSE_PRICE_MXN} MXN.");
+  return false;
+ }).catch(function(err){
+  if(timer)clearTimeout(timer);
+  var msg=(err&&err.name==="AbortError")?"Routicket tardó demasiado en responder.":"No pudimos verificar tu acceso ahora mismo.";
+  setError(msg+" Si ya compraste el curso, pulsa «Verificar mi acceso» para reintentarlo.");
+  setStatus("La verificación falló, pero puedes comprar el curso o iniciar sesión.");
+  return false;
+ });
 }
-function fetchTimeout(url,options,ms){
- var controller=new AbortController();
- var timer=setTimeout(function(){controller.abort();},ms||15000);
- var opts=Object.assign({},options||{},{signal:controller.signal});
- return fetch(url,opts).finally(function(){clearTimeout(timer);});
-}
-function showError(text){
- spinner.hidden=true;mark.hidden=false;mark.textContent="!";
- title.textContent="No pudimos verificar el acceso";
- message.textContent=text;
- actions.replaceChildren();addLink("Reintentar",location.pathname+location.search);addLink("Volver al catálogo",catalog,"secondary");
- footnote.textContent="No se realizó ningún cobro. Tu compra no se modifica.";
-}
-async function load(){
- actions.replaceChildren();spinner.hidden=false;mark.hidden=true;
- title.textContent="Verificando tu acceso al curso…";
- message.textContent="Estamos comprobando tu sesión y los permisos de acceso.";
- var tokens={};
- try{tokens=JSON.parse(sessionStorage.getItem("ac-oauth-tokens")||"{}")}catch(_){}
- if(!tokens.access_token){showLocked(true);return;}
- try{
-  var access=await fetchTimeout("/api/aula-conjunta?action=course-access",{method:"GET",credentials:"same-origin",cache:"no-store",headers:{Authorization:"Bearer "+tokens.access_token,Accept:"application/json"}},15000);
-  var accessData=await access.json().catch(function(){return{}});
-  if(!access.ok||!accessData.ok){
-   if(access.status===401){showLocked(true);footnote.textContent="Tu sesión Routicket venció. Vuelve a conectarte para recuperar tu acceso.";return;}
-   throw new Error(accessData.error||"No se pudo validar tu acceso.");
-  }
-  var owned=Array.isArray(accessData.purchasedCourses)&&accessData.purchasedCourses.includes(course);
-  if(!accessData.active&&!owned){showLocked(false);return;}
-  message.textContent="Acceso confirmado. Cargando el contenido del curso…";
-  var content=await fetchTimeout("/api/aula-conjunta?action=course-content&page="+encodeURIComponent(page),{credentials:"same-origin",cache:"no-store",headers:{Accept:"text/html"}},15000);
-  var type=(content.headers.get("content-type")||"").toLowerCase();
-  if(!content.ok||!type.includes("text/html"))throw new Error("El servidor no pudo entregar el contenido ("+content.status+").");
-  var html=await content.text();
-  if(html.length<1000||!/<body\\b/i.test(html)||!/<\\/html>/i.test(html))throw new Error("El contenido recibido está incompleto o tiene un formato incorrecto.");
-  var view=new URL("/api/aula-conjunta",location.origin);
-  view.searchParams.set("action","course-content");
-  view.searchParams.set("page",page);
-  view.searchParams.set("view","1");
-  location.replace(view.toString());
- }catch(error){
-  var msg=error&&error.message?error.message:"Ocurrió un error al cargar el curso. Inténtalo de nuevo.";
-  if(error&&error.name==="AbortError")msg="Routicket tardó demasiado en responder. Revisa tu conexión y reinténtalo.";
-  else if(msg==="oauth_unavailable"||msg==="server_error"||msg==="course_access_unavailable")msg="No se pudo verificar el acceso con Routicket. Inténtalo de nuevo en unos minutos.";
-  showError(msg);
- }
-}
-load();
+if(verifyBtn)verifyBtn.addEventListener("click",function(){
+ verifyBtn.disabled=true;
+ checkAccess().then(function(){verifyBtn.disabled=false;}).catch(function(){verifyBtn.disabled=false;});
+});
+if(loginBtn)loginBtn.addEventListener("click",function(){
+ try{if(window.startRouticketLogin){window.startRouticketLogin();return;}}catch(_){}
+ try{sessionStorage.setItem("ac-oauth-return-path",location.pathname+location.search+location.hash);}catch(_){}
+ location.assign("/oauth-login.html");
+});
+/* Si un service worker viejo sigue controlando esta pestaña, pedirle al
+   navegador que busque la versión nueva ahora (v5 borra las cachés viejas
+   y ya no sirve el loader anterior). No cambia nada si no hay SW. */
+try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(reg){if(reg&&reg.update){reg.update();}}).catch(function(){});}}catch(_){}
+try{if(readTokens().access_token){checkAccess();}}catch(_){}
 })();
 </script></body></html>`;
-  return new Response(html, { status: 200, headers: {
-    "Content-Type": "text/html; charset=utf-8",
-    "Cache-Control": "private, no-store, max-age=0",
-    "X-Robots-Tag": "noindex, noarchive, nofollow",
-    "X-Content-Type-Options": "nosniff"
-  }});
+  return htmlResponse(html, 200);
 }
+
+/*
+ * Error al entregar el contenido (la API no respondió o devolvió algo
+ * que no es el curso). Solo se muestra cuando el usuario SÍ tiene acceso
+ * (cookie válida): a quien no lo tiene se le muestra el paywall, nunca
+ * se le pide comprar algo que ya pagó.
+ */
+function courseError(request, page, course) {
+  const title = COURSE_TITLES[course] || "Este curso";
+  const selfUrl = JSON.stringify(request.url);
+  const html = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>No pudimos cargar el curso · Aula Conjunta</title>
+<style>${PAGE_STYLE}</style></head>
+<body><main><div class="mark" aria-hidden="true">!</div><h1>No pudimos cargar el curso</h1><p>«${title}» no respondió a tiempo. Tu acceso sigue guardado y no se realizó ningún cobro.</p><div class="actions"><a href="${request.url}">Reintentar</a><a href="/index.html#catalogo" class="secondary">Volver al catálogo</a></div><small>Aula Conjunta · Cursos y aprendizaje</small></main>
+<script>try{document.querySelector(".actions a").addEventListener("click",function(){location.reload();});}catch(_){}</script></body></html>`;
+  return htmlResponse(html, 503);
+}
+
 function notFound() {
   return new Response("No encontrado", {
     status: 404,
@@ -184,17 +247,15 @@ export default async function courseAccessProxy(request) {
   const premium = validCookie(cookieValue(cookies, "ac_premium"), "premium", "aulaconjunta-premium-access-v1");
   const ownedCourses = validCookie(cookieValue(cookies, "ac_course_access"), "courses", "aulaconjunta-course-access-v1");
   if (premium || (Array.isArray(ownedCourses?.courses) && ownedCourses.courses.includes(course))) {
-    let response = null;
-    try { response = await servePrivateCourse(request, `${page}.html`); } catch (_) { response = null; }
-    if (response) {
-      const contentType = (response.headers.get("content-type") || "").toLowerCase();
-      if (response.ok && contentType.includes("text/html")) return response;
-    }
-    // Cookie vencida o contenido no entregado: el navegador puede renovar la autorización
-    // con el token OAuth que conserva en sessionStorage y reintentar la lectura segura.
+    // Acceso válido: el contenido se sirve en esta misma navegación.
+    // Si no llega, página de error (nunca el paywall: ya pagó).
+    try {
+      const response = await fetchCourseContent(request, `${page}.html`);
+      if (response) return response;
+    } catch (_) { /* cae a la página de error */ }
+    return courseError(request, `${page}.html`, course);
   }
 
-  // No redirigir de inmediato: validar primero la sesión y las compras en el endpoint
-  // conectado al JSON privado de GitHub. Solo después se solicita el HTML del curso.
-  return courseLoader(request, `${page}.html`, course);
+  // Sin cookie válida: pantalla de compra completa, sin pasos intermedios.
+  return coursePaywall(request, `${page}.html`, course);
 }
