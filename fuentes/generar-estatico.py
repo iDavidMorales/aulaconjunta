@@ -1238,8 +1238,10 @@ def page(title, body, description="", image_abs="", url_abs="",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)} | Routicket</title>{meta}
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<link rel="preload" href="/fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/all.min.css">
+<link rel="stylesheet" href="/css/fuentes.css">
 <style>{CSS}</style>
 </head>
 <body>
