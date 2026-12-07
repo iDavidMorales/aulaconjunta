@@ -47,6 +47,29 @@ if (typeof document !== "undefined") {
   var LS_EXAMS = "ac-exams";
   var LS_LAST_STEP = "ac-last-step";
   var LS_PROGRESS_EVENTS = "ac-progreso-eventos";
+  /* C4 (anti-parpadeo): último estado conocido de Wallet y Pro, guardado en
+     localStorage para pintar desde el inicio un texto final estable en vez de
+     "consultando"/"verificando". Solo se repinta si el texto realmente cambió. */
+  var LS_WALLET_CACHE = "ac-wallet-cache";
+  var LS_PRO_CACHE = "ac-pro-cache";
+  function leerCacheJSON(clave) {
+    try { var v = window.localStorage.getItem(clave); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function guardarCacheJSONSiCambia(clave, valor) {
+    try {
+      var nuevo = JSON.stringify(valor);
+      if (window.localStorage.getItem(clave) !== nuevo) window.localStorage.setItem(clave, nuevo);
+    } catch (e) {}
+  }
+  function escribirLocalSiCambia(clave, valorJson) {
+    try { if (window.localStorage.getItem(clave) !== valorJson) window.localStorage.setItem(clave, valorJson); } catch (e) {}
+  }
+  function pintarNodoSiCambia(node, html, ariaLabel, title) {
+    if (!node) return;
+    if (node._acUltimoHtml !== html) { node.innerHTML = html; node._acUltimoHtml = html; }
+    if (ariaLabel !== undefined && node.getAttribute("aria-label") !== ariaLabel) node.setAttribute("aria-label", ariaLabel);
+    if (title !== undefined && node.title !== title) node.title = title;
+  }
   /* Cabecera compacta: controles por icono, conservando accesibilidad. */
   if (!document.getElementById("ac-header-compact-style")) {
     var headerStyle = document.createElement("style");
@@ -179,7 +202,7 @@ if (typeof document !== "undefined") {
   if (headerArea && !document.querySelector(".ac-header-study-link")) {
     var studyHeaderLink = document.createElement("a");
     studyHeaderLink.className = "ac-header-study-link";
-    studyHeaderLink.href = "/estudio.html";
+    studyHeaderLink.href = "/estudio";
     studyHeaderLink.innerHTML = '<i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Mi estudio</span>';
     studyHeaderLink.setAttribute("aria-label", "Abrir Mi estudio");
     studyHeaderLink.title = "Mi estudio";
@@ -214,8 +237,11 @@ if (typeof document !== "undefined") {
     var cuentaCambio = activarCuentaPorCorreo(user.email);
     guardar(LS_USUARIO, { nombre: name, correo: user.email || "", proveedor: "routicket" });
     pintarUsuario();
-    cargarWalletRouticket();
-    cargarProRouticket();
+    /* C4: wallet + pro + sync en paralelo, un solo repintado al final. Los
+       cargadores pintan de inicio el estado en caché (o neutro) y devuelven
+       su estado final sin pintarlo; aquí se pinta todo junto una sola vez. */
+    var walletP = cargarWalletRouticket({ pintarAlFinal: false });
+    var proP = cargarProRouticket({ pintarAlFinal: false });
     window.dispatchEvent(new CustomEvent("ac-routicket-session-ready"));
     if (loginLink) { loginLink.hidden = true; loginLink.removeAttribute("aria-busy"); }
     var cloudStatus = document.getElementById("ac-cloud-status");
@@ -231,12 +257,16 @@ if (typeof document !== "undefined") {
       if (!goToSavedReturnPath()) window.location.reload();
       return;
     }
-    queueCloudSync(true);
+    var syncP = queueCloudSync(true);
+    Promise.all([walletP, proP, syncP]).then(function (resultados) {
+      pintarWalletEstado(resultados[0]);
+      pintarProEstado(resultados[1]);
+    }).catch(function () {});
   }
   function actualizarNodoWallet(node, label, ariaLabel, title, needsScope, needsLogin) {
     if (!node) return;
     var text = node.querySelector("span");
-    if (text) text.textContent = label;
+    if (text && text.textContent !== label) text.textContent = label;
     node.setAttribute("aria-label", ariaLabel);
     node.title = title;
     node.dataset.needsScope = needsScope ? "true" : "false";
@@ -258,7 +288,8 @@ if (typeof document !== "undefined") {
     var button = document.getElementById("ac-wallet-sidebar");
     if (!button) return;
     var text = button.querySelector("span");
-    if (text) text.textContent = walletBalanceHidden() ? "Wallet · ••••••" : "Wallet · " + balance;
+    var labelSidebar = walletBalanceHidden() ? "Wallet · ••••••" : "Wallet · " + balance;
+    if (text && text.textContent !== labelSidebar) text.textContent = labelSidebar;
     button.setAttribute("aria-label", walletBalanceHidden() ? "Saldo de Routicket oculto. Mostrarlo con el botón junto a Wallet." : "Saldo de Routicket: " + balance + ". Solo lectura.");
     button.title = walletBalanceHidden() ? "Saldo oculto" : "Saldo Routicket · solo lectura";
     button.dataset.balance = balance;
@@ -304,10 +335,24 @@ if (typeof document !== "undefined") {
     }
     return button;
   }
-  function cargarWalletRouticket() {
+  /* C4: pinta el chip de Wallet (topbar + sidebar) desde un estado. Solo
+     escribe en el DOM si el texto cambió, para no repintar por oleadas. */
+  function pintarWalletEstado(estado) {
+    if (!estado) return;
+    var chip = document.getElementById("ac-wallet-chip");
+    var sidebarChip = document.getElementById("ac-wallet-sidebar");
+    var html = '<i class="fa-solid ' + estado.icon + '" aria-hidden="true"></i><span>' + estado.label + "</span>";
+    [chip, sidebarChip].forEach(function (node) {
+      pintarNodoSiCambia(node, html, estado.aria, estado.title);
+      actualizarNodoWallet(node, estado.label, estado.aria, estado.title, estado.needsScope, estado.needsLogin);
+    });
+    if (estado.balance) mostrarSaldoWalletSidebar(estado.balance);
+  }
+  function cargarWalletRouticket(opciones) {
+    var pintarAlFinal = !(opciones && opciones.pintarAlFinal === false);
     var area = document.getElementById("area-usuario");
     var sidebarChip = crearWalletSidebar();
-    if (!area && !sidebarChip) return;
+    if (!area && !sidebarChip) return Promise.resolve(null);
     var chip = document.getElementById("ac-wallet-chip");
     if (area && !chip) {
       chip = document.createElement("button");
@@ -323,50 +368,43 @@ if (typeof document !== "undefined") {
       });
       area.appendChild(chip);
     }
-    [chip, sidebarChip].forEach(function (node) {
-      if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · consultando</span>';
-      actualizarNodoWallet(node, "Wallet · consultando", "Consultar Wallet de Routicket", "Wallet de Routicket", false, false);
-    });
+    /* Estado inicial: el último conocido en caché, o neutro estable ("Wallet",
+       sin "consultando"). El texto final solo cambia si el fetch responde
+       con un valor distinto al guardado. */
+    var walletCache = leerCacheJSON(LS_WALLET_CACHE);
+    var estadoInicialWallet = walletCache || { icon: "fa-wallet", label: "Wallet", aria: "Wallet de Routicket", title: "Wallet de Routicket", needsScope: false, needsLogin: false, balance: null };
+    pintarWalletEstado(estadoInicialWallet);
     var tokens;
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
     if (!tokens.access_token) {
-      [chip, sidebarChip].forEach(function (node) {
-        if (node) node.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
-        actualizarNodoWallet(node, "Conectar Wallet", "Conectar Routicket para consultar tu Wallet", "Conectar Routicket para consultar tu Wallet", false, true);
-      });
-      return;
+      var estadoSinSesion = { icon: "fa-link", label: "Conectar Wallet", aria: "Conectar Routicket para consultar tu Wallet", title: "Conectar Routicket para consultar tu Wallet", needsScope: false, needsLogin: true, balance: null };
+      guardarCacheJSONSiCambia(LS_WALLET_CACHE, estadoSinSesion);
+      if (pintarAlFinal) pintarWalletEstado(estadoSinSesion);
+      return Promise.resolve(estadoSinSesion);
     }
-    fetch("/api/aula-conjunta?action=wallet", {
+    return fetch("/api/aula-conjunta?action=wallet", {
       headers: { Authorization: "Bearer " + tokens.access_token, Accept: "application/json" }, cache: "no-store"
     }).then(function (response) {
       return response.json().then(function (data) {
+        var estado;
         if (response.status === 403 && data.error === "wallet_scope_required") {
-          [chip, sidebarChip].forEach(function (node) {
-            if (node) node.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Autorizar Wallet</span>';
-            actualizarNodoWallet(node, "Autorizar Wallet", "Autorizar consulta de Wallet", "Autorizar Wallet", true, false);
-          });
-          return;
+          estado = { icon: "fa-link", label: "Autorizar Wallet", aria: "Autorizar consulta de Wallet", title: "Autorizar Wallet", needsScope: true, needsLogin: false, balance: null };
+        } else if (response.status === 401) {
+          estado = { icon: "fa-link", label: "Conectar Wallet", aria: "Conectar Routicket para consultar tu Wallet", title: "La sesión venció. Vuelve a conectar Wallet.", needsScope: false, needsLogin: true, balance: null };
+        } else if (!response.ok || !data.ok) {
+          throw new Error("wallet_unavailable");
+        } else {
+          var balance = new Intl.NumberFormat("es-MX", { style: "currency", currency: data.currency || "MXN" }).format(data.balance);
+          estado = { icon: "fa-wallet", label: "Wallet · " + balance, aria: "Saldo de Routicket: " + balance + ". Solo lectura.", title: "Saldo Routicket · solo lectura", needsScope: false, needsLogin: false, balance: balance };
         }
-        if (response.status === 401) {
-          [chip, sidebarChip].forEach(function (node) {
-            if (node) node.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i><span>Conectar Wallet</span>';
-            actualizarNodoWallet(node, "Conectar Wallet", "Conectar Routicket para consultar tu Wallet", "La sesión venció. Vuelve a conectar Wallet.", false, true);
-          });
-          return;
-        }
-        if (!response.ok || !data.ok) throw new Error("wallet_unavailable");
-        var balance = new Intl.NumberFormat("es-MX", { style: "currency", currency: data.currency || "MXN" }).format(data.balance);
-        [chip, sidebarChip].forEach(function (node) {
-          if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet · ' + balance + '</span>';
-          actualizarNodoWallet(node, "Wallet · " + balance, "Saldo de Routicket: " + balance + ". Solo lectura.", "Saldo Routicket · solo lectura", false, false);
-        });
-        mostrarSaldoWalletSidebar(balance);
+        guardarCacheJSONSiCambia(LS_WALLET_CACHE, estado);
+        if (pintarAlFinal) pintarWalletEstado(estado);
+        return estado;
       });
     }).catch(function () {
-      [chip, sidebarChip].forEach(function (node) {
-        if (node) node.innerHTML = '<i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Wallet Routicket</span>';
-        actualizarNodoWallet(node, "Wallet Routicket", "Wallet Routicket no disponible", "No se pudo consultar el saldo. Intenta de nuevo más tarde.", false, false);
-      });
+      var estadoError = { icon: "fa-wallet", label: "Wallet Routicket", aria: "Wallet Routicket no disponible", title: "No se pudo consultar el saldo. Intenta de nuevo más tarde.", needsScope: false, needsLogin: false, balance: null };
+      if (pintarAlFinal) pintarWalletEstado(estadoError);
+      return estadoError;
     });
   }
   cargarWalletRouticket();
@@ -478,11 +516,11 @@ if (typeof document !== "undefined") {
       open.textContent = "Abrir curso";
       open.addEventListener("click", function () {
         var auth = currentTokens();
-        if (!auth.access_token) { window.location.assign("/oauth-login.html"); return; }
+        if (!auth.access_token) { window.location.assign("/oauth-login"); return; }
         open.disabled = true;
         open.textContent = "Verificando acceso…";
         verificarVistaCurso(purchase.courseSlug, auth.access_token).then(function () {
-          window.location.assign("/" + purchase.courseSlug + ".html");
+          window.location.assign("/" + purchase.courseSlug);
         }).catch(function () {
           open.disabled = false;
           open.textContent = "Reintentar apertura";
@@ -557,10 +595,10 @@ if (typeof document !== "undefined") {
     if (!PILOT_COURSES[slug] || button.disabled) return;
     if (button.dataset.accessState === "owned") {
       var ownedAuth = currentTokens();
-      if (!ownedAuth.access_token) { window.location.assign("/oauth-login.html"); return; }
+      if (!ownedAuth.access_token) { window.location.assign("/oauth-login"); return; }
       setPurchaseButton(button, "Verificando acceso…", "owned", true);
       verificarVistaCurso(slug, ownedAuth.access_token).then(function () {
-        window.location.assign("/" + slug + ".html");
+        window.location.assign("/" + slug);
       }).catch(function () {
         setPurchaseButton(button, "Reintentar apertura", "owned", false);
         purchaseNote(button, "Tu compra está confirmada, pero el contenido no respondió. Intenta abrirlo de nuevo; no se hará otro cobro.", "error");
@@ -574,7 +612,7 @@ if (typeof document !== "undefined") {
     var auth = currentTokens();
     if (!auth.access_token) {
       if (window.startRouticketLogin) window.startRouticketLogin().catch(function () { window.alert("No se pudo iniciar sesión con Routicket."); });
-      else window.location.assign("/oauth-login.html");
+      else window.location.assign("/oauth-login");
       return;
     }
     if (!window.confirm("Comprar “" + PILOT_COURSES[slug] + "” por $10 MXN desde tu Wallet Routicket? El acceso al curso será permanente.")) return;
@@ -601,7 +639,7 @@ if (typeof document !== "undefined") {
         verificarVistaCurso(slug, auth.access_token).then(function () {
           sessionStorage.removeItem("ac-course-purchase-key-" + slug);
           purchaseNote(button, data.alreadyAccessible ? "Acceso verificado. Abriendo curso…" : "Pago y contenido verificados. Acceso permanente activado.", "success");
-          window.location.assign("/" + slug + ".html");
+          window.location.assign("/" + slug);
         }).catch(function () {
           setPurchaseButton(button, "Abrir curso · compra confirmada", "owned", false);
           purchaseNote(button, "El pago quedó registrado, pero la vista aún no respondió. No vuelvas a pagar; pulsa aquí para intentar abrirla de nuevo.", "error");
@@ -667,9 +705,16 @@ if (typeof document !== "undefined") {
   mostrarCursoRequerido();
   actualizarEstadoCompras();
   window.addEventListener("ac-routicket-session-ready", actualizarEstadoCompras);
-  function cargarProRouticket() {
+  /* C4: pinta el chip de Pro desde un estado. Solo escribe si el texto cambió. */
+  function pintarProEstado(estado) {
+    if (!estado) return;
+    var chip = document.getElementById("ac-pro-chip");
+    pintarNodoSiCambia(chip, '<i class="' + estado.iconClass + '" aria-hidden="true"></i><span>' + estado.label + "</span>", estado.aria, estado.title);
+  }
+  function cargarProRouticket(opciones) {
+    var pintarAlFinal = !(opciones && opciones.pintarAlFinal === false);
     var area = document.getElementById("area-usuario");
-    if (!area) return;
+    if (!area) return Promise.resolve(null);
     var chip = document.getElementById("ac-pro-chip");
     if (!chip) {
       chip = document.createElement("button");
@@ -680,45 +725,49 @@ if (typeof document !== "undefined") {
       chip.addEventListener("click", function () { window.location.assign("https://routicket.com/pro"); });
       area.appendChild(chip);
     }
-    chip.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Routicket Pro · verificando</span>';
-    chip.setAttribute("aria-label", "Consultar Routicket Pro"); chip.title = "Routicket Pro";
+    /* Estado inicial: el último conocido en caché, o neutro estable
+       ("Routicket Pro", sin "verificando"). */
+    var proCache = leerCacheJSON(LS_PRO_CACHE);
+    var estadoInicialPro = proCache || { iconClass: "fa-solid fa-star", label: "Routicket Pro", aria: "Routicket Pro", title: "Routicket Pro", active: null, expiresAt: null };
+    pintarProEstado(estadoInicialPro);
     var tokens;
     try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { tokens = {}; }
-    if (!tokens.access_token) return;
-    fetch("/api/aula-conjunta?action=pro-status", {
+    if (!tokens.access_token) return Promise.resolve(estadoInicialPro);
+    return fetch("/api/aula-conjunta?action=pro-status", {
       headers: { Authorization: "Bearer " + tokens.access_token, Accept: "application/json" }, cache: "no-store"
     }).then(function (response) {
       return response.json().then(function (data) {
         if (!response.ok || !data.ok) throw new Error("pro_status_unavailable");
+        var estado;
         if (data.active) {
-          chip.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Routicket Pro activo</span>';
-          chip.setAttribute("aria-label", "Suscripción Routicket Pro activa");
-          chip.title = data.expiresAt ? "Vigente hasta " + new Date(data.expiresAt).toLocaleDateString("es-MX") : "Suscripción Routicket Pro activa";
+          estado = { iconClass: "fa-solid fa-star", label: "Routicket Pro activo", aria: "Suscripción Routicket Pro activa", title: data.expiresAt ? "Vigente hasta " + new Date(data.expiresAt).toLocaleDateString("es-MX") : "Suscripción Routicket Pro activa", active: true, expiresAt: data.expiresAt || null };
         } else {
-          chip.innerHTML = '<i class="fa-regular fa-star" aria-hidden="true"></i><span>Activar Routicket Pro</span>';
-          chip.setAttribute("aria-label", "Ver planes Routicket Pro");
-          chip.title = "Una suscripción Routicket Pro vigente habilita los cursos y sus salas.";
+          estado = { iconClass: "fa-regular fa-star", label: "Activar Routicket Pro", aria: "Ver planes Routicket Pro", title: "Una suscripción Routicket Pro vigente habilita los cursos y sus salas.", active: false, expiresAt: null };
         }
+        guardarCacheJSONSiCambia(LS_PRO_CACHE, estado);
+        if (pintarAlFinal) pintarProEstado(estado);
+        return estado;
       });
     }).catch(function () {
-      chip.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i><span>Pro · estado no disponible</span>';
-      chip.title = "No se pudo verificar la suscripción con Routicket.";
+      var estadoError = { iconClass: "fa-solid fa-star", label: "Pro · estado no disponible", aria: "Routicket Pro", title: "No se pudo verificar la suscripción con Routicket.", active: null, expiresAt: null };
+      if (pintarAlFinal) pintarProEstado(estadoError);
+      return estadoError;
     });
   }
   var cloudSyncTimer = null;
   var cloudSyncBusy = false;
   var cloudSyncAgain = false;
   function queueCloudSync(immediate) {
-    if (!sessionStorage.getItem("ac-oauth-tokens")) return;
+    if (!sessionStorage.getItem("ac-oauth-tokens")) return Promise.resolve(false);
     if (!immediate) {
       window.clearTimeout(cloudSyncTimer);
       cloudSyncTimer = window.setTimeout(function () { queueCloudSync(true); }, 900);
-      return;
+      return Promise.resolve(false);
     }
-    if (cloudSyncBusy) { cloudSyncAgain = true; return; }
+    if (cloudSyncBusy) { cloudSyncAgain = true; return Promise.resolve(false); }
     var tokens;
-    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { return; }
-    if (!tokens.access_token) return;
+    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) { return Promise.resolve(false); }
+    if (!tokens.access_token) return Promise.resolve(false);
     cloudSyncBusy = true;
     var localProgress = leer(LS_PROGRESO) || {};
     var localProgressEvents = leer(LS_PROGRESS_EVENTS) || {};
@@ -727,7 +776,7 @@ if (typeof document !== "undefined") {
         localProgressEvents[key] = { done: true, updatedAt: 1 };
       }
     });
-    try { localStorage.setItem(LS_PROGRESS_EVENTS, JSON.stringify(localProgressEvents)); } catch (_) {}
+    escribirLocalSiCambia(LS_PROGRESS_EVENTS, JSON.stringify(localProgressEvents));
     var localPoints = leer(LS_PUNTOS) || {};
     var localExams = leer(LS_EXAMS) || [];
     var beforeSnapshot = JSON.stringify({ p: localProgress, pts: localPoints, exams: localExams });
@@ -750,7 +799,7 @@ if (typeof document !== "undefined") {
       if (currentCourseSlug && currentCourseTotal) totals[currentCourseSlug] = currentCourseTotal;
       if (currentCourseSlug && currentHeading) courseTitles[currentCourseSlug] = currentHeading.textContent.trim();
     }
-    fetch("/api/aula-conjunta?action=sync", {
+    return fetch("/api/aula-conjunta?action=sync", {
       method: "POST", credentials: "same-origin", cache: "no-store",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + tokens.access_token },
       body: JSON.stringify({
@@ -766,9 +815,15 @@ if (typeof document !== "undefined") {
         if (!response.ok || !data.ok) throw new Error(data.error || "No se pudo sincronizar.");
         var remote = data.student || {};
         if (Number.isInteger(remote.promoBalanceCents)) {
-          localStorage.setItem("ac-promo-balance-cents", String(remote.promoBalanceCents));
-          localStorage.setItem("ac-promo-granted-at", String(remote.promoGrantedAt || ""));
-          window.dispatchEvent(new CustomEvent("ac-promo-balance-updated", { detail: { balanceCents: remote.promoBalanceCents } }));
+          /* C4: solo escribir y avisar si el saldo promocional cambió. */
+          var promoCambio = false;
+          try {
+            if (localStorage.getItem("ac-promo-balance-cents") !== String(remote.promoBalanceCents)) promoCambio = true;
+            if (localStorage.getItem("ac-promo-granted-at") !== String(remote.promoGrantedAt || "")) promoCambio = true;
+          } catch (_) { promoCambio = true; }
+          escribirLocalSiCambia("ac-promo-balance-cents", String(remote.promoBalanceCents));
+          escribirLocalSiCambia("ac-promo-granted-at", String(remote.promoGrantedAt || ""));
+          if (promoCambio) window.dispatchEvent(new CustomEvent("ac-promo-balance-updated", { detail: { balanceCents: remote.promoBalanceCents } }));
         }
         var mergedPoints = Object.assign({}, remote.points || {});
         Object.keys(localPoints).forEach(function (key) {
@@ -776,12 +831,14 @@ if (typeof document !== "undefined") {
         });
         var remoteExams = Array.isArray(remote.exams) ? remote.exams : [];
         var mergedProgress = remote.progress || {};
-        localStorage.setItem(LS_PROGRESO, JSON.stringify(mergedProgress));
-        localStorage.setItem(LS_PROGRESS_EVENTS, JSON.stringify(remote.progressEvents || localProgressEvents));
-        localStorage.setItem(LS_PUNTOS, JSON.stringify(mergedPoints));
-        localStorage.setItem(LS_EXAMS, JSON.stringify(remoteExams));
+        /* C4: escribir en localStorage solo si el valor cambió, para no
+           repintar el progreso si nada cambió. */
+        escribirLocalSiCambia(LS_PROGRESO, JSON.stringify(mergedProgress));
+        escribirLocalSiCambia(LS_PROGRESS_EVENTS, JSON.stringify(remote.progressEvents || localProgressEvents));
+        escribirLocalSiCambia(LS_PUNTOS, JSON.stringify(mergedPoints));
+        escribirLocalSiCambia(LS_EXAMS, JSON.stringify(remoteExams));
         var status = document.getElementById("ac-cloud-status");
-        if (status) status.textContent = "Sincronizado";
+        if (status && status.textContent !== "Sincronizado") status.textContent = "Sincronizado";
         var snapshot = JSON.stringify({ p: mergedProgress, pts: mergedPoints, exams: remoteExams });
         sessionStorage.setItem("ac-cloud-snapshot", snapshot);
         if (beforeSnapshot !== snapshot && sessionStorage.getItem("ac-cloud-refresh") !== "done") {
@@ -1353,7 +1410,7 @@ if (typeof document !== "undefined") {
           var fila = document.createElement("div");
           fila.className = "fila-progreso";
           var a = document.createElement("a");
-          a.href = c.slug + ".html";
+          a.href = c.slug;
           a.textContent = c.titulo;
           fila.appendChild(a);
           var bar = document.createElement("div");

@@ -14,7 +14,7 @@ import { next } from "@vercel/functions";
  * - Sin cookie válida -> se sirve la pantalla de compra (paywall) completa:
  *   precio, compra con Wallet, inicio de sesión y verificación de acceso.
  *   La página es usable sin JavaScript; el JS solo mejora (verificación
- *   automática en segundo plano + recarga al confirmar el acceso).
+ *   automática en segundo plano + navegación directa al contenido al confirmar el acceso).
  * - Si el contenido no se puede entregar -> página de error con reintento.
  *
  * Lo que YA NO EXISTE: la página "Verificando tu acceso…" (loader), el
@@ -135,7 +135,7 @@ function coursePaywall(request, page, course) {
 <script>
 (function(){
 "use strict";
-var slug=${slugJson},courseTitle=${titleJson},catalog=${catalogUrl};
+var slug=${slugJson},courseTitle=${titleJson},catalog=${catalogUrl},contentPage=${JSON.stringify(page)};
 var status=document.getElementById("ac-paywall-status"),errorBox=document.getElementById("ac-paywall-error");
 var verifyBtn=document.getElementById("ac-paywall-verify"),loginBtn=document.getElementById("ac-paywall-login");
 function setStatus(text){if(status)status.textContent=text;}
@@ -157,7 +157,7 @@ function checkAccess(){
   if(res.status===401){setStatus("Tu sesión Routicket venció. Inicia sesión de nuevo para recuperar tu acceso.");return false;}
   if(!res.ok||!data.ok){setError("No pudimos verificar tu acceso ahora mismo. Si ya compraste el curso, pulsa «Verificar mi acceso» para reintentarlo.");setStatus("La verificación falló, pero puedes comprar el curso o iniciar sesión.");return false;}
   var owned=Array.isArray(data.purchasedCourses)&&data.purchasedCourses.indexOf(slug)!==-1;
-  if(data.active||owned){setStatus("Acceso confirmado. Abriendo el curso…");setTimeout(function(){location.reload();},400);return true;}
+  if(data.active||owned){setStatus("Acceso confirmado. Abriendo el curso…");location.replace("/api/aula-conjunta?action=course-content&page="+encodeURIComponent(contentPage));return true;}
   setStatus("Aún no tienes acceso a este curso. Puedes comprarlo aquí por $${COURSE_PRICE_MXN} MXN.");
   return false;
  }).catch(function(err){

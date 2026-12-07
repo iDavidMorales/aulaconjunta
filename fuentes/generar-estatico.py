@@ -1102,7 +1102,7 @@ if (typeof document !== "undefined") {
           var fila = document.createElement("div");
           fila.className = "fila-progreso";
           var a = document.createElement("a");
-          a.href = c.slug + ".html";
+          a.href = c.slug;
           a.textContent = c.titulo;
           fila.appendChild(a);
           var bar = document.createElement("div");
@@ -1218,7 +1218,7 @@ def page(title, body, description="", image_abs="", url_abs="",
                 continue
             abierta = any(s == curso_actual for s, _ in cursos_cat)
             links = "".join(
-                f'<a class="sub{" activo" if s == curso_actual else ""}" href="{s}.html">{esc(t)}</a>'
+                f'<a class="sub{" activo" if s == curso_actual else ""}" href="/{s}">{esc(t)}</a>'
                 for s, t in cursos_cat)
             bloques.append(
                 f'<div class="cat{" abierta" if abierta else ""}">'
@@ -1244,7 +1244,7 @@ def page(title, body, description="", image_abs="", url_abs="",
 </head>
 <body>
 <header class="app-topbar">
-  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <a class="brand" href="/"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
   <div class="area-usuario" id="area-usuario">
     <form id="form-usuario" hidden>
       <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
@@ -1257,13 +1257,13 @@ def page(title, body, description="", image_abs="", url_abs="",
   </div>
 </header>
 <aside class="sidebar">
-  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <a class="brand" href="/"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
   <nav>
-    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
-    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a data-nav="inicio" href="/"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="/#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
     {subcursos}
-    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
-    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a data-nav="progreso" href="/progreso"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="/#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
   </nav>
   <div class="progreso-general" id="progreso-general">
     <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
@@ -1275,10 +1275,10 @@ def page(title, body, description="", image_abs="", url_abs="",
 {body}
 </main>
 <nav class="nav-inferior">
-  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
-  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
-  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
-  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+  <a data-nav="inicio" href="/"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="/#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="/progreso"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="/#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
 </nav>
 <footer>Aula Conjunta · Routicket — Esta versión guarda tu avance en este navegador. Exporta un respaldo para cambiar de dispositivo.</footer>
 {datos_json}
@@ -1299,7 +1299,7 @@ def render_curso(slug, c, actividades, cursos_nav, datos_cursos):
     fb = f"https://www.facebook.com/sharer/sharer.php?u={url_q}"
     tg = f"https://t.me/share/url?url={url_q}&text={texto_share}"
     parts = []
-    parts.append('<p><a href="index.html">&larr; Aula Conjunta</a></p>')
+    parts.append('<p><a href="/">&larr; Aula Conjunta</a></p>')
     parts.append(f'<div class="hero"><p class="eyebrow">Aula Conjunta</p>'
                  f"<h1>{esc(c['titulo'])}</h1><p>{esc(c['subtitulo'])}</p></div>")
     if IMAGENES.get(slug):
@@ -1406,7 +1406,7 @@ def render_curso(slug, c, actividades, cursos_nav, datos_cursos):
         parts.append(f"<h2>{esc(c['cierre_titulo'])}</h2>")
     for p in c.get("cierre", []):
         parts.append(f"<p>{esc(p)}</p>")
-    parts.append('<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> '
+    parts.append('<p><a class="btn" href="/">&larr; Volver al catálogo</a> '
                  '<a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>')
     return page(c["titulo"], "\n".join(parts),
                 description=c["subtitulo"], image_abs=og_image_abs(slug),
@@ -1424,7 +1424,7 @@ def render_progreso(datos_cursos, cursos_nav):
         '<p id="resumen-progreso">Activa JavaScript para ver tu progreso.</p>'
         '<div id="lista-progreso"></div>'
         "</div></div>"
-        '<p><a class="btn" href="index.html">&larr; Volver al catálogo</a></p>'
+        '<p><a class="btn" href="/">&larr; Volver al catálogo</a></p>'
     )
     return page("Mi progreso", body,
                 description="Tu avance en Aula Conjunta: lecciones, actividades y puntos por curso.",
@@ -1483,11 +1483,11 @@ def main():
         img = (f'<img class="card-img" src="{esc(IMAGENES[slug])}" '
                f'alt="{esc(c["titulo"])}" loading="lazy">') if IMAGENES.get(slug) else ""
         cards.append(
-            f'<div class="card">{img}<h2><a href="{slug}.html">{esc(c["titulo"])}</a>{tag}</h2>'
+            f'<div class="card">{img}<h2><a href="/{slug}">{esc(c["titulo"])}</a>{tag}</h2>'
             f"<p>{esc(c['subtitulo'])}</p>"
             f'<p class="chips"><span>{nm} módulos</span><span>{nl} lecciones</span><span>{na} actividades</span>{"" if not np_ else f"<span>{np_} pendientes</span>"}<span>Precio por confirmar</span></p>'
             f'<div class="mini-progreso" data-curso="{slug}" data-total="{nl + na}"><div class="mini-relleno" style="width:0%"></div></div><p class="mini-texto"></p>'
-            f'<p><a class="btn" href="{slug}.html">Ver curso</a></p></div>')
+            f'<p><a class="btn" href="/{slug}">Ver curso</a></p></div>')
     temas = []
     for titulo, estado in TEMAS_BLOG:
         chip = "Borrador listo" if estado == "borrador" else "Próximamente"
