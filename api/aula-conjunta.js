@@ -73,7 +73,8 @@ async function githubRequest(path, options = {}) {
       "X-GitHub-Api-Version": "2022-11-28",
       ...(options.method === "PUT" ? { "Content-Type": "application/json" } : {})
     },
-    ...(options.body ? { body: JSON.stringify(options.body) } : {}), cache: "no-store"
+    ...(options.body ? { body: JSON.stringify(options.body) } : {}), cache: "no-store",
+    signal: AbortSignal.timeout(15000)
   });
   if (response.status === 404 && options.method !== "PUT") return null;
   const payload = await response.json().catch(() => ({}));
@@ -171,9 +172,17 @@ function bearer(req) {
 
 async function routicketProfile(accessToken, requiredScopes = []) {
   if (!accessToken || accessToken.length > 2048) throw Object.assign(new Error("not_authenticated"), { status: 401 });
-  const response = await fetch("https://routicket.com/oauth/userinfo.php", {
-    headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" }, cache: "no-store"
-  });
+  let response;
+  try {
+    response = await fetch("https://routicket.com/oauth/userinfo.php", {
+      headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" }, cache: "no-store",
+      signal: AbortSignal.timeout(10000)
+    });
+  } catch (_) {
+    // Routicket no respondió: la verificación no puede quedarse colgada para
+    // siempre; se devuelve 503 y el loader muestra el error con reintento.
+    throw Object.assign(new Error("oauth_unavailable"), { status: 503 });
+  }
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.ok || !result.user) throw Object.assign(new Error("oauth_session_expired"), { status: 401 });
   const email = normalizeEmail(result.user.email);

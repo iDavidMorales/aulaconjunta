@@ -41,7 +41,8 @@ async function servePrivateCourse(request, page) {
   endpoint.searchParams.set("page", page);
   return fetch(endpoint, {
     headers: { Cookie: request.headers.get("cookie") || "" },
-    cache: "no-store"
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000)
   });
 }
 
@@ -100,6 +101,12 @@ function showLocked(needsLogin){
  if(needsLogin)addLink("Iniciar sesión o crear cuenta Routicket","/oauth-login.html","tertiary");
  footnote.textContent=needsLogin?"Necesitas una cuenta Routicket para validar tu suscripción o completar la compra.":"Si ya compraste este curso, inicia sesión con la cuenta Routicket usada para el pago y vuelve a abrirlo.";
 }
+function fetchTimeout(url,options,ms){
+ var controller=new AbortController();
+ var timer=setTimeout(function(){controller.abort();},ms||15000);
+ var opts=Object.assign({},options||{},{signal:controller.signal});
+ return fetch(url,opts).finally(function(){clearTimeout(timer);});
+}
 function showError(text){
  spinner.hidden=true;mark.hidden=false;mark.textContent="!";
  title.textContent="No pudimos verificar el acceso";
@@ -115,7 +122,7 @@ async function load(){
  try{tokens=JSON.parse(sessionStorage.getItem("ac-oauth-tokens")||"{}")}catch(_){}
  if(!tokens.access_token){showLocked(true);return;}
  try{
-  var access=await fetch("/api/aula-conjunta?action=course-access",{method:"GET",credentials:"same-origin",cache:"no-store",headers:{Authorization:"Bearer "+tokens.access_token,Accept:"application/json"}});
+  var access=await fetchTimeout("/api/aula-conjunta?action=course-access",{method:"GET",credentials:"same-origin",cache:"no-store",headers:{Authorization:"Bearer "+tokens.access_token,Accept:"application/json"}},15000);
   var accessData=await access.json().catch(function(){return{}});
   if(!access.ok||!accessData.ok){
    if(access.status===401){showLocked(true);footnote.textContent="Tu sesión Routicket venció. Vuelve a conectarte para recuperar tu acceso.";return;}
@@ -124,7 +131,7 @@ async function load(){
   var owned=Array.isArray(accessData.purchasedCourses)&&accessData.purchasedCourses.includes(course);
   if(!accessData.active&&!owned){showLocked(false);return;}
   message.textContent="Acceso confirmado. Cargando el contenido del curso…";
-  var content=await fetch("/api/aula-conjunta?action=course-content&page="+encodeURIComponent(page),{credentials:"same-origin",cache:"no-store",headers:{Accept:"text/html"}});
+  var content=await fetchTimeout("/api/aula-conjunta?action=course-content&page="+encodeURIComponent(page),{credentials:"same-origin",cache:"no-store",headers:{Accept:"text/html"}},15000);
   var type=(content.headers.get("content-type")||"").toLowerCase();
   if(!content.ok||!type.includes("text/html"))throw new Error("El servidor no pudo entregar el contenido ("+content.status+").");
   var html=await content.text();
@@ -135,7 +142,10 @@ async function load(){
   view.searchParams.set("view","1");
   location.replace(view.toString());
  }catch(error){
-  showError(error&&error.message?error.message:"Ocurrió un error al cargar el curso. Inténtalo de nuevo.");
+  var msg=error&&error.message?error.message:"Ocurrió un error al cargar el curso. Inténtalo de nuevo.";
+  if(error&&error.name==="AbortError")msg="Routicket tardó demasiado en responder. Revisa tu conexión y reinténtalo.";
+  else if(msg==="oauth_unavailable"||msg==="server_error"||msg==="course_access_unavailable")msg="No se pudo verificar el acceso con Routicket. Inténtalo de nuevo en unos minutos.";
+  showError(msg);
  }
 }
 load();
@@ -174,9 +184,12 @@ export default async function courseAccessProxy(request) {
   const premium = validCookie(cookieValue(cookies, "ac_premium"), "premium", "aulaconjunta-premium-access-v1");
   const ownedCourses = validCookie(cookieValue(cookies, "ac_course_access"), "courses", "aulaconjunta-course-access-v1");
   if (premium || (Array.isArray(ownedCourses?.courses) && ownedCourses.courses.includes(course))) {
-    const response = await servePrivateCourse(request, `${page}.html`);
-    const contentType = (response.headers.get("content-type") || "").toLowerCase();
-    if (response.ok && contentType.includes("text/html")) return response;
+    let response = null;
+    try { response = await servePrivateCourse(request, `${page}.html`); } catch (_) { response = null; }
+    if (response) {
+      const contentType = (response.headers.get("content-type") || "").toLowerCase();
+      if (response.ok && contentType.includes("text/html")) return response;
+    }
     // Cookie vencida o contenido no entregado: el navegador puede renovar la autorización
     // con el token OAuth que conserva en sessionStorage y reintentar la lectura segura.
   }
