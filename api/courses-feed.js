@@ -51,7 +51,7 @@ async function loadCatalog() {
   });
   if (!response.ok) throw new Error("catalog_source_unavailable");
   const html = await response.text();
-  const match = html.match(/<script\\b[^>]*id=["']datos-cursos["'][^>]*>([\\s\\S]*?)<\\/script>/i);
+  const match = html.match(/<script\b[^>]*id=["']datos-cursos["'][^>]*>([\s\S]*?)<\/script>/i);
   if (!match) throw new Error("catalog_not_found");
   const parsed = JSON.parse(match[1]);
   const courses = cleanCourses(parsed);
