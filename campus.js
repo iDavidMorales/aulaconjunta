@@ -9,7 +9,7 @@
   if (head && !document.querySelector('link[data-ac-campus-styles]')) {
     var styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
-    styleLink.href = "/campus.css?v=20261206-2";
+    styleLink.href = "/campus.css?v=20261207-1";
     styleLink.setAttribute("data-ac-campus-styles", "true");
     head.appendChild(styleLink);
   }
@@ -201,10 +201,74 @@
     return a;
   }
   var topbar = document.querySelector(".app-topbar");
-  var topBrand = topbar && topbar.querySelector(".brand");
-  if (topbar && topBrand && !topbar.querySelector(".ac-campus-top-link")) {
-    var topLink = makeNavLink("ac-campus-top-link");
-    topbar.insertBefore(topLink, document.getElementById("area-usuario") || null);
+  var sidebar = document.querySelector(".sidebar");
+  var accountArea = document.getElementById("area-usuario");
+  var sideNav = document.querySelector(".sidebar nav");
+  /* En fichas de curso, los accesos y la cuenta viven en el menú lateral.
+     La cabecera queda reservada para la marca y el botón de menú móvil. */
+  if (sidebar && accountArea && accountArea.parentNode !== sidebar) {
+    var sidebarBrand = sidebar.querySelector(".brand");
+    if (sidebarBrand && sidebarBrand.nextSibling) sidebar.insertBefore(accountArea, sidebarBrand.nextSibling);
+    else sidebar.insertBefore(accountArea, sidebar.firstChild);
+  }
+  var oldHeaderStudyLink = document.querySelector(".app-topbar .ac-header-study-link");
+  if (oldHeaderStudyLink) oldHeaderStudyLink.remove();
+  var oldCampusTopLink = document.querySelector(".app-topbar .ac-campus-top-link");
+  if (oldCampusTopLink) oldCampusTopLink.remove();
+  if (topbar && sidebar && !document.getElementById("ac-mobile-menu-toggle")) {
+    var menuToggle = document.createElement("button");
+    menuToggle.type = "button";
+    menuToggle.id = "ac-mobile-menu-toggle";
+    menuToggle.className = "ac-mobile-menu-toggle";
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-controls", "ac-course-sidebar");
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menú</span>';
+    topbar.appendChild(menuToggle);
+    sidebar.id = "ac-course-sidebar";
+    var closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "ac-sidebar-close";
+    closeButton.setAttribute("aria-label", "Cerrar menú");
+    closeButton.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+    sidebar.insertBefore(closeButton, sidebar.firstChild);
+    var backdrop = document.createElement("div");
+    backdrop.className = "ac-sidebar-backdrop";
+    backdrop.hidden = true;
+    backdrop.setAttribute("aria-hidden", "true");
+    topbar.insertAdjacentElement("afterend", backdrop);
+    document.body.classList.add("ac-mobile-menu-ready");
+    function setCourseMenu(open) {
+      sidebar.classList.toggle("ac-menu-open", open);
+      document.body.classList.toggle("ac-menu-lock", open);
+      backdrop.hidden = !open;
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      menuToggle.innerHTML = open
+        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Cerrar</span>'
+        : '<i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menú</span>';
+      if (open) closeButton.focus();
+      else menuToggle.focus();
+    }
+    menuToggle.addEventListener("click", function () { setCourseMenu(!sidebar.classList.contains("ac-menu-open")); });
+    closeButton.addEventListener("click", function () { setCourseMenu(false); });
+    backdrop.addEventListener("click", function () { setCourseMenu(false); });
+    sidebar.querySelectorAll("nav a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia("(max-width: 1023px)").matches) setCourseMenu(false);
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && sidebar.classList.contains("ac-menu-open")) setCourseMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 1024) {
+        sidebar.classList.remove("ac-menu-open");
+        document.body.classList.remove("ac-menu-lock");
+        backdrop.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
   var sideNav = document.querySelector(".sidebar nav");
   if (sideNav && !sideNav.querySelector('[data-nav="estudio"]')) {
