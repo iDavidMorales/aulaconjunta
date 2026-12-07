@@ -43,6 +43,18 @@ const COURSE_TITLES = {
   "integraciones-mercado-pago-libre": "Integraciones con Mercado Pago y Mercado Libre"
 };
 
+const COURSE_IMAGES = {
+  "de-cero-a-vender": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80",
+  "muse-de-0-a-100": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+  "automatizacion-con-muse": "https://aulaconjunta.vercel.app/img/automatizacion-con-muse.webp",
+  "marketing-redes-sociales": "https://aulaconjunta.vercel.app/img/marketing-redes-sociales.webp",
+  "campanas-publicitarias": "https://aulaconjunta.vercel.app/img/campanas-publicitarias.webp",
+  "ventas-whatsapp-marketplace": "https://aulaconjunta.vercel.app/img/ventas-whatsapp-marketplace.webp",
+  "routicket-para-negocios": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80",
+  "contabilidad-basica": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80",
+  "excel-desde-cero": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+  "integraciones-mercado-pago-libre": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+};
 const COURSE_PRICE_MXN = 10;
 const ACCESS_CHECK_TIMEOUT_MS = 8000;
 
@@ -117,6 +129,11 @@ small{display:block;color:#738096;margin-top:18px}
  */
 function coursePaywall(request, page, course) {
   const title = COURSE_TITLES[course] || "Este curso";
+  const image = COURSE_IMAGES[course] || "";
+  const pageUrl = new URL("/" + course, request.url).toString();
+  const imageMeta = image.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const titleMeta = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const pageMeta = pageUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const titleJson = JSON.stringify(title);
   const slugJson = JSON.stringify(course);
   const destination = new URL("/index.html", request.url);
@@ -129,8 +146,14 @@ function coursePaywall(request, page, course) {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${title} · Aula Conjunta</title>
-<style>${PAGE_STYLE}</style></head>
-<body><main><div class="mark" aria-hidden="true">🔒</div><h1>${title}</h1><p class="price">Curso de pago · $${COURSE_PRICE_MXN} MXN · acceso permanente</p><p>Este curso se compra una sola vez con tu Wallet Routicket. También está incluido con una suscripción activa de Aula Premium o Routicket Pro.</p><p id="ac-paywall-status" role="status" aria-live="polite">Si ya compraste este curso, inicia sesión con la cuenta Routicket usada para el pago y se abrirá solo.</p><p id="ac-paywall-error" hidden></p><div class="actions" id="actions"><button type="button" id="ac-paywall-verify">Ya lo compré · Verificar mi acceso</button><button type="button" id="ac-paywall-login" class="secondary">Iniciar sesión con Routicket</button><a href="${catalogPlain}">Ver este curso en el catálogo</a><a href="/index.html#catalogo" class="tertiary">Volver al catálogo</a></div><div id="actividades" data-curso="${course}"><p class="note">Compra individual · $${COURSE_PRICE_MXN} MXN · acceso permanente. El pago se confirma con tu Wallet Routicket y no se vuelve a cobrar al abrir el curso.</p></div><small>Aula Conjunta · Cursos y aprendizaje — No se realizará ningún cobro al verificar el acceso.</small></main>
+<meta name="description" content="${titleMeta} · Curso de Aula Conjunta con acceso permanente.">
+<meta property="og:title" content="${titleMeta} · Aula Conjunta">
+<meta property="og:description" content="${titleMeta} · Curso de Aula Conjunta. Consulta el acceso y compra desde tu Wallet Routicket.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:url" content="${pageMeta}">
+${imageMeta ? `<meta property="og:image" content="${imageMeta}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${imageMeta}">` : ""}
+<style>${PAGE_STYLE}.course-cover{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:14px;margin:0 auto 18px}</style></head>
+<body><main><div class="mark" aria-hidden="true">🔒</div>${image ? `<img class="course-cover" src="${imageMeta}" alt="${titleMeta}" width="1200" height="630" fetchpriority="high">` : ""}<h1>${title}</h1><p class="price">Curso de pago · $${COURSE_PRICE_MXN} MXN · acceso permanente</p><p>Este curso se compra una sola vez con tu Wallet Routicket. También está incluido con una suscripción activa de Aula Premium o Routicket Pro.</p><p id="ac-paywall-status" role="status" aria-live="polite">Si ya compraste este curso, inicia sesión con la cuenta Routicket usada para el pago y se abrirá solo.</p><p id="ac-paywall-error" hidden></p><div class="actions" id="actions"><button type="button" id="ac-paywall-verify">Ya lo compré · Verificar mi acceso</button><button type="button" id="ac-paywall-login" class="secondary">Iniciar sesión con Routicket</button><a href="${catalogPlain}">Ver este curso en el catálogo</a><a href="/index.html#catalogo" class="tertiary">Volver al catálogo</a></div><div id="actividades" data-curso="${course}"><p class="note">Compra individual · $${COURSE_PRICE_MXN} MXN · acceso permanente. El pago se confirma con tu Wallet Routicket y no se vuelve a cobrar al abrir el curso.</p></div><small>Aula Conjunta · Cursos y aprendizaje — No se realizará ningún cobro al verificar el acceso.</small></main>
 <script src="/app.js" defer></script>
 <script>
 (function(){
