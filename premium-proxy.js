@@ -7,7 +7,10 @@ import { next } from "@vercel/functions";
  * Principio: la navegación a un curso de paga SIEMPRE devuelve un documento
  * final y usable, sin pasos intermedios que se puedan quedar colgados.
  *
- * - Con cookie de acceso válida -> se sirve el HTML del curso directamente.
+ * - Con cookie de acceso válida -> se redirige (302) al contenido directo
+ *   de la API: el fetch interno del proxy a la API se atora y deja la
+ *   pestaña en blanco; la API directa sí responde, inyecta <base> y
+ *   replaceState, así que la barra queda en la URL bonita del curso.
  * - Sin cookie válida -> se sirve la pantalla de compra (paywall) completa:
  *   precio, compra con Wallet, inicio de sesión y verificación de acceso.
  *   La página es usable sin JavaScript; el JS solo mejora (verificación
@@ -41,7 +44,6 @@ const COURSE_TITLES = {
 };
 
 const COURSE_PRICE_MXN = 10;
-const CONTENT_TIMEOUT_MS = 12000;
 const ACCESS_CHECK_TIMEOUT_MS = 8000;
 
 /* --- Cookies firmadas (misma firma y validación que antes, sin cambios) --- */
@@ -72,22 +74,6 @@ function validCookie(value, kind, purpose) {
     if (parsed.v !== 1 || parsed.kind !== kind || !Number.isInteger(parsed.sub) || parsed.sub < 1 || Number(parsed.exp) <= Math.floor(Date.now() / 1000)) return null;
     return parsed;
   } catch (_) { return null; }
-}
-
-/* --- Contenido del curso: una sola llamada, con límite, o nada --- */
-
-async function fetchCourseContent(request, page) {
-  const endpoint = new URL("/api/aula-conjunta", request.url);
-  endpoint.searchParams.set("action", "course-content");
-  endpoint.searchParams.set("page", page);
-  const response = await fetch(endpoint, {
-    headers: { Cookie: request.headers.get("cookie") || "", Accept: "text/html" },
-    cache: "no-store",
-    signal: AbortSignal.timeout(CONTENT_TIMEOUT_MS)
-  });
-  const contentType = (response.headers.get("content-type") || "").toLowerCase();
-  if (!response.ok || !contentType.includes("text/html")) return null;
-  return response;
 }
 
 function htmlResponse(html, status) {
@@ -201,25 +187,6 @@ try{if(readTokens().access_token){checkAccess();}}catch(_){}
   return htmlResponse(html, 200);
 }
 
-/*
- * Error al entregar el contenido (la API no respondió o devolvió algo
- * que no es el curso). Solo se muestra cuando el usuario SÍ tiene acceso
- * (cookie válida): a quien no lo tiene se le muestra el paywall, nunca
- * se le pide comprar algo que ya pagó.
- */
-function courseError(request, page, course) {
-  const title = COURSE_TITLES[course] || "Este curso";
-  const selfUrl = JSON.stringify(request.url);
-  const html = `<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>No pudimos cargar el curso · Aula Conjunta</title>
-<style>${PAGE_STYLE}</style></head>
-<body><main><div class="mark" aria-hidden="true">!</div><h1>No pudimos cargar el curso</h1><p>«${title}» no respondió a tiempo. Tu acceso sigue guardado y no se realizó ningún cobro.</p><div class="actions"><a href="${request.url}">Reintentar</a><a href="/index.html#catalogo" class="secondary">Volver al catálogo</a></div><small>Aula Conjunta · Cursos y aprendizaje</small></main>
-<script>try{document.querySelector(".actions a").addEventListener("click",function(){location.reload();});}catch(_){}</script></body></html>`;
-  return htmlResponse(html, 503);
-}
 
 function notFound() {
   return new Response("No encontrado", {
@@ -247,13 +214,15 @@ export default async function courseAccessProxy(request) {
   const premium = validCookie(cookieValue(cookies, "ac_premium"), "premium", "aulaconjunta-premium-access-v1");
   const ownedCourses = validCookie(cookieValue(cookies, "ac_course_access"), "courses", "aulaconjunta-course-access-v1");
   if (premium || (Array.isArray(ownedCourses?.courses) && ownedCourses.courses.includes(course))) {
-    // Acceso válido: el contenido se sirve en esta misma navegación.
-    // Si no llega, página de error (nunca el paywall: ya pagó).
-    try {
-      const response = await fetchCourseContent(request, `${page}.html`);
-      if (response) return response;
-    } catch (_) { /* cae a la página de error */ }
-    return courseError(request, `${page}.html`, course);
+    // Acceso válido: redirigir al contenido directo de la API.
+    // El fetch interno del proxy (función a función por URL pública) se
+    // atora y deja la pestaña en blanco; la API directa sí responde.
+    // La API inyecta <base> y replaceState, así que la barra queda en
+    // la URL bonita del curso. Nunca el paywall: ya pagó.
+    const api = new URL("/api/aula-conjunta", request.url);
+    api.searchParams.set("action", "course-content");
+    api.searchParams.set("page", `${page}.html`);
+    return Response.redirect(api, 302);
   }
 
   // Sin cookie válida: pantalla de compra completa, sin pasos intermedios.
