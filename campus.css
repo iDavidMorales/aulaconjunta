@@ -218,3 +218,42 @@ html[data-ac-theme="dark"] .ac-notification-row{color:#e8edf5;border-color:#3741
  .ac-commerce-grid .ac-panel{padding:18px}
  .ac-community-actions>*{flex:1 1 100%}
 }
+
+
+/* Header de fichas individuales: limpio y con navegación dentro del drawer */
+.app-topbar{min-height:60px;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.app-topbar .brand{white-space:nowrap;min-width:0}
+.ac-mobile-menu-toggle{display:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:42px;padding:9px 13px;border:1px solid rgba(255,255,255,.25);border-radius:11px;background:rgba(255,255,255,.10);color:#fff;font:700 14px inherit;cursor:pointer}
+.ac-mobile-menu-toggle i{font-size:18px}
+.ac-sidebar-close{display:none}
+.sidebar .area-usuario{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:14px 0;padding:13px;border:1px solid #dce7cf;border-radius:13px;background:#f5f8ef}
+.sidebar .area-usuario form{display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin:0}
+.sidebar .area-usuario input{width:100%;max-width:none;min-width:0;min-height:42px;padding:10px 12px;border:1px solid #d4ddc8;border-radius:9px;background:#fff;color:#17243e;font:inherit;font-size:14px}
+.sidebar .area-usuario form button,.sidebar .area-usuario #boton-salir{width:100%;min-height:42px;padding:10px 12px;border:0;border-radius:9px;background:#97ca3f;color:#121f3d;font-weight:700;cursor:pointer}
+.sidebar .area-usuario .link-routicket,.sidebar .area-usuario .ac-header-study-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;padding:9px 10px;border:1px solid #dce7cf;border-radius:9px;background:#fff;color:#121f3d;font-size:13px;font-weight:700;text-decoration:none}
+.sidebar .area-usuario #saludo-usuario{display:block;color:#121f3d;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.sidebar .area-usuario #saludo-usuario[hidden]{display:none!important}
+.ac-sidebar-backdrop[hidden]{display:none!important}
+@media(max-width:1023px){
+ body.ac-mobile-menu-ready{padding-left:0!important}
+ body.ac-mobile-menu-ready .app-topbar{position:sticky;top:0;z-index:80;min-height:58px;padding:8px 12px;background:#121f3d;box-shadow:0 3px 14px rgba(18,31,61,.14)}
+ body.ac-mobile-menu-ready .app-topbar .brand{font-size:17px;gap:7px}
+ body.ac-mobile-menu-ready .app-topbar .brand small{display:none}
+ body.ac-mobile-menu-ready .ac-mobile-menu-toggle{display:inline-flex;flex:0 0 auto}
+ body.ac-mobile-menu-ready .sidebar{display:block!important;position:fixed!important;z-index:100;inset:0 auto 0 0;width:min(88vw,350px)!important;max-width:350px;height:100dvh;box-sizing:border-box;margin:0;padding:18px 14px 28px!important;border:0!important;border-radius:0 18px 18px 0;background:#fff!important;box-shadow:16px 0 42px rgba(12,24,44,.22);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-110%);visibility:hidden;transition:transform .24s ease,visibility .24s ease}
+ body.ac-mobile-menu-ready .sidebar.ac-menu-open{transform:translateX(0);visibility:visible}
+ body.ac-mobile-menu-ready .sidebar>.brand{display:flex;align-items:center;min-height:40px;padding:0 46px 0 2px;color:#121f3d;font-size:18px}
+ body.ac-mobile-menu-ready .sidebar>.brand small{color:#5b7a1e}
+ body.ac-mobile-menu-ready .ac-sidebar-close{display:grid;place-items:center;position:absolute;top:17px;right:14px;width:38px;height:38px;border:0;border-radius:11px;background:#edf3e3;color:#121f3d;font-size:19px;cursor:pointer}
+ body.ac-mobile-menu-ready .sidebar nav{margin-top:10px}
+ body.ac-mobile-menu-ready .sidebar nav a{min-height:42px;padding:10px;border-radius:10px}
+ body.ac-mobile-menu-ready .sidebar nav .cat-btn{width:100%;min-height:42px}
+ body.ac-mobile-menu-ready .ac-sidebar-backdrop{position:fixed;z-index:90;inset:0;background:rgba(11,20,36,.48);backdrop-filter:blur(2px)}
+ body.ac-mobile-menu-ready.ac-menu-lock{overflow:hidden}
+ body.ac-mobile-menu-ready .sidebar .progreso-general{margin-top:18px}
+}
+@media(min-width:1024px){
+ .ac-mobile-menu-toggle,.ac-sidebar-close,.ac-sidebar-backdrop{display:none!important}
+ .sidebar .area-usuario{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
