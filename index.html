@@ -321,10 +321,50 @@ main>.card:last-of-type p{font-size:13px;line-height:1.6}
   display:inline-block;flex:0 0 auto;line-height:1;opacity:1;visibility:visible
 }
 
+
+/* Header limpio y menú lateral móvil */
+.app-topbar{min-height:60px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.app-topbar .brand{white-space:nowrap}
+.menu-toggle{display:none;align-items:center;gap:8px;padding:9px 13px;min-height:42px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.10);color:#fff;font:700 14px inherit;cursor:pointer}
+.menu-toggle i{font-size:18px}
+.sidebar-close{display:none}
+.sidebar .area-usuario{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:16px 0;padding:14px;background:#f5f8ef;border:1px solid var(--borde);border-radius:14px}
+.sidebar .area-usuario form{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+.sidebar .area-usuario input{width:100%;max-width:none;min-height:42px;padding:10px 12px;border:1px solid var(--borde);border-radius:9px;background:#fff;font:inherit;font-size:14px}
+.sidebar .area-usuario form button,.sidebar .area-usuario #boton-salir{width:100%;min-height:42px;padding:10px 12px;border:0;border-radius:9px;background:var(--verde);color:var(--azul);font-weight:700;cursor:pointer}
+.sidebar .area-usuario .link-routicket{display:block;text-align:center;padding:9px 10px;border-radius:9px;background:#fff;color:var(--azul);font-weight:700;text-decoration:none;border:1px solid var(--borde)}
+.sidebar .area-usuario #saludo-usuario{font-weight:700;color:var(--azul);overflow-wrap:anywhere}
+.sidebar-backdrop[hidden]{display:none}
+@media(max-width:1023px){
+ .app-topbar{position:sticky;top:0;z-index:55;background:var(--azul);box-shadow:0 2px 12px rgba(0,0,0,.10)}
+ .app-topbar .brand{font-size:18px}
+ .app-topbar .brand>i{font-size:21px}
+ .menu-toggle{display:inline-flex}
+ .sidebar{display:block;position:fixed;z-index:75;top:0;bottom:0;left:0;width:min(88vw,340px);padding:18px 14px 28px;background:#fff;overflow-y:auto;overscroll-behavior:contain;box-shadow:12px 0 36px rgba(0,0,0,.18);transform:translateX(-110%);visibility:hidden;transition:transform .24s ease,visibility .24s ease}
+ .sidebar.menu-abierto{transform:translateX(0);visibility:visible}
+ .sidebar .brand{padding-right:44px;color:var(--azul)}
+ .sidebar-close{display:flex;position:absolute;top:16px;right:14px;width:36px;height:36px;align-items:center;justify-content:center;border:0;border-radius:10px;background:#edf2e5;color:var(--azul);font-size:19px;cursor:pointer}
+ .sidebar nav{margin-top:8px}
+ .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+ .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+ .sidebar nav .sub{display:block;padding:9px 10px 9px 42px;font-size:14px;font-weight:400}
+ .sidebar .progreso-general{margin-top:18px;border-top:1px solid var(--borde);padding-top:14px}
+ .sidebar-backdrop{position:fixed;z-index:65;inset:0;background:rgba(13,24,39,.48);backdrop-filter:blur(2px)}
+ body.sidebar-open{overflow:hidden}
+}
+@media(min-width:1024px){.menu-toggle,.sidebar-close,.sidebar-backdrop{display:none!important}.sidebar{transform:none;visibility:visible}}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
 </style>
 </head>
 <body>
 <header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menú</span></button>
+</header>
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
   <div class="area-usuario" id="area-usuario">
     <form id="form-usuario">
@@ -336,9 +376,6 @@ main>.card:last-of-type p{font-size:13px;line-height:1.6}
     <button id="boton-salir" type="button" hidden>Salir</button>
     <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
   </div>
-</header>
-<aside class="sidebar">
-  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
   <nav>
     <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
     <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
@@ -427,5 +464,17 @@ main>.card:last-of-type p{font-size:13px;line-height:1.6}
 <script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 25, "actividades": 0, "total": 25}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 0, "total": 20}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 21, "actividades": 0, "total": 21}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "xampp-desde-cero", "titulo": "Instalar XAMPP desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "crear-mascota-con-muse", "titulo": "Crea la mascota de tu marca con Muse", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-mascota-muse", "titulo": "Videos publicitarios con tu mascota de Muse", "lecciones": 20, "actividades": 12, "total": 32}]</script>
 <script src="app.js" defer></script>
 
+<script id="sidebar-toggle-script">
+(function(){
+ const sidebar=document.getElementById('sidebar'),toggle=document.getElementById('menu-toggle'),close=document.getElementById('sidebar-close'),backdrop=document.getElementById('sidebar-backdrop');
+ if(!sidebar||!toggle||!close||!backdrop)return;
+ function setMenu(open){sidebar.classList.toggle('menu-abierto',open);document.body.classList.toggle('sidebar-open',open);backdrop.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+ toggle.addEventListener('click',()=>setMenu(!sidebar.classList.contains('menu-abierto')));
+ close.addEventListener('click',()=>setMenu(false));backdrop.addEventListener('click',()=>setMenu(false));
+ sidebar.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+ window.addEventListener('resize',()=>{if(window.innerWidth>=1024)setMenu(false)});
+})();
+</script>
 </body>
 </html>
