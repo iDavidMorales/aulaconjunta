@@ -276,6 +276,51 @@ main>.card:last-of-type p{font-size:13px;line-height:1.6}
 .ac-purchase-history-item small{margin-top:4px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .ac-history-open{flex:0 0 auto;min-height:40px}
 @media(max-width:560px){.ac-purchase-history{padding:13px}.ac-purchase-history-item{align-items:stretch;flex-direction:column;gap:9px}.ac-history-open{width:100%}}
+
+/* Header responsive: evita saltos, solapamientos y controles comprimidos */
+.app-topbar{
+  min-height:64px;gap:14px;padding:12px 20px;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);
+}
+.app-topbar .brand{flex:0 0 auto;white-space:nowrap;line-height:1.15}
+.app-topbar .brand>i{font-size:25px;color:var(--verde);margin-right:2px}
+.app-topbar .brand small{margin-left:2px;align-self:center}
+.area-usuario{min-width:0;gap:10px}
+.area-usuario form{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.area-usuario input{width:clamp(130px,15vw,190px);max-width:100%;min-height:42px}
+.area-usuario button{white-space:nowrap;min-height:42px}
+.area-usuario .link-routicket{white-space:nowrap;padding:8px 4px}
+@media(max-width:760px){
+  .app-topbar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+  .app-topbar .brand{font-size:18px;gap:6px}
+  .app-topbar .brand>i{font-size:22px}
+  .app-topbar .brand small{font-size:11px}
+  .area-usuario{width:100%;margin:0;display:flex;align-items:stretch;justify-content:flex-start;gap:8px}
+  .area-usuario form{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .area-usuario input{width:100%;min-width:0;max-width:none;padding:10px 9px}
+  .area-usuario form button{grid-column:1/-1;width:100%}
+  .area-usuario .link-routicket{font-size:13px}
+  #saludo-usuario{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .app-topbar{padding:9px 10px}
+  .app-topbar .brand{font-size:16px}
+  .area-usuario input{font-size:13px}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .app-topbar{align-items:flex-start}
+  .area-usuario{justify-content:flex-end}
+  .area-usuario form{justify-content:flex-end}
+}
+@media(min-width:1024px){
+  .app-topbar{padding:12px 24px}
+  .area-usuario{gap:12px}
+}
+/* Mantener visibles los iconos incluso con reglas globales de enlaces */
+.sidebar nav a i,.cat-btn>i,.nav-inferior a i,.app-topbar .brand>i{
+  display:inline-block;flex:0 0 auto;line-height:1;opacity:1;visibility:visible
+}
+
 </style>
 </head>
 <body>
