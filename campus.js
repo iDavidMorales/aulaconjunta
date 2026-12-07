@@ -811,12 +811,13 @@
       window.addEventListener("offline", function () { status.textContent = "Sin conexión · Las páginas guardadas siguen disponibles"; status.classList.add("offline"); });
       status.classList.toggle("offline", !navigator.onLine);
     }
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
-      var registerCampusWorker = function () {
-        navigator.serviceWorker.register("/sw.js").catch(function () {});
-      };
-      if (document.readyState === "complete") registerCampusWorker();
-      else window.addEventListener("load", registerCampusWorker, { once: true });
+    /* Sin service worker (7 dic 2026): el SW se elimino por completo porque el
+       viejo trababa las rutas de curso. Si queda un registro viejo, se quita
+       aqui; el sw.js kill-switch borra ademas todas las caches. */
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg) reg.unregister().catch(function () {});
+      }).catch(function () {});
     }
   }
   injectStatus();
