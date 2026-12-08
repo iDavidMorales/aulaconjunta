@@ -70,6 +70,18 @@ if (typeof document !== "undefined") {
     if (ariaLabel !== undefined && node.getAttribute("aria-label") !== ariaLabel) node.setAttribute("aria-label", ariaLabel);
     if (title !== undefined && node.title !== title) node.title = title;
   }
+  /* Estilos de los controles de progreso: aviso de bloqueo y desmarcar. */
+  if (!document.getElementById("ac-progreso-estilos")) {
+    var progresoStyle = document.createElement("style");
+    progresoStyle.id = "ac-progreso-estilos";
+    progresoStyle.textContent =
+      ".ac-aviso-bloqueo{margin:10px 0;padding:10px 12px;background:#fff8e1;border:1px solid #f0d48a;border-radius:10px;color:#7a5b00;font-size:14px;}" +
+      ".btn-desmarcar{margin:12px 0 0 8px;background:transparent;border:0;color:#526078;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 4px;}" +
+      ".btn-leccion.hecha{cursor:default;}" +
+      ".camino details.bloqueada summary{cursor:not-allowed;}";
+    document.head.appendChild(progresoStyle);
+  }
+
   /* Cabecera compacta: controles por icono, conservando accesibilidad. */
   if (!document.getElementById("ac-header-compact-style")) {
     var headerStyle = document.createElement("style");
@@ -977,6 +989,41 @@ if (typeof document !== "undefined") {
     history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(anchor));
   }
 
+  /* Bloqueo secuencial: una lección solo se abre si todas las anteriores
+     están terminadas. La primera lección siempre se puede abrir y las ya
+     terminadas se pueden repasar. Es un bloqueo de experiencia (el texto
+     sigue en el HTML); no es un bloqueo de pago. */
+  function idsLecciones() {
+    var ids = [];
+    document.querySelectorAll(".camino details[data-leccion]").forEach(function (d) { ids.push(d.getAttribute("data-leccion")); });
+    return ids;
+  }
+  function leccionBloqueada(id) {
+    var ids = idsLecciones();
+    var i = ids.indexOf(id);
+    if (i < 0) return false;
+    var p = progreso();
+    if (p[id]) return false;
+    for (var j = 0; j < i; j++) { if (!p[ids[j]]) return true; }
+    return false;
+  }
+  function mostrarAvisoBloqueo() {
+    var aviso = document.getElementById("ac-aviso-bloqueo");
+    if (!aviso) {
+      aviso = document.createElement("p");
+      aviso.id = "ac-aviso-bloqueo";
+      aviso.className = "ac-aviso-bloqueo";
+      aviso.setAttribute("role", "status");
+      var camino = document.querySelector(".camino");
+      if (!camino || !camino.parentNode) return;
+      camino.parentNode.insertBefore(aviso, camino);
+    }
+    aviso.textContent = "Primero termina la lección anterior para abrir esta.";
+    aviso.hidden = false;
+    if (aviso._acTimer) window.clearTimeout(aviso._acTimer);
+    aviso._acTimer = window.setTimeout(function () { aviso.hidden = true; }, 5000);
+  }
+
   /* Barra del curso + botones "Marcar como terminada". */
   var barra = document.getElementById("progreso-curso");
   var cursoActual = barra ? barra.getAttribute("data-curso") : null;
@@ -992,26 +1039,70 @@ if (typeof document !== "undefined") {
   }
   function pintarBoton(b) {
     var hecho = !!progreso()[b.getAttribute("data-leccion")];
-    b.textContent = hecho ? "Terminada — tocar para desmarcar" : "Marcar como terminada";
+    b.textContent = hecho ? "\u2713 Terminada" : "Marcar como terminada";
     b.classList.toggle("hecha", hecho);
+    b.disabled = hecho;
+    var des = b.parentNode ? b.parentNode.querySelector('.btn-desmarcar[data-leccion="' + b.getAttribute("data-leccion") + '"]') : null;
+    if (des) des.hidden = !hecho;
+  }
+  function avanzarALeccionSiguiente(idActual) {
+    var detalles = Array.from(document.querySelectorAll(".camino details[data-leccion]"));
+    var idx = -1;
+    detalles.forEach(function (d, i) { if (d.getAttribute("data-leccion") === idActual) idx = i; });
+    var siguiente = idx >= 0 ? detalles[idx + 1] : null;
+    if (siguiente) {
+      siguiente.open = true;
+      setLastStep(cursoActual, siguiente.id);
+      window.setTimeout(function () { siguiente.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    } else {
+      var acts = document.getElementById("actividades");
+      if (acts) window.setTimeout(function () { acts.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    }
   }
   if (barra) {
     document.querySelectorAll(".camino details[data-leccion]").forEach(function (detail) {
       var key = detail.getAttribute("data-leccion");
       detail.id = "leccion-" + key;
-      detail.addEventListener("toggle", function () { if (detail.open) setLastStep(cursoActual, detail.id); });
+      detail.addEventListener("toggle", function () {
+        if (!detail.open) return;
+        if (leccionBloqueada(key)) { detail.open = false; mostrarAvisoBloqueo(); return; }
+        setLastStep(cursoActual, detail.id);
+      });
+      var summary = detail.querySelector("summary");
+      if (summary) summary.addEventListener("click", function (e) {
+        if (!detail.open && leccionBloqueada(key)) { e.preventDefault(); mostrarAvisoBloqueo(); }
+      });
     });
     document.querySelectorAll(".btn-leccion").forEach(function (b) {
-      pintarBoton(b);
-      b.addEventListener("click", function () {
+      var idBtn = b.getAttribute("data-leccion");
+      var des = document.createElement("button");
+      des.type = "button";
+      des.className = "btn-desmarcar";
+      des.setAttribute("data-leccion", idBtn);
+      des.textContent = "Desmarcar";
+      des.title = "Quitar la marca de terminada de esta lección";
+      des.hidden = true;
+      des.addEventListener("click", function () {
         var p = progreso();
-        var id = b.getAttribute("data-leccion");
-        if (p[id]) { delete p[id]; } else { p[id] = true; }
-        setLastStep(cursoActual, "leccion-" + id);
+        delete p[idBtn];
         guardar(LS_PROGRESO, p);
         pintarBoton(b);
         pintarBarraCurso();
         pintarCamino();
+      });
+      if (b.parentNode) b.parentNode.insertBefore(des, b.nextSibling);
+      pintarBoton(b);
+      b.addEventListener("click", function () {
+        var p = progreso();
+        var id = b.getAttribute("data-leccion");
+        if (p[id]) return;
+        p[id] = true;
+        guardar(LS_PROGRESO, p);
+        setLastStep(cursoActual, "leccion-" + id);
+        pintarBoton(b);
+        pintarBarraCurso();
+        pintarCamino();
+        avanzarALeccionSiguiente(id);
       });
     });
     pintarBarraCurso();
@@ -1033,8 +1124,9 @@ if (typeof document !== "undefined") {
     }
   });
 
-  /* Camino de lecciones: hecha / actual / bloqueada. La bloqueada es
-     solo visual: leer sigue abierto para poder repasar cualquier lección. */
+  /* Camino de lecciones: hecha / actual / bloqueada. La bloqueada no se
+     puede abrir hasta terminar las anteriores (bloqueo de experiencia:
+     el texto sigue en el HTML; no es un bloqueo de pago). */
   function pintarCamino() {
     var pasos = document.querySelectorAll(".camino details");
     if (!pasos.length) return;
@@ -1049,6 +1141,11 @@ if (typeof document !== "undefined") {
       var estado = hecho ? "hecha" : (i === primero ? "actual" : "bloqueada");
       d.classList.remove("hecha", "actual", "bloqueada");
       d.classList.add(estado);
+      var sum = d.querySelector("summary");
+      if (sum) {
+        if (estado === "bloqueada") { sum.setAttribute("aria-disabled", "true"); sum.title = "Bloqueada: termina primero la lección anterior."; }
+        else { sum.removeAttribute("aria-disabled"); sum.removeAttribute("title"); }
+      }
       if (icono) icono.className = estado === "hecha" ? "fa-solid fa-check" : (estado === "actual" ? "fa-solid fa-play" : "fa-solid fa-lock");
     });
   }
@@ -1335,7 +1432,18 @@ if (typeof document !== "undefined") {
       var anchor = decodeURIComponent(location.hash.slice(1));
       if (!anchor) return;
       var target = document.getElementById(anchor);
-      if (target && target.tagName.toLowerCase() === "details") target.open = true;
+      if (target && target.tagName.toLowerCase() === "details") {
+        var clave = target.getAttribute("data-leccion");
+        if (clave && leccionBloqueada(clave)) {
+          var p0 = progreso();
+          var candidato = null;
+          document.querySelectorAll(".camino details[data-leccion]").forEach(function (d) {
+            if (!candidato && !p0[d.getAttribute("data-leccion")]) candidato = d;
+          });
+          target = candidato;
+        }
+        if (target) target.open = true;
+      }
       if (target) window.setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
     }
     openResumeTarget();
@@ -1463,7 +1571,7 @@ if (typeof document !== "undefined") {
 /* Carga la capa común del campus en portada, progreso y páginas de curso. */
 if (typeof document !== "undefined" && !document.querySelector("[data-ac-campus-loader]")) {
   var campusScript = document.createElement("script");
-  campusScript.src = "/campus.js?v=20261207-1";
+  campusScript.src = "/campus.js?v=20261208-1";
   campusScript.setAttribute("data-ac-campus-loader", "true");
   document.head.appendChild(campusScript);
 }

@@ -940,7 +940,7 @@
   });
   if (routicketNavLink) routicketNavLink.remove();
   var footer = document.querySelector("footer");
-  if (footer) footer.textContent = "Aula Conjunta · Routicket — El avance de esta versión se guarda en este navegador. Exporta un respaldo para cambiar de dispositivo.";
+  if (footer) footer.innerHTML = "Aula Conjunta · Routicket — El avance de esta versión se guarda en este navegador. Exporta un respaldo para cambiar de dispositivo. · <a href=\"/panel.html\">Panel</a>";
   /* Instalación PWA: botón persistente en escritorio + acceso flotante al ocultarse el header. */
   (function setupAppInstall() {
     var installed = false;
@@ -956,11 +956,13 @@
       ".ac-campus-top-link i{font-size:16px;}" +
       ".ac-install-button:hover,.ac-install-float:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(18,31,61,.22);}" +
       ".ac-install-button[hidden],.ac-install-float[hidden]{display:none!important;}" +
-      ".ac-install-float{position:fixed;right:22px;bottom:24px;z-index:1000;border-radius:999px;padding:14px 19px;}" +
-      ".ac-install-help{position:fixed;right:22px;bottom:82px;z-index:1001;width:min(330px,calc(100vw - 32px));padding:16px 18px;background:#fff;color:#121F3D;border:1px solid #dfe6d5;border-radius:16px;box-shadow:0 12px 36px rgba(18,31,61,.2);font:14px/1.5 Roboto,Arial,sans-serif;}" +
+      ".ac-install-float{position:fixed;right:16px;bottom:16px;z-index:1000;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:0;}" +
+      ".ac-install-float span{display:none;}" +
+      ".ac-install-float i{font-size:18px;}" +
+      ".ac-install-help{position:fixed;right:16px;bottom:72px;z-index:1001;width:min(330px,calc(100vw - 32px));padding:16px 18px;background:#fff;color:#121F3D;border:1px solid #dfe6d5;border-radius:16px;box-shadow:0 12px 36px rgba(18,31,61,.2);font:14px/1.5 Roboto,Arial,sans-serif;}" +
       ".ac-install-help strong{display:block;margin-bottom:6px;font-size:15px;}" +
       ".ac-install-help button{float:right;border:0;background:transparent;color:#526078;font-size:18px;cursor:pointer;}" +
-      "@media(max-width:767px){.ac-install-float{right:14px;bottom:78px;padding:12px 15px;}}";
+      "@media(max-width:767px){.ac-install-float{right:14px;bottom:78px;}}";
     if (!document.getElementById("ac-install-styles")) document.head.appendChild(installStyle);
 
     function isInstalled() {
@@ -974,6 +976,7 @@
       button.className = className;
       button.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i><span>Instalar Aula Conjunta</span>';
       button.setAttribute("aria-label", "Instalar Aula Conjunta en esta computadora");
+      button.title = "Instalar Aula Conjunta";
       parent.appendChild(button);
       return button;
     }
