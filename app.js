@@ -461,10 +461,10 @@ if (typeof document !== "undefined") {
     return button;
   }
   function ensurePurchaseHistory() {
-    var catalog = document.getElementById("catalogo");
-    if (!catalog) return null;
     var panel = document.getElementById("ac-purchase-history");
     if (panel) return panel;
+    var catalog = document.getElementById("catalogo");
+    if (!catalog || !catalog.hasAttribute("data-historial-compras")) return null;
     panel = document.createElement("section");
     panel.id = "ac-purchase-history";
     panel.className = "ac-purchase-history";
@@ -556,7 +556,6 @@ if (typeof document !== "undefined") {
   }
   function actualizarEstadoCompras() {
     var buttons = Array.from(document.querySelectorAll(".ac-buy-button[data-course-slug]"));
-    if (!buttons.length) return;
     var auth = currentTokens();
     if (!auth.access_token) {
       buttons.forEach(function (button) { setPurchaseButton(button, "Comprar con Wallet · $10 MXN", "unverified", false); });
@@ -582,8 +581,11 @@ if (typeof document !== "undefined") {
       });
     }).catch(function () {
       renderPurchaseHistory([]);
-      var historyMessage = ensurePurchaseHistory().querySelector(".ac-purchase-history-message");
-      historyMessage.textContent = "No se pudo consultar el historial. Pulsa un botón para reintentar la verificación; no se realizará ningún cobro.";
+      var panel = ensurePurchaseHistory();
+      if (panel) {
+        var historyMessage = panel.querySelector(".ac-purchase-history-message");
+        if (historyMessage) historyMessage.textContent = "No se pudo consultar el historial. Pulsa un botón para reintentar la verificación; no se realizará ningún cobro.";
+      }
       buttons.forEach(function (button) {
         setPurchaseButton(button, "Reintentar verificación", "verify", false);
         purchaseNote(button, "Estamos comprobando el acceso con Routicket. Este botón no cobrará.", "error");
@@ -1438,6 +1440,7 @@ if (typeof document !== "undefined") {
   var pagina = "cursos";
   if (ruta.indexOf("estudio") !== -1) pagina = "estudio";
   else if (ruta.indexOf("progreso") !== -1) pagina = "progreso";
+  else if (ruta.indexOf("mis-compras") !== -1) pagina = "compras";
   else if (ruta.indexOf("index.html") !== -1 || ruta === "/" || ruta === "") pagina = (hash === "#lo-nuevo" ? "blog" : "inicio");
   document.querySelectorAll("[data-nav]").forEach(function (a) {
     if (a.getAttribute("data-nav") === pagina) a.classList.add("activo");
