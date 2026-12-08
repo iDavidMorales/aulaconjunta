@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logra un negocio automatizado con inteligencia artificial generando contenido diario | Aula Conjunta | Routicket</title>
+<meta property="og:title" content="Logra un negocio automatizado con inteligencia artificial generando contenido diario | Aula Conjunta | Routicket">
+<meta property="og:description" content="Cómo generar contenido para redes sociales con IA">
+<meta property="og:image" content="https://aulaconjunta.vercel.app/img/negocio-automatizado-ia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://aulaconjunta.vercel.app/negocio-automatizado-ia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aula Conjunta">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Logra un negocio automatizado con inteligencia artificial generando contenido diario | Aula Conjunta | Routicket">
+<meta name="twitter:description" content="Cómo generar contenido para redes sociales con IA">
+<meta name="twitter:image" content="https://aulaconjunta.vercel.app/img/negocio-automatizado-ia.jpg">
+<meta name="twitter:image:alt" content="Logra un negocio automatizado con inteligencia artificial generando contenido diario">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+<style>
+:root{--verde:#97CA3F;--verde-oscuro:#5B7A1E;--azul:#121F3D;--fondo:#F7F5F0;--borde:#E3E0D8;--texto:#121F3D;--muted:#3C4A63;--rojo:#C0392B;--naranja:#E67E22}
+*{box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);margin:0;font-size:16px;line-height:1.5}
+a{color:var(--verde-oscuro)}
+.app-topbar{position:sticky;top:0;z-index:50;background:var(--azul);color:#fff;padding:8px 12px;display:flex;align-items:center;gap:6px}
+.app-topbar .brand{color:#fff;text-decoration:none;font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.app-topbar .brand small{display:block;font-size:11px;color:var(--verde);font-weight:400;line-height:1}
+.app-topbar .brand-logo{width:34px;height:34px;border-radius:8px;flex-shrink:0}
+.app-topbar .brand-texto{display:none}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:2px}
+.topnav a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:#fff;text-decoration:none;font-size:18px}
+.topnav a:hover{background:rgba(255,255,255,.14)}
+.topnav a.activo{background:rgba(151,202,63,.28);color:var(--verde)}
+.topnav a[data-nav="blog"]{display:none}
+.top-acciones{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.icono-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer;flex-shrink:0}
+.icono-btn:hover{background:rgba(255,255,255,.22)}
+.icono-btn[aria-expanded="true"]{background:var(--verde);color:var(--azul)}
+.menu-desplegable{position:absolute;top:calc(100% + 8px);right:12px;min-width:260px;max-width:calc(100vw - 24px);background:#fff;color:var(--texto);border:1px solid var(--borde);border-radius:14px;box-shadow:0 12px 32px rgba(18,31,61,.28);padding:8px;z-index:60}
+.menu-desplegable a{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+.menu-desplegable a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+.menu-desplegable a:hover,.menu-desplegable a.activo{background:#F2F7E6}
+.menu-desplegable form{display:flex;flex-direction:column;gap:8px}
+.area-usuario{display:flex;flex-direction:column;gap:8px;align-items:stretch;font-size:14px}
+.area-usuario input{border-radius:8px;border:1px solid var(--verde);padding:9px 10px;font-size:14px;width:100%}
+.area-usuario button{background:var(--verde);color:var(--azul);font-weight:700;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.area-usuario .link-routicket{color:var(--verde-oscuro);font-weight:700;text-decoration:none;text-align:center;padding:4px}
+@media(min-width:481px){
+  .app-topbar .brand-texto{display:block}
+  .topnav a[data-nav="blog"]{display:flex}
+  .topnav a,.icono-btn{width:44px;height:44px}
+  .topnav a{font-size:19px}
+  .icono-btn{font-size:20px}
+}
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:260px}
+  .sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--borde);padding:20px 16px;overflow-y:auto;z-index:40}
+  .sidebar .brand{color:var(--azul);text-decoration:none;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sidebar .brand small{display:block;font-size:12px;color:var(--verde-oscuro);font-weight:400;line-height:1}
+  .sidebar nav{margin-top:20px}
+  .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--texto);text-decoration:none;font-weight:700}
+  .sidebar nav a i{width:22px;text-align:center;color:var(--verde-oscuro)}
+  .sidebar nav a:hover,.sidebar nav a.activo{background:#F2F7E6}
+  .sidebar nav .sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px}
+  .sidebar .progreso-general{margin-top:24px;border-top:1px solid var(--borde);padding-top:16px}
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+@media(min-width:1024px){main{max-width:640px;padding-bottom:60px}}
+.hero h1{font-size:30px;margin:6px 0;line-height:1.2}
+.eyebrow{color:var(--verde-oscuro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.chips span{display:inline-block;background:#E8EEF7;border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h2 a{color:var(--azul);text-decoration:none}
+.card p{color:var(--muted)}
+.card-img{display:block;width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:var(--azul);font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;border:0;cursor:pointer;font-size:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);color:var(--azul);border-radius:12px;padding:12px 18px;text-decoration:none;min-height:48px;font-weight:700;font-size:16px}
+.btn-leccion{margin-top:12px;background:#fff;border:2px solid var(--verde);color:var(--azul);font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px;min-height:48px}
+.btn-leccion.hecha{background:var(--verde)}
+.btn-copiar{background:#fff;border:2px solid var(--azul);color:var(--azul);font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.btn-copiar.copiado{background:#EAF6D8;border-color:var(--verde-oscuro);color:var(--verde-oscuro)}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.compartir a.btn-red{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
+.btn-red.wa{background:#25D366}.btn-red.fb{background:#1877F2}.btn-red.tg{background:#229ED9}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.leccion{border-top:1px solid #EEE;padding:10px 0}
+.leccion h4{margin:0 0 4px}
+.pendiente{color:#8A6D00;background:#FFF4CC;border-radius:6px;padding:2px 8px;font-size:12px}
+.ejercicio{background:#FFF8E1;border-left:4px solid #FFB800;padding:10px 14px;border-radius:0 8px 8px 0}
+.nota{background:#EEF4FF;border:1px solid #CDD9F2;border-radius:12px;padding:14px 16px}
+footer{color:#6B7686;font-size:13px;text-align:center;padding:24px 16px 110px}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+.progreso{margin:16px 0}
+.barra{background:var(--borde);border-radius:10px;height:16px;overflow:hidden}
+.relleno{background:var(--verde);height:100%;width:0%;transition:width .3s}
+.progreso-texto{font-size:14px;color:var(--muted);margin:6px 0 0}
+.galeria{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.foto-apoyo{flex:1 1 300px;max-width:calc(50% - 6px);height:180px;object-fit:cover;border-radius:12px}
+@media(max-width:640px){.foto-apoyo{max-width:100%}}
+/* Videos de YouTube */
+.videos-curso{display:grid;gap:16px;margin:16px 0}
+.video{margin:0}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-leccion{margin:14px 0 4px}
+.video-leccion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.video-leccion figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.video-nota{color:var(--verde-oscuro);font-weight:700}
+.mini-progreso{background:var(--borde);border-radius:8px;height:10px;overflow:hidden;margin:10px 0 4px}
+.mini-relleno{background:var(--verde);height:100%;width:0%}
+.mini-texto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cuando{background:#F2F7E6;border-color:#CFE3A8}
+/* Camino de lecciones estilo Duolingo */
+.camino{position:relative}
+.camino::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:4px;background:var(--borde);border-radius:2px}
+.camino details{position:relative;margin-left:68px}
+.camino details summary .nodo{position:absolute;left:-68px;top:6px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--borde);color:#8A94A6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.camino details.hecha summary .nodo{background:var(--verde);color:var(--azul)}
+.camino details.actual summary .nodo{background:#fff;color:var(--verde-oscuro);border:3px solid var(--verde);animation:pulso 1.6s infinite}
+.camino details.bloqueada{opacity:.75}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(151,202,63,.5)}70%{box-shadow:0 0 0 10px rgba(151,202,63,0)}100%{box-shadow:0 0 0 0 rgba(151,202,63,0)}}
+/* Actividades */
+.actividad{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:18px;margin:14px 0}
+.actividad.completada{border-color:var(--verde)}
+.actividad .tipo{display:inline-flex;align-items:center;gap:6px;background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.actividad .nivel{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 8px 8px}
+.actividad .nivel-basico{background:#EAF6D8;color:var(--verde-oscuro)}
+.actividad .nivel-intermedio{background:#FDEBD0;color:#935116}
+.actividad .nivel-avanzado{background:#FDECEA;color:var(--rojo)}
+.actividad .nivel-reto{background:#121F3D;color:#fff}
+.actividad h3{margin:4px 0 12px;font-size:17px}
+.actividad .opciones{display:grid;gap:10px}
+.actividad .opciones button,.actividad .btn-actividad{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;min-height:48px;color:var(--texto)}
+.actividad .opciones button:hover{border-color:var(--verde)}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{background:#FDECEA;border-color:var(--rojo)}
+.actividad .opciones button:disabled,.actividad .btn-actividad:disabled{opacity:.85;cursor:default}
+.actividad .feedback{margin-top:12px;font-weight:700;display:none}
+.actividad .feedback.bien{display:block;color:var(--verde-oscuro)}
+.actividad .feedback.mal{display:block;color:var(--rojo)}
+.actividad .feedback .explicacion{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.actividad .hueco{display:inline-block;min-width:90px;border-bottom:2px dashed var(--verde-oscuro);text-align:center;font-weight:700}
+.actividad .pares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actividad .pares button{text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;min-height:48px}
+.actividad .pares button.sel{border-color:var(--azul);background:#EEF4FF}
+.actividad .pares button.bien{background:#EAF6D8;border-color:var(--verde-oscuro)}
+.actividad .pasos-respuesta{margin:12px 0;padding:10px;border:2px dashed var(--borde);border-radius:12px;min-height:52px}
+.actividad .pasos-respuesta .paso{display:block;background:#F2F7E6;border-radius:8px;padding:8px 12px;margin:4px 0}
+.puntos-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF4CC;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.racha-chip{display:inline-flex;align-items:center;gap:6px;background:#FDEBD0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;color:#935116}
+/* Barra inferior de navegación (solo móvil) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);display:flex;z-index:50}
+.nav-inferior a{flex:1;text-align:center;padding:10px 4px 12px;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-inferior a i{display:block;font-size:22px;margin-bottom:3px}
+.nav-inferior a.activo{color:var(--verde-oscuro);font-weight:700}
+@media(min-width:1024px){.nav-inferior{display:none}}
+/* Lo nuevo (blog) */
+.tema-blog{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEE}
+.tema-blog:first-of-type{border-top:0}
+.tema-blog i{color:var(--verde-oscuro)}
+.chip-estado{margin-left:auto;font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.chip-estado.borrador{background:#EAF6D8;color:var(--verde-oscuro)}
+.chip-estado.proximamente{background:#E8EEF7;color:var(--muted)}
+.fila-progreso{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EEE}
+.fila-progreso:first-of-type{border-top:0}
+.fila-progreso .barra{flex:1}
+.fila-progreso .pct{font-weight:700;min-width:48px;text-align:right}
+/* Sidebar desplegable por categorías (acordeón) */
+.cat{margin:2px 0}
+.cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;transition:background .15s}
+.cat-btn:hover{background:#F2F7E6}
+.cat-btn>i:first-child{width:22px;text-align:center;color:var(--verde-oscuro)}
+.cat-btn .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .25s}
+.cat.abierta .cat-btn .chev{transform:rotate(180deg)}
+.cat-cursos a.sub{display:block;padding:8px 10px 8px 42px;font-size:14px;font-weight:400;border-radius:8px;color:var(--texto);text-decoration:none;transition:background .15s}
+.cat-cursos a.sub:hover{background:#F2F7E6}
+.cat-cursos a.sub.activo{background:#F2F7E6;font-weight:700}
+.sidebar nav a{transition:background .15s}
+/* Efectos estilo plataforma (Platzi): transiciones, hover, animaciones */
+html{scroll-behavior:smooth}
+::selection{background:var(--verde);color:var(--azul)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+main .hero,main .card{animation:fadeUp .4s ease both}
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(18,31,61,.12)}
+.card-img{transition:transform .3s}
+.card:hover .card-img{transform:scale(1.03)}
+.btn,.btn-ghost,.btn-leccion,.btn-copiar,.actividad .opciones button,.actividad .btn-actividad{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn:hover,.btn-ghost:hover,.btn-leccion:hover,.btn-copiar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,31,61,.15)}
+.btn:active,.btn-ghost:active,.btn-leccion:active,.btn-copiar:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-leccion:focus-visible,.btn-copiar:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.relleno,.mini-relleno{background:linear-gradient(90deg,var(--verde),#6FA32B);transition:width .5s ease}
+@keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.actividad .opciones button.mal,.actividad .btn-actividad.mal{animation:sacudir .3s}
+.actividad .opciones button.bien,.actividad .btn-actividad.bien{animation:pop .3s}
+.camino details summary .nodo{transition:background .3s,transform .3s,border-color .3s}
+.camino details:hover summary .nodo{transform:scale(1.08)}
+.tema-blog{transition:background .15s;border-radius:10px;padding-left:8px;padding-right:8px}
+.tema-blog:hover{background:#F2F7E6}
+/* Vista de escritorio más densa: cursos y temas en cuadrícula, sin alterar el flujo móvil. */
+.temas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.temas-grid .tema-blog{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:start;align-items:start;gap:8px 10px;min-height:112px;padding:13px;border:1px solid #E5E9DF;background:#FBFCF9}
+.temas-grid .tema-blog>i{padding-top:2px}
+.temas-grid .tema-blog>span:first-of-type{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.temas-grid .chip-estado{grid-column:2;margin:0;justify-self:start}
+@media(min-width:1024px){main{max-width:1220px;padding-bottom:60px}#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch;gap:14px}#catalogo>.card{margin:0;padding:16px}#catalogo>.card .card-img{height:165px}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+/* Pulido de portada: jerarquía, lectura rápida, estados claros y menos scroll en PC. */
+body{background:radial-gradient(ellipse at 85% 0%,#edf3e1 0,transparent 34%),var(--fondo)}
+main{scroll-padding-top:82px}
+.hero{padding:clamp(20px,3vw,34px);border:1px solid #e7e9df;border-radius:22px;background:linear-gradient(125deg,#fff 0%,#fbfcf7 70%,#f1f7e8 100%);box-shadow:0 10px 32px rgba(18,31,61,.06)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dce9c8;border-radius:999px;background:#f5faed;font-size:11px}
+.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+.hero>p:last-child{max-width:70ch;margin-bottom:0;line-height:1.65}
+main>.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+main>.chips span{padding:7px 12px;border:1px solid #dce2d2;background:#fff;color:#34415a;font-size:12px;font-weight:700}
+#catalogo{scroll-margin-top:82px}
+#catalogo>.card{display:flex;flex-direction:column;min-width:0;border-color:#e1e5dc;box-shadow:0 5px 18px rgba(18,31,61,.055)}
+#catalogo>.card:hover{border-color:#cbdcaa;box-shadow:0 12px 28px rgba(18,31,61,.12)}
+#catalogo>.card:focus-within{outline:3px solid #d8e9b8;outline-offset:2px}
+#catalogo>.card .card-img{width:100%;object-fit:cover;object-position:center;border-radius:11px;background:#edf0e9}
+#catalogo>.card h2{font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:-.015em}
+#catalogo>.card h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#catalogo>.card>p:not(.chips):not(.mini-texto){font-size:13px;line-height:1.5;margin:7px 0 10px}
+#catalogo>.card>.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#catalogo>.card>.chips span{font-size:10px;padding:4px 8px;border:1px solid #e3e8ef;background:#f5f7fa}
+#catalogo>.card .mini-progreso{height:7px;margin:8px 0;border-radius:999px;background:#edf0e9;overflow:hidden}
+#catalogo>.card .mini-relleno{height:100%;border-radius:inherit}
+#catalogo>.card .mini-texto{margin:0;color:#607044;font-size:11px;min-height:16px}
+#catalogo>.card>p:last-child{margin-top:auto;padding-top:10px}
+#catalogo>.card .btn{min-height:42px;padding:9px 14px;border-radius:10px;font-size:14px}
+#catalogo>.card .btn:focus-visible,#lo-nuevo a:focus-visible{outline:3px solid #e2a900;outline-offset:3px}
+#lo-nuevo{margin-top:28px;padding:clamp(18px,3vw,28px);border-color:#e2e7da;background:linear-gradient(150deg,#fff,#fcfdf9)}
+#lo-nuevo>h2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:24px}
+#lo-nuevo>h2 i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eff7e3;color:#53751c;font-size:17px}
+#lo-nuevo>p{max-width:75ch;font-size:13px;line-height:1.6}
+.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px}
+.temas-grid .tema-blog{min-height:122px;border-radius:13px;box-shadow:0 2px 8px rgba(18,31,61,.035)}
+.temas-grid .tema-blog:hover{transform:translateY(-2px);border-color:#cbdcaa;box-shadow:0 7px 18px rgba(18,31,61,.08)}
+.temas-grid .tema-blog>i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#eff7e3;font-size:11px}
+.temas-grid .tema-blog>span:first-of-type{color:#202c43}
+.temas-grid .chip-estado{padding:4px 9px;font-size:10px;letter-spacing:.01em}
+.chip-estado.proximamente{background:#edf1f6;color:#59667a;border:1px solid #e0e6ee}
+.chip-estado.borrador{background:#eff8e3;color:#4b681d;border:1px solid #dce9c8}
+main>.card:last-of-type{margin-top:18px;border-color:#dfe6d3;background:#fdfefa}
+main>.card:last-of-type h2{font-size:19px}
+main>.card:last-of-type p{font-size:13px;line-height:1.6}
+@media(min-width:1024px){main{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}#catalogo>.card .card-img{height:clamp(130px,13vw,180px)}}
+@media(max-width:760px){.hero{border-radius:17px}.temas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:640px){.temas-grid{grid-template-columns:1fr}.temas-grid .tema-blog{min-height:0}}
+@media(prefers-reduced-motion:reduce){main .hero,main .card{animation:none}.card,.card-img,.tema-blog{transition:none!important}.tema-blog:hover,.card:hover{transform:none}}
+/* Modo examen / práctica (una pregunta por pantalla) */
+.examen-vista[hidden]{display:none}
+.examen-modos{display:grid;gap:14px;margin:16px 0}
+@media(min-width:560px){.examen-modos{grid-template-columns:1fr 1fr}}
+.examen-modo{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:inherit}
+.examen-modo:hover{border-color:var(--verde)}
+.examen-modo h3{margin:6px 0;font-size:18px}
+.examen-modo p{margin:0;color:var(--muted);font-size:14px}
+.examen-modo .icono-modo{font-size:28px;color:var(--verde-oscuro)}
+.examen-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.examen-top .pregunta-num{font-weight:700}
+.examen-etapas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.examen-etapas .etapa{background:#E8EEF7;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.examen-etapas .etapa.actual{background:var(--verde);color:var(--azul)}
+.examen-etapas .etapa.hecha{background:#EAF6D8;color:var(--verde-oscuro)}
+.examen-pregunta{margin:8px 0}
+.examen-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.examen-final{text-align:center}
+.examen-final .resultado-numero{font-size:56px;font-weight:700;line-height:1;margin:8px 0}
+.examen-final .resultado-detalle{font-size:18px;font-weight:700}
+.examen-final .resultado-linea{color:var(--muted)}
+.examen-vacio{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i><span class="brand-texto">Aula Conjunta<small>Routicket</small></span></a>
+  <nav class="topnav" aria-label="Secciones">
+    <a data-nav="inicio" href="index.html" title="Inicio" aria-label="Inicio"><i class="fa-solid fa-house"></i></a>
+    <a data-nav="cursos" href="index.html#catalogo" title="Cursos" aria-label="Cursos"><i class="fa-solid fa-book-open"></i></a>
+    <a data-nav="progreso" href="progreso.html" title="Mi progreso" aria-label="Mi progreso"><i class="fa-solid fa-chart-line"></i></a>
+    <a data-nav="blog" href="index.html#lo-nuevo" title="Blog" aria-label="Blog"><i class="fa-solid fa-newspaper"></i></a>
+  </nav>
+  <div class="top-acciones">
+    <button id="boton-usuario" class="icono-btn" type="button" aria-label="Mi cuenta" aria-expanded="false" aria-controls="menu-usuario"><i class="fa-solid fa-circle-user"></i></button>
+    <button id="boton-menu" class="icono-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu-desplegable"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div class="menu-desplegable" id="menu-usuario" hidden>
+    <div class="area-usuario" id="area-usuario">
+      <form id="form-usuario">
+        <input type="text" id="campo-nombre" placeholder="Tu nombre" autocomplete="name" required>
+        <input type="email" id="campo-correo" placeholder="Tu correo" autocomplete="email" required>
+        <button type="submit">Entrar / Registrarme</button>
+      </form>
+      <span id="saludo-usuario" hidden></span>
+      <button id="boton-salir" type="button" hidden>Salir</button>
+      <a class="link-routicket" href="/oauth-login.html">Entrar con Routicket</a>
+    </div>
+  </div>
+  <div class="menu-desplegable" id="menu-desplegable" hidden>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com/curso/disponibles.php"><i class="fa-solid fa-graduation-cap"></i> Cursos de Routicket</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar a Routicket</a>
+  </div>
+</header>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> Aula Conjunta<small>Routicket</small></a>
+  <nav>
+    <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    <div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-robot"></i> Aprende con IA<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="muse-de-0-a-100.html">Tu asistente de IA de 0 a 100</a><a class="sub" href="automatizacion-con-muse.html">Automatización con tu asistente de IA</a><a class="sub" href="ia-creativa.html">IA Creativa</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-flag"></i> Para empezar<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="de-cero-a-vender.html">De cero a vender con tu negocio</a><a class="sub" href="ingles-desde-cero.html">Inglés desde cero</a><a class="sub" href="taller-digital.html">Taller Digital</a><a class="sub" href="word-y-office.html">Word y Office</a><a class="sub" href="wix-desde-cero.html">Wix desde cero</a><a class="sub" href="crear-audiencia-desde-cero.html">Crear audiencia desde cero</a><a class="sub" href="pagina-facebook-desde-cero.html">Página de Facebook desde cero</a><a class="sub" href="tienda-en-linea-propia.html">Tienda en línea propia</a><a class="sub" href="que-contenido-subir.html">Qué contenido subir</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-bullhorn"></i> Marketing y ventas<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="marketing-redes-sociales.html">Marketing en redes sociales</a><a class="sub" href="campanas-publicitarias.html">Campañas publicitarias</a><a class="sub" href="dropshipping-desde-cero.html">Dropshipping desde cero</a><a class="sub" href="ventas-whatsapp-marketplace.html">Ventas por WhatsApp y compraventa</a><a class="sub" href="redes-sociales-2-0.html">Redes Sociales 2.0</a><a class="sub" href="marketing-basico.html">Marketing básico</a><a class="sub" href="crear-mascota-con-muse.html">Crea la mascota de tu marca con Muse</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-video"></i> Contenido y video<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="videos-y-reels.html">Videos y Reels</a><a class="sub" href="el-viaje-crear-una-serie.html">Crear una serie</a><a class="sub" href="el-viaje-caso-real.html">El Viaje — Crear una serie (caso de estudio real)</a><a class="sub" href="musica-urbana-tu-campana.html">Música urbana: tu campaña</a><a class="sub" href="boletin-y-noticias-diarias.html">Boletín y noticias diarias</a><a class="sub" href="canva-desde-cero.html">Canva desde cero</a><a class="sub" href="capcut-desde-cero.html">CapCut desde cero</a><a class="sub" href="diseno-grafico-basico.html">Diseño gráfico básico</a><a class="sub" href="videos-con-ia.html">Crear videos con inteligencia artificial</a><a class="sub" href="videos-con-mascota-muse.html">Videos publicitarios con tu mascota de Muse</a><a class="sub" href="videos-con-avatar-mascota-ia.html">Videos con tu avatar o mascota de IA</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-wallet"></i> Negocios y dinero<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="routicket-para-negocios.html">Negocios locales: menús, reservas y mapa</a><a class="sub" href="tarjetas-credito-debito.html">Tarjetas de crédito y débito</a><a class="sub" href="punto-de-venta.html">Cómo poner tu Punto de Venta</a><a class="sub" href="curso-de-routicket.html">Curso de Routicket</a><a class="sub" href="excel-desde-cero.html">Excel desde cero</a><a class="sub" href="google-sheets-desde-cero.html">Google Sheets desde cero</a><a class="sub" href="como-vivir-de-internet.html">Cómo vivir de internet</a><a class="sub" href="contabilidad-basica.html">Contabilidad básica para empezar un negocio</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-music"></i> Música<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="ableton-desde-cero.html">Aprende Ableton desde 0</a><a class="sub" href="produccion-fl-studio.html">Producción musical con FL Studio desde 0</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-code"></i> Programación e integraciones<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="integraciones-mercado-pago-libre.html">Integraciones con Mercado Pago y Mercado Libre</a><a class="sub" href="integraciones-redes-plataformas.html">Integraciones con redes sociales y plataformas</a><a class="sub" href="wordpress-desde-cero.html">WordPress desde cero</a><a class="sub" href="plugins-wordpress.html">Plugins de WordPress</a><a class="sub" href="plugin-routicket-wordpress.html">El plugin de Routicket para WordPress</a><a class="sub" href="html-desde-cero.html">HTML desde cero</a><a class="sub" href="css-desde-cero.html">CSS desde cero</a><a class="sub" href="javascript-desde-cero.html">JavaScript desde cero</a><a class="sub" href="xampp-desde-cero.html">Instalar XAMPP desde cero</a><a class="sub" href="digitalocean-desde-cero.html">DigitalOcean desde cero</a><a class="sub" href="aws-desde-cero.html">AWS desde cero</a><a class="sub" href="godaddy-desde-cero.html">GoDaddy desde cero</a><a class="sub" href="python-desde-cero.html">Python desde cero</a><a class="sub" href="php-desde-cero.html">PHP desde cero</a></div></div><div class="cat"><button class="cat-btn" type="button" aria-expanded="false"><i class="fa-solid fa-scissors"></i> Oficios y libros<i class="fa-solid fa-chevron-down chev"></i></button><div class="cat-cursos" hidden><a class="sub" href="libros-kindle.html">Libros digitales y Amazon Kindle</a><a class="sub" href="corte-de-cabello.html">Corte de cabello</a></div></div><a class="sub" href="https://routicket.com/curso/disponibles.php">Cursos de Routicket</a>
+    <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+    <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+    <a href="https://routicket.com"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+  </nav>
+  <div class="progreso-general" id="progreso-general">
+    <strong><i class="fa-solid fa-chart-line"></i> Tu avance general</strong>
+    <div class="barra" style="margin-top:8px"><div class="relleno" style="width:0%"></div></div>
+    <p class="progreso-texto">Aún no empezado</p>
+  </div>
+</aside>
+<main>
+<p><a href="index.html">&larr; Aula Conjunta</a></p>
+<div class="hero"><p class="eyebrow">Aula Conjunta</p><h1>Logra un negocio automatizado con inteligencia artificial generando contenido diario</h1><p>Cómo generar contenido para redes sociales con IA</p></div>
+<img class="hero-img" src="img/negocio-automatizado-ia.webp" alt="Logra un negocio automatizado con inteligencia artificial generando contenido diario" loading="lazy">
+<p class="chips"><span>10 módulos</span><span>61 lecciones</span><span>0 actividades</span><span>Aula Premium</span></p>
+<div class="compartir"><button class="btn-copiar" type="button" id="btn-copiar-curso"><i class="fa-solid fa-copy"></i> Copiar contenido</button><button class="btn-copiar" type="button" data-copy-url="https://aulaconjunta.vercel.app/negocio-automatizado-ia"><i class="fa-solid fa-link"></i> Copiar enlace</button><a class="btn-red wa" href="https://wa.me/?text=Logra+un+negocio+automatizado+con+inteligencia+artificial+generando+contenido+diario+%E2%80%94+Aula+Conjunta%20https%3A%2F%2Faulaconjunta.vercel.app%2Fnegocio-automatizado-ia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="btn-red fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faulaconjunta.vercel.app%2Fnegocio-automatizado-ia" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a><a class="btn-red tg" href="https://t.me/share/url?url=https%3A%2F%2Faulaconjunta.vercel.app%2Fnegocio-automatizado-ia&text=Logra+un+negocio+automatizado+con+inteligencia+artificial+generando+contenido+diario+%E2%80%94+Aula+Conjunta" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a></div>
+<div class="progreso" id="progreso-curso" data-curso="negocio-automatizado-ia" data-total="61"><div class="barra"><div class="relleno" style="width:0%"></div></div><p class="progreso-texto">0 de 61 pasos terminados (0%) · 0 puntos</p></div>
+<div class="card"><h2>Para quién</h2><p>creadores y negocios que ya publican en redes y quieren que la inteligencia artificial les facilite el trabajo: planear, escribir, publicar, contestar y medir, sin dejar de sonar como ellos mismos.</p></div>
+<div class="card"><h2>Cómo usarlo</h2><p>en tu creador de marca y prompt ya tienes guardada tu información completa; el prompt se arma solo con ella. Súbele tu foto de referencia a la inteligencia artificial que quieras, pégale este prompt y revisa el resultado: si algo no va con tu marca, pídele que lo ajuste. Cada foto que salga de aquí lleva tu información y tu identidad.</p></div>
+<div class="card"><h2>Regla del curso</h2><p>solo ejemplos que se puedan probar, nada inventado. La lección que aún no tiene texto se marca pendiente, no se rellena.</p></div>
+<div class="nota"><strong>Tu avance se guarda en este navegador y se marca lección por lección. Cuando llegue el acceso con Routicket, tu avance se guardará en tu cuenta.</strong></div>
+<h2 id="modulo-1">Módulo 1 — Módulo 1 — Primero crea tus perfiles y tu marca</h2>
+<p><strong>Objetivo:</strong> si no tienes las páginas, crear los perfiles al principio del curso, con el nombre que vas a utilizar, los colores que vas a utilizar y todo lo de tu marca definido desde el inicio. Y guardarlo en la página, de forma local, para que puedas regresar mañana y verlo.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-1.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.1</span> Si no tienes páginas, créalas ahora</summary>
+<div class="leccion-texto"><p>Antes de administrar nada, necesitas tus páginas: Instagram, Facebook y WhatsApp. Si no las tienes, este es el momento de crearlas, una por una, con el nombre de tu negocio. Sin páginas no hay nada que administrar.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre la lista de canales que definiste en la lección 2.1 y marca cuáles ya tienes y cuáles te faltan por crear (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.1 Si no tienes páginas, créalas ahora
+Antes de administrar nada, necesitas tus páginas: Instagram, Facebook y WhatsApp. Si no las tienes, este es el momento de crearlas, una por una, con el nombre de tu negocio. Sin páginas no hay nada que administrar.
+Ejercicio: abre la lista de canales que definiste en la lección 2.1 y marca cuáles ya tienes y cuáles te faltan por crear (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-1.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-1.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.2</span> Tu nombre, tus colores y tu marca</summary>
+<div class="leccion-texto"><p>Define desde el inicio el nombre que vas a utilizar y los colores que vas a utilizar: son los que van a salir en todas tus publicaciones. Un nombre claro y dos o tres colores fijos valen más que cambiar de estilo cada semana. Todo esto se define aquí, al principio, para que después solo sea copiarlo.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe tu nombre de marca y elige tus dos o tres colores (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.2 Tu nombre, tus colores y tu marca
+Define desde el inicio el nombre que vas a utilizar y los colores que vas a utilizar: son los que van a salir en todas tus publicaciones. Un nombre claro y dos o tres colores fijos valen más que cambiar de estilo cada semana. Todo esto se define aquí, al principio, para que después solo sea copiarlo.
+Ejercicio: escribe tu nombre de marca y elige tus dos o tres colores (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-1.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-1.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">1.3</span> Guárdalo en la página, de forma local</summary>
+<div class="leccion-texto"><p>Todo lo que definas se guarda en la página de forma local, para que puedas ir segmentando tu información y regresar el día de mañana a verla: tu nombre, tus colores, tus productos, tu logotipo, tu tipografía. Así llevas tus cosas con un control más eficiente y no empiezas de cero cada vez. La plataforma también te apoya al final para generar fotos con la información que tú le diste.</p><div class="ejercicio"><strong>Ejercicio:</strong> usa el creador de marca y prompt de la lección 4.6 y guarda tu primera marca (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="1.3 Guárdalo en la página, de forma local
+Todo lo que definas se guarda en la página de forma local, para que puedas ir segmentando tu información y regresar el día de mañana a verla: tu nombre, tus colores, tus productos, tu logotipo, tu tipografía. Así llevas tus cosas con un control más eficiente y no empiezas de cero cada vez. La plataforma también te apoya al final para generar fotos con la información que tú le diste.
+Ejercicio: usa el creador de marca y prompt de la lección 4.6 y guarda tu primera marca (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-1.3">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-2">Módulo 2 — Módulo 2 — La inteligencia artificial en los últimos 3 a 5 años</h2>
+<p><strong>Objetivo:</strong> entender por qué el uso de la inteligencia artificial se ha vuelto cada vez más importante con el paso de los meses y de los años, y por qué ahora sí te puede facilitar el trabajo si sabes utilizarla bien.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-2.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.1</span> Hace 3 a 5 años: la IA era una curiosidad</summary>
+<div class="leccion-texto"><p>Hace unos años la inteligencia artificial era algo que se veía en las noticias o en videos de internet, pero casi nadie la usaba para su trabajo diario. Escribir un texto, hacer una imagen o contestar un mensaje seguía siendo todo a mano. La IA existía, pero no estaba al alcance de un negocio pequeño ni de un creador.</p><div class="ejercicio"><strong>Ejercicio:</strong> anota qué hacías tú hace 3 años para publicar en redes y cuánto tiempo te tomaba (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.1 Hace 3 a 5 años: la IA era una curiosidad
+Hace unos años la inteligencia artificial era algo que se veía en las noticias o en videos de internet, pero casi nadie la usaba para su trabajo diario. Escribir un texto, hacer una imagen o contestar un mensaje seguía siendo todo a mano. La IA existía, pero no estaba al alcance de un negocio pequeño ni de un creador.
+Ejercicio: anota qué hacías tú hace 3 años para publicar en redes y cuánto tiempo te tomaba (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-2.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-2.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.2</span> Hoy: la IA escribe, diseña, programa y contesta</summary>
+<div class="leccion-texto"><p>En los últimos años la inteligencia artificial llegó al teléfono de todos: hoy escribe textos, genera imágenes, hace videos, programa y contesta mensajes. Lo que antes tomaba horas, hoy se puede preparar en minutos. Y cada mes salen herramientas nuevas que hacen más cosas.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre la herramienta de IA que ya tengas en tu teléfono y pídele una idea para una publicación de tu negocio (5 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.2 Hoy: la IA escribe, diseña, programa y contesta
+En los últimos años la inteligencia artificial llegó al teléfono de todos: hoy escribe textos, genera imágenes, hace videos, programa y contesta mensajes. Lo que antes tomaba horas, hoy se puede preparar en minutos. Y cada mes salen herramientas nuevas que hacen más cosas.
+Ejercicio: abre la herramienta de IA que ya tengas en tu teléfono y pídele una idea para una publicación de tu negocio (5 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-2.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-2.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.3</span> Por qué ahora: más barata, más rápida, en todas partes</summary>
+<div class="leccion-texto"><p>La inteligencia artificial se volvió más importante porque se volvió más fácil de usar y más barata: ya no necesitas saber programar ni pagar una fortuna para probarla. Está en las redes sociales, en el correo, en el teléfono. Por eso hoy es el momento de aprender a usarla: quien la aprende ahora, trabaja con ventaja.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz una lista de las 3 tareas de tus redes que más tiempo te quitan cada semana (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.3 Por qué ahora: más barata, más rápida, en todas partes
+La inteligencia artificial se volvió más importante porque se volvió más fácil de usar y más barata: ya no necesitas saber programar ni pagar una fortuna para probarla. Está en las redes sociales, en el correo, en el teléfono. Por eso hoy es el momento de aprender a usarla: quien la aprende ahora, trabaja con ventaja.
+Ejercicio: haz una lista de las 3 tareas de tus redes que más tiempo te quitan cada semana (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-2.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-2.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">2.4</span> Lo que no cambia: tu voz y tu criterio</summary>
+<div class="leccion-texto"><p>La IA te ayuda, pero no te reemplaza: tu negocio, tu voz y tu criterio siguen siendo lo que hace que la gente te siga. Si publicas tal cual lo que la IA te da, se nota artificial. El trabajo de este curso es que la IA te facilite el trabajo sin que se vea ficticio: tú decides, tú revisas, tú pones tu toque.</p><div class="ejercicio"><strong>Ejercicio:</strong> lee una publicación tuya y subraya las palabras que solo tú dirías; esas son tu voz, y la IA tiene que aprender a respetarlas (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="2.4 Lo que no cambia: tu voz y tu criterio
+La IA te ayuda, pero no te reemplaza: tu negocio, tu voz y tu criterio siguen siendo lo que hace que la gente te siga. Si publicas tal cual lo que la IA te da, se nota artificial. El trabajo de este curso es que la IA te facilite el trabajo sin que se vea ficticio: tú decides, tú revisas, tú pones tu toque.
+Ejercicio: lee una publicación tuya y subraya las palabras que solo tú dirías; esas son tu voz, y la IA tiene que aprender a respetarlas (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-2.4">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-3">Módulo 3 — Módulo 3 — Las herramientas: ChatGPT, Claude, Muse y las demás</h2>
+<p><strong>Objetivo:</strong> primero definir qué canales vas a administrar y después conocer las diferentes herramientas que se pueden utilizar, cuánto cuestan y cómo empezar sin pagar. El camino recomendado es en dos niveles: primero Muse, y después conectar cuentas externas.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-3.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.1</span> Primero define tus canales: Instagram, Facebook, Twitter, WhatsApp y los demás</summary>
+<div class="leccion-texto"><p>Antes de elegir una herramienta, define cuáles son los canales que vas a utilizar: Instagram, Facebook, Twitter, WhatsApp, entre otros. Así tienes claro con tu inteligencia artificial qué es lo que vas a estar administrando, y sabes desde que inicias si puedes cubrir los elementos que estás decidiendo utilizar. No es lo mismo administrar una sola página que cinco canales a la vez: cada canal tiene su formato, su público y su bandeja, y tu herramienta tiene que poder con lo que tú elijas.</p><div class="ejercicio"><strong>Ejercicio:</strong> haz tu lista de canales: escribe cada red que vas a administrar, para qué negocio es y qué vas a publicar en ella (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.1 Primero define tus canales: Instagram, Facebook, Twitter, WhatsApp y los demás
+Antes de elegir una herramienta, define cuáles son los canales que vas a utilizar: Instagram, Facebook, Twitter, WhatsApp, entre otros. Así tienes claro con tu inteligencia artificial qué es lo que vas a estar administrando, y sabes desde que inicias si puedes cubrir los elementos que estás decidiendo utilizar. No es lo mismo administrar una sola página que cinco canales a la vez: cada canal tiene su formato, su público y su bandeja, y tu herramienta tiene que poder con lo que tú elijas.
+Ejercicio: haz tu lista de canales: escribe cada red que vas a administrar, para qué negocio es y qué vas a publicar en ella (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-3.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.2</span> Qué puede hacer cada herramienta con tus canales</summary>
+<div class="leccion-texto"><p>No todas las herramientas cubren lo mismo, y eso se decide con tu lista de canales en la mano. Con ChatGPT no está claro qué tanto se pueden administrar las redes sociales: sirve muy bien para planear y escribir, pero publicar y contestar desde ahí es otra cosa. Con Claude hay un poco más de facilidad y se puede lograr algo más parecido a lo que se busca en este curso: administrar de verdad, no solo escribir. Muse, la mascotita que tiene Facebook, es la forma de empezar gratis, desde dentro de las mismas redes. La regla es: primero tus canales, después la herramienta que los cubra; si la herramienta no cubre un canal que elegiste, ese canal se atiende a mano o se cambia la herramienta, pero no se promete lo que no se puede hacer.</p><div class="ejercicio"><strong>Ejercicio:</strong> toma tu lista de canales y anota al lado de cada uno qué herramienta lo va a cubrir y qué parte queda a mano (10 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.2 Qué puede hacer cada herramienta con tus canales
+No todas las herramientas cubren lo mismo, y eso se decide con tu lista de canales en la mano. Con ChatGPT no está claro qué tanto se pueden administrar las redes sociales: sirve muy bien para planear y escribir, pero publicar y contestar desde ahí es otra cosa. Con Claude hay un poco más de facilidad y se puede lograr algo más parecido a lo que se busca en este curso: administrar de verdad, no solo escribir. Muse, la mascotita que tiene Facebook, es la forma de empezar gratis, desde dentro de las mismas redes. La regla es: primero tus canales, después la herramienta que los cubra; si la herramienta no cubre un canal que elegiste, ese canal se atiende a mano o se cambia la herramienta, pero no se promete lo que no se puede hacer.
+Ejercicio: toma tu lista de canales y anota al lado de cada uno qué herramienta lo va a cubrir y qué parte queda a mano (10 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-3.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.3</span> ChatGPT, Claude y Muse: qué hace bien cada una</summary>
+<div class="leccion-texto"><p>Cada herramienta tiene lo suyo: unas escriben mejor, otras entienden mejor imágenes, otras contestan más rápido. No hay una mejor para todo; hay una mejor para cada tarea. En este curso se usan las tres como ejemplo y se explica para qué sirve cada una.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.3 ChatGPT, Claude y Muse: qué hace bien cada una
+Cada herramienta tiene lo suyo: unas escriben mejor, otras entienden mejor imágenes, otras contestan más rápido. No hay una mejor para todo; hay una mejor para cada tarea. En este curso se usan las tres como ejemplo y se explica para qué sirve cada una.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-3.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.4</span> Cuánto cuestan: la mayoría son de paga</summary>
+<div class="leccion-texto"><p>La mayoría de estas herramientas son de paga y tienen un costo al mes. Antes de pagar, hay que saber qué vas a usar y si te conviene: pagar por una herramienta que no usas es tirar el dinero. Aquí se explica cómo compararlas por lo que hacen, no por lo que prometen.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.4 Cuánto cuestan: la mayoría son de paga
+La mayoría de estas herramientas son de paga y tienen un costo al mes. Antes de pagar, hay que saber qué vas a usar y si te conviene: pagar por una herramienta que no usas es tirar el dinero. Aquí se explica cómo compararlas por lo que hacen, no por lo que prometen.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.4">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-3.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.5</span> Para empezar gratis: una cuenta de Muse</summary>
+<div class="leccion-texto"><p>Para iniciar se puede utilizar una cuenta de Muse, por ejemplo la mascotita que tiene Facebook. Así se aprende a pedirle cosas a la IA, a revisar lo que te da y a publicar con ella, sin pagar nada al principio. Cuando el trabajo crezca, ya se decide si vale la pena pagar por otra herramienta.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.5 Para empezar gratis: una cuenta de Muse
+Para iniciar se puede utilizar una cuenta de Muse, por ejemplo la mascotita que tiene Facebook. Así se aprende a pedirle cosas a la IA, a revisar lo que te da y a publicar con ella, sin pagar nada al principio. Cuando el trabajo crezca, ya se decide si vale la pena pagar por otra herramienta.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.5">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-3.6">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.6</span> Cómo elegir tu primera herramienta</summary>
+<div class="leccion-texto"><p>Una sola herramienta bien usada vale más que cinco a medias. Aquí se elige con tres preguntas: ¿qué canales vas a administrar?, ¿qué necesitas que haga la herramienta con ellos (escribir, publicar, contestar)?, ¿cuánto estás dispuesto a pagar al mes? La respuesta a esas tres preguntas dice por cuál empezar.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.6 Cómo elegir tu primera herramienta
+Una sola herramienta bien usada vale más que cinco a medias. Aquí se elige con tres preguntas: ¿qué canales vas a administrar?, ¿qué necesitas que haga la herramienta con ellos (escribir, publicar, contestar)?, ¿cuánto estás dispuesto a pagar al mes? La respuesta a esas tres preguntas dice por cuál empezar.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.6">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-3.7">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.7</span> El camino recomendado: primero Muse, después el siguiente nivel</summary>
+<div class="leccion-texto"><p>La recomendación de este curso es trabajar principalmente con Muse de entrada. Como es de Facebook, de Meta, se puede vincular con Instagram, con Facebook y con WhatsApp al mismo tiempo, y la administración se puede hacer directamente desde las páginas de Facebook. Así se manejan tres cuentas desde un mismo entorno, que vendría a ser Muse, y se empieza a trabajar así. Después se sube al siguiente nivel: conectar cuentas externas a la herramienta, dándole acceso con las credenciales y autorizando para poder publicar en las cuentas que se le concedan. Primero dominas tus tres cuentas en un solo lugar; después amplías.</p><div class="ejercicio"><strong>Ejercicio:</strong> vincula tus tres cuentas (Instagram, Facebook y WhatsApp) en Muse y verifica que ves las tres desde las páginas de Facebook (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.7 El camino recomendado: primero Muse, después el siguiente nivel
+La recomendación de este curso es trabajar principalmente con Muse de entrada. Como es de Facebook, de Meta, se puede vincular con Instagram, con Facebook y con WhatsApp al mismo tiempo, y la administración se puede hacer directamente desde las páginas de Facebook. Así se manejan tres cuentas desde un mismo entorno, que vendría a ser Muse, y se empieza a trabajar así. Después se sube al siguiente nivel: conectar cuentas externas a la herramienta, dándole acceso con las credenciales y autorizando para poder publicar en las cuentas que se le concedan. Primero dominas tus tres cuentas en un solo lugar; después amplías.
+Ejercicio: vincula tus tres cuentas (Instagram, Facebook y WhatsApp) en Muse y verifica que ves las tres desde las páginas de Facebook (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.7">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-3.8">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">3.8</span> Antes de pagar: verifica que funcione con tus redes y vincula primero</summary>
+<div class="leccion-texto"><p>Puedes elegir la inteligencia artificial que quieras, pero antes de empezar con todo lo demás, busca primero cuáles son las que funcionan con Facebook, con Instagram y con las redes sociales que vayas a querer. Es muy importante que revises que sí vayas a poder publicar en ellas y que vincules tus cuentas antes de empezar: está bien aprender, pero no hay que perder el tiempo. Primero la vinculación, después el trabajo.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="3.8 Antes de pagar: verifica que funcione con tus redes y vincula primero
+Puedes elegir la inteligencia artificial que quieras, pero antes de empezar con todo lo demás, busca primero cuáles son las que funcionan con Facebook, con Instagram y con las redes sociales que vayas a querer. Es muy importante que revises que sí vayas a poder publicar en ellas y que vincules tus cuentas antes de empezar: está bien aprender, pero no hay que perder el tiempo. Primero la vinculación, después el trabajo.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-3.8">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-4">Módulo 4 — Módulo 4 — Tu sistema para administrar redes</h2>
+<p><strong>Objetivo:</strong> tener tus páginas, tu bandeja y tu calendario en un solo lugar, para que la IA trabaje sobre lo mismo que tú.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-4.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.1</span> Tus páginas en un solo mapa</summary>
+<div class="leccion-texto"><p>Antes de publicar nada, ten claro en qué página estás: cada negocio tiene su página y su público, y no se mezclan. Un pastel de la Pastelería Dulce Hogar no va en la página de la Taquería El Faro.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.1 Tus páginas en un solo mapa
+Antes de publicar nada, ten claro en qué página estás: cada negocio tiene su página y su público, y no se mezclan. Un pastel de la Pastelería Dulce Hogar no va en la página de la Taquería El Faro.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-4.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-4.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.2</span> La bandeja: dónde te escriben tus clientes</summary>
+<div class="leccion-texto"><p>Tus clientes te escriben por Messenger, Instagram y comentarios. Si no tienes claro dónde llega cada mensaje, se te pierde un cliente. Aquí se arma el mapa de tu bandeja.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.2 La bandeja: dónde te escriben tus clientes
+Tus clientes te escriben por Messenger, Instagram y comentarios. Si no tienes claro dónde llega cada mensaje, se te pierde un cliente. Aquí se arma el mapa de tu bandeja.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-4.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-4.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.3</span> Tu calendario de publicaciones</summary>
+<div class="leccion-texto"><p>Un calendario dice qué se publica, en qué página y a qué hora. Sin calendario, publicas cuando te acuerdas; con calendario, publicas todos los días sin pensar.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.3 Tu calendario de publicaciones
+Un calendario dice qué se publica, en qué página y a qué hora. Sin calendario, publicas cuando te acuerdas; con calendario, publicas todos los días sin pensar.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-4.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-4.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">4.4</span> Tu cuaderno de notas: que la IA lea lo mismo que tú</summary>
+<div class="leccion-texto"><p>Si algo no está en tu cuaderno, no existe para tu equipo ni para tu IA: ahí se busca todo primero. Precios, horarios, respuestas y decisiones viven en un solo lugar.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="4.4 Tu cuaderno de notas: que la IA lea lo mismo que tú
+Si algo no está en tu cuaderno, no existe para tu equipo ni para tu IA: ahí se busca todo primero. Precios, horarios, respuestas y decisiones viven en un solo lugar.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-4.4">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-5">Módulo 5 — Módulo 5 — Contenido con IA: plan, textos, fotos y avatar</h2>
+<p><strong>Objetivo:</strong> que la IA te ayude a planear la semana, escribir como tú y hacer las fotos, sin que se vea artificial. Poco a poco, así se van complementando las diferentes áreas del marketing: los textos de cada publicación y el contenido generado o renderizado con IA, pero sin perder la naturaleza ni los rasgos reales de la fotografía. Y sin inventar cosas que no existan ni poner cosas que no van: la IA trabaja solo con tus datos reales.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-5.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.1</span> Plan de contenido de una semana con IA</summary>
+<div class="leccion-texto"><p>Una semana de publicaciones planeada en una sentada: temas, formatos y páginas. La IA propone, tú eliges.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.1 Plan de contenido de una semana con IA
+Una semana de publicaciones planeada en una sentada: temas, formatos y páginas. La IA propone, tú eliges.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-5.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.2</span> Textos que suenan a ti, no a robot</summary>
+<div class="leccion-texto"><p>Cómo pedirle un texto a la IA para que suene a ti: darle ejemplos tuyos, decirle tu tono y revisarlo antes de publicar. Si se lee artificial, no sale. Y una regla de oro: a la IA solo se le dan datos reales. No se le pide que invente precios, horarios, promociones ni características que tu negocio no tiene; si el texto trae algo que no existe, se quita antes de publicar.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.2 Textos que suenan a ti, no a robot
+Cómo pedirle un texto a la IA para que suene a ti: darle ejemplos tuyos, decirle tu tono y revisarlo antes de publicar. Si se lee artificial, no sale. Y una regla de oro: a la IA solo se le dan datos reales. No se le pide que invente precios, horarios, promociones ni características que tu negocio no tiene; si el texto trae algo que no existe, se quita antes de publicar.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-5.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.3</span> Fotos con IA sin perder lo real</summary>
+<div class="leccion-texto"><p>Fotos generadas y tu propio avatar o mascota para tus productos: cómo crearlos, personalizarlos y guardarlos para usarlos en tus campañas. Cuando se trabaja sobre una foto real, la IA mejora la luz y el fondo, pero no cambia el producto: mismo color, misma forma, mismo tamaño, sin agregar objetos que no existen ni cambiar sus rasgos reales. La foto tiene que seguir siendo tu producto, no otro.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.3 Fotos con IA sin perder lo real
+Fotos generadas y tu propio avatar o mascota para tus productos: cómo crearlos, personalizarlos y guardarlos para usarlos en tus campañas. Cuando se trabaja sobre una foto real, la IA mejora la luz y el fondo, pero no cambia el producto: mismo color, misma forma, mismo tamaño, sin agregar objetos que no existen ni cambiar sus rasgos reales. La foto tiene que seguir siendo tu producto, no otro.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-5.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.4</span> Calendario de formatos: qué va en cada red</summary>
+<div class="leccion-texto"><p>Lo visual manda en Instagram, la conversación en Threads, el video corto en TikTok y YouTube. Un mismo tema, un formato distinto por red.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.4 Calendario de formatos: qué va en cada red
+Lo visual manda en Instagram, la conversación en Threads, el video corto en TikTok y YouTube. Un mismo tema, un formato distinto por red.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.4">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-5.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.5</span> Tus prompts listos para copiar</summary>
+<div class="leccion-texto"><p>Un prompt es el mensaje que le escribes a la IA para pedirle algo. Aquí van prompts listos para copiar y pegar: solo cambia lo que está entre corchetes por tus datos reales. Sirven para turistas, para fotoproducto, para una marca, para una tienda o local y para un servicio. Cada uno está hecho para tu campaña publicitaria: la IA prepara, tú revisas y mejoras.</p>
+<p>**Prompt 1 — Texto de una publicación:**</p>
+<p>```</p>
+<p>Actúa como redactora de redes sociales de [MI NEGOCIO], un [TIPO DE NEGOCIO] en [CIUDAD].</p>
+<p>Escríbeme un texto para [RED] sobre [TEMA O PRODUCTO].</p>
+<p>Tono [CERCANO / PROFESIONAL / DIVERTIDO].</p>
+<p>Usa solo estos datos reales: [PRECIO, HORARIO, UBICACIÓN, DATO REAL].</p>
+<p>No inventes precios, horarios, promociones ni características que no te di.</p>
+<p>Máximo [N] palabras. Termina con una pregunta para que la gente comente.</p>
+<p>```</p>
+<p>**Prompt 2 — Para turistas y tours:**</p>
+<p>```</p>
+<p>Actúa como guía de turismo de [MI NEGOCIO DE TOURS] en [DESTINO].</p>
+<p>Escríbeme un texto para Instagram sobre el tour [NOMBRE DEL TOUR].</p>
+<p>Datos reales: sale a las [HORA], dura [DURACIÓN], cuesta [PRECIO] por persona,</p>
+<p>incluye [LO QUE INCLUYE], punto de encuentro [LUGAR].</p>
+<p>No inventes nada que no esté en estos datos.</p>
+<p>Tono emocionante pero real, como si lo contara alguien que hace el tour todos los días.</p>
+<p>Termina invitando a escribir por WhatsApp al [NÚMERO].</p>
+<p>```</p>
+<p>**Prompt 3 — Fotoproducto:**</p>
+<p>```</p>
+<p>Tengo una foto real de mi producto [PRODUCTO].</p>
+<p>Quiero una imagen para publicitarlo en [RED].</p>
+<p>Mejora la iluminación y el fondo de esta foto, pero no cambies el producto:</p>
+<p>debe verse exactamente como es, mismo color, misma forma, mismo tamaño,</p>
+<p>sin agregar objetos que no existen ni cambiar sus rasgos reales.</p>
+<p>Fondo [DESCRIPCIÓN], luz natural, estilo [ESTILO].</p>
+<p>Dame también el texto corto que acompaña la foto, usando solo estos datos:</p>
+<p>[PRECIO, COLORES, TAMAÑOS REALES].</p>
+<p>```</p>
+<p>**Prompt 4 — Para una marca:**</p>
+<p>```</p>
+<p>Actúa como directora de marca de [MI MARCA].</p>
+<p>Escríbeme 3 ideas de publicaciones para esta semana en [RED], sobre [TEMA].</p>
+<p>Mi marca se distingue por [LO QUE LA HACE DIFERENTE].</p>
+<p>Tono [TONO]. Cada idea con texto corto y qué foto o video la acompaña.</p>
+<p>No uses frases genéricas ni inventes logros, premios o datos que no te di.</p>
+<p>```</p>
+<p>**Prompt 5 — Para una tienda o local:**</p>
+<p>```</p>
+<p>Actúa como encargada de marketing de mi tienda [NOMBRE], en [DIRECCIÓN],</p>
+<p>abierta de [HORARIO]. Escríbeme un texto para Facebook anunciando [PRODUCTO O PROMOCIÓN REAL].</p>
+<p>Datos reales: [PRECIO, HORARIO, DIRECCIÓN].</p>
+<p>No inventes descuentos ni horarios. Tono cercano, de vecina.</p>
+<p>Termina con: &quot;Te esperamos en [DIRECCIÓN]&quot;.</p>
+<p>```</p>
+<p>**Prompt 6 — Para un servicio:**</p>
+<p>```</p>
+<p>Actúa como redactora de mi negocio de servicios [TIPO DE SERVICIO] en [CIUDAD].</p>
+<p>Escríbeme un texto para [RED] que explique en qué consiste el servicio [NOMBRE DEL SERVICIO],</p>
+<p>cuánto dura [DURACIÓN] y cuánto cuesta [PRECIO].</p>
+<p>Usa solo estos datos. Tono claro y profesional,</p>
+<p>sin prometer resultados que no puedo garantizar.</p>
+<p>Termina con una invitación a agendar por [CANAL].</p>
+<p>```</p>
+<p>**Cómo usarlos:** copia el prompt, llena los corchetes con tus datos reales, pégalo en tu herramienta de IA y revisa el resultado antes de publicar. Si algo suena artificial o trae un dato que no diste, pídele a la IA que lo corrija o corrígelo tú. Ese es el trabajo: administrar y mejorar lo que la IA te da.</p><div class="ejercicio"><strong>Ejercicio:</strong> elige el prompt de tu caso, llénalo con tus datos reales y genera tu primera publicación con él (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.5 Tus prompts listos para copiar
+Un prompt es el mensaje que le escribes a la IA para pedirle algo. Aquí van prompts listos para copiar y pegar: solo cambia lo que está entre corchetes por tus datos reales. Sirven para turistas, para fotoproducto, para una marca, para una tienda o local y para un servicio. Cada uno está hecho para tu campaña publicitaria: la IA prepara, tú revisas y mejoras.
+
+**Prompt 1 — Texto de una publicación:**
+
+```
+
+Actúa como redactora de redes sociales de [MI NEGOCIO], un [TIPO DE NEGOCIO] en [CIUDAD].
+
+Escríbeme un texto para [RED] sobre [TEMA O PRODUCTO].
+
+Tono [CERCANO / PROFESIONAL / DIVERTIDO].
+
+Usa solo estos datos reales: [PRECIO, HORARIO, UBICACIÓN, DATO REAL].
+
+No inventes precios, horarios, promociones ni características que no te di.
+
+Máximo [N] palabras. Termina con una pregunta para que la gente comente.
+
+```
+
+**Prompt 2 — Para turistas y tours:**
+
+```
+
+Actúa como guía de turismo de [MI NEGOCIO DE TOURS] en [DESTINO].
+
+Escríbeme un texto para Instagram sobre el tour [NOMBRE DEL TOUR].
+
+Datos reales: sale a las [HORA], dura [DURACIÓN], cuesta [PRECIO] por persona,
+
+incluye [LO QUE INCLUYE], punto de encuentro [LUGAR].
+
+No inventes nada que no esté en estos datos.
+
+Tono emocionante pero real, como si lo contara alguien que hace el tour todos los días.
+
+Termina invitando a escribir por WhatsApp al [NÚMERO].
+
+```
+
+**Prompt 3 — Fotoproducto:**
+
+```
+
+Tengo una foto real de mi producto [PRODUCTO].
+
+Quiero una imagen para publicitarlo en [RED].
+
+Mejora la iluminación y el fondo de esta foto, pero no cambies el producto:
+
+debe verse exactamente como es, mismo color, misma forma, mismo tamaño,
+
+sin agregar objetos que no existen ni cambiar sus rasgos reales.
+
+Fondo [DESCRIPCIÓN], luz natural, estilo [ESTILO].
+
+Dame también el texto corto que acompaña la foto, usando solo estos datos:
+
+[PRECIO, COLORES, TAMAÑOS REALES].
+
+```
+
+**Prompt 4 — Para una marca:**
+
+```
+
+Actúa como directora de marca de [MI MARCA].
+
+Escríbeme 3 ideas de publicaciones para esta semana en [RED], sobre [TEMA].
+
+Mi marca se distingue por [LO QUE LA HACE DIFERENTE].
+
+Tono [TONO]. Cada idea con texto corto y qué foto o video la acompaña.
+
+No uses frases genéricas ni inventes logros, premios o datos que no te di.
+
+```
+
+**Prompt 5 — Para una tienda o local:**
+
+```
+
+Actúa como encargada de marketing de mi tienda [NOMBRE], en [DIRECCIÓN],
+
+abierta de [HORARIO]. Escríbeme un texto para Facebook anunciando [PRODUCTO O PROMOCIÓN REAL].
+
+Datos reales: [PRECIO, HORARIO, DIRECCIÓN].
+
+No inventes descuentos ni horarios. Tono cercano, de vecina.
+
+Termina con: &quot;Te esperamos en [DIRECCIÓN]&quot;.
+
+```
+
+**Prompt 6 — Para un servicio:**
+
+```
+
+Actúa como redactora de mi negocio de servicios [TIPO DE SERVICIO] en [CIUDAD].
+
+Escríbeme un texto para [RED] que explique en qué consiste el servicio [NOMBRE DEL SERVICIO],
+
+cuánto dura [DURACIÓN] y cuánto cuesta [PRECIO].
+
+Usa solo estos datos. Tono claro y profesional,
+
+sin prometer resultados que no puedo garantizar.
+
+Termina con una invitación a agendar por [CANAL].
+
+```
+
+**Cómo usarlos:** copia el prompt, llena los corchetes con tus datos reales, pégalo en tu herramienta de IA y revisa el resultado antes de publicar. Si algo suena artificial o trae un dato que no diste, pídele a la IA que lo corrija o corrígelo tú. Ese es el trabajo: administrar y mejorar lo que la IA te da.
+Ejercicio: elige el prompt de tu caso, llénalo con tus datos reales y genera tu primera publicación con él (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.5">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-5.6">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.6</span> Tu creador de marca y prompt</summary>
+<div class="leccion-texto"><p>Todo lo que definiste en la etapa 0 vive en una página: tu creador de marca y prompt. Ahí agregas tu producto, los colores que utiliza tu marca, algún tipo de logotipo, la tipografía que quieres, cómo te gustaría que fuera la foto: si quieres que tenga marcos, si quieres que tenga efectos, las letras, el título, la descripción, todo lo que pueda llevar la fotografía. Todo se guarda en la página de forma local, para que puedas regresar mañana y verlo. Lo que agregues es lo que se va a tomar en cuenta para la generación de tu foto el día de mañana. Al final, la página te arma el prompt con tu información: lo copias, lo pegas en la inteligencia artificial que quieras, le das tu foto de referencia y la inteligencia artificial te entrega el resultado.</p><div class="ejercicio"><strong>Ejercicio:</strong> abre tu creador de marca y prompt, llena tus datos y copia tu primer prompt (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.6 Tu creador de marca y prompt
+Todo lo que definiste en la etapa 0 vive en una página: tu creador de marca y prompt. Ahí agregas tu producto, los colores que utiliza tu marca, algún tipo de logotipo, la tipografía que quieres, cómo te gustaría que fuera la foto: si quieres que tenga marcos, si quieres que tenga efectos, las letras, el título, la descripción, todo lo que pueda llevar la fotografía. Todo se guarda en la página de forma local, para que puedas regresar mañana y verlo. Lo que agregues es lo que se va a tomar en cuenta para la generación de tu foto el día de mañana. Al final, la página te arma el prompt con tu información: lo copias, lo pegas en la inteligencia artificial que quieras, le das tu foto de referencia y la inteligencia artificial te entrega el resultado.
+Ejercicio: abre tu creador de marca y prompt, llena tus datos y copia tu primer prompt (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.6">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-5.7">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.7</span> Tu foto final: referencia + tu información completa</summary>
+<div class="leccion-texto"><p>Ya con el acceso de las cuentas y ya con tu fotografía, llega el paso final: con la información del lugar o local, el teléfono, el nombre, el correo, la descripción y la información completa, se genera una foto nueva a partir de tu foto de referencia. Se cambia el diseño, se agrega la información y se da una propuesta más acercada a la temática y a las categorías de la plataforma. Eso es lo que el curso te va pidiendo en sus diferentes módulos: que tengas clara tu información, para que toda la fotografía que saques con ella sea una foto que le sirva a tu empresa, manteniendo la integridad de las cosas y la identidad de tu marca.</p>
+<p>**Prompt 7 — Tu foto final con tu información completa:**</p>
+<p>```</p>
+<p>Usa esta foto como referencia: [TU FOTO DE REFERENCIA].</p>
+<p>Quiero una foto nueva para [RED] con un diseño nuevo,</p>
+<p>pero manteniendo la integridad de las cosas y la identidad de mi marca.</p>
+<p>Información completa de mi negocio: nombre [NOMBRE], lugar [LUGAR O DIRECCIÓN],</p>
+<p>teléfono [TELÉFONO], correo [CORREO], descripción [DESCRIPCIÓN].</p>
+<p>Agrega a la foto: [TÍTULO, TEXTO Y DATOS QUE DEBEN APARECER].</p>
+<p>Temática [TEMÁTICA] y categoría de la plataforma [CATEGORÍA].</p>
+<p>Colores de mi marca [COLORES], tipografía [TIPOGRAFÍA],</p>
+<p>marco [TIPO DE MARCO], efectos [EFECTOS].</p>
+<p>No inventes datos que no te di ni cambies los rasgos reales de la foto de referencia.</p>
+<p>La foto debe servir para mi empresa: que se vea profesional y que se reconozca mi marca.</p>
+<p>```</p><div class="ejercicio"><strong>Ejercicio:</strong> con tu información completa y una foto de referencia, genera tu foto final con este prompt (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.7 Tu foto final: referencia + tu información completa
+Ya con el acceso de las cuentas y ya con tu fotografía, llega el paso final: con la información del lugar o local, el teléfono, el nombre, el correo, la descripción y la información completa, se genera una foto nueva a partir de tu foto de referencia. Se cambia el diseño, se agrega la información y se da una propuesta más acercada a la temática y a las categorías de la plataforma. Eso es lo que el curso te va pidiendo en sus diferentes módulos: que tengas clara tu información, para que toda la fotografía que saques con ella sea una foto que le sirva a tu empresa, manteniendo la integridad de las cosas y la identidad de tu marca.
+
+**Prompt 7 — Tu foto final con tu información completa:**
+
+```
+
+Usa esta foto como referencia: [TU FOTO DE REFERENCIA].
+
+Quiero una foto nueva para [RED] con un diseño nuevo,
+
+pero manteniendo la integridad de las cosas y la identidad de mi marca.
+
+Información completa de mi negocio: nombre [NOMBRE], lugar [LUGAR O DIRECCIÓN],
+
+teléfono [TELÉFONO], correo [CORREO], descripción [DESCRIPCIÓN].
+
+Agrega a la foto: [TÍTULO, TEXTO Y DATOS QUE DEBEN APARECER].
+
+Temática [TEMÁTICA] y categoría de la plataforma [CATEGORÍA].
+
+Colores de mi marca [COLORES], tipografía [TIPOGRAFÍA],
+
+marco [TIPO DE MARCO], efectos [EFECTOS].
+
+No inventes datos que no te di ni cambies los rasgos reales de la foto de referencia.
+
+La foto debe servir para mi empresa: que se vea profesional y que se reconozca mi marca.
+
+```
+Ejercicio: con tu información completa y una foto de referencia, genera tu foto final con este prompt (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.7">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-5.8">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">5.8</span> Los textos: cómo saber si un texto vende</summary>
+<div class="leccion-texto"><p>Ya con las publicidades hechas, los textos son una parte importante del curso. Un texto bueno se reconoce así: dice el beneficio, dice dónde y cómo comprar, tiene un solo llamado a la acción y se entiende en 3 segundos.</p>
+<p>**Ejemplo de texto que NO vende:**</p>
+<p>&gt; Tenemos velas. Son buenas. Ven a comprar. Precio $150.</p>
+<p>No vende porque no dice para qué sirve, no dice dónde, no dice cómo comprar y no invita a nada.</p>
+<p>**Ejemplo de texto que SÍ vende:**</p>
+<p>&gt; 🕯️ ¿Tu casa huele a nuevo? Nuestras velas artesanales de vainilla encienden tu noche en Playa del Carmen. Solo 20 piezas esta semana. Escríbenos por WhatsApp y aparta la tuya hoy. 📲</p>
+<p>Vende porque dice el beneficio, el lugar, la escasez y termina con un llamado a la acción claro.</p>
+<p>**Textos más estructurados:** hay tres estilos, y cada uno sirve para algo: con emojis (alegre, para redes), serio (profesional, para clientes que quieren confianza) y divertido (para que te recuerden). Aquí van los prompts para que se vean así y los puedan copiar.</p>
+<p>**Prompt 8 — Texto con emojis:**</p>
+<p>```</p>
+<p>Escríbeme un texto para publicar en [RED] sobre [PRODUCTO O SERVICIO].</p>
+<p>Que sea alegre y con emojis, que diga el beneficio principal [BENEFICIO],</p>
+<p>el lugar [LUGAR], el precio [PRECIO] y que termine con un llamado a la acción</p>
+<p>claro: [LLAMADO A LA ACCIÓN]. Máximo [NÚMERO] líneas. No inventes datos.</p>
+<p>```</p>
+<p>**Prompt 9 — Texto serio:**</p>
+<p>```</p>
+<p>Escríbeme un texto serio y profesional para publicar en [RED] sobre [PRODUCTO O SERVICIO].</p>
+<p>Que diga qué es, cuánto cuesta [PRECIO], dónde [LUGAR] y cómo comprar [CÓMO COMPRAR].</p>
+<p>Sin emojis, sin bromas, directo y con confianza. Máximo [NÚMERO] líneas. No inventes datos.</p>
+<p>```</p>
+<p>**Prompt 10 — Texto divertido:**</p>
+<p>```</p>
+<p>Escríbeme un texto divertido para publicar en [RED] sobre [PRODUCTO O SERVICIO].</p>
+<p>Que haga reír sin burlarse del cliente, que diga el beneficio [BENEFICIO] y que</p>
+<p>termine con un llamado a la acción: [LLAMADO A LA ACCIÓN]. Máximo [NÚMERO] líneas.</p>
+<p>No inventes datos.</p>
+<p>```</p><div class="ejercicio"><strong>Ejercicio:</strong> toma un texto tuyo que no vendió, pásalo por las 3 preguntas y reescríbelo con uno de estos prompts (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="5.8 Los textos: cómo saber si un texto vende
+Ya con las publicidades hechas, los textos son una parte importante del curso. Un texto bueno se reconoce así: dice el beneficio, dice dónde y cómo comprar, tiene un solo llamado a la acción y se entiende en 3 segundos.
+
+**Ejemplo de texto que NO vende:**
+
+&gt; Tenemos velas. Son buenas. Ven a comprar. Precio $150.
+
+No vende porque no dice para qué sirve, no dice dónde, no dice cómo comprar y no invita a nada.
+
+**Ejemplo de texto que SÍ vende:**
+
+&gt; 🕯️ ¿Tu casa huele a nuevo? Nuestras velas artesanales de vainilla encienden tu noche en Playa del Carmen. Solo 20 piezas esta semana. Escríbenos por WhatsApp y aparta la tuya hoy. 📲
+
+Vende porque dice el beneficio, el lugar, la escasez y termina con un llamado a la acción claro.
+
+**Textos más estructurados:** hay tres estilos, y cada uno sirve para algo: con emojis (alegre, para redes), serio (profesional, para clientes que quieren confianza) y divertido (para que te recuerden). Aquí van los prompts para que se vean así y los puedan copiar.
+
+**Prompt 8 — Texto con emojis:**
+
+```
+
+Escríbeme un texto para publicar en [RED] sobre [PRODUCTO O SERVICIO].
+
+Que sea alegre y con emojis, que diga el beneficio principal [BENEFICIO],
+
+el lugar [LUGAR], el precio [PRECIO] y que termine con un llamado a la acción
+
+claro: [LLAMADO A LA ACCIÓN]. Máximo [NÚMERO] líneas. No inventes datos.
+
+```
+
+**Prompt 9 — Texto serio:**
+
+```
+
+Escríbeme un texto serio y profesional para publicar en [RED] sobre [PRODUCTO O SERVICIO].
+
+Que diga qué es, cuánto cuesta [PRECIO], dónde [LUGAR] y cómo comprar [CÓMO COMPRAR].
+
+Sin emojis, sin bromas, directo y con confianza. Máximo [NÚMERO] líneas. No inventes datos.
+
+```
+
+**Prompt 10 — Texto divertido:**
+
+```
+
+Escríbeme un texto divertido para publicar en [RED] sobre [PRODUCTO O SERVICIO].
+
+Que haga reír sin burlarse del cliente, que diga el beneficio [BENEFICIO] y que
+
+termine con un llamado a la acción: [LLAMADO A LA ACCIÓN]. Máximo [NÚMERO] líneas.
+
+No inventes datos.
+
+```
+Ejercicio: toma un texto tuyo que no vendió, pásalo por las 3 preguntas y reescríbelo con uno de estos prompts (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-5.8">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-6">Módulo 6 — Módulo 6 — Publicar y contestar con IA</h2>
+<p><strong>Objetivo:</strong> programar tus publicaciones y contestar tu bandeja con ayuda de la IA, sin soltar el control.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-6.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.1</span> Programar: rutinas y horarios</summary>
+<div class="leccion-texto"><p>Pedir algo una vez y que pase solo todos los días: rutinas, horarios y publicación programada.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.1 Programar: rutinas y horarios
+Pedir algo una vez y que pase solo todos los días: rutinas, horarios y publicación programada.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.2</span> Revisar antes de publicar: tu filtro humano</summary>
+<div class="leccion-texto"><p>Nada se publica sin que tú lo veas antes. La IA prepara, tú apruebas: ese es el filtro que evita que salga algo artificial o con un error.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.2 Revisar antes de publicar: tu filtro humano
+Nada se publica sin que tú lo veas antes. La IA prepara, tú apruebas: ese es el filtro que evita que salga algo artificial o con un error.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.3</span> Contestar con IA: plantillas y respuestas automáticas</summary>
+<div class="leccion-texto"><p>Preguntas que se repiten se contestan con plantillas verificadas: precio, horario, ubicación. La IA contesta lo que ya sabes, con tus datos y en tu tono.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.3 Contestar con IA: plantillas y respuestas automáticas
+Preguntas que se repiten se contestan con plantillas verificadas: precio, horario, ubicación. La IA contesta lo que ya sabes, con tus datos y en tu tono.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.4</span> Cuándo pasa a ti: quejas y clientes molestos</summary>
+<div class="leccion-texto"><p>Cuando un cliente está molesto o pide algo que la IA no sabe, pasa a ti. La IA no inventa precios, disponibilidad ni compromisos.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.4 Cuándo pasa a ti: quejas y clientes molestos
+Cuando un cliente está molesto o pide algo que la IA no sabe, pasa a ti. La IA no inventa precios, disponibilidad ni compromisos.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.4">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.5</span> Publica en las tres a la vez</summary>
+<div class="leccion-texto"><p>Ya tienes la foto que te encanta: se la das a la inteligencia artificial, ya sea la misma o ya sea otra, porque puedes haberla generado con Gemini, DeepSeek, ChatGPT o la que quieras. El trabajo de la inteligencia artificial ahora es publicarla en las diferentes plataformas a las que ya tiene acceso: Instagram, Facebook y WhatsApp. Todo eso debería estar vinculado y debería poderse publicar de una sola vez en las tres. Una foto, un texto, tres cuentas.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.5 Publica en las tres a la vez
+Ya tienes la foto que te encanta: se la das a la inteligencia artificial, ya sea la misma o ya sea otra, porque puedes haberla generado con Gemini, DeepSeek, ChatGPT o la que quieras. El trabajo de la inteligencia artificial ahora es publicarla en las diferentes plataformas a las que ya tiene acceso: Instagram, Facebook y WhatsApp. Todo eso debería estar vinculado y debería poderse publicar de una sola vez en las tres. Una foto, un texto, tres cuentas.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.5">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.6">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.6</span> Si no has configurado tu cuenta: la guía para vincularlas</summary>
+<div class="leccion-texto"><p>Si no has publicado o no has configurado tu cuenta, aquí va la configuración, paso a paso, para cada cuenta. Hay dos caminos y no se deben confundir: el camino personal y el camino de negocio. El de este curso es el de negocio.</p>
+<p>**Camino de negocio: Meta Business Suite + WhatsApp Business.**</p>
+<p>1. Crea tu página de Facebook desde tu cuenta personal, en Páginas, Crear nueva página.</p>
+<p>2. Pasa tu Instagram a cuenta profesional (de empresa o de creador): sin eso no se puede vincular ni poner el botón de WhatsApp.</p>
+<p>3. Vincula Instagram a tu página: desde la página, Configuración, Cuentas vinculadas, Instagram, Conectar cuenta, y confirma con tu usuario y contraseña de Instagram. Al vincular, Meta te crea un portfolio comercial automáticamente si no tenías uno.</p>
+<p>4. Conecta WhatsApp Business: es una app gratuita, distinta de WhatsApp normal, con catálogo, respuestas rápidas y etiquetas. Desde tu perfil de Instagram, Editar perfil, Opciones de contacto, Número de WhatsApp Business, escribe tu número y confirma con el código que te llega por WhatsApp. También se puede hacer desde WhatsApp Business, en Herramientas para la empresa, Facebook e Instagram.</p>
+<p>5. Abre Meta Business Suite en business.facebook.com: ahí ves tu página, tu Instagram y tu WhatsApp en un solo lugar. En Crear publicación publicas o programas en Facebook e Instagram a la vez, y en la bandeja de entrada contestas los mensajes de Messenger, Instagram y WhatsApp Business juntos.</p>
+<p>**Lo que sí y lo que no:** Facebook e Instagram sí se publican juntas de una sola vez desde Business Suite. WhatsApp no tiene publicaciones de muro como ellas: ahí el mismo contenido se comparte como estado o historia, y los clientes te escriben por chat. Por eso el flujo es: una foto y un texto, Facebook e Instagram juntos, y WhatsApp con el estado y la conversación.</p>
+<p>**Camino personal: Centro de cuentas.** Si solo quieres compartir tus estados de WhatsApp como historias en Facebook e Instagram o entrar con una sola cuenta, el camino es otro: en WhatsApp, Configuración, Centro de cuentas, Agregar cuentas, elige Facebook o Instagram y sigue las indicaciones. Es opcional y se puede quitar en cualquier momento. Para un negocio, usa el camino de Business Suite.</p><div class="ejercicio"><strong>Ejercicio:</strong> vincula tus tres cuentas con el camino de negocio y publica una prueba en Facebook e Instagram a la vez (20 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.6 Si no has configurado tu cuenta: la guía para vincularlas
+Si no has publicado o no has configurado tu cuenta, aquí va la configuración, paso a paso, para cada cuenta. Hay dos caminos y no se deben confundir: el camino personal y el camino de negocio. El de este curso es el de negocio.
+
+**Camino de negocio: Meta Business Suite + WhatsApp Business.**
+
+1. Crea tu página de Facebook desde tu cuenta personal, en Páginas, Crear nueva página.
+
+2. Pasa tu Instagram a cuenta profesional (de empresa o de creador): sin eso no se puede vincular ni poner el botón de WhatsApp.
+
+3. Vincula Instagram a tu página: desde la página, Configuración, Cuentas vinculadas, Instagram, Conectar cuenta, y confirma con tu usuario y contraseña de Instagram. Al vincular, Meta te crea un portfolio comercial automáticamente si no tenías uno.
+
+4. Conecta WhatsApp Business: es una app gratuita, distinta de WhatsApp normal, con catálogo, respuestas rápidas y etiquetas. Desde tu perfil de Instagram, Editar perfil, Opciones de contacto, Número de WhatsApp Business, escribe tu número y confirma con el código que te llega por WhatsApp. También se puede hacer desde WhatsApp Business, en Herramientas para la empresa, Facebook e Instagram.
+
+5. Abre Meta Business Suite en business.facebook.com: ahí ves tu página, tu Instagram y tu WhatsApp en un solo lugar. En Crear publicación publicas o programas en Facebook e Instagram a la vez, y en la bandeja de entrada contestas los mensajes de Messenger, Instagram y WhatsApp Business juntos.
+
+**Lo que sí y lo que no:** Facebook e Instagram sí se publican juntas de una sola vez desde Business Suite. WhatsApp no tiene publicaciones de muro como ellas: ahí el mismo contenido se comparte como estado o historia, y los clientes te escriben por chat. Por eso el flujo es: una foto y un texto, Facebook e Instagram juntos, y WhatsApp con el estado y la conversación.
+
+**Camino personal: Centro de cuentas.** Si solo quieres compartir tus estados de WhatsApp como historias en Facebook e Instagram o entrar con una sola cuenta, el camino es otro: en WhatsApp, Configuración, Centro de cuentas, Agregar cuentas, elige Facebook o Instagram y sigue las indicaciones. Es opcional y se puede quitar en cualquier momento. Para un negocio, usa el camino de Business Suite.
+Ejercicio: vincula tus tres cuentas con el camino de negocio y publica una prueba en Facebook e Instagram a la vez (20 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.6">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.7">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.7</span> Comparte en grupos: ahí están las vistas</summary>
+<div class="leccion-texto"><p>Cuando ya se tiene delimitada la publicidad con los textos y también con las fotografías, toca configurar la publicación de ese contenido que se está generando. A la hora que ya se publique el contenido, lo ideal sería compartirlo en grupos: si tú ya compartiste en las redes sociales lo que viene a ser Facebook, que también es una plataforma importante aunque la gente diga que no, y YouTube para las reseñas de los productos, o los reviews, son cosas importantes. Entonces, a la hora que ya se tienen los enlaces, se puede publicar en diferentes grupos.</p>
+<p>Tú tendrías que agregarte a los grupos o pedirle a la inteligencia artificial que te añada a grupos: le tienes que dar acceso a tu computadora o por lo menos a tu explorador, o si ya se vinculó de forma directa, buscar la manera de que pueda abrir tu perfil y que te pueda añadir a los grupos. Si no puede hacer eso, lo que tendrías tú que hacer es darle los enlaces de los grupos o pedirle que use los grupos que ya tiene tu perfil: eso sí lo pueden hacer y también pueden acceder a los grupos.</p>
+<p>A la hora que ya se está haciendo eso de compartir en diferentes grupos, tú puedes captar más atención de diferentes personas y también puedes empezar a obtener esa cantidad de vistas que tantas personas están buscando. Eso es comprobado: hay grupos que tienen muchísimos seguidores, diez millones, ocho millones, cuatro millones, son muchísimas personas, es muchísima gente. Solo hace falta encontrar las categorías a los grupos a los que tú perteneces, y eso solamente lo sabes tú, siendo sincero contigo y hablando contigo, diciendo: bueno, ¿de qué se trata mi negocio? Si mi negocio es de coches, voy a buscar coches en mi ciudad, o voy a buscar coches en mi país, voy a buscar coches en donde yo quiera vender. Si quiero vender en esa ciudad, voy a poner la palabra coches y voy a poner la ciudad de la que pertenece donde quiero vender, y ahí es donde vamos a buscar grupos y vamos a publicar lo que estamos haciendo con nuestro contenido.</p><div class="ejercicio"><strong>Ejercicio:</strong> escribe en una línea de qué se trata tu negocio y busca 3 grupos con esa palabra y tu ciudad (15 minutos).</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.7 Comparte en grupos: ahí están las vistas
+Cuando ya se tiene delimitada la publicidad con los textos y también con las fotografías, toca configurar la publicación de ese contenido que se está generando. A la hora que ya se publique el contenido, lo ideal sería compartirlo en grupos: si tú ya compartiste en las redes sociales lo que viene a ser Facebook, que también es una plataforma importante aunque la gente diga que no, y YouTube para las reseñas de los productos, o los reviews, son cosas importantes. Entonces, a la hora que ya se tienen los enlaces, se puede publicar en diferentes grupos.
+
+Tú tendrías que agregarte a los grupos o pedirle a la inteligencia artificial que te añada a grupos: le tienes que dar acceso a tu computadora o por lo menos a tu explorador, o si ya se vinculó de forma directa, buscar la manera de que pueda abrir tu perfil y que te pueda añadir a los grupos. Si no puede hacer eso, lo que tendrías tú que hacer es darle los enlaces de los grupos o pedirle que use los grupos que ya tiene tu perfil: eso sí lo pueden hacer y también pueden acceder a los grupos.
+
+A la hora que ya se está haciendo eso de compartir en diferentes grupos, tú puedes captar más atención de diferentes personas y también puedes empezar a obtener esa cantidad de vistas que tantas personas están buscando. Eso es comprobado: hay grupos que tienen muchísimos seguidores, diez millones, ocho millones, cuatro millones, son muchísimas personas, es muchísima gente. Solo hace falta encontrar las categorías a los grupos a los que tú perteneces, y eso solamente lo sabes tú, siendo sincero contigo y hablando contigo, diciendo: bueno, ¿de qué se trata mi negocio? Si mi negocio es de coches, voy a buscar coches en mi ciudad, o voy a buscar coches en mi país, voy a buscar coches en donde yo quiera vender. Si quiero vender en esa ciudad, voy a poner la palabra coches y voy a poner la ciudad de la que pertenece donde quiero vender, y ahí es donde vamos a buscar grupos y vamos a publicar lo que estamos haciendo con nuestro contenido.
+Ejercicio: escribe en una línea de qué se trata tu negocio y busca 3 grupos con esa palabra y tu ciudad (15 minutos)."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.7">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.8">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.8</span> La publicidad pagada (pendiente de desarrollar)</summary>
+<div class="leccion-texto"><p>Esto todavía falta: lo de arriba es contenido, no son publicidades. La publicidad pagada va en su propia lección.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.8 La publicidad pagada (pendiente de desarrollar)
+Esto todavía falta: lo de arriba es contenido, no son publicidades. La publicidad pagada va en su propia lección.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.8">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.9">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.9</span> Publicar una o dos veces al día, sin saturar</summary>
+<div class="leccion-texto"><p>De forma automática, eso se tiene que estar haciendo una vez o dos veces al día para que se esté publicando. Como son varias páginas las que se supone que vamos a estar administrando, es mejor no saturar de publicaciones en diferentes lugares. Pero sí hacer la labor de estar publicando.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.9 Publicar una o dos veces al día, sin saturar
+De forma automática, eso se tiene que estar haciendo una vez o dos veces al día para que se esté publicando. Como son varias páginas las que se supone que vamos a estar administrando, es mejor no saturar de publicaciones en diferentes lugares. Pero sí hacer la labor de estar publicando.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.9">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.10">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.10</span> La IA también contesta: comentarios y mensajes</summary>
+<div class="leccion-texto"><p>Cuando uno hace la publicación, también vienen las notificaciones de los comentarios. Y también se tiene que poner a responder la inteligencia artificial, y se le tiene que dar un tiempo estimado, por lo menos unos cinco minutos, diez minutos, cuatro minutos, lo que tú vayas a necesitar dependiendo de qué tanta interacción tiene tu página o tu perfil. Si realmente no tienes tanta interacción, con una o dos veces al día que lo revises está súper bien; pero si realmente es para atender clientes y publicidades que pusiste, todo el día va a estar revisando y todo el día va a estar contestando. Y si no está contestando, va a estar buscando a quién contestarle: a tus mensajes privados, o va a estar buscando los comentarios que tenga la página; todo el contenido que tenga la página lo va a estar administrando. Y vamos a estar buscando contenido para que tu página siempre esté vendiendo, que te estén llegando clientes, que estén mandando mensajes a los perfiles o que estén haciendo cosas para poder buscar gente que esté interesada en su servicio.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.10 La IA también contesta: comentarios y mensajes
+Cuando uno hace la publicación, también vienen las notificaciones de los comentarios. Y también se tiene que poner a responder la inteligencia artificial, y se le tiene que dar un tiempo estimado, por lo menos unos cinco minutos, diez minutos, cuatro minutos, lo que tú vayas a necesitar dependiendo de qué tanta interacción tiene tu página o tu perfil. Si realmente no tienes tanta interacción, con una o dos veces al día que lo revises está súper bien; pero si realmente es para atender clientes y publicidades que pusiste, todo el día va a estar revisando y todo el día va a estar contestando. Y si no está contestando, va a estar buscando a quién contestarle: a tus mensajes privados, o va a estar buscando los comentarios que tenga la página; todo el contenido que tenga la página lo va a estar administrando. Y vamos a estar buscando contenido para que tu página siempre esté vendiendo, que te estén llegando clientes, que estén mandando mensajes a los perfiles o que estén haciendo cosas para poder buscar gente que esté interesada en su servicio.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.10">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-6.11">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">6.11</span> Configura cómo responde la IA: no lo va a adivinar</summary>
+<div class="leccion-texto"><p>Ya teniendo más avanzado todo en la automatización, en definir cuál es la publicidad, los títulos y las fotografías, a la hora que se está contando con compartir en los grupos, hay que buscar la forma de responder los comentarios. Hay inteligencias artificiales que ya pueden contestar los mensajes, que ya pueden contestar comentarios, pero contestan de una forma muy genérica, muy ambigua, o responden de forma informal. Todo eso se tiene que configurar: se tiene que dar la instrucción de cómo responder, si quieres que respondan corto, si quieres que respondan contextos largos, si quieres que respondan con emojis o que respondan de una forma sencilla. Todo eso se lo tienes que decir: obviamente la inteligencia artificial no lo va a adivinar. Entonces tú tienes que poner de tu parte y trabajarlo para que eso fluya en el mejor sentido para con tu empresa.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="6.11 Configura cómo responde la IA: no lo va a adivinar
+Ya teniendo más avanzado todo en la automatización, en definir cuál es la publicidad, los títulos y las fotografías, a la hora que se está contando con compartir en los grupos, hay que buscar la forma de responder los comentarios. Hay inteligencias artificiales que ya pueden contestar los mensajes, que ya pueden contestar comentarios, pero contestan de una forma muy genérica, muy ambigua, o responden de forma informal. Todo eso se tiene que configurar: se tiene que dar la instrucción de cómo responder, si quieres que respondan corto, si quieres que respondan contextos largos, si quieres que respondan con emojis o que respondan de una forma sencilla. Todo eso se lo tienes que decir: obviamente la inteligencia artificial no lo va a adivinar. Entonces tú tienes que poner de tu parte y trabajarlo para que eso fluya en el mejor sentido para con tu empresa.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-6.11">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-7">Módulo 7 — Módulo 7 — Medir, mejorar y que no se vea artificial</h2>
+<p><strong>Objetivo:</strong> leer si lo que publicas funciona, cambiar lo que no funciona y mantener tu toque humano.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-7.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.1</span> Qué números mirar</summary>
+<div class="leccion-texto"><p>Alcance, interacciones, mensajes y seguidores nuevos: qué dice cada número y cuál importa según tu objetivo.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.1 Qué números mirar
+Alcance, interacciones, mensajes y seguidores nuevos: qué dice cada número y cuál importa según tu objetivo.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-7.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-7.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.2</span> Qué cambiar cuando algo no funciona</summary>
+<div class="leccion-texto"><p>Si una publicación no funcionó, se cambia una cosa a la vez: el texto, la foto, la hora o la página. Así se sabe qué fue lo que cambió el resultado.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.2 Qué cambiar cuando algo no funciona
+Si una publicación no funcionó, se cambia una cosa a la vez: el texto, la foto, la hora o la página. Así se sabe qué fue lo que cambió el resultado.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-7.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-7.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.3</span> Que no se vea artificial: tu toque humano</summary>
+<div class="leccion-texto"><p>La regla de todo el curso: la IA prepara, tú decides. Tu voz, tus ejemplos y tus fotos reales son lo que hace que tu contenido no se vea ficticio.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.3 Que no se vea artificial: tu toque humano
+La regla de todo el curso: la IA prepara, tú decides. Tu voz, tus ejemplos y tus fotos reales son lo que hace que tu contenido no se vea ficticio.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-7.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-7.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">7.4</span> Tu sistema completo, en una página</summary>
+<div class="leccion-texto"><p>**La parte fuerte del curso, la que realmente hace que valga la pena tomarlo:** la automatización de la generación del contenido y que se siga publicando, para que la gente te siga viendo.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="7.4 Tu sistema completo, en una página
+**La parte fuerte del curso, la que realmente hace que valga la pena tomarlo:** la automatización de la generación del contenido y que se siga publicando, para que la gente te siga viendo.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-7.4">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-8">Módulo 8 — Módulo 8 — Contenido todos los días, con tu mismo estilo</h2>
+<p><strong>Objetivo:</strong> que la misma inteligencia artificial que te publica también genere más contenido, todos los días, sin salirse del tema y sin inventar nada.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-8.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.1</span> Por qué vale la pena: que te sigan viendo</summary>
+<div class="leccion-texto"><p>Si publicas una vez y paras, la gente te olvida. Si publicas todos los días, la gente te sigue viendo: eso es lo que hace que valga la pena el curso. La automatización no es publicar por publicar: es que tu negocio siga presente mientras tú vendes.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.1 Por qué vale la pena: que te sigan viendo
+Si publicas una vez y paras, la gente te olvida. Si publicas todos los días, la gente te sigue viendo: eso es lo que hace que valga la pena el curso. La automatización no es publicar por publicar: es que tu negocio siga presente mientras tú vendes.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.2</span> Si eres artista: tu música puede generarte ganancias</summary>
+<div class="leccion-texto"><p>Si eres un artista, la música que escucha la gente puede generarte ganancias, y si alguno de esos contenidos se hace viral, llega a mucha más gente. El contenido constante es lo que le da la oportunidad a una canción de explotar.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.2 Si eres artista: tu música puede generarte ganancias
+Si eres un artista, la música que escucha la gente puede generarte ganancias, y si alguno de esos contenidos se hace viral, llega a mucha más gente. El contenido constante es lo que le da la oportunidad a una canción de explotar.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.3</span> Si vendes viajes, paquetes o cursos: vistas, interesados y ventas</summary>
+<div class="leccion-texto"><p>Si vendes viajes, paquetes o cursos y haces una buena campaña de publicidad, puedes lograr muchas vistas, mucha gente interesada y puedes vender bastante, si logras hacer contenido constante y que la gente logre empatizar con tu contenido.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.3 Si vendes viajes, paquetes o cursos: vistas, interesados y ventas
+Si vendes viajes, paquetes o cursos y haces una buena campaña de publicidad, puedes lograr muchas vistas, mucha gente interesada y puedes vender bastante, si logras hacer contenido constante y que la gente logre empatizar con tu contenido.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.4</span> Que la gente empatice: clientes felices en fotos y videos</summary>
+<div class="leccion-texto"><p>El contenido que conecta es el de una persona que se siente feliz, una persona que está disfrutando del servicio, una persona que está compartiendo con otros que tuvo una buena experiencia en la compra de su producto o de su servicio, o cuando están haciendo la labor de lo que se está pagando: eso siempre va a ser positivo para los clientes. Se pueden generar fotografías donde se esté disfrutando de esa parte o haciéndose mención de eso, y también videos donde se estén dando situaciones donde el cliente esté feliz.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.4 Que la gente empatice: clientes felices en fotos y videos
+El contenido que conecta es el de una persona que se siente feliz, una persona que está disfrutando del servicio, una persona que está compartiendo con otros que tuvo una buena experiencia en la compra de su producto o de su servicio, o cuando están haciendo la labor de lo que se está pagando: eso siempre va a ser positivo para los clientes. Se pueden generar fotografías donde se esté disfrutando de esa parte o haciéndose mención de eso, y también videos donde se estén dando situaciones donde el cliente esté feliz.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.4">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.5</span> Pídele a la misma IA que genere más contenido</summary>
+<div class="leccion-texto"><p>Dile a la misma inteligencia artificial que te está haciendo el favor de publicar las cosas que también genere más contenido, más fotografías con más información, sin salirse del tema y manteniendo la integridad de la información, sin inventar nada. Volver a hacer y generar diferentes fotografías con el mismo estilo de contenido, con la misma publicidad.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.5 Pídele a la misma IA que genere más contenido
+Dile a la misma inteligencia artificial que te está haciendo el favor de publicar las cosas que también genere más contenido, más fotografías con más información, sin salirse del tema y manteniendo la integridad de la información, sin inventar nada. Volver a hacer y generar diferentes fotografías con el mismo estilo de contenido, con la misma publicidad.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.5">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.6">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.6</span> Tu plan: 3 publicaciones diarias durante 3 a 4 meses</summary>
+<div class="leccion-texto"><p>La idea de la automatización es que diariamente se estén publicando tres publicaciones: una en la mañana, una en la tarde y una en la noche, constantemente, durante tres a cuatro meses. El contenido es variado y siempre referente a la temática de la página o el perfil que se está publicando. Se puede empezar con treinta días o dos meses para probar, y después seguir con el plan completo.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.6 Tu plan: 3 publicaciones diarias durante 3 a 4 meses
+La idea de la automatización es que diariamente se estén publicando tres publicaciones: una en la mañana, una en la tarde y una en la noche, constantemente, durante tres a cuatro meses. El contenido es variado y siempre referente a la temática de la página o el perfil que se está publicando. Se puede empezar con treinta días o dos meses para probar, y después seguir con el plan completo.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.6">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.7">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.7</span> Primero que tu página no se vea vacía</summary>
+<div class="leccion-texto"><p>No nada más es estar compartiendo: eso de principio funciona para generar el contenido que tu página no se vea vacía. Una página con contenido diario se ve viva; una página vacía no vende.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.7 Primero que tu página no se vea vacía
+No nada más es estar compartiendo: eso de principio funciona para generar el contenido que tu página no se vea vacía. Una página con contenido diario se ve viva; una página vacía no vende.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.7">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.8">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.8</span> Evalúa tu contenido antes de que salga</summary>
+<div class="leccion-texto"><p>También se tiene que hacer una evaluación del contenido para poder saber cómo tiene que publicar el contenido y qué tipo de textos poner, para que no se pierda la relación del contenido con lo que lleva la plataforma que se está usando. Cada publicación pasa por tres preguntas: ¿habla de la temática de la página?, ¿el texto va con la foto o el video?, ¿el formato es el de esta plataforma? Si una falla, se corrige antes de publicar.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.8 Evalúa tu contenido antes de que salga
+También se tiene que hacer una evaluación del contenido para poder saber cómo tiene que publicar el contenido y qué tipo de textos poner, para que no se pierda la relación del contenido con lo que lleva la plataforma que se está usando. Cada publicación pasa por tres preguntas: ¿habla de la temática de la página?, ¿el texto va con la foto o el video?, ¿el formato es el de esta plataforma? Si una falla, se corrige antes de publicar.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.8">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.9">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.9</span> Tu prueba de un mes: cuántas semanas y cuántos días</summary>
+<div class="leccion-texto"><p>Cuando ya se tiene el contenido definido, estructurado y limitado, porque ya se definió cómo es que se quiere —no va a ser un contenido abierto, va a ser un contenido dirigido—, se pasa a determinar cuántas semanas y cuántos días va a funcionar el trabajo que se va a estar implementando. Por ejemplo, puedes pagar una cuenta premium de cualquier inteligencia artificial y trabajar con esa, digamos, un mes para ver qué tal es el trabajo que te entrega. Puedes elegir la que quieras; ya después de que la tengas y empieces a trabajar, evalúas si el trabajo te sirve o si cambias de herramienta.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.9 Tu prueba de un mes: cuántas semanas y cuántos días
+Cuando ya se tiene el contenido definido, estructurado y limitado, porque ya se definió cómo es que se quiere —no va a ser un contenido abierto, va a ser un contenido dirigido—, se pasa a determinar cuántas semanas y cuántos días va a funcionar el trabajo que se va a estar implementando. Por ejemplo, puedes pagar una cuenta premium de cualquier inteligencia artificial y trabajar con esa, digamos, un mes para ver qué tal es el trabajo que te entrega. Puedes elegir la que quieras; ya después de que la tengas y empieces a trabajar, evalúas si el trabajo te sirve o si cambias de herramienta.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.9">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-8.10">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">8.10</span> Lo más importante: las horas que te ahorras</summary>
+<div class="leccion-texto"><p>Lo más importante de todo esto es recalcar las horas que te puedes llegar a ahorrar. Por ejemplo, una persona que vende casas puede poner a una inteligencia artificial a buscar en los grupos todas las personas que estén rentando casas, que quieran rentar su hogar, y pueden hacer una lista para poder hacer una campaña de renta y poder hacer un estilo de real estate donde puedas tú administrar diferentes departamentos y cobrar una mensualidad o un contrato por el arrendamiento de un establecimiento. Luego también puedes hacer quizás una cuponera: buscar todas las promociones de la ciudad y tener de alguna forma un resumen de todas las promociones que se están manejando, hacerles unas fotografías y poder vender una cuponera. Son diferentes formas en las que tú puedes utilizar la herramienta para poder hacer diferentes tipos de propuestas para poder empezar un negocio, y también puedes utilizarlo para tu propio negocio si es que tú ya tienes uno, para vender lo que estés haciendo, para vender tus productos o tus servicios. Solamente es que tú determines qué es lo que quieres realmente que se esté publicando de forma automática para que tus clientes empiecen a llegar. Y tienes que ser muy cuidadoso al seleccionar los grupos para que no empieces a publicar en grupos que no tienen nada que ver con tu contenido.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="8.10 Lo más importante: las horas que te ahorras
+Lo más importante de todo esto es recalcar las horas que te puedes llegar a ahorrar. Por ejemplo, una persona que vende casas puede poner a una inteligencia artificial a buscar en los grupos todas las personas que estén rentando casas, que quieran rentar su hogar, y pueden hacer una lista para poder hacer una campaña de renta y poder hacer un estilo de real estate donde puedas tú administrar diferentes departamentos y cobrar una mensualidad o un contrato por el arrendamiento de un establecimiento. Luego también puedes hacer quizás una cuponera: buscar todas las promociones de la ciudad y tener de alguna forma un resumen de todas las promociones que se están manejando, hacerles unas fotografías y poder vender una cuponera. Son diferentes formas en las que tú puedes utilizar la herramienta para poder hacer diferentes tipos de propuestas para poder empezar un negocio, y también puedes utilizarlo para tu propio negocio si es que tú ya tienes uno, para vender lo que estés haciendo, para vender tus productos o tus servicios. Solamente es que tú determines qué es lo que quieres realmente que se esté publicando de forma automática para que tus clientes empiecen a llegar. Y tienes que ser muy cuidadoso al seleccionar los grupos para que no empieces a publicar en grupos que no tienen nada que ver con tu contenido.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-8.10">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-9">Módulo 9 — Módulo 9 — Tokens y modelos: cuánto cuesta y cuáles usar</h2>
+<p><strong>Objetivo:</strong> saber cuánto gastas, no gastarte de más y elegir el modelo correcto para fotografía o video.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-9.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.1</span> Los tokens: si no lo tienes regulado, gastas bastante</summary>
+<div class="leccion-texto"><p>Puedes gastarte bastante tokens si no tienes algo regulado, si no tienes una idea de cómo es que tu inteligencia artificial está funcionando. Aquí se regula: cuántas publicaciones al día, de qué tamaño y con qué modelo. Un plan de 1 a 3 publicaciones diarias ya es un límite; sin límite, el gasto se va.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.1 Los tokens: si no lo tienes regulado, gastas bastante
+Puedes gastarte bastante tokens si no tienes algo regulado, si no tienes una idea de cómo es que tu inteligencia artificial está funcionando. Aquí se regula: cuántas publicaciones al día, de qué tamaño y con qué modelo. Un plan de 1 a 3 publicaciones diarias ya es un límite; sin límite, el gasto se va.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-9.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-9.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.2</span> Los modelos para crear fotografía o video</summary>
+<div class="leccion-texto"><p>Diferentes modelos sirven para diferentes cosas: unos crean mejor fotografía, otros mejor video. Aquí se agrega la información de cuáles son los mejores modelos para crear fotografía o video, para que elijas con datos y no a ciegas.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.2 Los modelos para crear fotografía o video
+Diferentes modelos sirven para diferentes cosas: unos crean mejor fotografía, otros mejor video. Aquí se agrega la información de cuáles son los mejores modelos para crear fotografía o video, para que elijas con datos y no a ciegas.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-9.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-9.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.3</span> Costos y enlaces para ver precios</summary>
+<div class="leccion-texto"><p>Los precios cambian, así que lo que se está gastando actualmente se consulta en las páginas oficiales. Precios de referencia de noviembre de 2026, para que sepas por dónde empezar: para fotografía, GPT Image con ChatGPT Plus ($20 al mes), Nano Banana de Google (plan AI Plus desde $7.99 al mes), Midjourney (desde $10 al mes) e Ideogram (desde $7 al mes); para video, Kling (desde unos $8 al mes), Runway (desde $12 al mes) y Veo de Google. Ojo: Sora de OpenAI se cerró en 2026, cualquier lista que la recomiende está desfasada. Verifica el precio actual en estos enlaces antes de pagar:</p>
+<p>- Comparativa de precios de herramientas de IA 2026: https://www.aigradelab.com/es/blog/ai-tools-pricing-comparison-2026</p>
+<p>- Mejores generadores de video con IA 2026: https://www.makeinfluencer.ai/es/guides/best-ai-video-generators-2026</p>
+<p>- Mejores generadores de imagen, vídeo, voz y música 2026: https://jobbit.uk/es/blog/best-ai-image-video-voice-music-generators-2026</p>
+<p>- Mejores IA para crear imágenes y vídeos 2026 (probadas): https://www.monkeysupersonic.com/mejores-ia-generar-imagenes-videos/</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.3 Costos y enlaces para ver precios
+Los precios cambian, así que lo que se está gastando actualmente se consulta en las páginas oficiales. Precios de referencia de noviembre de 2026, para que sepas por dónde empezar: para fotografía, GPT Image con ChatGPT Plus ($20 al mes), Nano Banana de Google (plan AI Plus desde $7.99 al mes), Midjourney (desde $10 al mes) e Ideogram (desde $7 al mes); para video, Kling (desde unos $8 al mes), Runway (desde $12 al mes) y Veo de Google. Ojo: Sora de OpenAI se cerró en 2026, cualquier lista que la recomiende está desfasada. Verifica el precio actual en estos enlaces antes de pagar:
+
+- Comparativa de precios de herramientas de IA 2026: https://www.aigradelab.com/es/blog/ai-tools-pricing-comparison-2026
+
+- Mejores generadores de video con IA 2026: https://www.makeinfluencer.ai/es/guides/best-ai-video-generators-2026
+
+- Mejores generadores de imagen, vídeo, voz y música 2026: https://jobbit.uk/es/blog/best-ai-image-video-voice-music-generators-2026
+
+- Mejores IA para crear imágenes y vídeos 2026 (probadas): https://www.monkeysupersonic.com/mejores-ia-generar-imagenes-videos/
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-9.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-9.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">9.4</span> Cuida tus créditos: que un error no te salga caro</summary>
+<div class="leccion-texto"><p>También es importante recalcar el cuidar los créditos: que si te equivocas, no te salga caro; que no sea un contenido perdido, que realmente puedas hacer uso de ese contenido y que no se publique en un mal lugar. Por eso es importante determinar qué grupos y qué tipo de contenido es el que tú estás manejando. Eso es el principio, y también lo puedes ir calculando conforme vas avanzando, para que tengas mejores resultados.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="9.4 Cuida tus créditos: que un error no te salga caro
+También es importante recalcar el cuidar los créditos: que si te equivocas, no te salga caro; que no sea un contenido perdido, que realmente puedas hacer uso de ese contenido y que no se publique en un mal lugar. Por eso es importante determinar qué grupos y qué tipo de contenido es el que tú estás manejando. Eso es el principio, y también lo puedes ir calculando conforme vas avanzando, para que tengas mejores resultados.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-9.4">Marcar como terminada</button>
+</details>
+</div>
+<h2 id="modulo-10">Módulo 10 — Módulo 10 — El seguimiento también es de la IA</h2>
+<p><strong>Objetivo:</strong> que la inteligencia artificial le dé seguimiento a las publicaciones, porque tú necesitas estar vendiendo.</p>
+<div class="camino">
+<details data-leccion="negocio-automatizado-ia-10.1">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.1</span> El seguimiento se lo encargas a la IA</summary>
+<div class="leccion-texto"><p>A la hora de compartir el contenido con la inteligencia y que lo empiece a publicar diariamente, con contenido nuevo generado y todo, hay que darle un seguimiento a las publicaciones. Ese seguimiento también se lo vas a encargar a la inteligencia artificial, ya que tú no te puedes hacer cargo de eso: tú necesitas estar vendiendo. Hay que hacer hincapié en esa parte.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.1 El seguimiento se lo encargas a la IA
+A la hora de compartir el contenido con la inteligencia y que lo empiece a publicar diariamente, con contenido nuevo generado y todo, hay que darle un seguimiento a las publicaciones. Ese seguimiento también se lo vas a encargar a la inteligencia artificial, ya que tú no te puedes hacer cargo de eso: tú necesitas estar vendiendo. Hay que hacer hincapié en esa parte.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-10.1">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-10.2">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.2</span> Qué mira la IA cada semana</summary>
+<div class="leccion-texto"><p>Alcance, interacciones, mensajes, qué publicación funcionó y cuál no. El reporte llega a ti; tú solo decides qué cambiar.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.2 Qué mira la IA cada semana
+Alcance, interacciones, mensajes, qué publicación funcionó y cuál no. El reporte llega a ti; tú solo decides qué cambiar.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-10.2">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-10.3">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.3</span> Cuando un contenido se hace viral</summary>
+<div class="leccion-texto"><p>Si una publicación explota, no se deja sola: se responde, se comparte más del mismo tema y se aprovecha para vender. La IA te avisa y te prepara lo que sigue.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.3 Cuando un contenido se hace viral
+Si una publicación explota, no se deja sola: se responde, se comparte más del mismo tema y se aprovecha para vender. La IA te avisa y te prepara lo que sigue.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-10.3">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-10.4">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.4</span> Analiza perfiles y publicaciones: que no vendas gatos donde van perros</summary>
+<div class="leccion-texto"><p>Antes de dar seguimiento, se hace un pequeño análisis de los perfiles y de las publicaciones, para poder darles un seguimiento correcto y que todo tenga más sentido: que no estés publicando cosas raras. Cada perfil tiene su tema y cada publicación tiene que ir con su perfil: que no estemos vendiendo gatos donde van perros, ni perros donde van tenis. La IA revisa perfil por perfil y publicación por publicación, y marca lo que no va con el tema para corregirlo antes de que se siga publicando.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.4 Analiza perfiles y publicaciones: que no vendas gatos donde van perros
+Antes de dar seguimiento, se hace un pequeño análisis de los perfiles y de las publicaciones, para poder darles un seguimiento correcto y que todo tenga más sentido: que no estés publicando cosas raras. Cada perfil tiene su tema y cada publicación tiene que ir con su perfil: que no estemos vendiendo gatos donde van perros, ni perros donde van tenis. La IA revisa perfil por perfil y publicación por publicación, y marca lo que no va con el tema para corregirlo antes de que se siga publicando.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-10.4">Marcar como terminada</button>
+</details>
+<details data-leccion="negocio-automatizado-ia-10.5">
+<summary><span class="nodo"><i class="fa-solid fa-lock"></i></span><span class="n">10.5</span> El freno: cuando la automatización pierde sentido, recalíbrala</summary>
+<div class="leccion-texto"><p>Toda la publicidad tiene que tener sentido. Cuando la automatización empieza a perder sentido, necesitas tener un freno o recalibrar un poco la publicidad: en algunas ocasiones la publicidad puede dar risa, puede ser divertida, pero a veces no, y es ahí donde uno tiene que ver cómo ir perfilando un poco el trabajo para que no se salga de lo que corresponde. Eso se hace semanalmente, revisando cómo funciona tu publicación a la hora que la vas sacando: vas revisando cómo se va dando el resultado y vas determinando qué cosas sí y qué cosas no. Podría programarse una revisión antes de la publicación, que te avisen antes de que se publique y tú des la autorización; pero la verdad es mejor dejarlo ya en automático y estar trabajando, dando el servicio, que estar pendiente de las publicaciones. La revisión semanal es el freno: lo automático sigue, y tú corriges el rumbo una vez por semana.</p><div class="ejercicio"><strong>Ejercicio:</strong> pendiente de desarrollar.</div></div>
+<button class="btn-copiar" type="button" data-copy-text="10.5 El freno: cuando la automatización pierde sentido, recalíbrala
+Toda la publicidad tiene que tener sentido. Cuando la automatización empieza a perder sentido, necesitas tener un freno o recalibrar un poco la publicidad: en algunas ocasiones la publicidad puede dar risa, puede ser divertida, pero a veces no, y es ahí donde uno tiene que ver cómo ir perfilando un poco el trabajo para que no se salga de lo que corresponde. Eso se hace semanalmente, revisando cómo funciona tu publicación a la hora que la vas sacando: vas revisando cómo se va dando el resultado y vas determinando qué cosas sí y qué cosas no. Podría programarse una revisión antes de la publicación, que te avisen antes de que se publique y tú des la autorización; pero la verdad es mejor dejarlo ya en automático y estar trabajando, dando el servicio, que estar pendiente de las publicaciones. La revisión semanal es el freno: lo automático sigue, y tú corriges el rumbo una vez por semana.
+Ejercicio: pendiente de desarrollar."><i class="fa-solid fa-copy"></i> Copiar contenido</button>
+<button class="btn-leccion" type="button" data-curso="negocio-automatizado-ia" data-leccion="negocio-automatizado-ia-10.5">Marcar como terminada</button>
+</details>
+</div>
+<section class="card"><h2><i class="fa-solid fa-gamepad"></i> Practica lo aprendido</h2><p>Las actividades de este curso se preparan.</p></section>
+<h2>Cierre</h2>
+<p>Ya con estas diferentes áreas cubiertas, si te pones a pensarlo, es el trabajo de un diseñador, es el trabajo de un community manager, es el trabajo de una persona que maneja redes: te estás ahorrando fácil unos siete mil, ocho mil pesos al mes cuando lo configuras de buena manera. Esto le da oportunidad a la gente y al equipo de trabajo de centrarse completamente en mejorar la calidad del contenido y en mejorar la calidad del producto y del servicio. Entonces, no nada más es automatizar, sino mejorar el rendimiento de la empresa cuando se usan las herramientas de forma adecuada. Cuando se hace uso correcto de la herramienta, se pueden potencializar las ventas, se pueden traer mejores resultados y se puede lograr en un corto periodo de tiempo tener una empresa más administrada, con mucho mejor rendimiento, calidad, proyección y resultados.</p>
+<p><a class="btn" href="index.html">&larr; Volver al catálogo</a> <a class="btn-ghost" href="https://routicket.com">Ir a Routicket</a></p>
+</main>
+<nav class="nav-inferior">
+  <a data-nav="inicio" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a data-nav="cursos" href="index.html#catalogo"><i class="fa-solid fa-book-open"></i> Cursos</a>
+  <a data-nav="progreso" href="progreso.html"><i class="fa-solid fa-chart-line"></i> Mi progreso</a>
+  <a data-nav="blog" href="index.html#lo-nuevo"><i class="fa-solid fa-newspaper"></i> Blog</a>
+</nav>
+<footer>Aula Conjunta · Routicket — Tu avance se guarda en este navegador; cuando llegue el acceso con Routicket se guardará en tu cuenta.</footer>
+<script type="application/json" id="datos-cursos">[{"slug": "muse-de-0-a-100", "titulo": "Tu asistente de IA de 0 a 100", "lecciones": 46, "actividades": 20, "total": 66}, {"slug": "marketing-redes-sociales", "titulo": "Marketing en redes sociales", "lecciones": 24, "actividades": 17, "total": 41}, {"slug": "campanas-publicitarias", "titulo": "Campañas publicitarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "videos-y-reels", "titulo": "Videos y Reels", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "el-viaje-crear-una-serie", "titulo": "Crear una serie", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "el-viaje-caso-real", "titulo": "El Viaje — Crear una serie (caso de estudio real)", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "dropshipping-desde-cero", "titulo": "Dropshipping desde cero", "lecciones": 19, "actividades": 17, "total": 36}, {"slug": "automatizacion-con-muse", "titulo": "Automatización con tu asistente de IA", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "musica-urbana-tu-campana", "titulo": "Música urbana: tu campaña", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "ventas-whatsapp-marketplace", "titulo": "Ventas por WhatsApp y compraventa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "boletin-y-noticias-diarias", "titulo": "Boletín y noticias diarias", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "routicket-para-negocios", "titulo": "Negocios locales: menús, reservas y mapa", "lecciones": 20, "actividades": 17, "total": 37}, {"slug": "de-cero-a-vender", "titulo": "De cero a vender con tu negocio", "lecciones": 61, "actividades": 20, "total": 81}, {"slug": "ingles-desde-cero", "titulo": "Inglés desde cero", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "tarjetas-credito-debito", "titulo": "Tarjetas de crédito y débito", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-mercado-pago-libre", "titulo": "Integraciones con Mercado Pago y Mercado Libre", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "integraciones-redes-plataformas", "titulo": "Integraciones con redes sociales y plataformas", "lecciones": 20, "actividades": 20, "total": 40}, {"slug": "taller-digital", "titulo": "Taller Digital", "lecciones": 8, "actividades": 12, "total": 20}, {"slug": "punto-de-venta", "titulo": "Cómo poner tu Punto de Venta", "lecciones": 12, "actividades": 12, "total": 24}, {"slug": "libros-kindle", "titulo": "Libros digitales y Amazon Kindle", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "ia-creativa", "titulo": "IA Creativa", "lecciones": 1, "actividades": 12, "total": 13}, {"slug": "curso-de-routicket", "titulo": "Curso de Routicket", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "redes-sociales-2-0", "titulo": "Redes Sociales 2.0", "lecciones": 5, "actividades": 12, "total": 17}, {"slug": "ableton-desde-cero", "titulo": "Aprende Ableton desde 0", "lecciones": 10, "actividades": 12, "total": 22}, {"slug": "produccion-fl-studio", "titulo": "Producción musical con FL Studio desde 0", "lecciones": 11, "actividades": 12, "total": 23}, {"slug": "corte-de-cabello", "titulo": "Corte de cabello", "lecciones": 1, "actividades": 4, "total": 5}, {"slug": "excel-desde-cero", "titulo": "Excel desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "canva-desde-cero", "titulo": "Canva desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "capcut-desde-cero", "titulo": "CapCut desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "diseno-grafico-basico", "titulo": "Diseño gráfico básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "word-y-office", "titulo": "Word y Office", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-ia", "titulo": "Crear videos con inteligencia artificial", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "google-sheets-desde-cero", "titulo": "Google Sheets desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wix-desde-cero", "titulo": "Wix desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "wordpress-desde-cero", "titulo": "WordPress desde cero", "lecciones": 25, "actividades": 12, "total": 37}, {"slug": "plugins-wordpress", "titulo": "Plugins de WordPress", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "plugin-routicket-wordpress", "titulo": "El plugin de Routicket para WordPress", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "html-desde-cero", "titulo": "HTML desde cero", "lecciones": 21, "actividades": 12, "total": 33}, {"slug": "css-desde-cero", "titulo": "CSS desde cero", "lecciones": 21, "actividades": 12, "total": 33}, {"slug": "javascript-desde-cero", "titulo": "JavaScript desde cero", "lecciones": 26, "actividades": 12, "total": 38}, {"slug": "como-vivir-de-internet", "titulo": "Cómo vivir de internet", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "marketing-basico", "titulo": "Marketing básico", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "contabilidad-basica", "titulo": "Contabilidad básica para empezar un negocio", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "xampp-desde-cero", "titulo": "Instalar XAMPP desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "crear-mascota-con-muse", "titulo": "Crea la mascota de tu marca con Muse", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-mascota-muse", "titulo": "Videos publicitarios con tu mascota de Muse", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "crear-audiencia-desde-cero", "titulo": "Crear audiencia desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "pagina-facebook-desde-cero", "titulo": "Página de Facebook desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "tienda-en-linea-propia", "titulo": "Tienda en línea propia", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "que-contenido-subir", "titulo": "Qué contenido subir", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "digitalocean-desde-cero", "titulo": "DigitalOcean desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "aws-desde-cero", "titulo": "AWS desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "godaddy-desde-cero", "titulo": "GoDaddy desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "python-desde-cero", "titulo": "Python desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "php-desde-cero", "titulo": "PHP desde cero", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "videos-con-avatar-mascota-ia", "titulo": "Videos con tu avatar o mascota de IA", "lecciones": 20, "actividades": 12, "total": 32}, {"slug": "negocio-automatizado-ia", "titulo": "Logra un negocio automatizado con inteligencia artificial generando contenido diario", "lecciones": 61, "actividades": 0, "total": 61}]</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
