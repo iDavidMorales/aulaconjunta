@@ -484,6 +484,7 @@ async function loginSession(req, res) {
     return store;
   });
   if (full) return json(res, 409, { ok: false, error: "capacity_reached", capacity });
+  chatAccessCache.delete(profile.email);
   const cookies = [signedAccessCookie("ac_user", "user", profile, new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString())];
   const refreshToken = String(req.body?.refresh_token || "");
   if (refreshToken) cookies.push(signedRefreshCookie(profile, refreshToken, Number(req.body?.refresh_token_expires_in) || 30 * 24 * 60 * 60));
@@ -1072,57 +1073,24 @@ async function authorizedChatRoom(accessToken, roomValue) {
   return { profile, room };
 }
 
-function ablyBasicAuth() {
-  const key = requireEnv("ABLY_API_KEY");
-  if (!key.includes(":")) throw Object.assign(new Error("ably_configuration_invalid"), { status: 503 });
-  return `Basic ${Buffer.from(key).toString("base64")}`;
-}
-
-async function ablyRequest(path, options = {}) {
-  const response = await fetch(`https://rest.ably.io${path}`, {
-    method: options.method || "GET",
-    headers: {
-      Authorization: ablyBasicAuth(), Accept: "application/json",
-      ...(options.body ? { "Content-Type": "application/json" } : {})
-    },
-    ...(options.body ? { body: JSON.stringify(options.body) } : {}),
-    cache: "no-store",
-    signal: AbortSignal.timeout(10000)
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw Object.assign(new Error("ably_unavailable"), { status: 503 });
-  return data;
-}
-
-function chatClientId(profile) {
-  return `ac_${createHmac("sha256", dataEncryptionKey()).update(profile.email).digest("base64url").slice(0, 32)}`;
-}
-
-async function chatAuth(req, res) {
-  const { profile, room } = await authorizedChatRoom(bearer(req), req.query?.room);
-  const key = requireEnv("ABLY_API_KEY");
-  const keyName = key.split(":", 1)[0];
-  const capability = JSON.stringify({ [room.channel]: ["message-subscribe", "presence", "presence-subscribe"] });
-  const tokenDetails = await ablyRequest(`/keys/${encodeURIComponent(keyName)}/requestToken`, {
-    method: "POST",
-    body: {
-      keyName, clientId: chatClientId(profile), capability, ttl: 60 * 60 * 1000,
-      timestamp: Date.now(), nonce: randomBytes(18).toString("hex")
-    }
-  });
-  return json(res, 200, { ok: true, channel: room.channel, tokenDetails });
-}
-
 async function chatHistory(req, res) {
-  const { room } = await authorizedChatRoom(bearer(req), req.query?.room);
-  const data = await ablyRequest(`/channels/${encodeURIComponent(room.channel)}/messages?limit=100&direction=backwards`);
-  const messages = (Array.isArray(data) ? data : []).map(item => ({
-    id: String(item.id || `${item.timestamp || 0}-${item.clientId || ""}`),
-    name: String(item.data?.name || "Alumno").slice(0, 120),
-    text: String(item.data?.text || "").slice(0, 1000),
-    createdAt: Number(item.data?.createdAt || item.timestamp) || Date.now()
-  })).filter(item => item.text).reverse();
-  return json(res, 200, { ok: true, messages });
+  const { profile, room } = await authorizedChatRoom(bearer(req), req.query?.room);
+  const { data } = await readStore();
+  const allMessages = Array.isArray(data.chat?.[room.key]) ? data.chat[room.key] : [];
+  const messages = allMessages.slice(-100).map(item => ({
+    id: String(item.id || ""),
+    senderId: Number(item.senderId) || 0,
+    mine: Number(item.senderId) === Number(profile.userId),
+    name: String(item.name || "Alumno").slice(0, 120),
+    photo: String(item.photo || "").startsWith("https://") ? String(item.photo).slice(0, 1000) : "",
+    text: String(item.text || "").slice(0, 1000),
+    createdAt: Number(item.createdAt) || Date.now()
+  })).filter(item => item.id && item.text);
+  const cutoff = Date.now() - 60 * 1000;
+  const online = Object.values(data.chatPresence || {}).filter(item =>
+    item && item.room === room.key && Number(item.lastSeenAt) >= cutoff
+  ).map(item => ({ userId: Number(item.userId) || 0 }));
+  return json(res, 200, { ok: true, messages, online, pollingIntervalMs: 20000 });
 }
 
 async function chatPublish(req, res) {
@@ -1137,18 +1105,57 @@ async function chatPublish(req, res) {
   if (chatSendTimes.size > 5000) {
     for (const [email, sentAt] of chatSendTimes) if (now - sentAt > 60_000) chatSendTimes.delete(email);
   }
-  const id = randomBytes(16).toString("hex");
-  const clientId = chatClientId(profile);
-  await ablyRequest(`/channels/${encodeURIComponent(room.channel)}/messages`, {
-    method: "POST",
-    body: {
-      id, name: "chat-message", clientId,
-      data: { id, clientId, name: profile.name, text, createdAt: now }
-    }
+  const message = {
+    id: randomBytes(16).toString("hex"),
+    senderId: Number(profile.userId) || 0,
+    name: String(profile.name || "Alumno").slice(0, 120),
+    photo: String(profile.photo || "").startsWith("https://") ? String(profile.photo).slice(0, 1000) : "",
+    text,
+    createdAt: now
+  };
+  await updateStore(store => {
+    store.chat = store.chat || {};
+    const roomMessages = Array.isArray(store.chat[room.key]) ? store.chat[room.key] : [];
+    roomMessages.push(message);
+    store.chat[room.key] = roomMessages.slice(-300);
+    return store;
   });
-  return json(res, 201, { ok: true, id });
+  return json(res, 201, { ok: true, message });
 }
 
+async function chatPresence(req, res) {
+  assertSameOrigin(req);
+  const { profile, room } = await authorizedChatRoom(bearer(req), req.body?.room);
+  const online = req.body?.online === true;
+  const now = Date.now();
+  const { data: current } = await readStore();
+  const previous = current.chatPresence?.[profile.email];
+  if (!online && (!previous || previous.room !== room.key)) {
+    return json(res, 200, { ok: true, online: false });
+  }
+  if (online && previous && previous.room === room.key && now - Number(previous.lastSeenAt) < 20_000) {
+    return json(res, 200, { ok: true, online: true, refreshed: false });
+  }
+  await updateStore(store => {
+    store.chatPresence = store.chatPresence || {};
+    for (const [email, entry] of Object.entries(store.chatPresence)) {
+      if (!entry || now - Number(entry.lastSeenAt || 0) > 2 * 60 * 1000) delete store.chatPresence[email];
+    }
+    if (online) {
+      store.chatPresence[profile.email] = {
+        userId: Number(profile.userId) || 0,
+        name: String(profile.name || "Alumno").slice(0, 120),
+        photo: String(profile.photo || "").startsWith("https://") ? String(profile.photo).slice(0, 1000) : "",
+        room: room.key,
+        lastSeenAt: now
+      };
+    } else {
+      delete store.chatPresence[profile.email];
+    }
+    return store;
+  });
+  return json(res, 200, { ok: true, online });
+}
 
 function validCourseSlug(value) {
   const slug = String(value || "").toLowerCase();
@@ -1355,9 +1362,9 @@ export default async function handler(req, res) {
     if (req.method === "POST" && action === "course-comment") return await courseComment(req, res);
     if (req.method === "GET" && action === "notifications") return await studentNotifications(req, res, false);
     if (req.method === "POST" && action === "notifications-read") return await studentNotifications(req, res, true);
-    if (req.method === "GET" && action === "chat-auth") return await chatAuth(req, res);
     if (req.method === "GET" && action === "chat-history") return await chatHistory(req, res);
     if (req.method === "POST" && action === "chat-publish") return await chatPublish(req, res);
+    if (req.method === "POST" && action === "chat-presence") return await chatPresence(req, res);
     if (req.method === "POST" && action === "sync") return await studentSync(req, res);
     if (req.method === "POST" && action === "admin-login") return await adminLogin(req, res);
     if (req.method === "POST" && action === "admin-logout") {
