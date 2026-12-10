@@ -28,6 +28,7 @@ function calcularPorcentaje(hechas, total) {
   return total > 0 ? Math.round((hechas / total) * 100) : 0;
 }
 var PUNTOS_POR_ACTIVIDAD = 10;
+var PUNTOS_POR_LECCION = 5;
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
@@ -35,7 +36,8 @@ if (typeof module !== "undefined" && module.exports) {
     ordenOpciones: ordenOpciones,
     verificarOrden: verificarOrden,
     calcularPorcentaje: calcularPorcentaje,
-    PUNTOS_POR_ACTIVIDAD: PUNTOS_POR_ACTIVIDAD
+    PUNTOS_POR_ACTIVIDAD: PUNTOS_POR_ACTIVIDAD,
+    PUNTOS_POR_LECCION: PUNTOS_POR_LECCION
   };
 }
 
@@ -47,6 +49,7 @@ if (typeof document !== "undefined") {
   var LS_EXAMS = "ac-exams";
   var LS_LAST_STEP = "ac-last-step";
   var LS_PROGRESS_EVENTS = "ac-progreso-eventos";
+  var LS_LECCION_RECOMPENSAS = "ac-recompensas-lecciones";
   /* C4 (anti-parpadeo): último estado conocido de Wallet y Pro, guardado en
      localStorage para pintar desde el inicio un texto final estable en vez de
      "consultando"/"verificando". Solo se repinta si el texto realmente cambió. */
@@ -78,7 +81,10 @@ if (typeof document !== "undefined") {
       ".ac-aviso-bloqueo{margin:10px 0;padding:10px 12px;background:#fff8e1;border:1px solid #f0d48a;border-radius:10px;color:#7a5b00;font-size:14px;}" +
       ".btn-desmarcar{margin:12px 0 0 8px;background:transparent;border:0;color:#526078;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 4px;}" +
       ".btn-leccion.hecha{cursor:default;}" +
-      ".camino details.bloqueada summary{cursor:not-allowed;}";
+      ".camino details.bloqueada summary{cursor:not-allowed;}" +
+      ".ac-points-earned{position:fixed;z-index:1400;left:50%;bottom:calc(116px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px) scale(.96);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:#14233f;color:#fff;font:700 13px/1.2 Roboto,Arial,sans-serif;box-shadow:0 12px 30px rgba(12,24,44,.22);transition:opacity .2s,transform .2s;white-space:nowrap;}" +
+      ".ac-points-earned.visible{opacity:1;transform:translate(-50%,0) scale(1);}" +
+      "@media(prefers-reduced-motion:reduce){.ac-points-earned{transition:none;}}"
     document.head.appendChild(progresoStyle);
   }
 
@@ -115,7 +121,7 @@ if (typeof document !== "undefined") {
       try { window.localStorage.setItem(LS_PROGRESS_EVENTS, JSON.stringify(events)); } catch (e) {}
     }
     try { window.localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) {}
-    if ([LS_PROGRESO, LS_PUNTOS, LS_EXAMS, LS_LAST_STEP, "ac-reminders-enabled"].indexOf(clave) !== -1) queueCloudSync(false);
+    if ([LS_PROGRESO, LS_PUNTOS, LS_EXAMS, LS_LAST_STEP, LS_LECCION_RECOMPENSAS, "ac-reminders-enabled"].indexOf(clave) !== -1) queueCloudSync(false);
   }
   function borrar(clave) {
     try { window.localStorage.removeItem(clave); } catch (e) {}
@@ -136,7 +142,7 @@ if (typeof document !== "undefined") {
   var form = document.getElementById("form-usuario");
   var saludo = document.getElementById("saludo-usuario");
   var salir = document.getElementById("boton-salir");
-  var ACCOUNT_KEYS = [LS_PROGRESO, LS_PROGRESS_EVENTS, LS_PUNTOS, LS_EXAMS, LS_LAST_STEP, "ac-reminders-enabled"];
+  var ACCOUNT_KEYS = [LS_PROGRESO, LS_PROGRESS_EVENTS, LS_PUNTOS, LS_EXAMS, LS_LAST_STEP, LS_LECCION_RECOMPENSAS, "ac-reminders-enabled"];
   function activarCuentaPorCorreo(email) {
     email = String(email || "").trim().toLowerCase();
     if (!email) return false;
@@ -374,7 +380,7 @@ if (typeof document !== "undefined") {
         '<div class="ac-profile-stats"><div><strong>' + stats.percent + '%</strong><span>Avance</span></div><div><strong>' + stats.points + '</strong><span>Puntos de estudio</span></div><div><strong>' + stats.level + '</strong><span>Nivel estimado</span></div><div><strong>
         '<div class="ac-profile-progress"><span style="width:' + stats.percent + '%"></span></div>' +
         '<label class="ac-presence-setting"><input id="ac-profile-online" type="checkbox" ' + (online ? "checked" : "") + '><span><strong>Aparecer en línea en el chat</strong><small>Desactivado por defecto. Puedes cambiarlo cuando quieras.</small></span></label>' +
-        '<p class="ac-profile-points-note">Cada actividad completada suma 10 puntos de Aula Conjunta. Los puntos son progreso educativo y no equivalen a efectivo ni a saldo retirable de la Wallet.</p>' +
+        '<p class="ac-profile-points-note">Cada lección terminada suma 5 puntos y cada actividad 10. Son puntos educativos de Aula Conjunta; no son efectivo ni saldo retirable de Wallet.</p>' +
         '<div class="ac-sheet-actions"><a href="/estudio" class="ac-sheet-primary"><i class="fa-solid fa-graduation-cap"></i> Mi estudio</a><button type="button" class="ac-sheet-secondary" id="ac-profile-feedback"><i class="fa-regular fa-comment-dots"></i> Sugerencias o comentarios</button><button type="button" class="ac-sheet-logout" id="ac-profile-logout">Cerrar sesión</button></div>' +
       '</section>';
     overlay.classList.add("is-open");
@@ -468,7 +474,7 @@ if (typeof document !== "undefined") {
     var banner = document.createElement("section");
     banner.id = "ac-learning-rewards";
     banner.className = "ac-learning-rewards";
-    banner.innerHTML = '<div><i class="fa-solid fa-gift"></i><span><strong>$200 MXN de crédito de bienvenida</strong><small>Usa este crédito en cursos piloto elegibles de $10 MXN antes de recurrir a tu Wallet real.</small></span></div><div><i class="fa-solid fa-star"></i><span><strong>Gana 10 puntos por actividad</strong><small>Estudia cursos gratis, completa actividades y sube de nivel. Son puntos educativos de Aula Conjunta, no efectivo.</small></span></div>';
+    banner.innerHTML = '<div><i class="fa-solid fa-gift"></i><span><strong>$200 MXN de crédito de bienvenida</strong><small>Usa este crédito en cursos piloto elegibles de $10 MXN antes de recurrir a tu Wallet real.</small></span></div><div><i class="fa-solid fa-star"></i><span><strong>Gana 5 puntos por lección y 10 por actividad</strong><small>Estudia cursos gratis, completa lecciones y actividades, y sube de nivel. Son puntos educativos de Aula Conjunta, no efectivo.</small></span></div>';
     hero.insertAdjacentElement("afterend", banner);
     document.querySelectorAll("#catalogo .card").forEach(function (card) {
       var chips = card.querySelector(".chips");
@@ -1304,6 +1310,24 @@ if (typeof document !== "undefined") {
   }
   function puntosDe(curso) { return (puntos()[curso] || 0); }
 
+  function mostrarPuntosGanados(cantidad, motivo) {
+    var toast = document.getElementById("ac-points-earned");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "ac-points-earned";
+      toast.className = "ac-points-earned";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = "+" + cantidad + " puntos · " + motivo;
+    toast.classList.remove("visible");
+    void toast.offsetWidth;
+    toast.classList.add("visible");
+    if (toast._acTimer) window.clearTimeout(toast._acTimer);
+    toast._acTimer = window.setTimeout(function () { toast.classList.remove("visible"); }, 2100);
+  }
+
   function setLastStep(course, anchor) {
     if (!course || !anchor) return;
     var step = { course: course, anchor: anchor, updatedAt: Date.now() };
@@ -1420,6 +1444,15 @@ if (typeof document !== "undefined") {
         if (p[id]) return;
         p[id] = true;
         guardar(LS_PROGRESO, p);
+        var lessonRewards = leer(LS_LECCION_RECOMPENSAS) || {};
+        if (!lessonRewards[id]) {
+          lessonRewards[id] = Date.now();
+          guardar(LS_LECCION_RECOMPENSAS, lessonRewards);
+          var lessonPoints = puntos();
+          lessonPoints[cursoActual] = (Number(lessonPoints[cursoActual]) || 0) + PUNTOS_POR_LECCION;
+          guardar(LS_PUNTOS, lessonPoints);
+          mostrarPuntosGanados(PUNTOS_POR_LECCION, "Lección terminada");
+        }
         setLastStep(cursoActual, "leccion-" + id);
         pintarBoton(b);
         pintarBarraCurso();
@@ -1500,6 +1533,7 @@ if (typeof document !== "undefined") {
         var pts = puntos();
         pts[slugAct] = (pts[slugAct] || 0) + PUNTOS_POR_ACTIVIDAD;
         guardar(LS_PUNTOS, pts);
+        mostrarPuntosGanados(PUNTOS_POR_ACTIVIDAD, "Actividad completada");
       }
       setLastStep(slugAct, "act-" + id);
       if (aciertoPrimerIntento) { racha += 1; } else { racha = 0; }
