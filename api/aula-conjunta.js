@@ -442,11 +442,61 @@ async function premiumMembership(req, res) {
 async function loginSession(req, res) {
   assertSameOrigin(req);
   const profile = await routicketProfile(bearer(req));
+  const capacity = await getCapacity();
+  let full = false;
+  let student;
+  await updateStore(store => {
+    store.students = store.students || {};
+    const current = store.students[profile.email];
+    if (!current && Object.keys(store.students).length >= capacity) {
+      full = true;
+      return store;
+    }
+    const now = new Date().toISOString();
+    const joinedAt = current?.joinedAt || now;
+    student = current || {
+      email: profile.email,
+      name: profile.name,
+      photo: profile.photo,
+      joinedAt,
+      progress: {}, progressEvents: {}, points: {}, exams: [],
+      reminders: { enabled: false },
+      purchasedCourses: {}
+    };
+    student.name = profile.name || student.name || "Alumno";
+    student.photo = profile.photo || student.photo || "";
+    if (!Number.isInteger(student.promoBalanceCents) || student.promoBalanceCents < 0) {
+      student.promoBalanceCents = 20000;
+      student.promoGrantedAt = student.promoGrantedAt || joinedAt;
+      student.promoLedger = Array.isArray(student.promoLedger) ? student.promoLedger : [];
+      if (!student.promoLedger.some(item => item && item.type === "welcome_credit")) {
+        student.promoLedger.push({
+          id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20),
+          type: "welcome_credit", amountCents: 20000, createdAt: now,
+          description: "Saldo promocional de bienvenida"
+        });
+      }
+    }
+    student.promoLedger = Array.isArray(student.promoLedger) ? student.promoLedger : [];
+    student.purchasedCourses = student.purchasedCourses || {};
+    student.lastSeenAt = now;
+    store.students[profile.email] = student;
+    return store;
+  });
+  if (full) return json(res, 409, { ok: false, error: "capacity_reached", capacity });
   const cookies = [signedAccessCookie("ac_user", "user", profile, new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString())];
   const refreshToken = String(req.body?.refresh_token || "");
   if (refreshToken) cookies.push(signedRefreshCookie(profile, refreshToken, Number(req.body?.refresh_token_expires_in) || 30 * 24 * 60 * 60));
   res.setHeader("Set-Cookie", cookies);
-  return json(res, 200, { ok: true, expiresIn: 86400, persistent: Boolean(refreshToken) });
+  return json(res, 200, {
+    ok: true, expiresIn: 86400, persistent: Boolean(refreshToken),
+    student: {
+      name: student.name,
+      photo: student.photo,
+      promoBalanceCents: student.promoBalanceCents,
+      joinedAt: student.joinedAt
+    }
+  });
 }
 
 async function sessionRefresh(req, res) {
