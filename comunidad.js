@@ -59,6 +59,7 @@
   var presenceTimer = null;
   var presenceActive = false;
   var loading = false;
+  var loadingRoom = null;
   var lastMessageAt = 0;
   var root = document.getElementById("chat-categories");
   var search = document.getElementById("chat-search");
@@ -249,9 +250,11 @@
     messages.appendChild(node);
   }
   function loadHistory(reset) {
-    if (!token() || loading) return Promise.resolve(false);
-    loading = true;
+    if (!token()) return Promise.resolve(false);
     var roomKey = active.key;
+    if (loading && loadingRoom === roomKey) return Promise.resolve(false);
+    loading = true;
+    loadingRoom = roomKey;
     var stickToBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 110;
     if (reset) {
       messagesById = Object.create(null);
@@ -284,7 +287,7 @@
         }
       }
       throw error;
-    }).finally(function () { loading = false; });
+    }).finally(function () { if (loadingRoom === roomKey) { loading = false; loadingRoom = null; } });
   }
   function setPresence(online, roomKey, keepalive) {
     if (!token()) return Promise.resolve(false);
@@ -524,8 +527,7 @@
   document.body.classList.add("chat-list-open");
   updatePresenceControl();
   loadCourses().then(function () {
-    var initialRoom = roomFromUrl();
-    openRoom(initialRoom, false);
+    active = roomFromUrl();
     return Promise.resolve(window.acSessionReady).catch(function () { return null; });
   }).then(function () {
     updatePresenceControl();
