@@ -168,9 +168,30 @@ if (typeof document !== "undefined") {
     if (form) form.hidden = true;
     if (saludo) {
       saludo.hidden = !autenticado;
-      if (autenticado) { saludo.replaceChildren(); var greetingIcon = document.createElement("i"); greetingIcon.className = "fa-solid fa-circle-user"; greetingIcon.setAttribute("aria-hidden", "true"); var greetingText = document.createElement("span"); greetingText.textContent = "Hola, " + u.nombre; saludo.append(greetingIcon, greetingText); saludo.setAttribute("title", "Sesión iniciada: " + u.nombre); }
+      if (autenticado) {
+        saludo.replaceChildren();
+        var greetingPhoto = String(u.foto || u.photo || "");
+        if (/^https:\/\//i.test(greetingPhoto)) {
+          var greetingImage = document.createElement("img");
+          greetingImage.src = greetingPhoto;
+          greetingImage.alt = "";
+          greetingImage.referrerPolicy = "no-referrer";
+          greetingImage.className = "ac-sidebar-user-photo";
+          saludo.appendChild(greetingImage);
+        } else {
+          var greetingIcon = document.createElement("i");
+          greetingIcon.className = "fa-solid fa-circle-user";
+          greetingIcon.setAttribute("aria-hidden", "true");
+          saludo.appendChild(greetingIcon);
+        }
+        var greetingText = document.createElement("span");
+        greetingText.textContent = "Hola, " + u.nombre;
+        saludo.appendChild(greetingText);
+        saludo.setAttribute("title", "Sesión iniciada: " + u.nombre);
+      }
     }
     if (salir) { salir.hidden = !autenticado; salir.innerHTML = '<i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>'; salir.setAttribute("aria-label", "Cerrar sesión"); salir.title = "Cerrar sesión"; }
+    if (typeof renderFloatingActions === "function") renderFloatingActions();
   }
   if (salir) {
     salir.addEventListener("click", function () {
@@ -242,12 +263,241 @@ if (typeof document !== "undefined") {
     });
     window.location.assign("https://routicket.com/oauth/authorize.php?" + params.toString());
   };
+  function renderFloatingActions() {
+    var u = leer(LS_USUARIO) || {};
+    var tokens = null;
+    try { tokens = JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}"); } catch (_) {}
+    var authenticated = Boolean(tokens && tokens.access_token && u && u.nombre && u.proveedor === "routicket");
+    var dock = document.getElementById("ac-native-actions");
+    if (!dock) {
+      dock = document.createElement("div");
+      dock.id = "ac-native-actions";
+      dock.className = "ac-native-actions";
+      dock.innerHTML = '<button class="ac-native-profile" id="ac-native-profile" type="button" aria-label="Iniciar sesión con Routicket mediante Facebook" title="Entrar con Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span class="ac-native-action-label">Entrar</span></button><a class="ac-native-chat" id="ac-native-chat" href="/comunidad" aria-label="Abrir chat de Aula Conjunta" title="Abrir chat"><i class="fa-solid fa-comments" aria-hidden="true"></i></a>';
+      document.body.appendChild(dock);
+      dock.querySelector("#ac-native-profile").addEventListener("click", function () {
+        if (this.dataset.authenticated === "true") openStudentProfile();
+        else if (window.startRouticketLogin) window.startRouticketLogin().catch(function () { window.alert("No se pudo iniciar sesión con Routicket."); });
+      });
+    }
+    var profileButton = dock.querySelector("#ac-native-profile");
+    profileButton.dataset.authenticated = authenticated ? "true" : "false";
+    profileButton.setAttribute("aria-label", authenticated ? "Ver mi perfil de Aula Conjunta" : "Iniciar sesión con Routicket mediante Facebook");
+    profileButton.title = authenticated ? "Mi perfil" : "Entrar con Facebook · Routicket";
+    profileButton.replaceChildren();
+    var photo = String(u.foto || u.photo || "");
+    if (authenticated && /^https:\/\//i.test(photo)) {
+      var img = document.createElement("img");
+      img.src = photo;
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      profileButton.appendChild(img);
+    } else {
+      var icon = document.createElement("i");
+      icon.className = authenticated ? "fa-solid fa-user" : "fa-brands fa-facebook-f";
+      icon.setAttribute("aria-hidden", "true");
+      profileButton.appendChild(icon);
+    }
+    if (!authenticated) {
+      var label = document.createElement("span");
+      label.className = "ac-native-action-label";
+      label.textContent = "Entrar";
+      profileButton.appendChild(label);
+    }
+    var chatButton = dock.querySelector("#ac-native-chat");
+    chatButton.hidden = /^\/comunidad(?:\.html)?\/?$/i.test(window.location.pathname);
+    if (!document.getElementById("ac-native-actions-style")) {
+      var style = document.createElement("style");
+      style.id = "ac-native-actions-style";
+      style.textContent =
+        ".ac-native-actions{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:1200;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}.ac-native-actions button,.ac-native-actions a{pointer-events:auto;width:54px;height:54px;border:1px solid rgba(255,255,255,.72);border-radius:18px;display:grid;place-items:center;text-decoration:none;box-shadow:0 10px 28px rgba(15,31,58,.22);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,opacity .22s;cursor:pointer}.ac-native-actions button:hover,.ac-native-actions a:hover{transform:translateY(-3px) scale(1.035);box-shadow:0 14px 32px rgba(15,31,58,.28)}.ac-native-profile{background:#1877f2;color:#fff;font-size:22px;padding:0;overflow:hidden}.ac-native-chat{background:#97ca3f;color:#12203c;font-size:20px}.ac-native-actions img{display:block;width:100%;height:100%;object-fit:cover}.ac-native-action-label{position:absolute;right:62px;top:50%;transform:translateY(-50%);border-radius:9px;padding:5px 8px;background:#12203c;color:#fff;font:700 11px/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:0 5px 14px rgba(0,0,0,.14)}.ac-native-actions button[hidden],.ac-native-actions a[hidden]{display:none!important}.ac-sidebar-user-photo{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:0 0 26px}@media(max-width:700px){.ac-native-actions{right:13px;bottom:calc(18px + env(safe-area-inset-bottom,0px));gap:9px}.ac-native-actions button,.ac-native-actions a{width:50px;height:50px;border-radius:17px}}@media(prefers-reduced-motion:reduce){.ac-native-actions button,.ac-native-actions a{transition:none}}";
+      document.head.appendChild(style);
+    }
+    addLearningRewardsBanner();
+  }
+
+  function safePhotoUrl(value) {
+    try { var parsed = new URL(String(value || ""), window.location.href); return parsed.protocol === "https:" ? parsed.href : ""; }
+    catch (_) { return ""; }
+  }
+
+  function studentStudyStats() {
+    var courses = [];
+    var catalog = document.getElementById("datos-cursos");
+    try { courses = catalog ? JSON.parse(catalog.textContent || "[]") : []; } catch (_) { courses = []; }
+    if (Array.isArray(courses) && courses.length) {
+      var totals = {};
+      courses.forEach(function (course) { if (course && course.slug) totals[course.slug] = Number(course.total) || 0; });
+      try { localStorage.setItem("ac-course-totals", JSON.stringify(totals)); } catch (_) {}
+    } else {
+      var savedTotals = leer("ac-course-totals") || {};
+      courses = Object.keys(savedTotals).map(function (slug) { return { slug: slug, total: Number(savedTotals[slug]) || 0 }; });
+    }
+    var progress = leer(LS_PROGRESO) || {};
+    var total = courses.reduce(function (sum, course) { return sum + (Number(course.total) || 0); }, 0);
+    var done = 0;
+    Object.keys(progress).forEach(function (key) {
+      if (progress[key] === true && courses.some(function (course) { return key.indexOf(course.slug + "-") === 0; })) done++;
+    });
+    var percent = total ? Math.min(100, Math.round(done / total * 100)) : 0;
+    var pointsByCourse = leer(LS_PUNTOS) || {};
+    var points = Object.keys(pointsByCourse).reduce(function (sum, slug) { return sum + Math.max(0, Number(pointsByCourse[slug]) || 0); }, 0);
+    var level = points >= 600 ? "Mentor" : points >= 300 ? "Avanzado" : points >= 150 ? "Constante" : points >= 50 ? "Explorador" : "Principiante";
+    return { percent: percent, done: done, total: total, points: points, level: level };
+  }
+
+  function openStudentProfile() {
+    var user = leer(LS_USUARIO) || {};
+    if (user.proveedor !== "routicket") {
+      if (window.startRouticketLogin) window.startRouticketLogin().catch(function () {});
+      return;
+    }
+    var stats = studentStudyStats();
+    var emailKey = String(user.correo || "").trim().toLowerCase();
+    var onlineKey = "ac-chat-online:" + emailKey;
+    var online = emailKey && localStorage.getItem(onlineKey) === "true";
+    var photo = safePhotoUrl(user.foto || user.photo);
+    var overlay = document.getElementById("ac-profile-sheet");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "ac-profile-sheet";
+      overlay.className = "ac-native-overlay";
+      document.body.appendChild(overlay);
+    }
+    overlay.innerHTML =
+      '<section class="ac-native-sheet-card" role="dialog" aria-modal="true" aria-labelledby="ac-profile-title">' +
+        '<button type="button" class="ac-sheet-close" data-sheet-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>' +
+        '<div class="ac-profile-heading">' + (photo ? '<img src="' + photo.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '" alt="">' : '<span class="ac-profile-placeholder"><i class="fa-solid fa-user"></i></span>') +
+          '<div><p class="ac-sheet-eyebrow">AULA CONJUNTA · TU CUENTA</p><h2 id="ac-profile-title">' + escapeFloat(user.nombre) + '</h2><p>' + escapeFloat(user.correo) + '</p></div></div>' +
+        '<div class="ac-profile-stats"><div><strong>' + stats.percent + '%</strong><span>Avance</span></div><div><strong>' + stats.points + '</strong><span>Puntos de estudio</span></div><div><strong>' + stats.level + '</strong><span>Nivel estimado</span></div></div>' +
+        '<div class="ac-profile-progress"><span style="width:' + stats.percent + '%"></span></div>' +
+        '<label class="ac-presence-setting"><input id="ac-profile-online" type="checkbox" ' + (online ? "checked" : "") + '><span><strong>Aparecer en línea en el chat</strong><small>Desactivado por defecto. Puedes cambiarlo cuando quieras.</small></span></label>' +
+        '<p class="ac-profile-points-note">Cada actividad completada suma 10 puntos de Aula Conjunta. Los puntos son progreso educativo y no equivalen a efectivo ni a saldo retirable de la Wallet.</p>' +
+        '<div class="ac-sheet-actions"><a href="/estudio" class="ac-sheet-primary"><i class="fa-solid fa-graduation-cap"></i> Mi estudio</a><button type="button" class="ac-sheet-secondary" id="ac-profile-feedback"><i class="fa-regular fa-comment-dots"></i> Sugerencias o comentarios</button><button type="button" class="ac-sheet-logout" id="ac-profile-logout">Cerrar sesión</button></div>' +
+      '</section>';
+    overlay.classList.add("is-open");
+    document.body.classList.add("ac-native-modal-open");
+    overlay.querySelector("[data-sheet-close]").addEventListener("click", closeNativeSheet);
+    overlay.addEventListener("click", function (event) { if (event.target === overlay) closeNativeSheet(); }, { once: true });
+    overlay.querySelector("#ac-profile-online").addEventListener("change", function () {
+      try { if (emailKey) localStorage.setItem(onlineKey, this.checked ? "true" : "false"); } catch (_) {}
+      this.closest("label").classList.toggle("is-enabled", this.checked);
+    });
+    overlay.querySelector("#ac-profile-feedback").addEventListener("click", openFeedbackSheet);
+    overlay.querySelector("#ac-profile-logout").addEventListener("click", function () { closeNativeSheet(); if (salir) salir.click(); });
+  }
+
+  function escapeFloat(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function closeNativeSheet() {
+    var overlay = document.getElementById("ac-profile-sheet");
+    if (overlay) overlay.classList.remove("is-open");
+    var feedback = document.getElementById("ac-feedback-sheet");
+    if (feedback) feedback.classList.remove("is-open");
+    document.body.classList.remove("ac-native-modal-open");
+  }
+
+  function openFeedbackSheet() {
+    closeNativeSheet();
+    var user = leer(LS_USUARIO) || {};
+    var overlay = document.getElementById("ac-feedback-sheet");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "ac-feedback-sheet";
+      overlay.className = "ac-native-overlay";
+      document.body.appendChild(overlay);
+    }
+    overlay.innerHTML =
+      '<section class="ac-native-sheet-card ac-feedback-card" role="dialog" aria-modal="true" aria-labelledby="ac-feedback-title">' +
+        '<button type="button" class="ac-sheet-close" data-feedback-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>' +
+        '<p class="ac-sheet-eyebrow">RTK HELP CENTER</p><h2 id="ac-feedback-title">Cuéntanos qué podemos mejorar</h2><p class="ac-feedback-lead">Tus sugerencias y comentarios llegan al equipo de soporte de Aula Conjunta.</p>' +
+        '<form id="ac-feedback-form" class="ac-feedback-form">' +
+          '<label>Nombre<input name="name" maxlength="100" required value="' + escapeFloat(user.nombre || "") + '"></label>' +
+          '<label>Correo<input name="email" type="email" maxlength="180" required value="' + escapeFloat(user.correo || "") + '"></label>' +
+          '<label>Tipo de comentario<select name="category"><option>Sugerencia</option><option>Problema o error</option><option>Contenido de un curso</option><option>Diseño y navegación</option><option>Otro comentario</option></select></label>' +
+          '<label>Asunto<input name="subject" maxlength="160" required placeholder="¿Qué te gustaría compartir?"></label>' +
+          '<label>Mensaje<textarea name="message" rows="5" minlength="15" maxlength="5000" required placeholder="Cuéntanos con detalle qué funciona o qué podemos mejorar…"></textarea></label>' +
+          '<p class="ac-feedback-status" id="ac-feedback-status" role="status" aria-live="polite"></p>' +
+          '<button class="ac-sheet-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> Enviar al Help Center</button>' +
+        '</form></section>';
+    overlay.classList.add("is-open");
+    document.body.classList.add("ac-native-modal-open");
+    overlay.querySelector("[data-feedback-close]").addEventListener("click", closeNativeSheet);
+    overlay.addEventListener("click", function (event) { if (event.target === overlay) closeNativeSheet(); }, { once: true });
+    overlay.querySelector("#ac-feedback-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var formData = new FormData(event.currentTarget);
+      var status = overlay.querySelector("#ac-feedback-status");
+      var submit = event.currentTarget.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      status.textContent = "Enviando tu comentario…";
+      fetch("https://rtk-help-center.vercel.app/api/tickets", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          project_slug: "aulaconjunta", name: formData.get("name"), email: formData.get("email"),
+          phone: "No proporcionado", category: formData.get("category"), subject: formData.get("subject"),
+          message: formData.get("message"), source_url: window.location.href,
+          source_title: document.title, priority: "normal"
+        })
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok || !data.ticket || !data.ticket.ticket_code) throw new Error(data.error || "No se pudo registrar el comentario.");
+          status.textContent = "¡Gracias! Tu comentario quedó registrado como " + data.ticket.ticket_code + ".";
+          event.currentTarget.reset();
+          submit.disabled = false;
+        });
+      }).catch(function (error) {
+        status.textContent = error.message || "No se pudo enviar. Inténtalo de nuevo.";
+        submit.disabled = false;
+      });
+    });
+  }
+
+  function addLearningRewardsBanner() {
+    if (document.getElementById("ac-learning-rewards")) return;
+    var hero = document.querySelector("main .hero");
+    if (!hero || !hero.parentNode) return;
+    var banner = document.createElement("section");
+    banner.id = "ac-learning-rewards";
+    banner.className = "ac-learning-rewards";
+    banner.innerHTML = '<div><i class="fa-solid fa-gift"></i><span><strong>$200 MXN de crédito de bienvenida</strong><small>Activa tu cuenta Routicket para recibir crédito promocional y usarlo en cursos piloto elegibles.</small></span></div><div><i class="fa-solid fa-star"></i><span><strong>Gana 10 puntos por actividad</strong><small>Completa actividades, avanza de nivel y celebra cada logro. Los puntos educativos no son dinero.</small></span></div>';
+    hero.insertAdjacentElement("afterend", banner);
+    if (!document.getElementById("ac-learning-rewards-style")) {
+      var style = document.createElement("style");
+      style.id = "ac-learning-rewards-style";
+      style.textContent = ".ac-learning-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 22px;padding:15px;border:1px solid #dfe8d2;border-radius:18px;background:linear-gradient(135deg,#f5faed,#fff);color:#14213a}.ac-learning-rewards>div{display:flex;align-items:flex-start;gap:12px;padding:7px}.ac-learning-rewards>div>i{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#e7f2d7;color:#4c7020;font-size:18px}.ac-learning-rewards span{display:grid;gap:3px}.ac-learning-rewards strong{font-size:14px}.ac-learning-rewards small{font-size:12px;line-height:1.45;color:#59677c}@media(max-width:640px){.ac-learning-rewards{grid-template-columns:1fr;gap:3px;padding:11px}.ac-learning-rewards>div{padding:5px}}html[data-ac-theme="dark"] .ac-learning-rewards{background:#1f2937;color:#f3f6fa;border-color:#374151}html[data-ac-theme="dark"] .ac-learning-rewards small{color:#c7d0de}";
+      document.head.appendChild(style);
+    }
+  }
+
+  function setupFloatingActions() {
+    if (!document.getElementById("ac-native-sheet-style")) {
+      var style = document.createElement("style");
+      style.id = "ac-native-sheet-style";
+      style.textContent =
+        ".ac-native-overlay{position:fixed;inset:0;z-index:1300;display:flex;align-items:flex-end;justify-content:center;padding:18px;background:rgba(9,17,32,.52);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}.ac-native-overlay.is-open{opacity:1;visibility:visible}.ac-native-sheet-card{position:relative;width:min(100%,520px);max-height:min(88vh,780px);overflow:auto;padding:26px;border:1px solid rgba(255,255,255,.55);border-radius:26px 26px 20px 20px;background:#fff;color:#15213a;box-shadow:0 25px 80px rgba(0,0,0,.28);transform:translateY(28px) scale(.985);transition:transform .28s cubic-bezier(.2,.8,.2,1)}.ac-native-overlay.is-open .ac-native-sheet-card{transform:translateY(0) scale(1)}.ac-sheet-close{position:absolute;right:15px;top:14px;width:38px;height:38px;border:0;border-radius:12px;background:#f0f3f7;color:#33415b;font-size:18px;cursor:pointer}.ac-sheet-eyebrow{margin:0 0 5px;color:#6d8d32;font-size:10px;font-weight:800;letter-spacing:.11em}.ac-profile-heading{display:flex;align-items:center;gap:14px;padding:10px 42px 20px 0}.ac-profile-heading>img,.ac-profile-placeholder{width:66px;height:66px;flex:0 0 66px;border-radius:22px;object-fit:cover;background:#eaf3dc}.ac-profile-placeholder{display:grid;place-items:center;color:#5b7a25;font-size:25px}.ac-profile-heading h2{margin:0 0 4px;font-size:21px;line-height:1.2}.ac-profile-heading p:last-child{margin:0;color:#68758a;font-size:13px;overflow-wrap:anywhere}.ac-profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ac-profile-stats>div{display:grid;gap:4px;min-width:0;padding:13px 10px;border:1px solid #e6ebdf;border-radius:15px;background:#f8faf5}.ac-profile-stats strong{font-size:18px;line-height:1.15;color:#243753;overflow-wrap:anywhere}.ac-profile-stats span{font-size:10px;color:#67758a}.ac-profile-progress{height:8px;margin:13px 0 18px;overflow:hidden;border-radius:9px;background:#e8edf1}.ac-profile-progress span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#97ca3f,#00a9af);transition:width .4s}.ac-presence-setting{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid #e1e8d9;border-radius:15px;background:#f7faef;cursor:pointer}.ac-presence-setting input{width:20px;height:20px;accent-color:#6d9628;flex:0 0 20px}.ac-presence-setting span{display:grid;gap:3px}.ac-presence-setting strong{font-size:13px}.ac-presence-setting small{font-size:11px;color:#6a768a}.ac-profile-points-note{font-size:11px;line-height:1.45;color:#68758a}.ac-sheet-actions{display:grid;gap:9px;margin-top:15px}.ac-sheet-primary,.ac-sheet-secondary,.ac-sheet-logout{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;padding:11px 14px;border-radius:13px;font:700 13px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}.ac-sheet-primary{border:0;background:#172542;color:#fff}.ac-sheet-secondary{border:1px solid #dce5d4;background:#edf5e3;color:#36531a}.ac-sheet-logout{border:1px solid #e7e9ee;background:#fff;color:#677286}.ac-feedback-lead{margin:0 0 16px;color:#647187;font-size:13px;line-height:1.45}.ac-feedback-form{display:grid;gap:11px}.ac-feedback-form label{display:grid;gap:5px;color:#38465e;font-size:12px;font-weight:700}.ac-feedback-form input,.ac-feedback-form select,.ac-feedback-form textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #dce3ec;border-radius:11px;background:#fff;color:#1c2940;font:13px system-ui,sans-serif;outline:0}.ac-feedback-form input:focus,.ac-feedback-form select:focus,.ac-feedback-form textarea:focus{border-color:#80a83f;box-shadow:0 0 0 3px #97ca3f25}.ac-feedback-form textarea{resize:vertical}.ac-feedback-status{min-height:18px;margin:0;color:#4b6827;font-size:12px;line-height:1.4}body.ac-native-modal-open{overflow:hidden}@media(min-width:680px){.ac-native-overlay{align-items:center}.ac-native-sheet-card{border-radius:24px}}@media(max-width:430px){.ac-native-sheet-card{padding:22px 18px 18px;border-radius:22px 22px 16px 16px}.ac-profile-stats>div{padding:11px 7px}.ac-profile-stats strong{font-size:16px}}@media(prefers-reduced-motion:reduce){.ac-native-overlay,.ac-native-sheet-card,.ac-profile-progress span{transition:none}}";
+      document.head.appendChild(style);
+    }
+    renderFloatingActions();
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape") closeNativeSheet(); });
+    document.addEventListener("ac-promo-balance-updated", function () { addLearningRewardsBanner(); });
+  }
+
+  setupFloatingActions();
+  pintarUsuario();
+
 
   function mostrarSesion(user) {
     if (!user || !user.id) return;
     var name = user.nombre || user.usuario || user.email || "usuario";
     var cuentaCambio = activarCuentaPorCorreo(user.email);
-    guardar(LS_USUARIO, { nombre: name, correo: user.email || "", proveedor: "routicket" });
+    var photo = String(user.foto || user.photo || user.avatar || "");
+    if (!/^https:\/\//i.test(photo)) photo = "";
+    guardar(LS_USUARIO, { nombre: name, correo: user.email || "", foto: photo, proveedor: "routicket" });
     pintarUsuario();
     /* C4: wallet + pro + sync en paralelo, un solo repintado al final. Los
        cargadores pintan de inicio el estado en caché (o neutro) y devuelven
@@ -869,7 +1119,7 @@ if (typeof document !== "undefined") {
     });
   }
   window.queueAulaCloudSync = queueCloudSync;
-  function pedirUsuario(accessToken) {
+  function pedirUsuario(accessToken, refreshToken, refreshTokenExpiresIn) {
     return fetch("/oauth/userinfo.php", {
       headers: { Authorization: "Bearer " + accessToken, Accept: "application/json" },
       cache: "no-store"
@@ -879,7 +1129,10 @@ if (typeof document !== "undefined") {
         return fetch("/api/aula-conjunta?action=login-session", {
           method: "POST", credentials: "same-origin",
           headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json", Accept: "application/json" },
-          body: "{}", cache: "no-store"
+          body: JSON.stringify({
+            refresh_token: refreshToken || "",
+            refresh_token_expires_in: Number(refreshTokenExpiresIn) || undefined
+          }), cache: "no-store"
         }).then(function (sessionResponse) {
           if (!sessionResponse.ok) throw new Error("No se pudo asegurar la sesión para tus cursos.");
           mostrarSesion(data.user);
@@ -889,36 +1142,71 @@ if (typeof document !== "undefined") {
     });
   }
 
+  function guardarTokens(tokens) {
+    var saved = Object.assign({}, tokens, { expires_at: Date.now() + Number(tokens.expires_in || 0) * 1000 });
+    sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(saved));
+    return saved;
+  }
+
+  function renovarSesionEnServidor(previousTokens) {
+    return fetch("/api/aula-conjunta?action=session-refresh", {
+      method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: "{}", cache: "no-store"
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (response.ok && data.access_token) {
+          var nextTokens = guardarTokens(data);
+          return pedirUsuario(nextTokens.access_token, nextTokens.refresh_token, nextTokens.refresh_token_expires_in);
+        }
+        if (response.status === 401 && data.error === "persistent_session_missing" && previousTokens && previousTokens.refresh_token) {
+          return fetch("/oauth/token.php", {
+            method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({
+              grant_type: "refresh_token", client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
+              refresh_token: previousTokens.refresh_token
+            }), cache: "no-store"
+          }).then(function (legacyResponse) {
+            return legacyResponse.json().then(function (legacyData) {
+              if (!legacyResponse.ok || !legacyData.access_token) throw new Error("La sesión de Routicket venció.");
+              var nextTokens = guardarTokens(Object.assign({}, previousTokens, legacyData));
+              return pedirUsuario(nextTokens.access_token, nextTokens.refresh_token, nextTokens.refresh_token_expires_in);
+            });
+          });
+        }
+        if (response.status === 401 && data.error !== "persistent_session_missing") {
+          sessionStorage.removeItem("ac-oauth-tokens");
+          sessionStorage.removeItem("ac-cloud-refresh");
+          borrar(LS_USUARIO);
+          pintarUsuario();
+          return null;
+        }
+        if (response.status === 401 && data.error === "persistent_session_missing") return null;
+        throw new Error(data.error || "No se pudo recuperar la sesión.");
+      });
+    });
+  }
+
   function cargarSesion() {
     var raw = sessionStorage.getItem("ac-oauth-tokens");
-    if (!raw) return;
-    var tokens;
-    try { tokens = JSON.parse(raw); } catch (_) { sessionStorage.removeItem("ac-oauth-tokens"); return; }
-    if (!tokens || !tokens.access_token) return;
+    var tokens = null;
+    try { tokens = raw ? JSON.parse(raw) : null; } catch (_) { sessionStorage.removeItem("ac-oauth-tokens"); }
+    if (!tokens || !tokens.access_token) return renovarSesionEnServidor(null).catch(function () { return null; });
     var pendingLoginLink = document.querySelector(".link-routicket");
     if (pendingLoginLink) {
       pendingLoginLink.hidden = true;
       pendingLoginLink.setAttribute("aria-busy", "true");
     }
-    var renovar = Number(tokens.expires_at) < Date.now() + 30_000;
-    var ready = renovar && tokens.refresh_token
-      ? fetch("/oauth/token.php", {
-        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ grant_type: "refresh_token", client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf", refresh_token: tokens.refresh_token })
-      }).then(function (response) { return response.json(); }).then(function (data) {
-        if (!data.access_token) throw new Error("La sesión de Routicket venció.");
-        tokens = Object.assign({}, tokens, data, { expires_at: Date.now() + Number(data.expires_in || 0) * 1000 });
-        sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(tokens));
-      })
-      : Promise.resolve();
-    ready.then(function () { return pedirUsuario(tokens.access_token); }).catch(function () {
-      sessionStorage.removeItem("ac-oauth-tokens");
-      sessionStorage.removeItem("ac-cloud-refresh");
-      borrar(LS_USUARIO);
-      pintarUsuario();
-    });
+    var tokenStillFresh = Number(tokens.expires_at) > Date.now() + 30_000;
+    if (tokenStillFresh) {
+      return pedirUsuario(tokens.access_token, tokens.refresh_token, tokens.refresh_token_expires_in)
+        .catch(function () { return renovarSesionEnServidor(tokens); })
+        .catch(function () { return null; });
+    }
+    return renovarSesionEnServidor(tokens).catch(function () { return null; });
   }
-  cargarSesion();
+  window.acSessionReady = cargarSesion();
+  window.acSessionReady.catch(function () {});
+  
   window.addEventListener("online", function () { queueCloudSync(true); });
 
   /* El callback se procesa una sola vez y se limpia de la barra de dirección. */
@@ -954,7 +1242,7 @@ if (typeof document !== "undefined") {
           if (!response.ok || !data.access_token) throw new Error(data.error || "No se pudo completar el acceso.");
           var tokens = Object.assign({}, data, { expires_at: Date.now() + Number(data.expires_in || 0) * 1000 });
           sessionStorage.setItem("ac-oauth-tokens", JSON.stringify(tokens));
-          return pedirUsuario(tokens.access_token);
+          return pedirUsuario(tokens.access_token, tokens.refresh_token, tokens.refresh_token_expires_in);
         });
       }).then(function () {
         goToSavedReturnPath();
