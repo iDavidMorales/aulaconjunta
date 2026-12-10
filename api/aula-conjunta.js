@@ -158,9 +158,34 @@ async function getCapacity() {
   return value;
 }
 
+function exactVercelOrigin(hostname) {
+  const value = String(hostname || "").trim();
+  if (!value) return "";
+  try {
+    const url = new URL(/^https:\/\//i.test(value) ? value : "https://" + value);
+    if (url.protocol !== "https:" || url.username || url.password || url.port ||
+        url.pathname !== "/" || url.search || url.hash) return "";
+    const host = url.hostname.toLowerCase();
+    // Solo el host concreto entregado por Vercel; nunca se acepta un wildcard.
+    if (host === "vercel.app" || !host.endsWith(".vercel.app")) return "";
+    return url.origin;
+  } catch (_) {
+    return "";
+  }
+}
+
 function assertSameOrigin(req) {
-  if (req.headers.origin !== SITE_ORIGIN) throw Object.assign(new Error("invalid_origin"), { status: 403 });
-  if (req.headers["sec-fetch-site"] && req.headers["sec-fetch-site"] !== "same-origin") {
+  const allowedOrigins = new Set([SITE_ORIGIN]);
+  // Vercel expone el dominio exacto de cada despliegue y el alias de rama.
+  // Esto permite operar Preview sin abrir la API a cualquier dominio .vercel.app.
+  for (const key of ["VERCEL_URL", "VERCEL_BRANCH_URL"]) {
+    const deploymentOrigin = exactVercelOrigin(process.env[key]);
+    if (deploymentOrigin) allowedOrigins.add(deploymentOrigin);
+  }
+  const origin = String(req.headers.origin || "").replace(/\/+$/, "");
+  if (!allowedOrigins.has(origin)) throw Object.assign(new Error("invalid_origin"), { status: 403 });
+  const fetchSite = String(req.headers["sec-fetch-site"] || "");
+  if (fetchSite && fetchSite !== "same-origin") {
     throw Object.assign(new Error("invalid_origin"), { status: 403 });
   }
 }
@@ -342,6 +367,46 @@ function cookieFromRequest(req, name) {
   return item ? item.slice(prefix.length) : "";
 }
 
+function refreshCookieKey() {
+  return createHmac("sha256", dataEncryptionKey()).update("aula-conjunta-refresh-cookie-v1").digest();
+}
+
+function signedRefreshCookie(profile, refreshToken, maxAgeSeconds = 30 * 24 * 60 * 60) {
+  const token = String(refreshToken || "");
+  if (!token || token.length > 8192) throw Object.assign(new Error("invalid_refresh_token"), { status: 400 });
+  const maxAge = Math.max(3600, Math.min(Number(maxAgeSeconds) || 30 * 24 * 60 * 60, 90 * 24 * 60 * 60));
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", refreshCookieKey(), iv);
+  cipher.setAAD(Buffer.from("ac_refresh:v1"));
+  const payload = Buffer.from(JSON.stringify({
+    v: 1, kind: "refresh", sub: Number(profile.userId),
+    email: createHash("sha256").update(String(profile.email || "").toLowerCase()).digest("hex"),
+    refreshToken: token, exp: Math.floor(Date.now() / 1000) + maxAge
+  }), "utf8");
+  const encrypted = Buffer.concat([cipher.update(payload), cipher.final()]);
+  const value = ["ACR1", iv.toString("base64url"), cipher.getAuthTag().toString("base64url"), encrypted.toString("base64url")].join(".");
+  return "ac_refresh=" + value + "; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=" + maxAge;
+}
+
+function readRefreshCookie(req) {
+  const parts = cookieFromRequest(req, "ac_refresh").split(".");
+  if (parts.length !== 4 || parts[0] !== "ACR1") return null;
+  try {
+    const iv = Buffer.from(parts[1], "base64url");
+    const tag = Buffer.from(parts[2], "base64url");
+    const encrypted = Buffer.from(parts[3], "base64url");
+    if (iv.length !== 12 || tag.length !== 16 || !encrypted.length || encrypted.length > 12288) return null;
+    const decipher = createDecipheriv("aes-256-gcm", refreshCookieKey(), iv);
+    decipher.setAAD(Buffer.from("ac_refresh:v1"));
+    decipher.setAuthTag(tag);
+    const payload = JSON.parse(Buffer.concat([decipher.update(encrypted), decipher.final()]).toString("utf8"));
+    if (payload.v !== 1 || payload.kind !== "refresh" || !Number.isInteger(payload.sub) || payload.sub < 1 ||
+        Number(payload.exp) <= Math.floor(Date.now() / 1000) || typeof payload.refreshToken !== "string" ||
+        !payload.refreshToken || payload.refreshToken.length > 8192 || !/^[a-f0-9]{64}$/.test(String(payload.email || ""))) return null;
+    return payload;
+  } catch (_) { return null; }
+}
+
 function verifiedCookiePayload(value, kind, key) {
   const split = String(value || "").lastIndexOf(".");
   if (split < 1) return null;
@@ -402,8 +467,114 @@ async function premiumMembership(req, res) {
 async function loginSession(req, res) {
   assertSameOrigin(req);
   const profile = await routicketProfile(bearer(req));
-  issueIdentityCookie(res, profile);
-  return json(res, 200, { ok: true, expiresIn: 86400 });
+  const capacity = await getCapacity();
+  let full = false;
+  let student;
+  await updateStore(store => {
+    store.students = store.students || {};
+    const current = store.students[profile.email];
+    if (!current && Object.keys(store.students).length >= capacity) {
+      full = true;
+      return store;
+    }
+    const now = new Date().toISOString();
+    const joinedAt = current?.joinedAt || now;
+    student = current || {
+      email: profile.email,
+      name: profile.name,
+      photo: profile.photo,
+      joinedAt,
+      progress: {}, progressEvents: {}, points: {}, exams: [],
+      reminders: { enabled: false },
+      purchasedCourses: {}
+    };
+    student.name = profile.name || student.name || "Alumno";
+    student.photo = profile.photo || student.photo || "";
+    if (!Number.isInteger(student.promoBalanceCents) || student.promoBalanceCents < 0) {
+      student.promoBalanceCents = 20000;
+      student.promoGrantedAt = student.promoGrantedAt || joinedAt;
+      student.promoLedger = Array.isArray(student.promoLedger) ? student.promoLedger : [];
+      if (!student.promoLedger.some(item => item && item.type === "welcome_credit")) {
+        student.promoLedger.push({
+          id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20),
+          type: "welcome_credit", amountCents: 20000, createdAt: now,
+          description: "Saldo promocional de bienvenida"
+        });
+      }
+    }
+    student.promoLedger = Array.isArray(student.promoLedger) ? student.promoLedger : [];
+    student.purchasedCourses = student.purchasedCourses || {};
+    student.lastSeenAt = now;
+    store.students[profile.email] = student;
+    return store;
+  });
+  if (full) return json(res, 409, { ok: false, error: "capacity_reached", capacity });
+  chatAccessCache.delete(profile.email);
+  const cookies = [signedAccessCookie("ac_user", "user", profile, new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString())];
+  const refreshToken = String(req.body?.refresh_token || "");
+  if (refreshToken) cookies.push(signedRefreshCookie(profile, refreshToken, Number(req.body?.refresh_token_expires_in) || 30 * 24 * 60 * 60));
+  res.setHeader("Set-Cookie", cookies);
+  return json(res, 200, {
+    ok: true, expiresIn: 86400, persistent: Boolean(refreshToken),
+    student: {
+      name: student.name,
+      photo: student.photo,
+      promoBalanceCents: student.promoBalanceCents,
+      joinedAt: student.joinedAt
+    }
+  });
+}
+
+async function sessionRefresh(req, res) {
+  assertSameOrigin(req);
+  const saved = readRefreshCookie(req);
+  if (!saved) return json(res, 401, { ok: false, error: "persistent_session_missing" });
+  let response;
+  try {
+    response = await fetch("https://routicket.com/oauth/token.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+      body: new URLSearchParams({
+        grant_type: "refresh_token",
+        client_id: "rtk_60a42bedb5fd0081c46bdafb8cbd6bdf",
+        refresh_token: saved.refreshToken
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000)
+    });
+  } catch (_) {
+    return json(res, 503, { ok: false, error: "session_refresh_unavailable" });
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.access_token) {
+    const invalid = ["invalid_grant", "invalid_token", "refresh_token_revoked", "refresh_token_expired"].includes(String(data.error || ""));
+    if (invalid) res.setHeader("Set-Cookie", [
+      "ac_refresh=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+      "ac_user=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+    ]);
+    return json(res, invalid ? 401 : 503, { ok: false, error: invalid ? "persistent_session_expired" : "session_refresh_unavailable" });
+  }
+  let profile;
+  try { profile = await routicketProfile(data.access_token); }
+  catch (_) { return json(res, 503, { ok: false, error: "session_profile_unavailable" }); }
+  const emailHash = createHash("sha256").update(String(profile.email || "").toLowerCase()).digest("hex");
+  if (Number(profile.userId) !== saved.sub || emailHash !== saved.email) {
+    res.setHeader("Set-Cookie", [
+      "ac_refresh=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+      "ac_user=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+    ]);
+    return json(res, 401, { ok: false, error: "persistent_session_account_mismatch" });
+  }
+  const refreshToken = String(data.refresh_token || saved.refreshToken);
+  const maxAge = Number(data.refresh_token_expires_in) || 30 * 24 * 60 * 60;
+  res.setHeader("Set-Cookie", [
+    signedAccessCookie("ac_user", "user", profile, new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()),
+    signedRefreshCookie(profile, refreshToken, maxAge)
+  ]);
+  return json(res, 200, {
+    ok: true, access_token: data.access_token, expires_in: Number(data.expires_in) || 3600,
+    refresh_token: refreshToken, refresh_token_expires_in: maxAge
+  });
 }
 
 async function courseAccessStatus(req, res) {
@@ -412,10 +583,11 @@ async function courseAccessStatus(req, res) {
   const student = data.students?.[profile.email];
   const purchasedCourses = purchasedCourseSlugs(student);
   const purchaseHistory = purchasedCourseHistory(student);
+  const promoBalanceCents = Math.max(0, Number(student?.promoBalanceCents) || 0);
   const entitlement = activePremium(student);
   if (entitlement) {
     issuePremiumCookie(res, profile, entitlement.expiresAt);
-    return json(res, 200, { ok: true, active: true, provider: "aula-premium", purchasedCourses, purchaseHistory, expiresAt: entitlement.expiresAt });
+    return json(res, 200, { ok: true, active: true, provider: "aula-premium", purchasedCourses, purchaseHistory, promoBalanceCents, expiresAt: entitlement.expiresAt });
   }
   // Compra individual: el acceso a un curso ya pagado NO depende del estado
   // de Routicket Pro. Si el alumno ya lo compró, la cookie se emite aquí
@@ -423,7 +595,7 @@ async function courseAccessStatus(req, res) {
   // un curso pagado cuando está lento o caído.
   if (purchasedCourses.length) {
     issueCourseAccessCookie(res, profile, purchasedCourses);
-    return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory });
+    return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory, promoBalanceCents });
   }
   // Sin compra individual: solo aquí se consulta Pro/Premium. Si ese
   // endpoint falla, el error 503 sube tal cual (el paywall lo muestra
@@ -431,16 +603,16 @@ async function courseAccessStatus(req, res) {
   const pro = await routicketProStatus(profile);
   if (pro.active) {
     issuePremiumCookie(res, profile, pro.expiresAt || new Date(Date.now() + 5 * 60 * 1000).toISOString());
-    return json(res, 200, { ok: true, active: true, provider: "routicket-pro", purchasedCourses, purchaseHistory, expiresAt: pro.expiresAt });
+    return json(res, 200, { ok: true, active: true, provider: "routicket-pro", purchasedCourses, purchaseHistory, promoBalanceCents, expiresAt: pro.expiresAt });
   }
   issueCourseAccessCookie(res, profile, purchasedCourses);
-  return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory });
+  return json(res, 200, { ok: true, active: false, provider: null, purchasedCourses, purchaseHistory, promoBalanceCents });
 }
 
 async function coursePurchase(req, res) {
   assertSameOrigin(req);
   const accessToken = bearer(req);
-  const profile = await routicketProfile(accessToken, ["wallet"]);
+  const profile = await routicketProfile(accessToken);
   const slug = String(req.body?.courseSlug || req.body?.course_slug || "").trim().toLowerCase();
   const idempotencyKey = String(req.body?.idempotencyKey || req.body?.idempotency_key || "").trim();
   if (!Object.hasOwn(PILOT_COURSES, slug)) return json(res, 404, { ok: false, error: "course_not_for_sale" });
@@ -451,7 +623,10 @@ async function coursePurchase(req, res) {
   const existingSlugs = purchasedCourseSlugs(studentBefore);
   if (existingSlugs.includes(slug)) {
     issueCourseAccessCookie(res, profile, existingSlugs);
-    return json(res, 200, { ok: true, alreadyPurchased: true, courseSlug: slug, price: 10, currency: "MXN" });
+    return json(res, 200, {
+      ok: true, alreadyPurchased: true, courseSlug: slug, price: 10, currency: "MXN",
+      promoBalanceCents: Math.max(0, Number(studentBefore?.promoBalanceCents) || 0)
+    });
   }
 
   const membership = activePremium(studentBefore);
@@ -470,6 +645,76 @@ async function coursePurchase(req, res) {
     return json(res, 409, { ok: false, error: "capacity_reached", capacity });
   }
 
+  // El crédito de bienvenida pertenece a Aula Conjunta. Se aplica primero
+  // a cursos piloto; no es saldo retirable ni modifica la Wallet Routicket.
+  let promoResult = null;
+  const promoUpdated = await updateStore(store => {
+    promoResult = null;
+    store.students = store.students || {};
+    let student = store.students[profile.email];
+    const joinedAt = new Date().toISOString();
+    if (!student) {
+      student = {
+        email: profile.email, name: profile.name, photo: profile.photo, joinedAt,
+        progress: {}, progressEvents: {}, points: {}, exams: [], reminders: { enabled: false },
+        purchasedCourses: {}, promoBalanceCents: 20000, promoGrantedAt: joinedAt,
+        promoLedger: [{
+          id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20),
+          type: "welcome_credit", amountCents: 20000, createdAt: joinedAt,
+          description: "Saldo promocional de bienvenida"
+        }]
+      };
+    }
+    student.purchasedCourses = student.purchasedCourses || {};
+    student.promoLedger = Array.isArray(student.promoLedger) ? student.promoLedger : [];
+    if (!Number.isInteger(student.promoBalanceCents) || student.promoBalanceCents < 0) {
+      student.promoBalanceCents = 20000;
+      student.promoGrantedAt = student.promoGrantedAt || joinedAt;
+      student.promoLedger.push({
+        id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20),
+        type: "welcome_credit", amountCents: 20000, createdAt: joinedAt,
+        description: "Saldo promocional de bienvenida"
+      });
+    }
+    if (student.purchasedCourses[slug]?.purchaseId) {
+      promoResult = { alreadyPurchased: true, purchaseId: String(student.purchasedCourses[slug].purchaseId) };
+    } else if (Number(student.promoBalanceCents) >= 1000) {
+      const purchaseId = "promo-" + randomBytes(12).toString("hex");
+      student.promoBalanceCents = Math.max(0, Number(student.promoBalanceCents) - 1000);
+      student.purchasedCourses[slug] = {
+        purchaseId, priceMxn: 10, purchasedAt: joinedAt, provider: "aula-promo-credit"
+      };
+      student.promoLedger.push({
+        id: "spend-" + randomBytes(10).toString("hex"),
+        type: "course_purchase", amountCents: -1000, createdAt: joinedAt,
+        description: "Compra del curso " + PILOT_COURSES[slug]
+      });
+      student.promoLedger = student.promoLedger.slice(-200);
+      promoResult = { purchased: true, purchaseId, promoBalanceCents: student.promoBalanceCents };
+    } else {
+      promoResult = { insufficientPromo: true, promoBalanceCents: Math.max(0, Number(student.promoBalanceCents) || 0) };
+    }
+    student.lastSeenAt = new Date().toISOString();
+    store.students[profile.email] = student;
+    return store;
+  });
+
+  const promoStudent = promoUpdated.students?.[profile.email];
+  const promoBalanceCents = Math.max(0, Number(promoStudent?.promoBalanceCents) || 0);
+  const purchasedCourses = purchasedCourseSlugs(promoStudent);
+  const purchaseHistory = purchasedCourseHistory(promoStudent);
+  if (promoResult?.alreadyPurchased || promoResult?.purchased) {
+    issueCourseAccessCookie(res, profile, purchasedCourses);
+    return json(res, 200, {
+      ok: true, alreadyPurchased: Boolean(promoResult.alreadyPurchased),
+      courseSlug: slug, purchaseId: promoResult.purchaseId, price: 10, currency: "MXN",
+      paymentMethod: promoResult.purchased ? "aula-promo-credit" : "already-owned",
+      promoBalanceCents, purchasedCourses, purchaseHistory
+    });
+  }
+
+  // Solo pedimos permiso Wallet cuando el crédito interno no cubre el curso.
+  const walletProfile = await routicketProfile(accessToken, ["wallet"]);
   const response = await fetch("https://routicket.com/plugins/bank2/user/aula_course_purchase.php", {
     method: "POST",
     headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json", Accept: "application/json" },
@@ -480,10 +725,13 @@ async function coursePurchase(req, res) {
   const purchase = await response.json().catch(() => ({}));
   if (!response.ok || !purchase.ok) {
     if (response.status === 409 && purchase.error === "insufficient_funds") {
-      return json(res, 409, { ok: false, error: "insufficient_funds", required: 10, balance: Number(purchase.balance_mxn) || 0 });
+      return json(res, 409, {
+        ok: false, error: "insufficient_funds", required: 10,
+        balance: Number(purchase.balance_mxn) || 0, promoBalanceCents
+      });
     }
     const status = response.status >= 400 && response.status < 500 ? response.status : 503;
-    return json(res, status, { ok: false, error: purchase.error || "purchase_unavailable" });
+    return json(res, status, { ok: false, error: purchase.error || "purchase_unavailable", promoBalanceCents });
   }
   if (purchase.course_slug !== slug || Number(purchase.price_mxn) !== 10 || !purchase.purchase_id) {
     return json(res, 503, { ok: false, error: "invalid_purchase_confirmation" });
@@ -492,11 +740,10 @@ async function coursePurchase(req, res) {
   const joinedAt = new Date().toISOString();
   const updated = await updateStore(store => {
     store.students = store.students || {};
-    const student = store.students[profile.email] || {
-      email: profile.email, name: profile.name, photo: profile.photo, joinedAt,
+    const student = store.students[walletProfile.email] || {
+      email: walletProfile.email, name: walletProfile.name, photo: walletProfile.photo, joinedAt,
       progress: {}, progressEvents: {}, points: {}, exams: [], reminders: { enabled: false },
-      promoBalanceCents: 20000, promoGrantedAt: joinedAt,
-      promoLedger: [{ id: "welcome-" + createHash("sha256").update(profile.email).digest("hex").slice(0, 20), type: "welcome_credit", amountCents: 20000, createdAt: joinedAt, description: "Saldo promocional de bienvenida" }]
+      promoBalanceCents, promoGrantedAt: joinedAt, promoLedger: []
     };
     student.purchasedCourses = student.purchasedCourses || {};
     student.purchasedCourses[slug] = {
@@ -504,17 +751,20 @@ async function coursePurchase(req, res) {
       purchasedAt: String(purchase.purchased_at || joinedAt), provider: "routicket-wallet"
     };
     student.lastSeenAt = new Date().toISOString();
-    store.students[profile.email] = student;
+    store.students[walletProfile.email] = student;
     return store;
   });
-  const purchasedCourses = purchasedCourseSlugs(updated.students?.[profile.email]);
-  const purchaseHistory = purchasedCourseHistory(updated.students?.[profile.email]);
-  issueCourseAccessCookie(res, profile, purchasedCourses);
+  const finalStudent = updated.students?.[walletProfile.email];
+  const finalPurchasedCourses = purchasedCourseSlugs(finalStudent);
+  const finalPurchaseHistory = purchasedCourseHistory(finalStudent);
+  issueCourseAccessCookie(res, walletProfile, finalPurchasedCourses);
   return json(res, 200, {
     ok: true, alreadyPurchased: purchase.already_purchased === true,
     courseSlug: slug, purchaseId: String(purchase.purchase_id),
     price: 10, currency: "MXN", balance: Number(purchase.balance_mxn) || 0,
-    purchasedCourses, purchaseHistory
+    paymentMethod: "routicket-wallet",
+    promoBalanceCents: Math.max(0, Number(finalStudent?.promoBalanceCents) || 0),
+    purchasedCourses: finalPurchasedCourses, purchaseHistory: finalPurchaseHistory
   });
 }
 
@@ -557,7 +807,9 @@ function premiumLogout(req, res) {
   assertSameOrigin(req);
   res.setHeader("Set-Cookie", [
     "ac_user=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
-    "ac_premium=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+    "ac_refresh=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+    "ac_premium=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+    "ac_course_access=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
   ]);
   return json(res, 200, { ok: true });
 }
@@ -846,57 +1098,24 @@ async function authorizedChatRoom(accessToken, roomValue) {
   return { profile, room };
 }
 
-function ablyBasicAuth() {
-  const key = requireEnv("ABLY_API_KEY");
-  if (!key.includes(":")) throw Object.assign(new Error("ably_configuration_invalid"), { status: 503 });
-  return `Basic ${Buffer.from(key).toString("base64")}`;
-}
-
-async function ablyRequest(path, options = {}) {
-  const response = await fetch(`https://rest.ably.io${path}`, {
-    method: options.method || "GET",
-    headers: {
-      Authorization: ablyBasicAuth(), Accept: "application/json",
-      ...(options.body ? { "Content-Type": "application/json" } : {})
-    },
-    ...(options.body ? { body: JSON.stringify(options.body) } : {}),
-    cache: "no-store",
-    signal: AbortSignal.timeout(10000)
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw Object.assign(new Error("ably_unavailable"), { status: 503 });
-  return data;
-}
-
-function chatClientId(profile) {
-  return `ac_${createHmac("sha256", dataEncryptionKey()).update(profile.email).digest("base64url").slice(0, 32)}`;
-}
-
-async function chatAuth(req, res) {
-  const { profile, room } = await authorizedChatRoom(bearer(req), req.query?.room);
-  const key = requireEnv("ABLY_API_KEY");
-  const keyName = key.split(":", 1)[0];
-  const capability = JSON.stringify({ [room.channel]: ["message-subscribe", "presence", "presence-subscribe"] });
-  const tokenDetails = await ablyRequest(`/keys/${encodeURIComponent(keyName)}/requestToken`, {
-    method: "POST",
-    body: {
-      keyName, clientId: chatClientId(profile), capability, ttl: 60 * 60 * 1000,
-      timestamp: Date.now(), nonce: randomBytes(18).toString("hex")
-    }
-  });
-  return json(res, 200, { ok: true, channel: room.channel, tokenDetails });
-}
-
 async function chatHistory(req, res) {
-  const { room } = await authorizedChatRoom(bearer(req), req.query?.room);
-  const data = await ablyRequest(`/channels/${encodeURIComponent(room.channel)}/messages?limit=100&direction=backwards`);
-  const messages = (Array.isArray(data) ? data : []).map(item => ({
-    id: String(item.id || `${item.timestamp || 0}-${item.clientId || ""}`),
-    name: String(item.data?.name || "Alumno").slice(0, 120),
-    text: String(item.data?.text || "").slice(0, 1000),
-    createdAt: Number(item.data?.createdAt || item.timestamp) || Date.now()
-  })).filter(item => item.text).reverse();
-  return json(res, 200, { ok: true, messages });
+  const { profile, room } = await authorizedChatRoom(bearer(req), req.query?.room);
+  const { data } = await readStore();
+  const allMessages = Array.isArray(data.chat?.[room.key]) ? data.chat[room.key] : [];
+  const messages = allMessages.slice(-100).map(item => ({
+    id: String(item.id || ""),
+    senderId: Number(item.senderId) || 0,
+    mine: Number(item.senderId) === Number(profile.userId),
+    name: String(item.name || "Alumno").slice(0, 120),
+    photo: String(item.photo || "").startsWith("https://") ? String(item.photo).slice(0, 1000) : "",
+    text: String(item.text || "").slice(0, 1000),
+    createdAt: Number(item.createdAt) || Date.now()
+  })).filter(item => item.id && item.text);
+  const cutoff = Date.now() - 60 * 1000;
+  const online = Object.values(data.chatPresence || {}).filter(item =>
+    item && item.room === room.key && Number(item.lastSeenAt) >= cutoff
+  ).map(item => ({ userId: Number(item.userId) || 0 }));
+  return json(res, 200, { ok: true, messages, online, pollingIntervalMs: 20000 });
 }
 
 async function chatPublish(req, res) {
@@ -911,18 +1130,57 @@ async function chatPublish(req, res) {
   if (chatSendTimes.size > 5000) {
     for (const [email, sentAt] of chatSendTimes) if (now - sentAt > 60_000) chatSendTimes.delete(email);
   }
-  const id = randomBytes(16).toString("hex");
-  const clientId = chatClientId(profile);
-  await ablyRequest(`/channels/${encodeURIComponent(room.channel)}/messages`, {
-    method: "POST",
-    body: {
-      id, name: "chat-message", clientId,
-      data: { id, clientId, name: profile.name, text, createdAt: now }
-    }
+  const message = {
+    id: randomBytes(16).toString("hex"),
+    senderId: Number(profile.userId) || 0,
+    name: String(profile.name || "Alumno").slice(0, 120),
+    photo: String(profile.photo || "").startsWith("https://") ? String(profile.photo).slice(0, 1000) : "",
+    text,
+    createdAt: now
+  };
+  await updateStore(store => {
+    store.chat = store.chat || {};
+    const roomMessages = Array.isArray(store.chat[room.key]) ? store.chat[room.key] : [];
+    roomMessages.push(message);
+    store.chat[room.key] = roomMessages.slice(-300);
+    return store;
   });
-  return json(res, 201, { ok: true, id });
+  return json(res, 201, { ok: true, message });
 }
 
+async function chatPresence(req, res) {
+  assertSameOrigin(req);
+  const { profile, room } = await authorizedChatRoom(bearer(req), req.body?.room);
+  const online = req.body?.online === true;
+  const now = Date.now();
+  const { data: current } = await readStore();
+  const previous = current.chatPresence?.[profile.email];
+  if (!online && (!previous || previous.room !== room.key)) {
+    return json(res, 200, { ok: true, online: false });
+  }
+  if (online && previous && previous.room === room.key && now - Number(previous.lastSeenAt) < 20_000) {
+    return json(res, 200, { ok: true, online: true, refreshed: false });
+  }
+  await updateStore(store => {
+    store.chatPresence = store.chatPresence || {};
+    for (const [email, entry] of Object.entries(store.chatPresence)) {
+      if (!entry || now - Number(entry.lastSeenAt || 0) > 2 * 60 * 1000) delete store.chatPresence[email];
+    }
+    if (online) {
+      store.chatPresence[profile.email] = {
+        userId: Number(profile.userId) || 0,
+        name: String(profile.name || "Alumno").slice(0, 120),
+        photo: String(profile.photo || "").startsWith("https://") ? String(profile.photo).slice(0, 1000) : "",
+        room: room.key,
+        lastSeenAt: now
+      };
+    } else {
+      delete store.chatPresence[profile.email];
+    }
+    return store;
+  });
+  return json(res, 200, { ok: true, online });
+}
 
 function validCourseSlug(value) {
   const slug = String(value || "").toLowerCase();
@@ -1114,6 +1372,7 @@ export default async function handler(req, res) {
     if (req.method === "GET" && action === "capacity") return await publicCapacity(res);
     if (req.method === "GET" && action === "wallet") return await walletSummary(req, res);
     if (req.method === "POST" && action === "login-session") return await loginSession(req, res);
+    if (req.method === "POST" && action === "session-refresh") return await sessionRefresh(req, res);
     if (req.method === "GET" && action === "premium-access") return await premiumMembership(req, res);
     if (req.method === "GET" && action === "course-access") return await courseAccessStatus(req, res);
     if (req.method === "POST" && action === "course-purchase") return await coursePurchase(req, res);
@@ -1128,9 +1387,9 @@ export default async function handler(req, res) {
     if (req.method === "POST" && action === "course-comment") return await courseComment(req, res);
     if (req.method === "GET" && action === "notifications") return await studentNotifications(req, res, false);
     if (req.method === "POST" && action === "notifications-read") return await studentNotifications(req, res, true);
-    if (req.method === "GET" && action === "chat-auth") return await chatAuth(req, res);
     if (req.method === "GET" && action === "chat-history") return await chatHistory(req, res);
     if (req.method === "POST" && action === "chat-publish") return await chatPublish(req, res);
+    if (req.method === "POST" && action === "chat-presence") return await chatPresence(req, res);
     if (req.method === "POST" && action === "sync") return await studentSync(req, res);
     if (req.method === "POST" && action === "admin-login") return await adminLogin(req, res);
     if (req.method === "POST" && action === "admin-logout") {
