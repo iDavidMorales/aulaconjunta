@@ -78,12 +78,13 @@
     subtitle.textContent = "Mensajes en tiempo real";
     messages.innerHTML = '<p class="chat-empty">Conectando…</p>';
     updatePresenceControl();
+    closeRoom();
     if (!token()) { login.hidden = false; form.hidden = true; return; }
     if (room.key !== "global" && !courseAccess) {
       messages.innerHTML = '<p class="chat-empty">Esta sala requiere Aula Premium o Routicket Pro vigente.</p>';
       form.hidden = true; subtitle.textContent = "Activa Aula Premium o Routicket Pro para entrar a las salas de curso."; return;
     }
-    login.hidden = true; form.hidden = false; closeRoom();
+    login.hidden = true; form.hidden = false;
     if (!window.Ably || !window.Ably.Realtime) {
       messages.innerHTML = '<p class="chat-empty">Ably todavía no está disponible. Revisa la configuración del servicio.</p>'; return;
     }
@@ -124,6 +125,13 @@
       else channel.presence.leave().catch(function () {});
     });
   }
+  window.addEventListener("ac-chat-presence-changed", function (event) {
+    var enabled = Boolean(event.detail && event.detail.online);
+    updatePresenceControl();
+    if (!channel) return;
+    if (enabled) channel.presence.enter().catch(function () {});
+    else channel.presence.leave().catch(function () {});
+  });
   Promise.resolve(window.acSessionReady).catch(function () { return null; }).then(function () {
     if (!token()) return { active: false };
     return request("course-access");
