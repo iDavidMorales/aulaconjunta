@@ -31,7 +31,7 @@
 .chat-list-loading{padding:24px 16px;color:#667781;text-align:center;font-size:12px}
 .chat-sidebar-foot{display:flex;align-items:center;gap:7px;margin:0;padding:12px 14px;border-top:1px solid var(--chat-line);background:#fbfcfc;color:#718087;font-size:10px}
 .chat-sidebar-foot i{color:#0b8f7e}
-.chat-room{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#efeae2}
+.chat-room{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#efeae2}
 .chat-room-head{z-index:1;min-height:70px;display:flex;align-items:center;gap:12px;padding:10px 17px;border-bottom:1px solid var(--chat-line);background:#f0f2f5}
 .chat-room-avatar{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:50%;background:#d8f3ef;color:#087e73;font-size:17px}
 .chat-room-heading{min-width:0;flex:1}
