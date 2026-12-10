@@ -194,7 +194,7 @@
       subtitle.textContent = error.message || "No se pudo actualizar tu presencia.";
     });
     presenceTimer = window.setInterval(function () {
-      if (!wantsOnlinePresence() || !document.visibilityState || document.visibilityState === "visible") {
+      if (wantsOnlinePresence() && (!document.visibilityState || document.visibilityState === "visible")) {
         setPresence(true, roomKey || active.key).catch(function () {});
       }
     }, PRESENCE_HEARTBEAT_MS);
@@ -271,6 +271,16 @@
     updatePresenceControl();
     if (form.hidden || !token()) return;
     if (enabled) startPresence(active.key);
+    else stopPresence(active.key, true);
+  });
+  // Si el alumno cambia su preferencia en otra pestaña, mantener el estado
+  // visual y el heartbeat alineados sin reactivar una presencia desactivada.
+  window.addEventListener("storage", function (event) {
+    var key = onlinePreferenceKey();
+    if (!key || event.key !== key) return;
+    updatePresenceControl();
+    if (form.hidden || !token()) return;
+    if (wantsOnlinePresence()) startPresence(active.key);
     else stopPresence(active.key, true);
   });
   Promise.resolve(window.acSessionReady).catch(function () { return null; }).then(function () {
