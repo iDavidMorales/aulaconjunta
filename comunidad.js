@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  var embeddedChat = new URLSearchParams(window.location.search).get("embed") === "1";
+  if (embeddedChat) document.body.classList.add("chat-embed");
+
   var fallbackCourses = [
     ["muse-de-0-a-100","Tu asistente de IA de 0 a 100"],
     ["marketing-redes-sociales","Marketing en redes sociales"],
@@ -371,7 +374,7 @@
     renderRooms(search ? search.value : "");
     title.textContent = room.title;
     subtitle.textContent = token() ? "Grupo abierto · actualizando mensajes automáticamente" : "Grupo abierto · inicia sesión para conversar";
-    document.body.classList.remove("chat-list-open");
+    document.body.classList.remove("chat-list-open", "chat-embed-list-open");
     if (pushUrl !== false) updateRoomUrl(room, true);
     showMessage(token() ? "Cargando mensajes…" : "Inicia sesión para leer y enviar mensajes.", token() ? "fa-spinner fa-spin" : "fa-lock");
     updatePresenceControl();
@@ -505,13 +508,18 @@
   });
   shareButton.addEventListener("click", shareRoom);
   document.getElementById("chat-back").addEventListener("click", function () {
-    document.body.classList.add("chat-list-open");
+    if (embeddedChat) document.body.classList.add("chat-embed-list-open");
+    else document.body.classList.add("chat-list-open");
   });
   document.getElementById("chat-login-button").addEventListener("click", function () {
-    if (window.startRouticketLogin) {
-      window.startRouticketLogin().catch(function () { window.alert("No se pudo iniciar sesión con Routicket."); });
+    // El OAuth debe navegar la ventana principal, no quedarse dentro del iframe flotante.
+    var loginWindow = embeddedChat && window.top && window.top.startRouticketLogin ? window.top : window;
+    if (loginWindow.startRouticketLogin) {
+      loginWindow.startRouticketLogin().catch(function () { window.alert("No se pudo iniciar sesión con Routicket."); });
+    } else if (embeddedChat && window.top) {
+      window.top.location.assign("/oauth-login.html");
     } else {
-      window.location.assign("/oauth-login");
+      window.location.assign("/oauth-login.html");
     }
   });
   window.addEventListener("popstate", function () {
