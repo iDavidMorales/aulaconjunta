@@ -105,3 +105,24 @@
   .chat-form small{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.chat-message{animation:none}.chat-icon-button,.chat-form button{transition:none}}
+
+/* Presentación embebida dentro del chat flotante de cada curso. */
+body.chat-embed{width:100%;height:100%;min-height:0;overflow:hidden!important;background:#fff}
+body.chat-embed .community-header,
+body.chat-embed .community-intro{display:none!important}
+body.chat-embed .community-main{width:100%;height:100dvh;min-height:0;margin:0;padding:0}
+body.chat-embed .community-shell{width:100%;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;grid-template-columns:1fr}
+body.chat-embed .chat-sidebar{display:none}
+body.chat-embed .chat-room{display:grid;height:100%;min-height:0}
+body.chat-embed .chat-back-button{display:grid;place-items:center}
+body.chat-embed .chat-messages{max-height:none;height:auto;min-height:0}
+body.chat-embed.chat-embed-list-open .chat-sidebar{display:grid;height:100%;border:0}
+body.chat-embed.chat-embed-list-open .chat-room{display:none}
+body.chat-embed .chat-room-head{min-height:58px;padding:7px 10px}
+body.chat-embed .chat-form{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){
+  body.chat-embed .community-main,
+  body.chat-embed .community-shell{height:100dvh;min-height:0}
+  body.chat-embed .chat-messages{height:auto;max-height:none;min-height:0;flex:1}
+  body.chat-embed .chat-form textarea{min-height:42px;max-height:108px}
+}
