@@ -4,3 +4,9 @@
 .chat-course-select select:disabled{color:#7b8492;cursor:not-allowed}
 .chat-course-select option{color:#253047}
 @media(max-width:680px){.community-shell .chat-categories{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px;overflow:visible}.community-shell .chat-category{width:100%}.community-shell .chat-course-select{min-height:40px;margin:3px 0;padding:0 8px}.community-shell .chat-course-select select{font-size:11px}}
+
+.chat-presence-toggle{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:8px 10px;border:1px solid #e2e8d8;border-radius:999px;background:#f8faf5;color:#526178;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chat-presence-toggle input{width:16px;height:16px;margin:0;accent-color:#6d9628}
+.chat-presence-toggle input:disabled{opacity:.45}
+.chat-presence-toggle:has(input:checked){background:#edf5df;border-color:#abc982;color:#3d5d16}
+@media(max-width:680px){.chat-room-head{flex-wrap:wrap;gap:8px}.chat-room-head>div{flex:1;min-width:130px}.chat-presence-toggle{order:4;margin-left:54px}.chat-icon-button{margin-left:auto}.chat-messages{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
