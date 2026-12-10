@@ -285,6 +285,12 @@ if (typeof document !== "undefined") {
         if (this.dataset.authenticated === "true") openStudentProfile();
         else if (window.startRouticketLogin) window.startRouticketLogin().catch(function () { window.alert("No se pudo iniciar sesión con Routicket."); });
       });
+      dock.querySelector("#ac-native-chat").addEventListener("click", function (event) {
+        var slug = String(this.dataset.courseRoom || "");
+        if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+        event.preventDefault();
+        openCourseChatFloating(slug, this.dataset.courseTitle || "Grupo del curso");
+      });
     }
     var profileButton = dock.querySelector("#ac-native-profile");
     profileButton.dataset.authenticated = authenticated ? "true" : "false";
@@ -311,7 +317,17 @@ if (typeof document !== "undefined") {
       profileButton.appendChild(label);
     }
     var chatButton = dock.querySelector("#ac-native-chat");
+    var courseProgress = document.getElementById("progreso-curso");
+    var courseSlug = courseProgress ? String(courseProgress.getAttribute("data-curso") || "").trim().toLowerCase() : "";
+    var isCoursePage = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(courseSlug);
+    var courseTitleNode = document.querySelector("main .hero h1");
+    chatButton.dataset.courseRoom = isCoursePage ? courseSlug : "";
+    chatButton.dataset.courseTitle = isCoursePage && courseTitleNode ? courseTitleNode.textContent.trim() : "Grupo del curso";
+    chatButton.href = isCoursePage ? "/comunidad?grupo=" + encodeURIComponent(courseSlug) : "/comunidad";
+    chatButton.title = isCoursePage ? "Abrir chat del curso" : "Abrir chat de Aula Conjunta";
+    chatButton.setAttribute("aria-label", isCoursePage ? "Abrir sala de conversación de este curso" : "Abrir chat de Aula Conjunta");
     chatButton.hidden = /^\/comunidad(?:\.html)?\/?$/i.test(window.location.pathname);
+    dock.hidden = new URLSearchParams(window.location.search).get("embed") === "1";
     if (!document.getElementById("ac-native-actions-style")) {
       var style = document.createElement("style");
       style.id = "ac-native-actions-style";
@@ -320,6 +336,81 @@ if (typeof document !== "undefined") {
       document.head.appendChild(style);
     }
     addLearningRewardsBanner();
+  }
+
+  function openCourseChatFloating(slug, courseTitle) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(slug || ""))) return;
+    ensureCourseChatFloatingStyle();
+    var overlay = document.getElementById("ac-course-chat-floating");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "ac-course-chat-floating";
+      overlay.className = "ac-course-chat-floating";
+      var panel = document.createElement("section");
+      panel.className = "ac-course-chat-panel";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-labelledby", "ac-course-chat-title");
+      var header = document.createElement("header");
+      header.className = "ac-course-chat-header";
+      var headingWrap = document.createElement("div");
+      headingWrap.className = "ac-course-chat-heading";
+      var eyebrow = document.createElement("small");
+      eyebrow.textContent = "AULA CONJUNTA · GRUPO DEL CURSO";
+      var heading = document.createElement("strong");
+      heading.id = "ac-course-chat-title";
+      headingWrap.append(eyebrow, heading);
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "ac-course-chat-close";
+      close.setAttribute("aria-label", "Cerrar chat");
+      close.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+      header.append(headingWrap, close);
+      var frame = document.createElement("iframe");
+      frame.className = "ac-course-chat-frame";
+      frame.title = "Chat del curso";
+      frame.loading = "eager";
+      frame.referrerPolicy = "same-origin";
+      panel.append(header, frame);
+      overlay.appendChild(panel);
+      document.body.appendChild(overlay);
+      close.addEventListener("click", closeCourseChatFloating);
+      overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) closeCourseChatFloating();
+      });
+      overlay._chatFrame = frame;
+      overlay._chatHeading = heading;
+      overlay._chatClose = close;
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeCourseChatFloating();
+      });
+    }
+    var roomUrl = "/comunidad?grupo=" + encodeURIComponent(slug) + "&embed=1";
+    overlay._chatHeading.textContent = courseTitle || "Grupo del curso";
+    if (overlay._chatFrame.getAttribute("src") !== roomUrl) overlay._chatFrame.src = roomUrl;
+    overlay.classList.add("is-open");
+    document.body.classList.add("ac-course-chat-open");
+    window.setTimeout(function () {
+      if (overlay._chatClose) overlay._chatClose.focus();
+    }, 40);
+  }
+
+  function closeCourseChatFloating() {
+    var overlay = document.getElementById("ac-course-chat-floating");
+    if (overlay) {
+      overlay.classList.remove("is-open");
+      if (overlay._chatFrame) overlay._chatFrame.src = "about:blank";
+    }
+    document.body.classList.remove("ac-course-chat-open");
+  }
+
+  function ensureCourseChatFloatingStyle() {
+    if (document.getElementById("ac-course-chat-floating-style")) return;
+    var style = document.createElement("style");
+    style.id = "ac-course-chat-floating-style";
+    style.textContent =
+      ".ac-course-chat-floating{position:fixed;inset:0;z-index:1500;display:flex;align-items:flex-end;justify-content:flex-end;padding:18px;background:rgba(12,24,37,.18);backdrop-filter:blur(2px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,visibility .18s}.ac-course-chat-floating.is-open{opacity:1;visibility:visible;pointer-events:auto}.ac-course-chat-panel{display:grid;grid-template-rows:58px minmax(0,1fr);width:min(440px,calc(100vw - 28px));height:min(700px,calc(100dvh - 112px));overflow:hidden;border:1px solid #dce3e5;border-radius:18px;background:#fff;box-shadow:0 18px 60px rgba(7,34,42,.3);transform:translateY(12px) scale(.985);transition:transform .2s ease}.ac-course-chat-floating.is-open .ac-course-chat-panel{transform:translateY(0) scale(1)}.ac-course-chat-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#075e54;color:#fff}.ac-course-chat-heading{min-width:0;display:grid;gap:3px}.ac-course-chat-heading small{font-size:9px;font-weight:800;letter-spacing:.1em;opacity:.76}.ac-course-chat-heading strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.ac-course-chat-close{width:36px;height:36px;flex:0 0 36px;border:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:18px;cursor:pointer}.ac-course-chat-frame{width:100%;height:100%;min-height:0;border:0;background:#fff}body.ac-course-chat-open{overflow:hidden}@media(max-width:640px){.ac-course-chat-floating{inset:0;padding:0;background:#fff;backdrop-filter:none}.ac-course-chat-panel{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;grid-template-rows:calc(54px + env(safe-area-inset-top,0px)) minmax(0,1fr);box-shadow:none;transform:none}.ac-course-chat-floating.is-open .ac-course-chat-panel{transform:none}.ac-course-chat-header{padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top,0px))}.ac-course-chat-close{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){.ac-course-chat-floating,.ac-course-chat-panel{transition:none}}";
+    document.head.appendChild(style);
   }
 
   function safePhotoUrl(value) {
@@ -511,6 +602,7 @@ if (typeof document !== "undefined") {
   }
 
   function setupFloatingActions() {
+    ensureCourseChatFloatingStyle();
     if (!document.getElementById("ac-native-sheet-style")) {
       var style = document.createElement("style");
       style.id = "ac-native-sheet-style";
