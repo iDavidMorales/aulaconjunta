@@ -591,8 +591,8 @@
     var profile = readJson("ac-usuario", null);
     var greeting = profile && profile.nombre ? "Hola, " + escapeHtml(profile.nombre) : "Tu espacio de estudio";
     root.innerHTML =
-      '<section class="ac-welcome"><div><p class="ac-eyebrow">CAMPUS ROUTICKET</p><h2>' + greeting + '</h2><p>Organiza tus clases, retoma tu aprendizaje y convierte cada sesión en un avance.</p><span class="ac-local-note"><i class="fa-solid fa-cloud-arrow-up"></i> El progreso se sincroniza con tu correo Routicket.</span></div><div class="ac-welcome-actions"><a class="ac-btn-primary" href="/#catalogo"><i class="fa-solid fa-compass"></i> Explorar cursos</a><a class="ac-btn-secondary" href="/premium"><i class="fa-solid fa-star"></i> Activar Aula Premium</a><a class="ac-btn-secondary" href="/progreso"><i class="fa-solid fa-chart-line"></i> Ver progreso</a><a class="ac-btn-secondary" href="/comunidad"><i class="fa-solid fa-comments"></i> Chat por categoría</a></div></section>' +
-      '<section class="ac-commerce-grid"><article class="ac-panel ac-promo-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">BENEFICIO DE BIENVENIDA</p><h3>Tu saldo promocional</h3></div><i class="fa-solid fa-gift"></i></div><strong class="ac-promo-amount" id="ac-promo-amount">$200.00 <small>MXN</small></strong><p>Este beneficio promocional de Aula Conjunta es independiente de tu saldo Wallet. El plan Premium se cobra con MXN de Routicket.</p><span class="ac-promo-footnote">No es efectivo ni saldo retirable y todavía no se descuenta en la compra Premium.</span></article><article class="ac-panel ac-wallet-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">PAGOS ROUTICKET</p><h3>Tu Wallet</h3></div><i class="fa-solid fa-wallet"></i></div><p>Consulta aquí tu saldo oficial de Routicket. Es independiente de cualquier beneficio promocional de Aula Conjunta.</p><div class="ac-wallet-balance" aria-live="polite"><p>Preparando consulta segura del Wallet…</p></div></article><article class="ac-panel ac-community-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">COMUNIDAD</p><h3>Aprende con otros</h3></div><i class="fa-solid fa-comments"></i></div><p>Participa en conversaciones, comparte ideas y propón talleres o actividades con otros estudiantes.</p><div class="ac-community-actions"><a class="ac-btn-primary" href="/comunidad"><i class="fa-solid fa-comments"></i> Abrir comunidad</a><a class="ac-btn-secondary" href="/comunidad#global"><i class="fa-solid fa-inbox"></i> Conversaciones</a></div></article><article class="ac-panel ac-notification-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">ACTIVIDAD</p><h3>Notificaciones</h3></div><span class="ac-count" id="ac-notification-count">0</span></div><div id="ac-notification-list"><p class="ac-empty">Inicia sesión con Routicket para recibir avisos de respuestas y menciones.</p></div></article></section>' +
+      '<section class="ac-welcome"><div><p class="ac-eyebrow">CAMPUS ROUTICKET</p><h2>' + greeting + '</h2><p>Organiza tus clases, retoma tu aprendizaje y suma 10 puntos por cada actividad que completes. Además, cuentas con $200 MXN de crédito promocional para cursos piloto elegibles.</p><span class="ac-local-note"><i class="fa-solid fa-cloud-arrow-up"></i> El progreso se sincroniza con tu correo Routicket.</span></div><div class="ac-welcome-actions"><a class="ac-btn-primary" href="/#catalogo"><i class="fa-solid fa-compass"></i> Explorar cursos</a><a class="ac-btn-secondary" href="/premium"><i class="fa-solid fa-star"></i> Activar Aula Premium</a><a class="ac-btn-secondary" href="/progreso"><i class="fa-solid fa-chart-line"></i> Ver progreso</a><a class="ac-btn-secondary" href="/comunidad"><i class="fa-solid fa-comments"></i> Chat por categoría</a></div></section>' +
+      '<section class="ac-commerce-grid"><article class="ac-panel ac-promo-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">BENEFICIO DE BIENVENIDA</p><h3>Tu saldo promocional</h3></div><i class="fa-solid fa-gift"></i></div><strong class="ac-promo-amount" id="ac-promo-amount">$200.00 <small>MXN</small></strong><p>Crédito de bienvenida para comprar cursos piloto elegibles de $10 MXN. Se aplica automáticamente antes de usar tu Wallet real.</p><span class="ac-promo-footnote">No es efectivo ni saldo retirable. Cuando se agote, los cursos podrán pagarse con Wallet Routicket.</span></article><article class="ac-panel ac-wallet-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">PAGOS ROUTICKET</p><h3>Tu Wallet</h3></div><i class="fa-solid fa-wallet"></i></div><p>Consulta aquí tu saldo oficial de Routicket. Es independiente de cualquier beneficio promocional de Aula Conjunta.</p><div class="ac-wallet-balance" aria-live="polite"><p>Preparando consulta segura del Wallet…</p></div></article><article class="ac-panel ac-community-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">COMUNIDAD</p><h3>Aprende con otros</h3></div><i class="fa-solid fa-comments"></i></div><p>Participa en conversaciones, comparte ideas y propón talleres o actividades con otros estudiantes.</p><div class="ac-community-actions"><a class="ac-btn-primary" href="/comunidad"><i class="fa-solid fa-comments"></i> Abrir comunidad</a><a class="ac-btn-secondary" href="/comunidad#global"><i class="fa-solid fa-inbox"></i> Conversaciones</a></div></article><article class="ac-panel ac-notification-panel"><div class="ac-panel-heading"><div><p class="ac-eyebrow">ACTIVIDAD</p><h3>Notificaciones</h3></div><span class="ac-count" id="ac-notification-count">0</span></div><div id="ac-notification-list"><p class="ac-empty">Inicia sesión con Routicket para recibir avisos de respuestas y menciones.</p></div></article></section>' +
       '<section class="ac-stats"><article><span class="ac-stat-icon"><i class="fa-solid fa-chart-line"></i></span><strong>' + overall.percent + '%</strong><small>Avance global</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-clock"></i></span><strong id="ac-campus-weekly-time">' + formatMinutes(mins) + '</strong><small>Estudio activo (7 días)</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-fire"></i></span><strong>' + getStreak() + '</strong><small>Días de racha</small></article><article><span class="ac-stat-icon"><i class="fa-solid fa-star"></i></span><strong>' + totalPoints() + '</strong><small>Puntos obtenidos</small></article></section>' +
       '<section class="ac-campus-grid">' +
         '<article class="ac-panel ac-panel-wide"><div class="ac-panel-heading"><div><p class="ac-eyebrow">SIGUE DONDE TE QUEDASTE</p><h3>Continuar estudiando</h3></div><a href="/progreso">Mi progreso</a></div>' + courseLink(recent, "Reanudar curso") + '</article>' +
@@ -951,6 +951,10 @@
       ".ac-install-button,.ac-install-float{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#97CA3F!important;color:#121F3D!important;border:1px solid #83b52f!important;border-radius:12px;padding:11px 16px;min-height:44px;font:700 14px Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(18,31,61,.18);transition:transform .18s,box-shadow .18s,opacity .18s;}" +
       ".ac-install-button{width:40px;height:40px;min-height:40px;flex:0 0 40px;padding:0;font-size:0;border-radius:11px;}" +
       ".ac-install-button i{font-size:16px;}" +
+      ".ac-install-menu-button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:calc(100% - 20px);min-height:44px;margin:12px 10px;padding:11px 13px;border:1px solid #83b52f;border-radius:12px;background:#97CA3F;color:#121F3D;font:700 13px Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(18,31,61,.12);}" +
+      ".ac-install-menu-button i{font-size:16px;}" +
+      ".ac-install-menu-button[hidden]{display:none!important;}" +
+      ".ac-install-menu-button:hover{transform:translateY(-1px);}" +
       ".ac-install-button span,.ac-campus-top-link span{display:none;}" +
       ".ac-campus-top-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.09);color:#fff;text-decoration:none;font-size:0;}" +
       ".ac-campus-top-link i{font-size:16px;}" +
@@ -980,8 +984,8 @@
       parent.appendChild(button);
       return button;
     }
-    var headerButton = topbar ? createButton("ac-install-button", topbar) : null;
-    var floatingButton = createButton("ac-install-float", document.body);
+    var installParent = document.querySelector(".sidebar nav") || document.querySelector(".sidebar");
+    var installButton = installParent ? createButton("ac-install-menu-button", installParent) : null;
     var help = null;
 
     function hideHelp() {
@@ -1003,8 +1007,7 @@
     }
     function syncInstallUI() {
       installed = isInstalled();
-      if (headerButton) headerButton.hidden = installed;
-      floatingButton.hidden = installed || (!!topbar && !topbar.classList.contains("ac-header-hidden"));
+      if (installButton) installButton.hidden = installed;
       if (installed) hideHelp();
     }
     async function install() {
@@ -1021,8 +1024,7 @@
       }
       syncInstallUI();
     }
-    if (headerButton) headerButton.addEventListener("click", install);
-    floatingButton.addEventListener("click", install);
+    if (installButton) installButton.addEventListener("click", install);
     window.addEventListener("beforeinstallprompt", function (event) {
       event.preventDefault();
       deferredPrompt = event;
@@ -1037,10 +1039,6 @@
       var standaloneQuery = window.matchMedia("(display-mode: standalone)");
       if (standaloneQuery.addEventListener) standaloneQuery.addEventListener("change", syncInstallUI);
       else if (standaloneQuery.addListener) standaloneQuery.addListener(syncInstallUI);
-    }
-    if (topbar) {
-      var observer = new MutationObserver(syncInstallUI);
-      observer.observe(topbar, { attributes: true, attributeFilter: ["class"] });
     }
     syncInstallUI();
   })();
