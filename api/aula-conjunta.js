@@ -1363,8 +1363,8 @@ async function sendReminders(req, res) {
 }
 
 export default async function handler(req, res) {
+  const action = String(req.query?.action || "");
   try {
-    const action = String(req.query?.action || "");
     if (req.method === "GET" && action === "storage-check") {
       if (!isPanelAuthenticated(req)) return json(res, 401, { ok: false, error: "not_authenticated" });
       const [{ data }, capacity] = await Promise.all([readStore(), getCapacity()]);
