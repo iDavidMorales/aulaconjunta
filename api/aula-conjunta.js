@@ -158,9 +158,34 @@ async function getCapacity() {
   return value;
 }
 
+function exactVercelOrigin(hostname) {
+  const value = String(hostname || "").trim();
+  if (!value) return "";
+  try {
+    const url = new URL(/^https:\/\//i.test(value) ? value : "https://" + value);
+    if (url.protocol !== "https:" || url.username || url.password || url.port ||
+        url.pathname !== "/" || url.search || url.hash) return "";
+    const host = url.hostname.toLowerCase();
+    // Solo el host concreto entregado por Vercel; nunca se acepta un wildcard.
+    if (host === "vercel.app" || !host.endsWith(".vercel.app")) return "";
+    return url.origin;
+  } catch (_) {
+    return "";
+  }
+}
+
 function assertSameOrigin(req) {
-  if (req.headers.origin !== SITE_ORIGIN) throw Object.assign(new Error("invalid_origin"), { status: 403 });
-  if (req.headers["sec-fetch-site"] && req.headers["sec-fetch-site"] !== "same-origin") {
+  const allowedOrigins = new Set([SITE_ORIGIN]);
+  // Vercel expone el dominio exacto de cada despliegue y el alias de rama.
+  // Esto permite operar Preview sin abrir la API a cualquier dominio .vercel.app.
+  for (const key of ["VERCEL_URL", "VERCEL_BRANCH_URL"]) {
+    const deploymentOrigin = exactVercelOrigin(process.env[key]);
+    if (deploymentOrigin) allowedOrigins.add(deploymentOrigin);
+  }
+  const origin = String(req.headers.origin || "").replace(/\/+$/, "");
+  if (!allowedOrigins.has(origin)) throw Object.assign(new Error("invalid_origin"), { status: 403 });
+  const fetchSite = String(req.headers["sec-fetch-site"] || "");
+  if (fetchSite && fetchSite !== "same-origin") {
     throw Object.assign(new Error("invalid_origin"), { status: 403 });
   }
 }
