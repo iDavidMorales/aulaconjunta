@@ -467,34 +467,6 @@ if (typeof document !== "undefined") {
     });
   }
 
-  function addLearningRewardsBanner() {
-    if (document.getElementById("ac-learning-rewards")) return;
-    var hero = document.querySelector("main .hero");
-    if (!hero || !hero.parentNode) return;
-    var banner = document.createElement("section");
-    banner.id = "ac-learning-rewards";
-    banner.className = "ac-learning-rewards";
-    banner.innerHTML = '<div><i class="fa-solid fa-gift"></i><span><strong>$200 MXN de crédito de bienvenida</strong><small>Usa este crédito en cursos piloto elegibles de $10 MXN antes de recurrir a tu Wallet real.</small></span></div><div><i class="fa-solid fa-star"></i><span><strong>Gana 5 puntos por lección y 10 por actividad</strong><small>Estudia cursos gratis, completa lecciones y actividades, y sube de nivel. Son puntos educativos de Aula Conjunta, no efectivo.</small></span></div>';
-    hero.insertAdjacentElement("afterend", banner);
-    document.querySelectorAll("#catalogo .card").forEach(function (card) {
-      var chips = card.querySelector(".chips");
-      if (!chips || card.querySelector(".ac-course-reward-chip")) return;
-      var free = Array.from(chips.querySelectorAll("span")).some(function (span) { return /^Gratis$/i.test(span.textContent.trim()); });
-      if (free) {
-        var reward = document.createElement("span");
-        reward.className = "ac-course-reward-chip";
-        reward.textContent = "Gana puntos al estudiar";
-        chips.appendChild(reward);
-      }
-    });
-    if (!document.getElementById("ac-learning-rewards-style")) {
-      var style = document.createElement("style");
-      style.id = "ac-learning-rewards-style";
-      style.textContent = ".ac-learning-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 22px;padding:15px;border:1px solid #dfe8d2;border-radius:18px;background:linear-gradient(135deg,#f5faed,#fff);color:#14213a}.ac-learning-rewards>div{display:flex;align-items:flex-start;gap:12px;padding:7px}.ac-learning-rewards>div>i{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#e7f2d7;color:#4c7020;font-size:18px}.ac-learning-rewards span{display:grid;gap:3px}.ac-learning-rewards strong{font-size:14px}.ac-learning-rewards small{font-size:12px;line-height:1.45;color:#59677c}.ac-course-reward-chip{background:#eaf5d9!important;color:#42651a!important;border:1px solid #d7e9bd!important;border-radius:999px!important;padding:4px 10px!important;font-size:11px!important;font-weight:700!important}@media(max-width:640px){.ac-learning-rewards{grid-template-columns:1fr;gap:3px;padding:11px}.ac-learning-rewards>div{padding:5px}}html[data-ac-theme="dark"] .ac-learning-rewards{background:#1f2937;color:#f3f6fa;border-color:#374151}html[data-ac-theme="dark"] .ac-learning-rewards small{color:#c7d0de}";
-      document.head.appendChild(style);
-    }
-  }
-
   function setupFloatingActions() {
     if (!document.getElementById("ac-native-sheet-style")) {
       var style = document.createElement("style");
@@ -2021,18 +1993,31 @@ if (typeof document !== "undefined" && !document.querySelector("[data-ac-campus-
   }
 
   function addLearningRewardsBanner() {
-    if (document.getElementById("ac-learning-rewards")) return;
     var hero = document.querySelector("main .hero");
-    if (!hero || !hero.parentNode) return;
-    var banner = document.createElement("section");
-    banner.id = "ac-learning-rewards";
-    banner.className = "ac-learning-rewards";
-    banner.innerHTML = '<div><i class="fa-solid fa-gift"></i><span><strong>$200 MXN de crédito de bienvenida</strong><small>Activa tu cuenta Routicket para recibir crédito promocional y usarlo en cursos piloto elegibles.</small></span></div><div><i class="fa-solid fa-star"></i><span><strong>Gana 10 puntos por actividad</strong><small>Completa actividades, avanza de nivel y celebra cada logro. Los puntos educativos no son dinero.</small></span></div>';
-    hero.insertAdjacentElement("afterend", banner);
+    var banner = document.getElementById("ac-learning-rewards");
+    if (!banner) {
+      if (!hero || !hero.parentNode) return;
+      banner = document.createElement("section");
+      banner.id = "ac-learning-rewards";
+      banner.className = "ac-learning-rewards";
+      hero.insertAdjacentElement("afterend", banner);
+    }
+    banner.innerHTML = '<div><i class="fa-solid fa-gift"></i><span><strong>$200 MXN de crédito de bienvenida</strong><small>Usa este crédito en cursos piloto elegibles de $10 MXN antes de recurrir a tu Wallet real.</small></span></div><div><i class="fa-solid fa-star"></i><span><strong>Gana 5 puntos por lección y 10 por actividad</strong><small>Estudia cursos gratis, completa lecciones y actividades, y sube de nivel. Son puntos educativos de Aula Conjunta, no efectivo.</small></span></div>';
+    document.querySelectorAll("#catalogo .card").forEach(function (card) {
+      var chips = card.querySelector(".chips");
+      if (!chips || card.querySelector(".ac-course-reward-chip")) return;
+      var free = Array.from(chips.querySelectorAll("span")).some(function (span) { return /^Gratis$/i.test(span.textContent.trim()); });
+      if (free) {
+        var reward = document.createElement("span");
+        reward.className = "ac-course-reward-chip";
+        reward.textContent = "Gana puntos al estudiar";
+        chips.appendChild(reward);
+      }
+    });
     if (!document.getElementById("ac-learning-rewards-style")) {
       var style = document.createElement("style");
       style.id = "ac-learning-rewards-style";
-      style.textContent = ".ac-learning-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 22px;padding:15px;border:1px solid #dfe8d2;border-radius:18px;background:linear-gradient(135deg,#f5faed,#fff);color:#14213a}.ac-learning-rewards>div{display:flex;align-items:flex-start;gap:12px;padding:7px}.ac-learning-rewards>div>i{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#e7f2d7;color:#4c7020;font-size:18px}.ac-learning-rewards span{display:grid;gap:3px}.ac-learning-rewards strong{font-size:14px}.ac-learning-rewards small{font-size:12px;line-height:1.45;color:#59677c}@media(max-width:640px){.ac-learning-rewards{grid-template-columns:1fr;gap:3px;padding:11px}.ac-learning-rewards>div{padding:5px}}html[data-ac-theme="dark"] .ac-learning-rewards{background:#1f2937;color:#f3f6fa;border-color:#374151}html[data-ac-theme="dark"] .ac-learning-rewards small{color:#c7d0de}";
+      style.textContent = ".ac-learning-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 22px;padding:15px;border:1px solid #dfe8d2;border-radius:18px;background:linear-gradient(135deg,#f5faed,#fff);color:#14213a}.ac-learning-rewards>div{display:flex;align-items:flex-start;gap:12px;padding:7px}.ac-learning-rewards>div>i{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#e7f2d7;color:#4c7020;font-size:18px}.ac-learning-rewards span{display:grid;gap:3px}.ac-learning-rewards strong{font-size:14px}.ac-learning-rewards small{font-size:12px;line-height:1.45;color:#59677c}.ac-course-reward-chip{background:#eaf5d9!important;color:#42651a!important;border:1px solid #d7e9bd!important;border-radius:999px!important;padding:4px 10px!important;font-size:11px!important;font-weight:700!important}@media(max-width:640px){.ac-learning-rewards{grid-template-columns:1fr;gap:3px;padding:11px}.ac-learning-rewards>div{padding:5px}}html[data-ac-theme=\"dark\"] .ac-learning-rewards{background:#1f2937;color:#f3f6fa;border-color:#374151}html[data-ac-theme=\"dark\"] .ac-learning-rewards small{color:#c7d0de}";
       document.head.appendChild(style);
     }
   }
