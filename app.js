@@ -430,9 +430,10 @@ if (typeof document !== "undefined") {
     overlay.addEventListener("click", function (event) { if (event.target === overlay) closeNativeSheet(); }, { once: true });
     overlay.querySelector("#ac-feedback-form").addEventListener("submit", function (event) {
       event.preventDefault();
-      var formData = new FormData(event.currentTarget);
+      var feedbackForm = event.currentTarget;
+      var formData = new FormData(feedbackForm);
       var status = overlay.querySelector("#ac-feedback-status");
-      var submit = event.currentTarget.querySelector('button[type="submit"]');
+      var submit = feedbackForm.querySelector('button[type="submit"]');
       submit.disabled = true;
       status.textContent = "Enviando tu comentario…";
       fetch("https://rtk-help-center.vercel.app/api/tickets", {
@@ -447,7 +448,7 @@ if (typeof document !== "undefined") {
         return response.json().catch(function () { return {}; }).then(function (data) {
           if (!response.ok || !data.ticket || !data.ticket.ticket_code) throw new Error(data.error || "No se pudo registrar el comentario.");
           status.textContent = "¡Gracias! Tu comentario quedó registrado como " + data.ticket.ticket_code + ".";
-          event.currentTarget.reset();
+          feedbackForm.reset();
           submit.disabled = false;
         });
       }).catch(function (error) {
