@@ -20,7 +20,24 @@
   var root = document.getElementById("chat-categories"), messages = document.getElementById("chat-messages");
   var form = document.getElementById("chat-form"), subtitle = document.getElementById("chat-category-subtitle");
   var title = document.getElementById("chat-category-title"), login = document.getElementById("chat-login-needed");
+  var presenceToggle = document.getElementById("chat-online-toggle");
   var token = function () { try { return JSON.parse(sessionStorage.getItem("ac-oauth-tokens") || "{}").access_token || ""; } catch (_) { return ""; } };
+  function onlinePreferenceKey() {
+    try {
+      var user = JSON.parse(localStorage.getItem("ac-usuario") || "{}");
+      var email = String(user.correo || "").trim().toLowerCase();
+      return email ? "ac-chat-online:" + email : "";
+    } catch (_) { return ""; }
+  }
+  function wantsOnlinePresence() {
+    var key = onlinePreferenceKey();
+    try { return Boolean(key && localStorage.getItem(key) === "true"); } catch (_) { return false; }
+  }
+  function updatePresenceControl() {
+    if (!presenceToggle) return;
+    presenceToggle.disabled = !token();
+    presenceToggle.checked = Boolean(token() && wantsOnlinePresence());
+  }
   function esc(value) { return String(value || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function request(action, options) {
     options = options || {};
@@ -48,7 +65,7 @@
     });
   }
   function closeRoom() {
-    if (channel) { try { channel.presence.leave(); channel.detach(); } catch (_) {} }
+    if (channel) { try { if (wantsOnlinePresence()) channel.presence.leave(); channel.detach(); } catch (_) {} }
     if (client) { try { client.close(); } catch (_) {} }
     client = null; channel = null;
   }
@@ -58,7 +75,9 @@
     var courseSelect = document.getElementById("chat-course-select");
     if (courseSelect && room.key.indexOf("course:") === 0) courseSelect.value = room.key.slice(7);
     title.textContent = room.title;
+    subtitle.textContent = "Mensajes en tiempo real";
     messages.innerHTML = '<p class="chat-empty">Conectando…</p>';
+    updatePresenceControl();
     if (!token()) { login.hidden = false; form.hidden = true; return; }
     if (room.key !== "global" && !courseAccess) {
       messages.innerHTML = '<p class="chat-empty">Esta sala requiere Aula Premium o Routicket Pro vigente.</p>';
@@ -77,12 +96,9 @@
     channel.subscribe("chat-message", function (message) {
       if (loadingHistory) pendingLive.push(message.data || {}); else drawMessage(message.data || {});
     });
-    channel.presence.subscribe(function () {
-      channel.presence.get().then(function (online) {
-        subtitle.textContent = "En tiempo real · " + new Set(online.map(function (member) { return member.clientId; })).size + " en línea";
-      }).catch(function () { subtitle.textContent = "Chat en tiempo real"; });
-    });
-    channel.presence.enter().catch(function () {});
+    // La presencia es voluntaria y privada por defecto. No mostramos contadores de "en línea".
+    if (wantsOnlinePresence()) channel.presence.enter().catch(function () {});
+    else channel.presence.leave().catch(function () {});
     loadHistory().then(function () { loadingHistory = false; pendingLive.forEach(drawMessage); pendingLive = []; }).catch(function (error) {
       loadingHistory = false; messages.innerHTML = '<p class="chat-empty">' + esc(error.message) + '</p>'; pendingLive.forEach(drawMessage); pendingLive = [];
     });
@@ -98,8 +114,26 @@
     var room = rooms.find(function (item) { return item.key === "course:" + event.target.value; });
     if (room) openRoom(room);
   });
-  request("course-access").then(function (data) { courseAccess = data.active === true; }).catch(function () { courseAccess = false; }).finally(function () {
+  if (presenceToggle) {
+    updatePresenceControl();
+    presenceToggle.addEventListener("change", function () {
+      var key = onlinePreferenceKey();
+      try { if (key) localStorage.setItem(key, this.checked ? "true" : "false"); } catch (_) {}
+      if (!channel) return;
+      if (this.checked) channel.presence.enter().catch(function () { subtitle.textContent = "No se pudo activar la presencia en este momento."; });
+      else channel.presence.leave().catch(function () {});
+    });
+  }
+  Promise.resolve(window.acSessionReady).catch(function () { return null; }).then(function () {
+    if (!token()) return { active: false };
+    return request("course-access");
+  }).then(function (data) {
+    courseAccess = data.active === true;
+  }).catch(function () {
+    courseAccess = false;
+  }).finally(function () {
     document.getElementById("chat-course-select").disabled = !courseAccess;
+    updatePresenceControl();
     openRoom(active);
   });
   document.getElementById("chat-refresh").addEventListener("click", function () { loadHistory().catch(function () {}); });
