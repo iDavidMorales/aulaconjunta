@@ -194,7 +194,6 @@
     var empty = messages.querySelector(".chat-empty");
     if (empty) empty.remove();
     var createdAt = Number(item.createdAt) || Date.now();
-    lastMessageAt = Math.max(lastMessageAt, createdAt);
     var date = new Date(createdAt);
     var time = date.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
     var node = document.createElement("article");
@@ -273,7 +272,13 @@
         messages.replaceChildren();
       }
       setOnlineIds(data.online || []);
-      (data.messages || []).forEach(drawMessage);
+      (Array.isArray(data.messages) ? data.messages : []).forEach(function (item) {
+        // El cursor solo avanza con mensajes recuperados del historial.
+        // Un envío local no debe saltarse mensajes ajenos aún no consultados.
+        var fetchedAt = Number(item && item.createdAt) || 0;
+        if (fetchedAt) lastMessageAt = Math.max(lastMessageAt, fetchedAt);
+        drawMessage(item);
+      });
       if (!messages.children.length) showMessage("Todavía no hay mensajes en este grupo. ¡Inicia la conversación!", "fa-comments");
       if (reset || stickToBottom) messages.scrollTop = messages.scrollHeight;
       return true;
