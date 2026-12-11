@@ -1,20 +1,103 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#075e54">
+  <meta name="description" content="Conversaciones y grupos de estudio de Aula Conjunta.">
   <title>Comunidad · Aula Conjunta</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="/panel.css"><link rel="stylesheet" href="/comunidad.css">
+  <link rel="stylesheet" href="/panel.css">
+  <link rel="stylesheet" href="/comunidad.css">
 </head>
 <body class="community-body">
-  <header class="panel-header community-header"><a class="panel-brand" href="/"><img src="/img/aula-conjunta-brand-mark.png" alt=""><span>Aula Conjunta<small>Comunidad de aprendizaje</small></span></a><a href="estudio.html" class="community-home" aria-label="Mi estudio" title="Mi estudio"><i class="fa-solid fa-house"></i></a></header>
+  <header class="panel-header community-header">
+    <a class="panel-brand" href="/">
+      <img src="/img/aula-conjunta-brand-mark.png" alt="">
+      <span>Aula Conjunta<small>Comunidad de aprendizaje</small></span>
+    </a>
+    <a href="/estudio" class="community-home" aria-label="Mi estudio" title="Mi estudio">
+      <i class="fa-solid fa-house"></i>
+    </a>
+  </header>
+
   <main class="community-main">
-    <section class="community-intro"><p class="eyebrow">APRENDE EN COMUNIDAD</p><h1>Comunidad</h1><p>Comparte ideas y aprende con la comunidad. Tu presencia está desactivada por defecto y solo se mostrará cuando tú lo autorices.</p></section>
-    <section class="community-shell">
-      <nav id="chat-categories" class="chat-categories" aria-label="Categorías del chat"></nav>
-      <section class="chat-room" aria-live="polite"><header class="chat-room-head"><span id="chat-category-icon"><i class="fa-solid fa-comments"></i></span><div><h2 id="chat-category-title">Comunidad general</h2><small id="chat-category-subtitle">Mensajes en tiempo real</small></div><label class="chat-presence-toggle" for="chat-online-toggle" title="Tu presencia es privada por defecto"><input id="chat-online-toggle" type="checkbox" disabled><span>Aparecer en línea</span></label><button id="chat-refresh" type="button" class="chat-icon-button" aria-label="Actualizar conversación" title="Actualizar historial"><i class="fa-solid fa-rotate"></i></button></header><div id="chat-login-needed" class="chat-empty" hidden><i class="fa-solid fa-user-lock"></i><strong>Inicia sesión con Routicket</strong><span>El chat es para alumnos registrados.</span><a class="community-login" href="/" aria-label="Entrar con Routicket"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a></div><div id="chat-messages" class="chat-messages"><p class="chat-empty">Conectando…</p></div><form id="chat-form" class="chat-form" hidden><label class="sr-only" for="chat-text">Escribe un mensaje</label><textarea id="chat-text" maxlength="1000" rows="2" placeholder="Escribe algo útil para la comunidad…" required></textarea><button type="submit" aria-label="Enviar mensaje" title="Enviar"><i class="fa-solid fa-paper-plane"></i></button><small>Máximo 1000 caracteres · trata con respeto a los demás.</small></form></section>
+    <section class="community-intro">
+      <div>
+        <p class="eyebrow">APRENDE EN COMUNIDAD</p>
+        <h1>Mensajes y grupos</h1>
+        <p>Entra a un grupo de curso, comparte tus dudas y conversa con otros alumnos.</p>
+      </div>
+    </section>
+
+    <section class="community-shell" aria-label="Mensajería de Aula Conjunta">
+      <aside class="chat-sidebar" aria-label="Lista de conversaciones">
+        <div class="chat-sidebar-head">
+          <div>
+            <strong>Conversaciones</strong>
+            <small id="chat-room-count">Cargando grupos…</small>
+          </div>
+          <span class="chat-sidebar-mark" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+        </div>
+        <label class="chat-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span class="sr-only">Buscar grupos</span>
+          <input id="chat-search" type="search" placeholder="Buscar un grupo o curso…" autocomplete="off">
+        </label>
+        <nav id="chat-categories" class="chat-categories" aria-label="Grupos disponibles">
+          <p class="chat-list-loading">Cargando grupos de estudio…</p>
+        </nav>
+        <p class="chat-sidebar-foot"><i class="fa-solid fa-lock" aria-hidden="true"></i> Solo alumnos registrados pueden enviar mensajes.</p>
+      </aside>
+
+      <section class="chat-room" aria-live="polite">
+        <header class="chat-room-head">
+          <button id="chat-back" class="chat-back-button" type="button" aria-label="Volver a los grupos" title="Volver a los grupos">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <span id="chat-category-icon" class="chat-room-avatar"><i class="fa-solid fa-users"></i></span>
+          <div class="chat-room-heading">
+            <h2 id="chat-category-title">Comunidad general</h2>
+            <small id="chat-category-subtitle">Elige un grupo para comenzar</small>
+          </div>
+          <button id="chat-share" class="chat-icon-button" type="button" aria-label="Compartir enlace del grupo" title="Copiar enlace del grupo">
+            <i class="fa-solid fa-link"></i>
+          </button>
+          <label class="chat-presence-toggle" for="chat-online-toggle" title="Tu presencia es privada por defecto">
+            <input id="chat-online-toggle" type="checkbox" disabled>
+            <span>Aparecer en línea</span>
+          </label>
+          <button id="chat-refresh" type="button" class="chat-icon-button" aria-label="Actualizar conversación" title="Actualizar conversación">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+        </header>
+
+        <div id="chat-login-needed" class="chat-login-panel" hidden>
+          <div class="chat-login-icon"><i class="fa-solid fa-user-lock"></i></div>
+          <strong>Inicia sesión para participar</strong>
+          <span>Los grupos están abiertos para todos los alumnos registrados. Conecta tu cuenta Routicket para leer y enviar mensajes.</span>
+          <button id="chat-login-button" class="community-login" type="button">
+            <i class="fa-solid fa-right-to-bracket"></i> Entrar con Routicket
+          </button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-label="Mensajes del grupo" aria-live="polite">
+          <p class="chat-empty"><i class="fa-solid fa-comments"></i><span>Elige una conversación.</span></p>
+        </div>
+
+        <form id="chat-form" class="chat-form" hidden>
+          <label class="sr-only" for="chat-text">Escribe un mensaje</label>
+          <textarea id="chat-text" maxlength="1000" rows="1" placeholder="Escribe un mensaje…" required></textarea>
+          <button id="chat-send" type="submit" aria-label="Enviar mensaje" title="Enviar mensaje">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <small>Enter para enviar · Mayús + Enter para nueva línea</small>
+        </form>
+      </section>
     </section>
   </main>
-  <script src="/app.js" defer></script><script src="/comunidad.js" defer></script>
+
+  <script src="/app.js" defer></script>
+  <script src="/comunidad.js" defer></script>
 </body>
 </html>

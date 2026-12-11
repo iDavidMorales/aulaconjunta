@@ -13,7 +13,7 @@ const COURSE_KEYS = new Set([
   "capcut-desde-cero", "como-vivir-de-internet", "contabilidad-basica", "css-desde-cero", "diseno-grafico-basico",
   "excel-desde-cero", "google-sheets-desde-cero", "html-desde-cero", "javascript-desde-cero", "marketing-basico",
   "videos-con-ia", "videos-con-mascota-muse", "wix-desde-cero", "word-y-office", "wordpress-desde-cero",
-  "plugin-routicket-wordpress", "plugins-wordpress", "xampp-desde-cero", "crear-mascota-con-muse"
+  "plugin-routicket-wordpress", "plugins-wordpress", "xampp-desde-cero", "crear-mascota-con-muse", "negocio-automatizado-ia"
 ]);
 const PILOT_COURSES = Object.freeze({
   "de-cero-a-vender": "De cero a vender con tu negocio",
@@ -1085,24 +1085,25 @@ async function authorizedChatRoom(accessToken, roomValue) {
   let access = chatAccessCache.get(profile.email);
   if (!access || access.until <= Date.now()) {
     const { data } = await readStore();
-    access = { registered: Boolean(data.students[profile.email]), aulaPremium: Boolean(activePremium(data.students?.[profile.email])), until: Date.now() + 60 * 1000 };
+    access = { registered: Boolean(data.students[profile.email]), until: Date.now() + 60 * 1000 };
     chatAccessCache.set(profile.email, access);
   }
+  // Todos los alumnos registrados pueden participar en la comunidad general
+  // y en los grupos de cursos. Aula Premium/Pro controla el contenido premium,
+  // no el derecho a conversar con otros estudiantes.
   if (!access.registered) throw Object.assign(new Error("student_not_registered"), { status: 403 });
-  if (room.course) {
-    if (!access.aulaPremium) {
-      const pro = await routicketProStatus(profile);
-      if (!pro.active) throw Object.assign(new Error("aula_premium_required"), { status: 403 });
-    }
-  }
   return { profile, room };
 }
 
 async function chatHistory(req, res) {
   const { profile, room } = await authorizedChatRoom(bearer(req), req.query?.room);
   const { data } = await readStore();
-  const allMessages = Array.isArray(data.chat?.[room.key]) ? data.chat[room.key] : [];
-  const messages = allMessages.slice(-100).map(item => ({
+  const roomMessages = Array.isArray(data.chat?.[room.key]) ? data.chat[room.key] : [];
+  const after = Math.max(0, Math.min(Number(req.query?.after) || 0, Date.now()));
+  const allMessages = after
+    ? roomMessages.filter(item => Number(item.createdAt) >= after).slice(-100)
+    : roomMessages.slice(-100);
+  const messages = allMessages.map(item => ({
     id: String(item.id || ""),
     senderId: Number(item.senderId) || 0,
     mine: Number(item.senderId) === Number(profile.userId),
@@ -1115,7 +1116,7 @@ async function chatHistory(req, res) {
   const online = Object.values(data.chatPresence || {}).filter(item =>
     item && item.room === room.key && Number(item.lastSeenAt) >= cutoff
   ).map(item => ({ userId: Number(item.userId) || 0 }));
-  return json(res, 200, { ok: true, messages, online, pollingIntervalMs: 20000 });
+  return json(res, 200, { ok: true, messages, online, pollingIntervalMs: 5000 });
 }
 
 async function chatPublish(req, res) {
@@ -1145,7 +1146,7 @@ async function chatPublish(req, res) {
     store.chat[room.key] = roomMessages.slice(-300);
     return store;
   });
-  return json(res, 201, { ok: true, message });
+  return json(res, 201, { ok: true, message: { ...message, mine: true } });
 }
 
 async function chatPresence(req, res) {
@@ -1362,8 +1363,8 @@ async function sendReminders(req, res) {
 }
 
 export default async function handler(req, res) {
+  const action = String(req.query?.action || "");
   try {
-    const action = String(req.query?.action || "");
     if (req.method === "GET" && action === "storage-check") {
       if (!isPanelAuthenticated(req)) return json(res, 401, { ok: false, error: "not_authenticated" });
       const [{ data }, capacity] = await Promise.all([readStore(), getCapacity()]);
@@ -1402,6 +1403,7 @@ export default async function handler(req, res) {
     if (req.method === "GET" && action === "reminders") return await sendReminders(req, res);
     return json(res, 404, { ok: false, error: "not_found" });
   } catch (error) {
+    console.error("[Aula Conjunta] API error", action, Number(error.status) || 500, error.message || error);
     return json(res, Number(error.status) || 500, { ok: false, error: Number(error.status) ? error.message : "server_error" });
   }
 }
